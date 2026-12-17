@@ -83,7 +83,7 @@ export default defineComponentDoc({
           name: "smallStep / largeStep",
           type: "number",
           default: "0.1 / 10",
-          description: "Alt 和 Shift 组合方向键时的步长。",
+          description: "Alt 和 Shift 组合方向键时的步长；默认 0.1 和 10。",
         },
         {
           name: "format / locale",
@@ -105,7 +105,7 @@ export default defineComponentDoc({
           name: "invalid",
           type: "boolean",
           default: "false",
-          description: "错误状态；同步设置组合容器的 data-invalid 和 aria-invalid，并使用 destructive 边框。",
+          description: "错误状态；在 NumberInputGroup 上同步设置 data-invalid 和 aria-invalid，并使用 destructive 边框。",
         },
         {
           name: "render",
@@ -196,7 +196,7 @@ export default defineComponentDoc({
     { name: 'data-slot="number-input-input"', description: "原生输入元素。" },
     { name: 'data-slot="number-input-increment" / "number-input-decrement"', description: "加减按钮。" },
     { name: "data-disabled", description: "禁用状态。" },
-    { name: "data-invalid", description: "组合容器和根节点上的错误状态；组合容器同步 aria-invalid，并使用 destructive 边框和阴影。" },
+    { name: "data-invalid", description: "NumberInputGroup 组合容器上的错误状态；同步 aria-invalid，并使用 destructive 边框和阴影（根节点不输出 data-invalid）。" },
     { name: "focus-within:shadow-focus-ring", description: "组合容器上的 1px 内环 + 2px 外环。" },
   ],
   classNameContract: [

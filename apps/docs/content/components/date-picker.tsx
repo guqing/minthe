@@ -1,7 +1,7 @@
 import { DatePickerBasicDemo } from "@/components/examples/date-picker/basic"
 import { DatePickerConstraintsDemo } from "@/components/examples/date-picker/constraints"
 import { DatePickerFormattedTriggerDemo } from "@/components/examples/date-picker/formatted-trigger"
-import { DatePickerMinMaxDemo } from "@/components/examples/date-picker/min-max-dates"
+import { DatePickerWeekStartDemo } from "@/components/examples/date-picker/week-start"
 import { DatePickerNonButtonTriggerDemo } from "@/components/examples/date-picker/non-button-trigger"
 import { DatePickerRenderTriggerDemo } from "@/components/examples/date-picker/render-trigger"
 import { exampleSources } from "@/components/examples/generated-sources"
@@ -221,10 +221,10 @@ export default defineComponentDoc({
       code: exampleSources["date-picker/non-button-trigger"],
     },
     {
-      title: "Minimum and maximum dates",
-      description: "限定可选范围并指定每周从周一开始，例如只允许选择当月 10 日到 20 日。",
-      render: <DatePickerMinMaxDemo />,
-      code: exampleSources["date-picker/min-max-dates"],
+      title: "Week start",
+      description: "用 weekStartsOn 把每周第一天改为周一，并配合自定义 placeholder 提示用途。",
+      render: <DatePickerWeekStartDemo />,
+      code: exampleSources["date-picker/week-start"],
     },
   ],
 })

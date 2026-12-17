@@ -24,7 +24,6 @@ export function DatePickerNonButtonTriggerDemo() {
             <a
               href="#date-picker-demo"
               onClick={(event) => event.preventDefault()}
-              className="inline-flex h-8 w-full items-center gap-2 rounded-md border border-input bg-surface-raised px-2.5 text-body text-foreground shadow-weak outline-none focus-visible:border-ring focus-visible:shadow-focus-ring"
             />
           }
           nativeButton={false}

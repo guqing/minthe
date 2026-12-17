@@ -1,7 +1,6 @@
 import { ComboboxBasicDemo } from "@/components/examples/combobox/basic"
 import { ComboboxControlledDemo } from "@/components/examples/combobox/controlled"
 import { ComboboxDisabledItemDemo } from "@/components/examples/combobox/disabled-item"
-import { ComboboxSearchSelectDemo } from "@/components/examples/combobox/search-select"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -190,7 +189,7 @@ export default defineComponentDoc({
     { name: "data-highlighted", description: "当前高亮项。" },
     { name: "data-selected", description: "当前选中项。" },
     { name: "data-disabled", description: "禁用态。" },
-    { name: "data-empty", description: "列表为空（List 状态）。" },
+    { name: "data-empty", description: "空结果状态；Base UI 将其输出在 ComboboxPositioner 和弹层上，供样式钩子使用。" },
     { name: "focus-within:shadow-focus-ring", description: "输入组获得焦点时的焦点环。" },
   ],
   classNameContract: [
@@ -226,13 +225,5 @@ export default defineComponentDoc({
     "ComboboxItem 的 value 必须类型一致；对象值请传 itemToStringLabel。",
     "ComboboxEmpty 不要用条件渲染移除节点，否则读屏器播报会丢失。",
     "render 换成非 <button> 时加 nativeButton={false}。",
-  ],
-  patterns: [
-    {
-      title: "Searchable select",
-      description: "输入过滤，点击或回车确认，始终保留清除入口，并在下方显示当前选择。",
-      render: <ComboboxSearchSelectDemo />,
-      code: exampleSources["combobox/search-select"],
-    },
   ],
 })

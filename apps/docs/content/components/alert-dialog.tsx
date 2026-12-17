@@ -1,5 +1,4 @@
 import { AlertDialogConfirmDemo } from "@/components/examples/alert-dialog/confirm"
-import { AlertDialogDeleteConfirmDemo } from "@/components/examples/alert-dialog/delete-confirm"
 import { AlertDialogStackedDemo } from "@/components/examples/alert-dialog/stacked"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
@@ -163,11 +162,5 @@ export default defineComponentDoc({
     "render 换成非 <button> 时加 nativeButton={false}。",
   ],
   patterns: [
-    {
-      title: "Delete confirmation",
-      description: "标题问句 + 后果说明 + 取消/删除两个动作，并把结果反馈在触发区域旁。",
-      render: <AlertDialogDeleteConfirmDemo />,
-      code: exampleSources["alert-dialog/delete-confirm"],
-    },
   ],
 })

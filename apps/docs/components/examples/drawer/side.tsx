@@ -2,8 +2,6 @@
 
 import * as React from "react"
 import { Button } from "@minthe/ui/button"
-import { Input } from "@minthe/ui/input"
-import { Label } from "@minthe/ui/label"
 import {
   Drawer,
   DrawerClose,
@@ -31,20 +29,30 @@ export function DrawerSideDemo() {
               Update the project name, domain, and visibility.
             </DrawerDescription>
           </DrawerHeader>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="drawer-project-name">Project name</Label>
-            <Input id="drawer-project-name" defaultValue="Minthe docs" />
-          </div>
+          <dl className="flex flex-col gap-3 text-body">
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-meta-sm text-muted-foreground">Name</dt>
+              <dd className="text-foreground">Minthe docs</dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-meta-sm text-muted-foreground">Domain</dt>
+              <dd className="text-foreground">docs.minthe.dev</dd>
+            </div>
+            <div className="flex flex-col gap-0.5">
+              <dt className="text-meta-sm text-muted-foreground">Visibility</dt>
+              <dd className="text-foreground">Public</dd>
+            </div>
+          </dl>
           <DrawerFooter>
             <DrawerClose
               render={<Button variant="secondary" size="base" />}
-              onClick={() => setStatus("Changes discarded")}
+              onClick={() => setStatus("Drawer closed")}
             >
-              Cancel
+              Close
             </DrawerClose>
             <DrawerClose
               render={<Button variant="primary" size="base" />}
-              onClick={() => setStatus("Changes saved")}
+              onClick={() => setStatus("Settings saved")}
             >
               Save changes
             </DrawerClose>

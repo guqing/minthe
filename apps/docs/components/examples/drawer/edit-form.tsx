@@ -16,6 +16,8 @@ import {
 } from "@minthe/ui/drawer"
 
 export function DrawerEditFormDemo() {
+  const [name, setName] = React.useState("Minthe")
+  const [domain, setDomain] = React.useState("docs.minthe.dev")
   const [status, setStatus] = React.useState("Ready")
 
   return (
@@ -29,9 +31,23 @@ export function DrawerEditFormDemo() {
             <DrawerTitle>Edit project</DrawerTitle>
             <DrawerDescription>Changes apply immediately.</DrawerDescription>
           </DrawerHeader>
-          <div className="flex flex-col gap-1.5">
-            <Label htmlFor="drawer-edit-name">Project name</Label>
-            <Input id="drawer-edit-name" defaultValue="Minthe" />
+          <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="drawer-edit-name">Project name</Label>
+              <Input
+                id="drawer-edit-name"
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+              />
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <Label htmlFor="drawer-edit-domain">Custom domain</Label>
+              <Input
+                id="drawer-edit-domain"
+                value={domain}
+                onChange={(event) => setDomain(event.target.value)}
+              />
+            </div>
           </div>
           <DrawerFooter>
             <DrawerClose
@@ -42,7 +58,7 @@ export function DrawerEditFormDemo() {
             </DrawerClose>
             <DrawerClose
               render={<Button variant="primary" size="base" />}
-              onClick={() => setStatus("Saved")}
+              onClick={() => setStatus(`Saved ${name} at ${domain}`)}
             >
               Save
             </DrawerClose>

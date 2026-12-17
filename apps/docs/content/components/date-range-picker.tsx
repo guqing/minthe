@@ -1,6 +1,5 @@
 import { DateRangePickerBasicDemo } from "@/components/examples/date-range-picker/basic"
 import { DateRangePickerCustomFormatDemo } from "@/components/examples/date-range-picker/custom-format"
-import { DateRangePickerFormattedTriggerDemo } from "@/components/examples/date-range-picker/formatted-range-trigger"
 import { DateRangePickerKeyboardDemo } from "@/components/examples/date-range-picker/keyboard"
 import { DateRangePickerRelativePresetsDemo } from "@/components/examples/date-range-picker/relative-presets"
 import { DateRangePickerStartOnlyDemo } from "@/components/examples/date-range-picker/start-only-default"
@@ -240,12 +239,6 @@ export default defineComponentDoc({
       description: "用函数在点击时计算相对今天的范围，避免跨日缓存。",
       render: <DateRangePickerRelativePresetsDemo />,
       code: exampleSources["date-range-picker/relative-presets"],
-    },
-    {
-      title: "Formatted range trigger",
-      description: "范围格式化函数拿到的是当前 DateRange，可以自行处理未完成状态。",
-      render: <DateRangePickerFormattedTriggerDemo />,
-      code: exampleSources["date-range-picker/formatted-range-trigger"],
     },
     {
       title: "Start-only default",

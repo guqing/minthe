@@ -13,19 +13,19 @@ import {
 
 export function PopoverInlineConfirmationDemo() {
   const [open, setOpen] = React.useState(false)
-  const [status, setStatus] = React.useState("Draft intact")
+  const [status, setStatus] = React.useState("Draft unpublished")
 
   return (
     <div className="flex flex-col items-start gap-2">
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger render={<Button variant="destructive" size="base" />}>
-          Delete draft
+        <PopoverTrigger render={<Button variant="secondary" size="base" />}>
+          Publish changes
         </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
-            <PopoverTitle>Delete draft?</PopoverTitle>
+            <PopoverTitle>Publish changes?</PopoverTitle>
             <PopoverDescription>
-              The draft will be removed from all collaborators.
+              The updated page will be visible to everyone in the workspace.
             </PopoverDescription>
           </PopoverHeader>
           <div className="flex justify-end gap-2">
@@ -33,21 +33,21 @@ export function PopoverInlineConfirmationDemo() {
               variant="secondary"
               size="small"
               onClick={() => {
-                setStatus("Draft kept")
+                setStatus("Draft unpublished")
                 setOpen(false)
               }}
             >
               Cancel
             </Button>
             <Button
-              variant="destructive"
+              variant="primary"
               size="small"
               onClick={() => {
-                setStatus("Draft deleted")
+                setStatus("Changes published")
                 setOpen(false)
               }}
             >
-              Delete
+              Publish
             </Button>
           </div>
         </PopoverContent>

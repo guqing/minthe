@@ -8,7 +8,7 @@ import {
   DatePickerTrigger,
 } from "@minthe/ui/date-picker"
 
-export function DatePickerMinMaxDemo() {
+export function DatePickerWeekStartDemo() {
   const [value, setValue] = React.useState<CalendarDate | null>(
     parseDate("2026-03-12")
   )
@@ -18,8 +18,6 @@ export function DatePickerMinMaxDemo() {
       <DatePicker
         defaultValue={parseDate("2026-03-12")}
         onValueChange={setValue}
-        minValue={parseDate("2026-03-10")}
-        maxValue={parseDate("2026-03-20")}
         weekStartsOn="mon"
       >
         <DatePickerTrigger placeholder="Pick a delivery date" />

@@ -2,7 +2,6 @@ import { ToastActionDemo } from "@/components/examples/toast/action"
 import { ToastBasicDemo } from "@/components/examples/toast/basic"
 import { ToastPriorityDemo } from "@/components/examples/toast/priority"
 import { ToastPromiseDemo } from "@/components/examples/toast/promise"
-import { ToastUndoActionDemo } from "@/components/examples/toast/undo-action"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -237,12 +236,6 @@ export default defineComponentDoc({
     "不要在 toast 里放需要复杂焦点的表单；需要交互时使用 Dialog 或 AlertDialog。",
   ],
   patterns: [
-    {
-      title: "Undo action",
-      description: "删除或归档类操作把撤销按钮放在 actionProps 里，避免额外弹窗。",
-      render: <ToastUndoActionDemo />,
-      code: exampleSources["toast/undo-action"],
-    },
     {
       title: "Promise feedback",
       description: "长时间任务用 promise 自动展示加载、成功和失败状态。",

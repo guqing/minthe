@@ -1,7 +1,6 @@
 import { OTPInputBasicDemo } from "@/components/examples/otp-input/basic"
 import { OTPInputCompleteCallbackDemo } from "@/components/examples/otp-input/complete-callback"
 import { OTPInputCustomSlotsDemo } from "@/components/examples/otp-input/custom-slots"
-import { OTPInputGroupedCodeDemo } from "@/components/examples/otp-input/grouped-code"
 import { OTPInputMaskedDemo } from "@/components/examples/otp-input/masked"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
@@ -199,12 +198,6 @@ export default defineComponentDoc({
       description: "填满后自动校验；校验失败时保留输入并提示重试，成功时给出反馈。",
       render: <OTPInputCompleteCallbackDemo />,
       code: exampleSources["otp-input/complete-callback"],
-    },
-    {
-      title: "Grouped code",
-      description: "6 位验证码拆成两组 3 位时，用 OTPInputSeparator 作为视觉分隔并显示完成进度。",
-      render: <OTPInputGroupedCodeDemo />,
-      code: exampleSources["otp-input/grouped-code"],
     },
   ],
 })

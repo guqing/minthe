@@ -142,7 +142,7 @@ export default defineComponentDoc({
     { keys: "Escape", action: "关闭浮层并把焦点还给触发器" },
   ],
   stylingHooks: [
-    { name: 'data-slot="popover"', description: "根节点。" },
+    { name: 'data-slot="popover"', description: "根节点标记（Root 不直接渲染 DOM）。" },
     { name: 'data-slot="popover-trigger"', description: "触发元素。" },
     { name: 'data-slot="popover-content"', description: "浮层容器。" },
     { name: 'data-slot="popover-header" / "popover-title" / "popover-description"', description: "标题和说明区域。" },
@@ -172,7 +172,7 @@ export default defineComponentDoc({
     "PopoverTrigger 保留原生按钮语义；用 Button render 时继承按钮文字作为可访问名称。",
     "PopoverTitle 会关联弹层的 aria-labelledby，PopoverDescription 关联 aria-describedby；有标题时优先使用这两个 part。",
     "默认非模态：点击外部或按 Escape 关闭并把焦点还给触发器；需要锁定页面时传 modal。",
-    "不要在浮层里放破坏性确认等必须拦截的操作，优先使用 AlertDialog。",
+    "Popover 非模态且可通过外部点击或 Escape 关闭；破坏性、不可撤销的操作应使用 AlertDialog，可撤销的轻量确认才放进 Popover。",
   ],
   gotchas: [
     "Popover 没有导出 Close part；需要内容内按钮关闭时用受控 open 和 onOpenChange，或调用 actionsRef.close。",
@@ -183,7 +183,7 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Inline confirmation",
-      description: "用非模态浮层确认轻量破坏性操作，避免打断当前页面流程。",
+      description: "用非模态浮层确认轻量可撤销操作，避免打断当前页面流程；破坏性不可撤销操作仍用 AlertDialog。",
       render: <PopoverInlineConfirmationDemo />,
       code: exampleSources["popover/inline-confirmation"],
     },

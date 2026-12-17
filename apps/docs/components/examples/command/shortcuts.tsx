@@ -1,33 +1,33 @@
 "use client"
 
 import * as React from "react"
-import { FileText, Plus, Search, Settings } from "lucide-react"
+import { Command as CommandIcon, FileSearch, PanelLeft, Search } from "lucide-react"
 import { Command, type CommandItemData } from "@minthe/ui/command"
 
 const items: CommandItemData[] = [
   {
-    value: "new-page",
-    label: "New page",
-    icon: <Plus />,
-    shortcut: "⌘N",
-  },
-  {
-    value: "search",
-    label: "Search docs",
-    icon: <Search />,
+    value: "command-menu",
+    label: "Open command menu",
+    icon: <CommandIcon />,
     shortcut: "⌘K",
   },
   {
-    value: "open-settings",
-    label: "Open settings",
-    icon: <Settings />,
-    shortcut: "⌘,",
+    value: "focus-search",
+    label: "Focus search",
+    icon: <Search />,
+    shortcut: "/",
   },
   {
-    value: "new-draft",
-    label: "New draft",
-    icon: <FileText />,
-    shortcut: "⌘D",
+    value: "toggle-sidebar",
+    label: "Toggle sidebar",
+    icon: <PanelLeft />,
+    shortcut: "⌘B",
+  },
+  {
+    value: "go-to-file",
+    label: "Go to file",
+    icon: <FileSearch />,
+    shortcut: "⌘P",
   },
 ]
 
