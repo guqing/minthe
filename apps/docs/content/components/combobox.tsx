@@ -1,8 +1,8 @@
-import {
-  ComboboxControlledDemo,
-  ComboboxDemo,
-  ComboboxDisabledItemDemo,
-} from "@/components/examples/combobox-demos"
+import { ComboboxBasicDemo } from "@/components/examples/combobox/basic"
+import { ComboboxControlledDemo } from "@/components/examples/combobox/controlled"
+import { ComboboxDisabledItemDemo } from "@/components/examples/combobox/disabled-item"
+import { ComboboxSearchSelectDemo } from "@/components/examples/combobox/search-select"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,49 +16,23 @@ export default defineComponentDoc({
       id: "basic",
       title: "Basic",
       description:
-        "Combobox.Input 负责输入和过滤，List 接收 items 提供的列表并渲染 Item。",
-      render: <ComboboxDemo />,
-      code: `<Combobox items={fruits}>
-  <ComboboxInputGroup className="w-64">
-    <ComboboxInput aria-label="Fruit" placeholder="Search fruit" />
-    <ComboboxClear />
-    <ComboboxTrigger />
-  </ComboboxInputGroup>
-  <ComboboxContent>
-    <ComboboxEmpty>No fruit found.</ComboboxEmpty>
-    <ComboboxList>
-      {(item: string) => (
-        <ComboboxItem key={item} value={item}>
-          {item}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>`,
+        "ComboboxInput 负责输入和过滤，ComboboxList 按 items 渲染选项；选择后显示当前值。",
+      render: <ComboboxBasicDemo />,
+      code: exampleSources["combobox/basic"],
     },
     {
       id: "controlled",
       title: "Controlled",
       description: "value 与 onValueChange 透传 Base UI，保留 eventDetails。",
       render: <ComboboxControlledDemo />,
-      code: `const [value, setValue] = useState<string | null>("Banana")
-
-<Combobox
-  items={fruits}
-  value={value}
-  onValueChange={(next) => setValue(next)}
->
-  ...
-</Combobox>`,
+      code: exampleSources["combobox/controlled"],
     },
     {
       id: "disabled-item",
       title: "Disabled option",
       description: "单个选项禁用时保留在列表里，但不能被选择。",
       render: <ComboboxDisabledItemDemo />,
-      code: `<ComboboxItem value={item} disabled={item === "Cherry"}>
-  {item}
-</ComboboxItem>`,
+      code: exampleSources["combobox/disabled-item"],
     },
   ],
   anatomy: `<Combobox items={fruits}>
@@ -162,7 +136,7 @@ export default defineComponentDoc({
       props: [
         {
           name: "side / align",
-          type: '"top" | "bottom" ... / "start" | "center" | "end"',
+          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
           default: '"bottom" / "start"',
           description: "弹层定位。",
         },
@@ -255,24 +229,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "搜索选择",
-      description: "输入过滤，点击或回车确认，始终保留清除入口。",
-      render: <ComboboxDemo />,
-      code: `<Combobox items={fruits}>
-  <ComboboxInputGroup>
-    <ComboboxInput aria-label="Fruit" placeholder="Search fruit" />
-    <ComboboxClear />
-    <ComboboxTrigger />
-  </ComboboxInputGroup>
-  <ComboboxContent>
-    <ComboboxEmpty>No fruit found.</ComboboxEmpty>
-    <ComboboxList>
-      {(item: string) => (
-        <ComboboxItem key={item} value={item}>{item}</ComboboxItem>
-      )}
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>`,
+      title: "Searchable select",
+      description: "输入过滤，点击或回车确认，始终保留清除入口，并在下方显示当前选择。",
+      render: <ComboboxSearchSelectDemo />,
+      code: exampleSources["combobox/search-select"],
     },
   ],
 })

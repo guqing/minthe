@@ -1,8 +1,10 @@
-import {
-  DatePickerConstraintsDemo,
-  DatePickerDemo,
-  DatePickerRenderTriggerDemo,
-} from "@/components/examples/date-picker-demos"
+import { DatePickerBasicDemo } from "@/components/examples/date-picker/basic"
+import { DatePickerConstraintsDemo } from "@/components/examples/date-picker/constraints"
+import { DatePickerFormattedTriggerDemo } from "@/components/examples/date-picker/formatted-trigger"
+import { DatePickerMinMaxDemo } from "@/components/examples/date-picker/min-max-dates"
+import { DatePickerNonButtonTriggerDemo } from "@/components/examples/date-picker/non-button-trigger"
+import { DatePickerRenderTriggerDemo } from "@/components/examples/date-picker/render-trigger"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -17,17 +19,8 @@ export default defineComponentDoc({
       title: "Controlled date",
       description:
         "value 和 onValueChange 使用 CalendarDate；不传值时打开日历会定位到今天。",
-      render: <DatePickerDemo />,
-      code: `import { parseDate, type CalendarDate } from "@internationalized/date"
-
-const [value, setValue] = React.useState<CalendarDate | null>(
-  parseDate("2026-03-15")
-)
-
-<DatePicker value={value} onValueChange={setValue}>
-  <DatePickerTrigger />
-  <DatePickerContent />
-</DatePicker>`,
+      render: <DatePickerBasicDemo />,
+      code: exampleSources["date-picker/basic"],
     },
     {
       id: "constraints",
@@ -35,28 +28,15 @@ const [value, setValue] = React.useState<CalendarDate | null>(
       description:
         "minValue/maxValue 之外的日期会被禁用；当整月都超出范围时对应的月份切换按钮也会禁用。",
       render: <DatePickerConstraintsDemo />,
-      code: `<DatePicker
-  defaultValue={parseDate("2026-03-15")}
-  minValue={parseDate("2026-03-05")}
-  maxValue={parseDate("2026-03-25")}
->
-  <DatePickerTrigger placeholder="Choose a date" />
-  <DatePickerContent />
-</DatePicker>`,
+      code: exampleSources["date-picker/constraints"],
     },
     {
       id: "render-trigger",
       title: "Custom trigger",
       description:
-        "用 render 替换触发器元素；渲染非 button 元素时传 nativeButton={false}。",
+        "用 render 替换触发器元素，例如组合 Button；渲染非 button 元素时传 nativeButton={false}。",
       render: <DatePickerRenderTriggerDemo />,
-      code: `<DatePicker defaultValue={parseDate("2026-03-15")}>
-  <DatePickerTrigger
-    render={<a href="#date" />}
-    nativeButton={false}
-  />
-  <DatePickerContent />
-</DatePicker>`,
+      code: exampleSources["date-picker/render-trigger"],
     },
   ],
   anatomy: `<DatePicker defaultValue={parseDate("2026-03-15")}>
@@ -229,33 +209,22 @@ const [value, setValue] = React.useState<CalendarDate | null>(
   ],
   patterns: [
     {
-      title: "Minimum and maximum dates",
-      description: "限定可选范围，例如只允许选择当月 5 日到 25 日。",
-      render: <DatePickerConstraintsDemo />,
-      code: `<DatePicker
-  defaultValue={parseDate("2026-03-15")}
-  minValue={parseDate("2026-03-05")}
-  maxValue={parseDate("2026-03-25")}
->
-  <DatePickerTrigger placeholder="Choose a date" />
-  <DatePickerContent />
-</DatePicker>`,
-    },
-    {
       title: "Formatted trigger",
       description: "用 format 把日期显示成应用自己的格式。",
-      code: `<DatePickerTrigger
-  format={(date) => date.toString()}
-/>`,
+      render: <DatePickerFormattedTriggerDemo />,
+      code: exampleSources["date-picker/formatted-trigger"],
     },
     {
       title: "Non-button trigger",
       description: "导航样式触发器等非 button 元素需要 nativeButton={false}。",
-      render: <DatePickerRenderTriggerDemo />,
-      code: `<DatePickerTrigger
-  render={<a href="#date" />}
-  nativeButton={false}
-/>`,
+      render: <DatePickerNonButtonTriggerDemo />,
+      code: exampleSources["date-picker/non-button-trigger"],
+    },
+    {
+      title: "Minimum and maximum dates",
+      description: "限定可选范围并指定每周从周一开始，例如只允许选择当月 10 日到 20 日。",
+      render: <DatePickerMinMaxDemo />,
+      code: exampleSources["date-picker/min-max-dates"],
     },
   ],
 })

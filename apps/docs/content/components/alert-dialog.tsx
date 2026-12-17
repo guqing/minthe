@@ -1,7 +1,7 @@
-import {
-  AlertDialogDemo,
-  AlertDialogStackedDemo,
-} from "@/components/examples/alert-dialog-demos"
+import { AlertDialogConfirmDemo } from "@/components/examples/alert-dialog/confirm"
+import { AlertDialogDeleteConfirmDemo } from "@/components/examples/alert-dialog/delete-confirm"
+import { AlertDialogStackedDemo } from "@/components/examples/alert-dialog/stacked"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,43 +15,16 @@ export default defineComponentDoc({
       id: "confirm",
       title: "Destructive confirmation",
       description:
-        "确认和取消都用 Button 组合 AlertDialogAction / AlertDialogCancel，两者都会关闭对话框。",
-      render: <AlertDialogDemo />,
-      code: `<AlertDialog>
-  <AlertDialogTrigger render={<Button variant="destructive" size="base" />}>
-    Discard draft
-  </AlertDialogTrigger>
-  <AlertDialogContent>
-    <AlertDialogHeader>
-      <AlertDialogTitle>Discard draft?</AlertDialogTitle>
-      <AlertDialogDescription>
-        You can't undo this action.
-      </AlertDialogDescription>
-    </AlertDialogHeader>
-    <AlertDialogFooter>
-      <AlertDialogCancel render={<Button variant="secondary" size="base" />}>
-        Cancel
-      </AlertDialogCancel>
-      <AlertDialogAction render={<Button variant="destructive" size="base" />}>
-        Discard
-      </AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>`,
+        "确认和取消都用 Button 组合 AlertDialogAction / AlertDialogCancel，两者都会关闭对话框，下方显示操作结果。",
+      render: <AlertDialogConfirmDemo />,
+      code: exampleSources["alert-dialog/confirm"],
     },
     {
       id: "stacked",
       title: "Stacked footer",
       description: "窄屏可以把按钮纵向排列，主操作放在前面。",
       render: <AlertDialogStackedDemo />,
-      code: `<AlertDialogFooter className="flex-col-reverse sm:flex-col-reverse">
-  <AlertDialogAction render={<Button variant="primary" size="base" />}>
-    Transfer
-  </AlertDialogAction>
-  <AlertDialogCancel render={<Button variant="secondary" size="base" />}>
-    Cancel
-  </AlertDialogCancel>
-</AlertDialogFooter>`,
+      code: exampleSources["alert-dialog/stacked"],
     },
   ],
   anatomy: `<AlertDialog>
@@ -139,6 +112,11 @@ export default defineComponentDoc({
           default: "false",
           description: "禁用关闭动作。",
         },
+        {
+          name: "onClick",
+          type: "(event) => void",
+          description: "关闭前执行的回调；可用来记录确认结果。",
+        },
       ],
     },
   ],
@@ -186,30 +164,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "删除确认",
-      description: "标题问句 + 后果说明 + 取消/删除两个动作。",
-      render: <AlertDialogDemo />,
-      code: `<AlertDialog>
-  <AlertDialogTrigger render={<Button variant="destructive" size="base" />}>
-    Delete page
-  </AlertDialogTrigger>
-  <AlertDialogContent>
-    <AlertDialogHeader>
-      <AlertDialogTitle>Delete page?</AlertDialogTitle>
-      <AlertDialogDescription>
-        This page and its subpages will be permanently removed.
-      </AlertDialogDescription>
-    </AlertDialogHeader>
-    <AlertDialogFooter>
-      <AlertDialogCancel render={<Button variant="secondary" size="base" />}>
-        Cancel
-      </AlertDialogCancel>
-      <AlertDialogAction render={<Button variant="destructive" size="base" />}>
-        Delete
-      </AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>`,
+      title: "Delete confirmation",
+      description: "标题问句 + 后果说明 + 取消/删除两个动作，并把结果反馈在触发区域旁。",
+      render: <AlertDialogDeleteConfirmDemo />,
+      code: exampleSources["alert-dialog/delete-confirm"],
     },
   ],
 })

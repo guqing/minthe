@@ -1,7 +1,9 @@
-import {
-  NumberInputDemo,
-  NumberInputDisabledDemo,
-} from "@/components/examples/number-input-demos"
+import { NumberInputControlledDemo } from "@/components/examples/number-input/controlled"
+import { NumberInputDisabledDemo } from "@/components/examples/number-input/disabled"
+import { NumberInputFieldDemo } from "@/components/examples/number-input/field"
+import { NumberInputFormatDemo } from "@/components/examples/number-input/format"
+import { NumberInputScrubAreaDemo } from "@/components/examples/number-input/scrub-area"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,56 +17,24 @@ export default defineComponentDoc({
       id: "controlled",
       title: "Controlled number input",
       description:
-        "受控值通过 value 和 onValueChange 同步；onValueChange 同时返回 reason 和 event。",
-      render: <NumberInputDemo />,
-      code: `const [value, setValue] = React.useState<number | null>(100)
-
-<NumberInput
-  id="seats"
-  value={value}
-  onValueChange={setValue}
-  min={0}
-  max={50}
->
-  <NumberInputGroup>
-    <NumberInputDecrement />
-    <NumberInputInput />
-    <NumberInputIncrement />
-  </NumberInputGroup>
-</NumberInput>`,
+        "受控值通过 value 和 onValueChange 同步；下方显示当前数值，清空输入时为 null。",
+      render: <NumberInputControlledDemo />,
+      code: exampleSources["number-input/controlled"],
     },
     {
       id: "disabled",
       title: "Disabled",
       description: "disabled 同时作用于输入框和加减按钮，并保留 50% 不透明度。",
       render: <NumberInputDisabledDemo />,
-      code: `<NumberInput id="credits" defaultValue={12} disabled>
-  <NumberInputGroup>
-    <NumberInputDecrement />
-    <NumberInputInput />
-    <NumberInputIncrement />
-  </NumberInputGroup>
-</NumberInput>`,
+      code: exampleSources["number-input/disabled"],
     },
     {
       id: "format",
       title: "Formatting and steps",
       description:
         "用 format 传 Intl.NumberFormatOptions；smallStep 和 largeStep 控制 Alt/Shift 加方向键的步长。",
-      code: `<NumberInput
-  defaultValue={1250}
-  min={0}
-  max={10000}
-  step={50}
-  largeStep={500}
-  format={{ style: "currency", currency: "USD" }}
->
-  <NumberInputGroup>
-    <NumberInputDecrement />
-    <NumberInputInput />
-    <NumberInputIncrement />
-  </NumberInputGroup>
-</NumberInput>`,
+      render: <NumberInputFormatDemo />,
+      code: exampleSources["number-input/format"],
     },
   ],
   anatomy: `<NumberInput defaultValue={100} min={0} max={999}>
@@ -163,6 +133,11 @@ export default defineComponentDoc({
           description: "没有外部 label 时必须提供。",
         },
         {
+          name: "id",
+          type: "string",
+          description: "与外部 Label 的 htmlFor 关联。",
+        },
+        {
           name: "className",
           type: "string",
           description: "布局类；数值使用 tabular-nums 对齐。",
@@ -255,33 +230,16 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "With Field",
+      title: "With field",
       description: "需要说明和错误提示时，把 NumberInput 放进 Field 并让 FieldLabel 指向根 id。",
-      code: `<Field>
-  <FieldLabel htmlFor="quantity">Quantity</FieldLabel>
-  <NumberInput id="quantity" defaultValue={1} min={1}>
-    <NumberInputGroup>
-      <NumberInputDecrement />
-      <NumberInputInput />
-      <NumberInputIncrement />
-    </NumberInputGroup>
-  </NumberInput>
-  <FieldDescription>At least 1 seat is required.</FieldDescription>
-</Field>`,
+      render: <NumberInputFieldDemo />,
+      code: exampleSources["number-input/field"],
     },
     {
       title: "Scrub area label",
-      description: "拖拽标签需要放在 ScrubArea 内，并设置 cursor-ew-resize。",
-      code: `<NumberInput defaultValue={100}>
-  <NumberInputScrubArea>
-    <label htmlFor="amount">Amount</label>
-  </NumberInputScrubArea>
-  <NumberInputGroup>
-    <NumberInputDecrement />
-    <NumberInputInput id="amount" />
-    <NumberInputIncrement />
-  </NumberInputGroup>
-</NumberInput>`,
+      description: "拖拽标签需要放在 ScrubArea 内，并通过 htmlFor 关联输入框；标签默认带 ew-resize 光标。",
+      render: <NumberInputScrubAreaDemo />,
+      code: exampleSources["number-input/scrub-area"],
     },
   ],
 })

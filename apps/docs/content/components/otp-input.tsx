@@ -1,7 +1,9 @@
-import {
-  OTPInputDemo,
-  OTPInputMaskedDemo,
-} from "@/components/examples/otp-input-demos"
+import { OTPInputBasicDemo } from "@/components/examples/otp-input/basic"
+import { OTPInputCompleteCallbackDemo } from "@/components/examples/otp-input/complete-callback"
+import { OTPInputCustomSlotsDemo } from "@/components/examples/otp-input/custom-slots"
+import { OTPInputGroupedCodeDemo } from "@/components/examples/otp-input/grouped-code"
+import { OTPInputMaskedDemo } from "@/components/examples/otp-input/masked"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,17 +18,8 @@ export default defineComponentDoc({
       title: "Verification code",
       description:
         "不传 children 时会按 length 自动渲染槽位；受控值配合 onValueComplete 可以知道何时填满。",
-      render: <OTPInputDemo />,
-      code: `const [value, setValue] = React.useState("")
-
-<Label htmlFor="verification-code">Verification code</Label>
-<OTPInput
-  id="verification-code"
-  length={6}
-  value={value}
-  onValueChange={setValue}
-  onValueComplete={(code) => verify(code)}
-/>`,
+      render: <OTPInputBasicDemo />,
+      code: exampleSources["otp-input/basic"],
     },
     {
       id: "masked",
@@ -34,35 +27,24 @@ export default defineComponentDoc({
       description:
         "validationType=\"alphanumeric\" 接受字母和数字，mask 将每个槽显示为密码字符。",
       render: <OTPInputMaskedDemo />,
-      code: `<Label htmlFor="recovery-code">Recovery code</Label>
-<OTPInput
-  id="recovery-code"
-  length={6}
-  validationType="alphanumeric"
-  mask
-/>`,
+      code: exampleSources["otp-input/masked"],
     },
     {
       id: "custom-slots",
       title: "Custom slots with separator",
       description:
         "需要分组时显式传入 OTPInputSlot 和 OTPInputSeparator；只有第一个槽位从 label 取名称，后续槽位要提供 aria-label。",
-      code: `<OTPInput id="pin" length={6}>
-  <OTPInputSlot />
-  <OTPInputSlot aria-label="Character 2 of 6" />
-  <OTPInputSlot aria-label="Character 3 of 6" />
-  <OTPInputSeparator />
-  <OTPInputSlot aria-label="Character 4 of 6" />
-  <OTPInputSlot aria-label="Character 5 of 6" />
-  <OTPInputSlot aria-label="Character 6 of 6" />
-</OTPInput>`,
+      render: <OTPInputCustomSlotsDemo />,
+      code: exampleSources["otp-input/custom-slots"],
     },
   ],
   anatomy: `<Label htmlFor="otp">Verification code</Label>
-<OTPInput id="otp" length={6}>
+<OTPInput id="otp" length={4}>
   <OTPInputSlot />
-  <OTPInputSlot aria-label="Character 2 of 6" />
-  ...
+  <OTPInputSlot aria-label="Character 2 of 4" />
+  <OTPInputSeparator />
+  <OTPInputSlot aria-label="Character 3 of 4" />
+  <OTPInputSlot aria-label="Character 4 of 4" />
 </OTPInput>`,
   props: [
     {
@@ -214,28 +196,15 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Complete callback",
-      description: "填满后自动校验；校验失败时清空或保留让用户重试。",
-      code: `<OTPInput
-  id="code"
-  length={6}
-  onValueComplete={(code) => {
-    verifyCode(code).catch(() => setError("Invalid code"))
-  }}
-  aria-describedby="code-description"
-/>`,
+      description: "填满后自动校验；校验失败时保留输入并提示重试，成功时给出反馈。",
+      render: <OTPInputCompleteCallbackDemo />,
+      code: exampleSources["otp-input/complete-callback"],
     },
     {
       title: "Grouped code",
-      description: "6 位验证码拆成两组 3 位时，用 OTPInputSeparator 作为视觉分隔。",
-      code: `<OTPInput id="code" length={6}>
-  <OTPInputSlot />
-  <OTPInputSlot aria-label="Character 2 of 6" />
-  <OTPInputSlot aria-label="Character 3 of 6" />
-  <OTPInputSeparator />
-  <OTPInputSlot aria-label="Character 4 of 6" />
-  <OTPInputSlot aria-label="Character 5 of 6" />
-  <OTPInputSlot aria-label="Character 6 of 6" />
-</OTPInput>`,
+      description: "6 位验证码拆成两组 3 位时，用 OTPInputSeparator 作为视觉分隔并显示完成进度。",
+      render: <OTPInputGroupedCodeDemo />,
+      code: exampleSources["otp-input/grouped-code"],
     },
   ],
 })

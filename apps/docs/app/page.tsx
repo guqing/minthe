@@ -23,10 +23,10 @@ import { Skeleton } from "@minthe/ui/skeleton"
 import { Spinner } from "@minthe/ui/spinner"
 import { Switch } from "@minthe/ui/switch"
 import { DialogDefaultDemo } from "@/components/examples/dialog/default"
-import { PopoverDemo } from "@/components/examples/popover-demo"
+import { PopoverBasicDemo } from "@/components/examples/popover/basic"
 import { TabsDefaultDemo } from "@/components/examples/tabs/default"
 import { TooltipDefaultDemo } from "@/components/examples/tooltip/default"
-import { TreeDemo } from "@/components/examples/tree-demo"
+import { TreeBasicDemo } from "@/components/examples/tree/basic"
 
 const surfaces = [
   { name: "background", className: "bg-background" },
@@ -269,7 +269,7 @@ export default function Home() {
       <Section eyebrow="Components" title="Overlays">
         <div className="flex flex-wrap items-center gap-2">
           <DialogDefaultDemo />
-          <PopoverDemo />
+          <PopoverBasicDemo />
           <TooltipDefaultDemo />
         </div>
       </Section>
@@ -277,7 +277,7 @@ export default function Home() {
       <Section eyebrow="Components" title="Navigation">
         <div className="grid gap-6 lg:grid-cols-2">
           <TabsDefaultDemo />
-          <TreeDemo />
+          <TreeBasicDemo />
         </div>
       </Section>
 
