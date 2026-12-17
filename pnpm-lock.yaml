@@ -21,6 +21,9 @@ catalogs:
     '@fontsource-variable/paper-mono':
       specifier: 5.2.1
       version: 5.2.1
+    '@internationalized/date':
+      specifier: 3.12.4
+      version: 3.12.4
     '@playwright/test':
       specifier: 1.66.0
       version: 1.66.0
@@ -113,6 +116,9 @@ importers:
 
   apps/docs:
     dependencies:
+      '@internationalized/date':
+        specifier: 'catalog:'
+        version: 3.12.4
       '@minthe/theme':
         specifier: workspace:*
         version: link:../../packages/theme
@@ -190,6 +196,9 @@ importers:
       '@base-ui/react':
         specifier: 'catalog:'
         version: 1.9.0(@types/react@19.2.7)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      '@internationalized/date':
+        specifier: 'catalog:'
+        version: 3.12.4
       '@minthe/theme':
         specifier: workspace:*
         version: link:../theme
@@ -701,6 +710,9 @@ packages:
     engines: {node: ^18.17.0 || ^20.3.0 || >=21.0.0}
     cpu: [x64]
     os: [win32]
+
+  '@internationalized/date@3.12.4':
+    resolution: {integrity: sha512-M1dEn4c1U1HsSlaVR8upZtSqvXrTkHDfv18H01uCSJyjVLDxnBR38v/fMxecmlwXKR4i9HeZcmgQAPE6A+aGJQ==}
 
   '@isaacs/fs-minipass@4.0.1':
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
@@ -3852,6 +3864,10 @@ snapshots:
 
   '@img/sharp-win32-x64@0.34.5':
     optional: true
+
+  '@internationalized/date@3.12.4':
+    dependencies:
+      '@swc/helpers': 0.5.15
 
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
