@@ -1,8 +1,9 @@
-import {
-  ChartFunnelDemo,
-  ChartSankeyDemo,
-  ChartTimeSeriesDemo,
-} from "@/components/examples/chart-demos"
+import { ChartTimeSeriesDemo } from "@/components/examples/chart/time-series"
+import { ChartFunnelDemo } from "@/components/examples/chart/funnel"
+import { ChartSankeyDemo } from "@/components/examples/chart/sankey"
+import { ChartEmptyStateDemo } from "@/components/examples/chart/empty-state"
+import { ChartConclusionInTitleDemo } from "@/components/examples/chart/conclusion-in-title"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,57 +17,33 @@ export default defineComponentDoc({
       id: "time-series",
       title: "Time series",
       description:
-        "折线、可选面积和圆点都由 labels 与 series 的数组索引对应；颜色走 series.tone 的 1…5。",
+        "折线、可选面积和圆点都由 labels 与 series 的数组索引对应；颜色走 series.tone 的 1…5。演示按钮切换时间范围并更新同一张图。",
       render: <ChartTimeSeriesDemo />,
-      code: `<Chart title="Weekly traffic" description="Visits and signups over seven days">
-  <ChartTimeSeries
-    labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]}
-    series={[
-      { name: "Visits", data: [420, 510, 480, 690, 760, 540, 610] },
-      { name: "Signups", data: [48, 72, 65, 110, 128, 84, 96], tone: 2 },
-    ]}
-    area
-  />
-</Chart>`,
+      code: exampleSources["chart/time-series"],
     },
     {
       id: "funnel",
       title: "Funnel",
       description:
-        "按阶段顺序传 value；宽度相对第一阶段归一，右侧同时显示数值和转化率。",
+        "按阶段顺序传 value；宽度相对第一阶段归一，右侧同时显示数值和转化率。演示在 7 天和 30 天数据间切换。",
       render: <ChartFunnelDemo />,
-      code: `<Chart title="Docs to paid conversion">
-  <ChartFunnel
-    stages={[
-      { label: "Visited docs", value: 12800 },
-      { label: "Started trial", value: 3200 },
-      { label: "Activated", value: 1100 },
-      { label: "Paid", value: 420 },
-    ]}
-  />
-</Chart>`,
+      code: exampleSources["chart/funnel"],
     },
     {
       id: "sankey",
       title: "Sankey",
       description:
-        "节点按最长路径自动分层，连线粗细相对最大 flow 缩放；缺少 nodes 时从 links 推导。",
+        "节点按最长路径自动分层，连线粗细相对最大 flow 缩放；缺少 nodes 时从 links 推导。演示按来源过滤流量。",
       render: <ChartSankeyDemo />,
-      code: `<Chart title="Where signups come from">
-  <ChartSankey
-    nodes={[
-      { id: "docs", label: "Docs" },
-      { id: "search", label: "Search" },
-      { id: "trial", label: "Trial" },
-      { id: "paid", label: "Paid" },
-    ]}
-    links={[
-      { source: "docs", target: "trial", value: 420 },
-      { source: "search", target: "trial", value: 260 },
-      { source: "trial", target: "paid", value: 300 },
-    ]}
-  />
-</Chart>`,
+      code: exampleSources["chart/sankey"],
+    },
+    {
+      id: "empty-state",
+      title: "Empty state",
+      description:
+        "没有有效数据时渲染带 role=\"status\" 的空状态；emptyText 可覆盖默认文案。",
+      render: <ChartEmptyStateDemo />,
+      code: exampleSources["chart/empty-state"],
     },
   ],
   anatomy: `<Chart title="Weekly traffic" description="Visits over seven days">
@@ -222,7 +199,7 @@ export default defineComponentDoc({
         {
           name: "emptyText",
           type: "ReactNode",
-          description: "阶段为空时的空状态文案。",
+          description: "没有有效连线时的空状态文案。",
         },
         {
           name: "className",
@@ -273,13 +250,11 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "让图表携带结论",
+      title: "Conclusion in title",
       description:
         "标题写结论、description 写时间范围；不要把每个数字都塞进图里。",
-      render: <ChartFunnelDemo />,
-      code: `<Chart title="Docs to paid conversion" description="Last 30 days">
-  <ChartFunnel stages={stages} />
-</Chart>`,
+      render: <ChartConclusionInTitleDemo />,
+      code: exampleSources["chart/conclusion-in-title"],
     },
   ],
 })

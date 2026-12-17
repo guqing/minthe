@@ -1,9 +1,10 @@
 import { CodeBlockPlayground } from "@/components/playgrounds/code-block"
-import {
-  CodeBlockBasicDemo,
-  CodeBlockCollapseDemo,
-  CodeBlockTabsDemo,
-} from "@/components/examples/code-block-demos"
+import { CodeBlockBasicDemo } from "@/components/examples/code-block/basic"
+import { CodeBlockTabsDemo } from "@/components/examples/code-block/tabs"
+import { CodeBlockCollapseDemo } from "@/components/examples/code-block/collapse"
+import { CodeBlockPlainDemo } from "@/components/examples/code-block/plain"
+import { CodeBlockMultiFileExampleDemo } from "@/components/examples/code-block/multi-file-example"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -18,46 +19,33 @@ export default defineComponentDoc({
       id: "basic",
       title: "Basic",
       description:
-        "不传预高亮 HTML：只传 code 和 language，组件负责懒加载 Shiki 并在就绪前渲染纯文本。",
+        "只传 code 和 language，组件负责懒加载 Shiki 并在就绪前渲染纯文本；右上角提供语言选择、换行和复制按钮。",
       render: <CodeBlockBasicDemo />,
-      code: `<CodeBlock
-  title="publish-button.tsx"
-  language="tsx"
-  languages={["tsx", "bash", "json"]}
-  code={source}
-/>`,
+      code: exampleSources["code-block/basic"],
     },
     {
-      id: "tabs-marks",
-      title: "Tabs, line marks, wrap",
+      id: "tabs",
+      title: "Tabs and line marks",
       description:
-        "tabs 渲染 Base UI Tabs；lineMarks 用 1-based 行号高亮；右上角保留复制、换行和语言选择。",
+        "tabs 渲染 Base UI Tabs；lineMarks 用 1-based 行号高亮；语言选择会覆盖当前激活 tab 的语言。",
       render: <CodeBlockTabsDemo />,
-      code: `<CodeBlock
-  tabs={[
-    { id: "app", label: "app.tsx", code: appCode, language: "tsx" },
-    { id: "css", label: "styles.css", code: cssCode, language: "css" },
-  ]}
-  lineMarks={[3, 4]}
-  showLanguageSelect
-  showWrapToggle
-/>`,
+      code: exampleSources["code-block/tabs"],
     },
     {
       id: "collapse",
-      title: "Collapse long files",
+      title: "Collapsible file",
       description:
-        "collapsible 与 maxLines 一起使用时，默认折叠超过阈值的代码，底部按钮可展开或收起。",
+        "collapsible 与 maxLines 一起使用时，默认折叠超过阈值的代码，底部按钮可展开或收起全部行。",
       render: <CodeBlockCollapseDemo />,
-      code: `<CodeBlock
-  title="long-file.ts"
-  language="ts"
-  code={longCode}
-  collapsible
-  defaultCollapsed
-  maxLines={6}
-  lineMarks={[2, 12]}
-/>`,
+      code: exampleSources["code-block/collapse"],
+    },
+    {
+      id: "plain",
+      title: "Plain fallback",
+      description:
+        "highlight={false} 时跳过 Shiki 导入，始终渲染纯 <pre>；复制和换行按钮仍然可用。",
+      render: <CodeBlockPlainDemo />,
+      code: exampleSources["code-block/plain"],
     },
   ],
   anatomy: `<CodeBlock
@@ -206,16 +194,11 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "多文件示例",
+      title: "Multi-file example",
       description:
         "一页里需要展示多个相关文件时用 tabs；标题栏保持简短的文件名，而不是完整路径。",
-      render: <CodeBlockTabsDemo />,
-      code: `<CodeBlock
-  tabs={[
-    { id: "client", label: "client.ts", code: clientCode, language: "ts" },
-    { id: "server", label: "server.ts", code: serverCode, language: "ts" },
-  ]}
-/>`,
+      render: <CodeBlockMultiFileExampleDemo />,
+      code: exampleSources["code-block/multi-file-example"],
     },
   ],
 })

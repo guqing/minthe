@@ -1,4 +1,8 @@
-import { EmbedDemo } from "@/components/examples/embed-demos"
+import { EmbedLinkCardDemo } from "@/components/examples/embed/link-card"
+import { EmbedFileCardDemo } from "@/components/examples/embed/file-card"
+import { EmbedExternalLinkDemo } from "@/components/examples/embed/external-link"
+import { EmbedDownloadableFileCardDemo } from "@/components/examples/embed/downloadable-file-card"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -9,20 +13,28 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
-      id: "demo",
-      title: "Link and file cards",
+      id: "link-card",
+      title: "Link card",
       description:
-        "链接卡片用 render={<a href />} 加 interactive 获得悬停和焦点环；文件卡片保留普通 div 并展示大小和格式元信息。",
-      render: <EmbedDemo />,
-      code: `<Embed interactive render={<a href="/docs/foundations/color" />}>
-  <EmbedIcon><ArrowUpRight /></EmbedIcon>
-  <EmbedContent>
-    <EmbedTitle>Mentha design tokens</EmbedTitle>
-    <EmbedDescription>Semantic color, radius and typography reference.</EmbedDescription>
-    <EmbedMeta>minthe.dev/docs/foundations/color</EmbedMeta>
-  </EmbedContent>
-  <EmbedAction><ArrowUpRight /></EmbedAction>
-</Embed>`,
+        "链接卡片用 render={<a href />} 加 interactive 获得悬停和焦点环；EmbedAction 只是视觉容器。",
+      render: <EmbedLinkCardDemo />,
+      code: exampleSources["embed/link-card"],
+    },
+    {
+      id: "file-card",
+      title: "File card",
+      description:
+        "文件卡片保留普通 div，不假装可点击，用 meta 展示大小和格式。",
+      render: <EmbedFileCardDemo />,
+      code: exampleSources["embed/file-card"],
+    },
+    {
+      id: "external-link",
+      title: "External link",
+      description:
+        "外链同样通过 render 渲染为锚点，并用 target=\"_blank\" 与 rel=\"noreferrer\" 标注新窗口打开。",
+      render: <EmbedExternalLinkDemo />,
+      code: exampleSources["embed/external-link"],
     },
   ],
   anatomy: `<Embed interactive render={<a href="/docs" />}>
@@ -156,16 +168,8 @@ export default defineComponentDoc({
       title: "Downloadable file card",
       description:
         "文件卡片用 render 渲染成带 download 的链接，interactive 提供悬停反馈。",
-      code: `<Embed
-  interactive
-  render={<a href="/files/guide.pdf" download="guide.pdf" />}
->
-  <EmbedIcon><FileText /></EmbedIcon>
-  <EmbedContent>
-    <EmbedTitle>guide.pdf</EmbedTitle>
-    <EmbedMeta>2.4 MB · PDF</EmbedMeta>
-  </EmbedContent>
-</Embed>`,
+      render: <EmbedDownloadableFileCardDemo />,
+      code: exampleSources["embed/downloadable-file-card"],
     },
   ],
 })

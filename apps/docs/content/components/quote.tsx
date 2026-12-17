@@ -1,4 +1,8 @@
-import { QuoteVariantsDemo } from "@/components/examples/quote-demos"
+import { QuoteDefaultDemo } from "@/components/examples/quote/default"
+import { QuoteVariantsDemo } from "@/components/examples/quote/variants"
+import { QuoteCiteDemo } from "@/components/examples/quote/cite"
+import { QuoteCitedTestimonialDemo } from "@/components/examples/quote/cited-testimonial"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -9,17 +13,28 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
+      id: "default",
+      title: "Default quote",
+      description:
+        "默认 rule 变体适合文档正文；attribution 自动加破折号并渲染在 figcaption 中。",
+      render: <QuoteDefaultDemo />,
+      code: exampleSources["quote/default"],
+    },
+    {
       id: "variants",
       title: "Variants",
       description:
-        "rule 适合文档正文，card 适合作为独立证言，ornament 适合长引文。",
+        "rule 适合文档正文，card 适合作为独立证言，ornament 适合长引文并带装饰引号。",
       render: <QuoteVariantsDemo />,
-      code: `<Quote variant="rule" attribution="Mintlify design principles">
-  Documentation is part of the product.
-</Quote>
-<Quote variant="card" attribution="Ada Lovelace">
-  That brain of mine is something more than merely mortal.
-</Quote>`,
+      code: exampleSources["quote/variants"],
+    },
+    {
+      id: "cite",
+      title: "Source URL",
+      description:
+        "cite 会写到 blockquote 的 cite 属性，供机器识别来源；可见署名仍放在 attribution。",
+      render: <QuoteCiteDemo />,
+      code: exampleSources["quote/cite"],
     },
   ],
   anatomy: `<Quote variant="rule" attribution="Ada Lovelace">
@@ -81,14 +96,9 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Cited testimonial",
-      description: "卡片变体适合在落地页展示用户证言，并保留来源链接。",
-      code: `<Quote
-  variant="card"
-  attribution="Ada Lovelace"
-  cite="https://example.com/source"
->
-  Documentation is part of the product.
-</Quote>`,
+      description: "卡片变体适合在落地页展示用户证言，并保留来源 URL。",
+      render: <QuoteCitedTestimonialDemo />,
+      code: exampleSources["quote/cited-testimonial"],
     },
   ],
 })

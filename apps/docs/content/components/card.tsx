@@ -1,7 +1,9 @@
-import {
-  CardDemo,
-  CardStretchedLinkDemo,
-} from "@/components/examples/card-demos"
+import { CardDefaultDemo } from "@/components/examples/card/default"
+import { CardIconFooterDemo } from "@/components/examples/card/icon-footer"
+import { CardMediaDemo } from "@/components/examples/card/media"
+import { CardStretchedLinkDemo } from "@/components/examples/card/stretched-link"
+import { CardNavigationCardDemo } from "@/components/examples/card/navigation-card"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -12,36 +14,36 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
-      id: "parts",
-      title: "Icon, image and footer CTA",
+      id: "default",
+      title: "Default card",
       description:
-        "CardHeader 通过 icon prop 渲染图标块；CardMedia 贴边显示封面图；CardFooter 用上边框分隔操作区。",
-      render: <CardDemo />,
-      code: `<Card>
-  <CardHeader icon={<Lock />}>
-    <CardTitle>Private pages</CardTitle>
-    <CardDescription>Only invited teammates can open drafts.</CardDescription>
-    <CardAction><Sparkles /></CardAction>
-  </CardHeader>
-  <CardFooter>
-    <Button variant="secondary" size="small">Manage access</Button>
-  </CardFooter>
-</Card>`,
+        "最小用法：Card 负责背景、边框、圆角和内边距，CardHeader 内放标题和一句说明。",
+      render: <CardDefaultDemo />,
+      code: exampleSources["card/default"],
+    },
+    {
+      id: "icon-footer",
+      title: "Icon and footer",
+      description:
+        "CardHeader 通过 icon prop 渲染图标块并自动调整标题列；CardAction 放在右上角，CardFooter 用上边框分隔操作区。",
+      render: <CardIconFooterDemo />,
+      code: exampleSources["card/icon-footer"],
+    },
+    {
+      id: "media",
+      title: "Media card",
+      description:
+        "CardMedia 用负外边距抵消 Card 的内边距，让封面图贴边显示；图片本身负责裁切。",
+      render: <CardMediaDemo />,
+      code: exampleSources["card/media"],
     },
     {
       id: "stretched-link",
       title: "Stretched title link",
       description:
-        "href 让 CardTitle 渲染为链接，stretched 用伪元素把点击区域扩展到整张卡片。标题仍保留语义和键盘焦点。",
+        "href 让 CardTitle 渲染为链接，stretched 用伪元素把点击区域扩展到整张卡片；右侧卡片对比普通行内标题链接。",
       render: <CardStretchedLinkDemo />,
-      code: `<Card>
-  <CardHeader>
-    <CardTitle href="/docs/getting-started" stretched>
-      Getting started
-    </CardTitle>
-    <CardDescription>The whole card is clickable.</CardDescription>
-  </CardHeader>
-</Card>`,
+      code: exampleSources["card/stretched-link"],
     },
   ],
   anatomy: `<Card>
@@ -157,7 +159,7 @@ export default defineComponentDoc({
   stylingHooks: [
     { name: 'data-slot="card"', description: "根元素，带 group/card。" },
     { name: 'data-slot="card-header"', description: "头部网格容器。" },
-    { name: 'group-data-[has-icon]/card-header', description: "存在图标时标题和说明右移一列。" },
+    { name: 'data-has-icon', description: "CardHeader 存在 icon 时出现。" },
     { name: 'data-slot="card-title-link"', description: "标题链接。" },
     { name: 'data-stretched', description: "标题链接启用整卡点击区域。" },
     { name: 'data-slot="card-media"', description: "顶部贴边媒体区域。" },
@@ -197,15 +199,8 @@ export default defineComponentDoc({
       title: "Navigation card",
       description:
         "用 stretched title link 让整张卡片可点，同时在 footer 显示元信息而不是重复按钮。",
-      code: `<Card>
-  <CardHeader>
-    <CardTitle href="/docs/components" stretched>Components</CardTitle>
-    <CardDescription>Browse every Minthe component.</CardDescription>
-  </CardHeader>
-  <CardFooter>
-    <span className="text-meta-sm text-muted-foreground">Updated today</span>
-  </CardFooter>
-</Card>`,
+      render: <CardNavigationCardDemo />,
+      code: exampleSources["card/navigation-card"],
     },
   ],
 })

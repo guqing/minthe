@@ -1,7 +1,8 @@
-import {
-  MermaidFlowDemo,
-  MermaidSequenceDemo,
-} from "@/components/examples/mermaid-demos"
+import { MermaidFlowchartDemo } from "@/components/examples/mermaid/flowchart"
+import { MermaidSequenceDemo } from "@/components/examples/mermaid/sequence"
+import { MermaidWithoutZoomDemo } from "@/components/examples/mermaid/without-zoom"
+import { MermaidExplainFlowInDocsDemo } from "@/components/examples/mermaid/explain-a-flow-in-docs"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,27 +16,25 @@ export default defineComponentDoc({
       id: "flowchart",
       title: "Flowchart",
       description:
-        "常用 flow 图；标题栏提供缩放、重置和全屏，图形区域可滚动。",
-      render: <MermaidFlowDemo />,
-      code: `<Mermaid
-  title="Publishing flow"
-  code={\`flowchart LR
-  Docs --> Search
-  Docs --> Editor
-  Search --> Publish
-  Editor --> Publish\`}
-/>`,
+        "常用 flow 图；标题栏提供缩小、百分比、放大、重置和全屏，图形区域可滚动。",
+      render: <MermaidFlowchartDemo />,
+      code: exampleSources["mermaid/flowchart"],
     },
     {
       id: "sequence",
       title: "Sequence diagram",
       description:
-        "所有 Mermaid 图类型共用同一套卡片、缩放和全屏交互。",
+        "所有 Mermaid 图类型共用同一套卡片、缩放和全屏交互；源码作为常量传入，便于维护和复用。",
       render: <MermaidSequenceDemo />,
-      code: `<Mermaid
-  title="Publish sequence"
-  code={sequenceCode}
-/>`,
+      code: exampleSources["mermaid/sequence"],
+    },
+    {
+      id: "without-zoom",
+      title: "Without zoom controls",
+      description:
+        "zoomable={false} 和 fullscreen={false} 会隐藏缩放与全屏按钮，只保留标题栏和静态图形。",
+      render: <MermaidWithoutZoomDemo />,
+      code: exampleSources["mermaid/without-zoom"],
     },
   ],
   anatomy: `<Mermaid
@@ -125,10 +124,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "在文档里解释流程",
+      title: "Explain a flow in docs",
       description: "标题写明流程名，图内节点保持短标签；复杂图让用户用全屏查看。",
-      render: <MermaidFlowDemo />,
-      code: `<Mermaid title="Publishing flow" code={flowCode} />`,
+      render: <MermaidExplainFlowInDocsDemo />,
+      code: exampleSources["mermaid/explain-a-flow-in-docs"],
     },
   ],
 })

@@ -1,4 +1,8 @@
-import { HighlightVariantsDemo } from "@/components/examples/highlight-demos"
+import { HighlightDefaultDemo } from "@/components/examples/highlight/default"
+import { HighlightVariantsDemo } from "@/components/examples/highlight/variants"
+import { HighlightInlineDemo } from "@/components/examples/highlight/inline"
+import { HighlightChangelogEmphasisDemo } from "@/components/examples/highlight/changelog-emphasis"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -9,18 +13,28 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
+      id: "default",
+      title: "Default highlight",
+      description:
+        "默认是前景色文字加 15% brand 背景，适合标记一个关键短语。",
+      render: <HighlightDefaultDemo />,
+      code: exampleSources["highlight/default"],
+    },
+    {
       id: "variants",
       title: "Color and background",
       description:
-        "color 与 background 独立组合：默认是淡品牌背景加前景色，也可以只改文字色或关闭背景。",
+        "color 与 background 独立组合；语义组合（brand、destructive、success、warning、info）自带匹配的 surface 背景，muted 只改背景。",
       render: <HighlightVariantsDemo />,
-      code: `<p>
-  The default highlight marks <Highlight>a key phrase</Highlight>.
-</p>
-<Highlight color="destructive" background="destructive">
-  Breaking change
-</Highlight>
-<Highlight color="info" background="none">Inline note</Highlight>`,
+      code: exampleSources["highlight/variants"],
+    },
+    {
+      id: "inline",
+      title: "Inline text",
+      description:
+        "background=\"none\" 只改变文字颜色，不额外添加背景，适合 running text 里的轻量强调。",
+      render: <HighlightInlineDemo />,
+      code: exampleSources["highlight/inline"],
     },
   ],
   anatomy: `<Highlight color="brand" background="brand">
@@ -78,12 +92,8 @@ export default defineComponentDoc({
     {
       title: "Changelog emphasis",
       description: "在变更说明里用破坏性高亮标出需要用户处理的地方。",
-      code: `<p>
-  This release removes the legacy API.{" "}
-  <Highlight color="destructive" background="destructive">
-    Migrate before v2
-  </Highlight>.
-</p>`,
+      render: <HighlightChangelogEmphasisDemo />,
+      code: exampleSources["highlight/changelog-emphasis"],
     },
   ],
 })

@@ -1,7 +1,9 @@
-import {
-  ColorPaletteGridDemo,
-  ColorPaletteRowsDemo,
-} from "@/components/examples/color-palette-demos"
+import { ColorPaletteDefaultDemo } from "@/components/examples/color-palette/default"
+import { ColorPaletteGridDemo } from "@/components/examples/color-palette/grid"
+import { ColorPaletteRowsDemo } from "@/components/examples/color-palette/rows"
+import { ColorPaletteCustomColorDemo } from "@/components/examples/color-palette/custom-color"
+import { ColorPaletteSemanticTokenTableDemo } from "@/components/examples/color-palette/semantic-token-table"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -12,34 +14,36 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
-      id: "grid",
-      title: "Grid",
+      id: "default",
+      title: "Default palette",
       description:
-        "默认 grid 布局按 8rem 最小宽度自动填充，色块、名称和值紧凑排布。",
+        "最小用法：传 title 和颜色列表，默认 grid 布局渲染名称与 CSS 值。",
+      render: <ColorPaletteDefaultDemo />,
+      code: exampleSources["color-palette/default"],
+    },
+    {
+      id: "grid",
+      title: "Grid layout",
+      description:
+        "grid 按 8rem 最小宽度自动填充，色块、名称和值紧凑排布。",
       render: <ColorPaletteGridDemo />,
-      code: `<ColorPalette
-  colors={[
-    { name: "Background", value: "var(--background)" },
-    { name: "Brand", value: "var(--brand)" },
-  ]}
-  title="Surface tokens"
-/>`,
+      code: exampleSources["color-palette/grid"],
     },
     {
       id: "rows",
-      title: "Titled rows table",
+      title: "Rows layout",
       description:
         "rows 渲染语义 table；提供 title / description 作为表格上方标题，任意一项带 description 时自动出现 Usage 列。",
       render: <ColorPaletteRowsDemo />,
-      code: `<ColorPalette
-  colors={[
-    { name: "Foreground", value: "var(--foreground)", description: "Primary text" },
-    { name: "Destructive", value: "var(--destructive)", description: "Errors" },
-  ]}
-  layout="rows"
-  title="Semantic text colors"
-  description="Each row shows the name, CSS value and intended usage."
-/>`,
+      code: exampleSources["color-palette/rows"],
+    },
+    {
+      id: "custom-color",
+      title: "Custom swatch color",
+      description:
+        "value 同时作为展示文本和默认填充色；如果 value 不是合法 CSS 颜色，用 color 单独指定填充色。",
+      render: <ColorPaletteCustomColorDemo />,
+      code: exampleSources["color-palette/custom-color"],
     },
   ],
   anatomy: `<ColorPalette
@@ -131,14 +135,8 @@ export default defineComponentDoc({
     {
       title: "Semantic token table",
       description: "展示语义 token 时同时给出名称、CSS 变量和用途，便于查阅。",
-      code: `<ColorPalette
-  layout="rows"
-  title="Alert tokens"
-  colors={[
-    { name: "Success", value: "var(--success)", description: "Completed states" },
-    { name: "Warning", value: "var(--warning)", description: "Needs attention" },
-  ]}
-/>`,
+      render: <ColorPaletteSemanticTokenTableDemo />,
+      code: exampleSources["color-palette/semantic-token-table"],
     },
   ],
 })

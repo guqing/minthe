@@ -1,8 +1,8 @@
-import {
-  FormulaBlockDemo,
-  FormulaErrorFallbackDemo,
-  FormulaInlineDemo,
-} from "@/components/examples/formula-demos"
+import { FormulaInlineDemo } from "@/components/examples/formula/inline"
+import { FormulaBlockDemo } from "@/components/examples/formula/block"
+import { FormulaFallbackDemo } from "@/components/examples/formula/fallback"
+import { FormulaLabeledFormulaCardDemo } from "@/components/examples/formula/labeled-formula-card"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -18,10 +18,7 @@ export default defineComponentDoc({
       description:
         "FormulaInline 嵌入段落，保持基线对齐；行内公式不会产生块级外边距。",
       render: <FormulaInlineDemo />,
-      code: `<p>
-  The area is <FormulaInline>A = \\pi r^2</FormulaInline> and the
-  circumference is <FormulaInline>C = 2\\pi r</FormulaInline>.
-</p>`,
+      code: exampleSources["formula/inline"],
     },
     {
       id: "block",
@@ -29,17 +26,15 @@ export default defineComponentDoc({
       description:
         "FormulaBlock 渲染为卡片，公式居中、可横向滚动；label 可选，用于说明公式含义。",
       render: <FormulaBlockDemo />,
-      code: `<FormulaBlock label="Gaussian integral">
-  {String.raw\`\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}\`}
-</FormulaBlock>`,
+      code: exampleSources["formula/block"],
     },
     {
       id: "fallback",
       title: "Parse fallback",
       description:
         "无法解析的 TeX 不会抛出到页面；卡片保留原始源码并标记 data-state=\"error\"。",
-      render: <FormulaErrorFallbackDemo />,
-      code: `<Formula variant="block" label="Invalid TeX" tex="\\frac{1" />`,
+      render: <FormulaFallbackDemo />,
+      code: exampleSources["formula/fallback"],
     },
   ],
   anatomy: `<FormulaBlock label="Gaussian integral">
@@ -130,12 +125,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "带说明的公式卡片",
+      title: "Labeled formula card",
       description: "在技术文档里用 label 说明公式用途，正文里保持行内公式简短。",
-      render: <FormulaBlockDemo />,
-      code: `<FormulaBlock label="Gaussian integral">
-  {formula}
-</FormulaBlock>`,
+      render: <FormulaLabeledFormulaCardDemo />,
+      code: exampleSources["formula/labeled-formula-card"],
     },
   ],
 })

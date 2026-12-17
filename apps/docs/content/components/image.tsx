@@ -1,4 +1,8 @@
-import { ImageDemo } from "@/components/examples/image-demos"
+import { ImageDefaultDemo } from "@/components/examples/image/default"
+import { ImageFramedDemo } from "@/components/examples/image/framed"
+import { ImageNoZoomDemo } from "@/components/examples/image/no-zoom"
+import { ImageDocumentationFigureDemo } from "@/components/examples/image/documentation-figure"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -9,23 +13,28 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
-      id: "demo",
-      title: "Zoom and frame",
+      id: "default",
+      title: "Zoomable image",
       description:
-        "点击第一张图片会打开带关闭按钮的放大对话框，支持 Escape 关闭；第二张图片启用 frame 并关闭 zoom。",
-      render: <ImageDemo />,
-      code: `<Image
-  src="/dashboard.png"
-  alt="Product dashboard illustration"
-  caption="Click the image to open it in a zoom dialog."
-/>
-<Image
-  src="/dashboard.png"
-  alt="Framed product illustration"
-  frame
-  zoom={false}
-  caption="Framed image with zoom disabled."
-/>`,
+        "点击图片会打开带关闭按钮的放大对话框，支持 Escape 关闭；悬停或聚焦时右上角显示缩放提示。",
+      render: <ImageDefaultDemo />,
+      code: exampleSources["image/default"],
+    },
+    {
+      id: "framed",
+      title: "Framed image",
+      description:
+        "frame 给图片加灰色边框和 p-2 背景，与 Frame 视觉一致，同时保留缩放能力。",
+      render: <ImageFramedDemo />,
+      code: exampleSources["image/framed"],
+    },
+    {
+      id: "no-zoom",
+      title: "Zoom disabled",
+      description:
+        "zoom={false} 时不创建 Dialog 和触发按钮，直接渲染普通图片，适合装饰性或无需放大的图片。",
+      render: <ImageNoZoomDemo />,
+      code: exampleSources["image/no-zoom"],
     },
   ],
   anatomy: `<Image
@@ -109,13 +118,9 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Documentation figure",
-      description: "带图注的文档截图，允许读者点击放大查看细节。",
-      code: `<Image
-  src="/screenshots/inspector.png"
-  alt="Inspector panel showing spacing tokens"
-  caption="Inspector surfaces the active spacing token."
-  loading="lazy"
-/>`,
+      description: "带图注的文档截图，允许读者点击放大查看细节，并用 loading=\"lazy\" 延后加载。",
+      render: <ImageDocumentationFigureDemo />,
+      code: exampleSources["image/documentation-figure"],
     },
   ],
 })
