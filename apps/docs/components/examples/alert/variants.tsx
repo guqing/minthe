@@ -1,36 +1,33 @@
-"use client"
+import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react"
-import { Alert, AlertDescription, AlertTitle } from "@minthe/ui/alert"
+const AlertVariantsExample = () => (
+  <div className="flex w-full flex-col gap-2">
+    <Alert variant="default">
+      <AlertContent>
+        <AlertTitle variant="default">Trial ends soon</AlertTitle>
+      </AlertContent>
+    </Alert>
+    <Alert variant="info">
+      <AlertContent>
+        <AlertTitle variant="info">New CLI version</AlertTitle>
+      </AlertContent>
+    </Alert>
+    <Alert variant="success">
+      <AlertContent>
+        <AlertTitle variant="success">Domain verified</AlertTitle>
+      </AlertContent>
+    </Alert>
+    <Alert variant="warning">
+      <AlertContent>
+        <AlertTitle variant="warning">Unpublished changes</AlertTitle>
+      </AlertContent>
+    </Alert>
+    <Alert variant="destructive">
+      <AlertContent>
+        <AlertTitle variant="destructive">Deploy failed</AlertTitle>
+      </AlertContent>
+    </Alert>
+  </div>
+)
 
-export function AlertVariantsDemo() {
-  return (
-    <div className="flex w-full max-w-2xl flex-col gap-3">
-      <Alert>
-        <Info />
-        <AlertTitle>Default alert</AlertTitle>
-        <AlertDescription>Use for neutral notes and context.</AlertDescription>
-      </Alert>
-      <Alert variant="destructive">
-        <CircleAlert />
-        <AlertTitle>Deployment failed</AlertTitle>
-        <AlertDescription>Check the build logs before retrying.</AlertDescription>
-      </Alert>
-      <Alert variant="success">
-        <CircleCheck />
-        <AlertTitle>Published</AlertTitle>
-        <AlertDescription>Readers can see the new version now.</AlertDescription>
-      </Alert>
-      <Alert variant="warning">
-        <TriangleAlert />
-        <AlertTitle>Needs review</AlertTitle>
-        <AlertDescription>Two links point to missing pages.</AlertDescription>
-      </Alert>
-      <Alert variant="info">
-        <Info />
-        <AlertTitle>New version</AlertTitle>
-        <AlertDescription>A component update is available.</AlertDescription>
-      </Alert>
-    </div>
-  )
-}
+export default AlertVariantsExample

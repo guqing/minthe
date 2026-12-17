@@ -2,17 +2,16 @@ import { act, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import {
+  Toaster,
+  toast,
+  useToastManager,
   Toast,
   ToastClose,
   ToastContent,
-  ToastDescription,
   ToastPortal,
   ToastProvider,
   ToastTitle,
   ToastViewport,
-  Toaster,
-  toast,
-  useToastManager,
 } from "./toast"
 
 afterEach(() => {
@@ -23,160 +22,133 @@ afterEach(() => {
 
 function Demo() {
   return (
-    <ToastProvider timeout={0}>
+    <>
       <Toaster />
       <button
         type="button"
-        onClick={() =>
-          toast.add({
-            title: "Saved",
-            description: "Your changes are live.",
-          })
-        }
+        onClick={() => toast("Link copied.")}
       >
         Show toast
       </button>
-    </ToastProvider>
+    </>
   )
 }
 
 describe("Toast", () => {
-  it("opens a toast with title and description", async () => {
+  it("opens a callable toast with card, title, icon and progress", async () => {
     const user = userEvent.setup()
     render(<Demo />)
+    expect(screen.queryByText("Link copied.")).not.toBeInTheDocument()
 
-    expect(screen.queryByText("Saved")).not.toBeInTheDocument()
     await user.click(screen.getByRole("button", { name: "Show toast" }))
-
-    expect(await screen.findByText("Saved")).toBeInTheDocument()
-    expect(screen.getByText("Your changes are live.")).toBeInTheDocument()
+    expect(await screen.findByText("Link copied.")).toBeInTheDocument()
     expect(
       screen.getByRole("region", { name: "Notifications" })
     ).toBeInTheDocument()
+    const root = document.querySelector('[data-component-item="toast"]') as HTMLElement
+    expect(root).toHaveAttribute("data-variant", "default")
+    expect(root).toHaveAttribute("data-position", "bottom-right")
     expect(
-      screen.getByRole("dialog", { name: "Saved" })
+      document.querySelector('[data-component-item="toast-card"]')
     ).toBeInTheDocument()
-    expect(document.querySelector('[data-slot="toast"]')).toBeInTheDocument()
     expect(
-      document.querySelector('[data-slot="toast-title"]')
-    ).toHaveTextContent("Saved")
+      document.querySelector('[data-component-item="toast-icon"]')
+    ).toBeInTheDocument()
     expect(
-      document.querySelector('[data-slot="toast-description"]')
-    ).toHaveTextContent("Your changes are live.")
+      document.querySelector('[data-component-item="toast-progress-track"]')
+    ).toBeInTheDocument()
   })
 
-  it("closes on Escape when the toast is focused", async () => {
+  it("renders variant colors and supports action toasts", async () => {
     const user = userEvent.setup()
-    render(<Demo />)
-
-    await user.click(screen.getByRole("button", { name: "Show toast" }))
-    await screen.findByText("Saved")
-    const toastElement = document.querySelector(
-      '[data-slot="toast"]'
-    ) as HTMLElement
-    toastElement.focus()
-    expect(toastElement).toHaveFocus()
-
-    await user.keyboard("{Escape}")
-    await waitFor(() =>
-      expect(screen.queryByText("Saved")).not.toBeInTheDocument()
+    const onAction = vi.fn()
+    render(
+      <>
+        <Toaster />
+        <button
+          type="button"
+          onClick={() =>
+            toast("Page moved to trash.", {
+              action: { label: "Undo", onClick: onAction },
+              timeout: 8000,
+            })
+          }
+        >
+          Delete page
+        </button>
+      </>
     )
-  })
 
-  it("closes from the close button", async () => {
-    const user = userEvent.setup()
-    render(<Demo />)
-
-    await user.click(screen.getByRole("button", { name: "Show toast" }))
-    await screen.findByText("Saved")
-    const toastElement = document.querySelector(
-      '[data-slot="toast"]'
-    ) as HTMLElement
-    toastElement.focus()
-    const closeButton = await screen.findByRole("button", {
-      name: "Close notification",
+    await user.click(screen.getByRole("button", { name: "Delete page" }))
+    const root = await waitFor(() => {
+      const el = document.querySelector('[data-component-item="toast"]')
+      expect(el).toBeInTheDocument()
+      return el as HTMLElement
     })
-
-    await user.click(closeButton)
-    await waitFor(() =>
-      expect(screen.queryByText("Saved")).not.toBeInTheDocument()
-    )
-  })
-
-  it("renders actions and invokes their click handler", async () => {
-    const user = userEvent.setup()
-    const onUndo = vi.fn()
-
-    function ActionDemo() {
-      return (
-        <ToastProvider timeout={0}>
-          <Toaster />
-          <button
-            type="button"
-            onClick={() =>
-              toast.add({
-                title: "Page deleted",
-                description: "The page was removed.",
-                actionProps: {
-                  children: "Undo",
-                  onClick: onUndo,
-                },
-              })
-            }
-          >
-            Delete
-          </button>
-        </ToastProvider>
-      )
-    }
-
-    render(<ActionDemo />)
-    await user.click(screen.getByRole("button", { name: "Delete" }))
-
-    const action = await screen.findByRole("button", { name: "Undo" })
-    expect(action).toHaveAttribute("data-slot", "toast-action")
+    expect(root).toHaveAttribute("role", "alertdialog")
+    expect(
+      document.querySelector('[data-component-item="toast-progress-track"]')
+    ).not.toBeInTheDocument()
+    const action = document.querySelector(
+      '[data-component-item="toast-action"]'
+    ) as HTMLButtonElement
+    expect(action).toHaveTextContent("Undo")
     await user.click(action)
-    expect(onUndo).toHaveBeenCalledOnce()
+    expect(onAction).toHaveBeenCalledOnce()
+    expect(
+      document.querySelector('[data-component-item="toast-close"]')
+    ).toHaveTextContent("Dismiss")
   })
 
-  it("updates and closes toasts through the toast API", async () => {
-    const user = userEvent.setup()
-    render(<Demo />)
-
+  it("updates a toast in place and closes it through the API", async () => {
+    render(
+      <>
+        <Toaster />
+        <button type="button" onClick={() => toast("Uploading", { timeout: 0 })}>
+          Upload
+        </button>
+      </>
+    )
     let id = ""
     act(() => {
-      id = toast.add({ title: "Uploading", description: "0%" })
+      id = toast("Uploading 3 images…", { timeout: 0 })
     })
-    expect(await screen.findByText("Uploading")).toBeInTheDocument()
+    expect(await screen.findByText("Uploading 3 images…")).toBeInTheDocument()
 
     act(() => {
-      toast.update(id, { title: "Uploaded", description: "100%" })
+      toast.update(id, {
+        message: "3 images uploaded.",
+        variant: "success",
+        timeout: 5000,
+      })
     })
-    expect(await screen.findByText("Uploaded")).toBeInTheDocument()
-    expect(screen.getByText("100%")).toBeInTheDocument()
+    expect(await screen.findByText("3 images uploaded.")).toBeInTheDocument()
+    expect(
+      document.querySelector('[data-component-item="toast"]')
+    ).toHaveAttribute("data-variant", "success")
 
+    act(() => {
+      id = toast("Temporary")
+    })
     act(() => {
       toast.close(id)
     })
     await waitFor(() =>
-      expect(screen.queryByText("Uploaded")).not.toBeInTheDocument()
+      expect(screen.queryByText("Temporary")).not.toBeInTheDocument()
     )
   })
 
-  it("renders custom Toast parts inside a provider", async () => {
-    const user = userEvent.setup()
-
+  it("supports custom parts inside a provider", async () => {
     function CustomToaster() {
       const { toasts } = useToastManager()
       return (
         <ToastPortal>
           <ToastViewport>
             {toasts.map((toastItem) => (
-              <Toast key={toastItem.id} toast={toastItem}>
+              <Toast key={toastItem.id} toast={toastItem as never}>
                 <ToastContent>
                   <ToastTitle />
-                  <ToastDescription />
-                  <ToastClose />
+                  <ToastClose aria-label="Close notification" />
                 </ToastContent>
               </Toast>
             ))}
@@ -188,22 +160,13 @@ describe("Toast", () => {
     render(
       <ToastProvider timeout={0}>
         <CustomToaster />
-        <button
-          type="button"
-          onClick={() =>
-            toast.add({
-              title: "Custom toast",
-              description: "Rendered with flat parts.",
-            })
-          }
-        >
+        <button type="button" onClick={() => toast("Custom toast")}>
           Custom
         </button>
       </ToastProvider>
     )
 
-    await user.click(screen.getByRole("button", { name: "Custom" }))
+    await userEvent.setup().click(screen.getByRole("button", { name: "Custom" }))
     expect(await screen.findByText("Custom toast")).toBeInTheDocument()
-    expect(screen.getByText("Rendered with flat parts.")).toBeInTheDocument()
   })
 })

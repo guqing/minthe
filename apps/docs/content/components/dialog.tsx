@@ -1,220 +1,214 @@
-import { DialogDefaultDemo } from "@/components/examples/dialog/default"
-import { DialogControlledDemo } from "@/components/examples/dialog/controlled"
-import { DialogWithoutCloseButtonDemo } from "@/components/examples/dialog/without-close-button"
-import { DialogPublishConfirmationDemo } from "@/components/examples/dialog/publish-confirmation"
-import { DialogInviteTeammateDemo } from "@/components/examples/dialog/invite-teammate"
 import { DialogPlayground } from "@/components/playgrounds/dialog"
+import DialogRenameExample from "@/components/examples/dialog/rename"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "dialog",
   title: "Dialog",
-  group: "Components",
   description:
-    "模态对话框：由 Base UI Dialog 驱动，带遮罩、焦点陷阱、Escape 关闭和可访问标题。用于确认、表单和需要打断当前任务的流程。",
+    "Centered modal popup, 400px wide and capped at 450px tall, with a ghost X. Two more variants: `announcement` (feature news: a non-modal card in the bottom-end corner with no backdrop, an optional top image, and a round close button on the corner) and `document` (long reads such as a changelog: 575×800px with a header bar).",
+  group: "Components",
   playground: <DialogPlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default",
+      id: "rename",
+      title: "Form",
       description:
-        "DialogTrigger 用 render 渲染 Button；DialogContent 自带关闭按钮和遮罩。底部按钮用 DialogClose 关闭并记录结果。",
-      render: <DialogDefaultDemo />,
-      code: exampleSources["dialog/default"],
-    },
-    {
-      id: "controlled",
-      title: "Controlled dialog",
-      description:
-        "把 open 和 onOpenChange 交给外部状态管理，适合从顶栏或其他按钮触发；关闭后状态和结果同步更新。",
-      render: <DialogControlledDemo />,
-      code: exampleSources["dialog/controlled"],
-    },
-    {
-      id: "without-close-button",
-      title: "Without close button",
-      description:
-        "不需要右上角关闭按钮时传 showCloseButton={false}，同时保留 DialogTitle 和显式关闭方式。",
-      render: <DialogWithoutCloseButtonDemo />,
-      code: exampleSources["dialog/without-close-button"],
+        "A short form. Cancel is a `Dialog.Close` , and the confirm is a plain Button that closes the dialog through state.",
+      render: <DialogRenameExample />,
+      code: exampleSources["dialog/rename"],
     },
   ],
-  anatomy: `<Dialog>
-  <DialogTrigger render={<Button variant="primary" size="base" />}>
-    Open dialog
-  </DialogTrigger>
-  <DialogContent>
-    <DialogHeader>
-      <DialogTitle>Dialog title</DialogTitle>
-      <DialogDescription>Short supporting text.</DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <DialogClose render={<Button variant="secondary" size="base" />}>
-        Cancel
-      </DialogClose>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>`,
+  anatomy: "import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogPopup, DialogPortal, DialogTitle, DialogTrigger, DialogViewport } from \"@minthe/ui/dialog\";\n<Dialog>\n  <DialogTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Open dialog\n      </Button>\n    }\n  />\n  <DialogPortal>\n    <DialogBackdrop />\n    <DialogViewport>\n      <DialogPopup>\n        <DialogHeader>\n          <DialogTitle>Rename file</DialogTitle>\n          <DialogDescription>\n            Give the file a new name. Links to the old name keep working.\n          </DialogDescription>\n        </DialogHeader>\n        <DialogContent>\n          {/* anything taller than the header; scrolls */}\n        </DialogContent>\n        <DialogFooter>\n          <DialogClose\n            render={\n              <Button size=\"base\" variant=\"secondary\">\n                Cancel\n              </Button>\n            }\n          />\n          <Button onClick={rename} size=\"base\" variant=\"primary\">\n            Rename\n          </Button>\n        </DialogFooter>\n      </DialogPopup>\n    </DialogViewport>\n  </DialogPortal>\n</Dialog>",
   props: [
     {
-      part: "Dialog",
+      part: "Root",
       props: [
         {
-          name: "open / defaultOpen",
+          name: "open, defaultOpen",
           type: "boolean",
-          description: "受控或非受控的打开状态。",
+          default: "Default false",
+          description: "",
         },
         {
           name: "onOpenChange",
           type: "(open, eventDetails) => void",
-          description: "打开状态变化回调，保留 Base UI eventDetails。",
+          description: "Fires for Esc , backdrop, X, Close, and Trigger; `eventDetails.reason` tells which.",
+        },
+        {
+          name: "onOpenChangeComplete",
+          type: "(open) => void",
+          description: "Fires after the transition (about 150ms after closing). Run post-close work (navigation, focus moves, resets) here, not in a `setTimeout` .",
+        },
+        {
+          name: "modal",
+          type: "true | \"trap-focus\" | false",
+          default: "Default true",
+          description: "`true` traps focus, locks scroll, and blocks outside pointer events.",
+        },
+        {
+          name: "disablePointerDismissal",
+          type: "boolean",
+          default: "Default false",
+          description: "Ignores backdrop clicks; Esc still closes.",
+        },
+        {
+          name: "triggerId",
+          type: "string | null",
+          description: "The `id` of the Trigger the dialog belongs to, for a controlled dialog opened from several Triggers.",
+        },
+        {
+          name: "variant",
+          type: "\"default\" | \"announcement\" | \"document\"",
+          default: "Default \"default\"",
+          description: "`\"announcement\"` : `modal` defaults to `false` and `disablePointerDismissal` to `true` , no Backdrop, bottom-end with 16px gaps, a round 28px close on the top corner. `\"document\"` : up to 575×800px, with a 36px Header bar that shows Title and Description as meta text and holds the close.",
         },
       ],
     },
     {
-      part: "DialogTrigger",
+      part: "Trigger",
+      props: [
+        {
+          name: "payload",
+          type: "unknown",
+          description: "Delivered to Root's function children.",
+        },
+      ],
+    },
+    {
+      part: "Backdrop",
+      props: [
+        {
+          name: "forceRender",
+          type: "boolean",
+          description: "Leave unset: Mentha renders the Backdrop under a Drawer and skips it inside another dialog.",
+        },
+      ],
+    },
+    {
+      part: "Dismiss",
+      props: [
+        {
+          name: "variant",
+          type: "\"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"brand\" | \"destructive\"",
+          default: "Default \"secondary\"",
+          description: "Use `\"ghost\"` for a quieter dismiss; keep `\"primary\"` for the main action.",
+        },
+      ],
+    },
+    {
+      part: "Popup",
+      props: [
+        {
+          name: "initialFocus, finalFocus",
+          type: "boolean | RefObject<HTMLElement | null> | function",
+          description: "Default to the first tabbable element on open and the trigger on close.",
+        },
+        {
+          name: "data-no-stack",
+          type: "boolean",
+          description: "A presence attribute: `data-no-stack={false}` still applies it. The parent stays in place and undimmed while a nested child is open.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
       props: [
         {
           name: "render",
           type: "ReactElement | function",
-          description:
-            "替换触发元素，通常是 Button；不是原生 button 时传 nativeButton={false}。",
+          default: "Trigger",
+          required: true,
+          description: "Required in practice, not by type: a ` ` .",
         },
         {
-          name: "nativeButton",
-          type: "boolean",
-          description: "render 的目标不是原生 button 时设为 false。",
-        },
-      ],
-    },
-    {
-      part: "DialogContent",
-      props: [
-        {
-          name: "showCloseButton",
-          type: "boolean",
-          default: "true",
-          description: "是否在右上角渲染默认关闭按钮；关闭后需要提供显式关闭方式。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "通常包含 DialogHeader、正文内容和 DialogFooter。",
+          name: "id",
+          type: "string",
+          default: "Title",
+          description: "Use it for `aria-labelledby` on controls in Content.",
         },
         {
           name: "className",
           type: "string",
-          description: "只接受布局类，例如 max-w-md 或位置调整。",
-        },
-      ],
-    },
-    {
-      part: "DialogOverlay / DialogPortal",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description:
-            "DialogContent 内部已自动包裹 DialogPortal 和 DialogOverlay；只有需要自定义遮罩或挂载位置时才直接使用这两个 part。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类，例如 position、margin。",
-        },
-      ],
-    },
-    {
-      part: "DialogHeader / DialogFooter",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "头部放标题和说明；底部放关闭或确认按钮。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类，例如 margin、gap 或 grid 排列。",
-        },
-      ],
-    },
-    {
-      part: "DialogTitle / DialogDescription",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "标题为必填；Description 为读屏器提供上下文。",
-        },
-      ],
-    },
-    {
-      part: "DialogClose",
-      props: [
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "渲染按钮或链接来关闭对话框。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "关闭按钮的可见文字或图标。",
+          default: "Backdrop",
+          description: "A plain string, not Base UI's function form.",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Escape", action: "关闭对话框并归还焦点" },
-    { keys: "Tab / Shift+Tab", action: "在对话框内循环焦点" },
-    { keys: "Enter / Space", action: "激活当前按钮" },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Backdrop",
+        accepts: ["z-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Content",
+        accepts: ["items-*", "justify-*", "gap-*", "grid", "grid-cols-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Description",
+        accepts: ["text-pretty", "text-balance", "tabular-nums"],
+        lookWith: [""],
+      },
+      {
+        part: "Footer",
+        accepts: ["items-*", "justify-*", "gap-*", "grid", "grid-cols-*", "flex-col", "flex-wrap"],
+        lookWith: [""],
+      },
+      {
+        part: "Header",
+        accepts: ["items-*", "justify-*", "gap-*", "grid", "grid-cols-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Popup",
+        accepts: ["w-*", "max-w-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Title",
+        accepts: ["text-pretty", "text-balance", "truncate"],
+        lookWith: [""],
+      },
+      {
+        part: "Viewport",
+        accepts: ["z-*"],
+        lookWith: [""],
+      },
+    ],
+  },
   stylingHooks: [
-    { name: 'data-slot="dialog"', description: "Dialog 根。" },
-    { name: 'data-slot="dialog-trigger"', description: "触发按钮。" },
-    { name: 'data-slot="dialog-content"', description: "弹层容器。" },
-    { name: 'data-slot="dialog-overlay"', description: "遮罩层。" },
-    { name: 'data-slot="dialog-close"', description: "关闭按钮或操作。" },
-    { name: "data-open / data-closed", description: "打开和关闭动画状态。" },
-  ],
-  classNameContract: [
     {
-      part: "DialogContent",
-      accepts: "width, max-width, margin, position, grid layout",
-      guidance:
-        "宽度和位置可以调整；圆角、背景、阴影、内边距和动画由组件决定。",
+      name: "Styling hooks",
+      description: "Hooks follow `dialog-<part-kebab>`, plus `dialog-scroll-area` (Content's scroll root) and the built-in X, `dialog-corner-close` with `dialog-corner-close-icon`. Trigger and Close keep `button` when you pass `render`; target `[data-component-item=\"button\"][data-popup-open]` or give the Button your own `data-component-item`. Popup has `data-variant`, so scope a variant with `[data-variant=\"document\"] [data-component-item=\"dialog-header\"]`. `data-nested-dialog-open` marks a parent with an open child.",
     },
-    {
-      part: "DialogHeader / DialogFooter",
-      accepts: "margin, gap, flex or grid layout",
-      guidance: "只改排列和间距，不要重设按钮的视觉样式。",
-    },
-  ],
-  accessibility: [
-    "必须提供 DialogTitle；没有可见标题时传 sr-only 标题。",
-    "DialogDescription 关联 aria-describedby，说明关闭后会怎样。",
-    "打开时焦点进入弹层，Escape 关闭并把焦点还给触发元素。",
   ],
   gotchas: [
-    "DialogTrigger 渲染自定义元素时，非原生按钮需要 nativeButton={false}。",
-    "关闭按钮使用 Button ghost + square；不要重复添加第二个关闭按钮。",
-    "需要危险操作确认时用 Alert dialog，而不是 Dialog。",
+    "Popup renders the X (ghost, top-end, `aria-label=\"Close\"`). Header's `pe-8` clears it, so keep titles in Header. The close belongs to the variant; you cannot restyle or move it.",
+    "Content beyond the 450px cap (800px for `document`) must sit inside `Dialog.Content` to scroll.",
+    "Announcement actions: with two real actions (Continue and Learn more), keep both in the Footer and the corner close stays. With one action, the second button is `Dialog.Dismiss` (label as children, \"Dismiss\" by default), and the corner close disappears on its own. Do not add `Dialog.Close` buttons labeled \"Dismiss\" or \"Not now\".",
+    "An announcement has no Backdrop (it would render nothing) and is non-modal, so keep it short with no form. A narrow announcement is the same variant at 245px (`className=\"w-61.25\"`).",
+    "Body copy in Content is unstyled: give paragraphs `text-15-regular text-text-main-base`.",
+    "No mobile sheet mode: the popup stays centered, and `max-w-full` keeps it inside narrow screens. Use `Drawer` for a bottom sheet.",
+    "Motion is built in (fade plus scale, backdrop on the same clock). Add no duration, transition, or animation classes.",
   ],
   patterns: [
     {
-      title: "Publish confirmation",
-      description: "先说明影响范围，再列出将要发布的变更，主操作放右侧。",
-      render: <DialogPublishConfirmationDemo />,
-      code: exampleSources["dialog/publish-confirmation"],
+      title: "Announcement with an image",
+      code: "import { Dialog, DialogDescription, DialogFooter, DialogHeader, DialogMedia, DialogPopup, DialogPortal, DialogTitle, DialogViewport } from \"@minthe/ui/dialog\";\n<Dialog variant=\"announcement\">\n  <DialogPortal>\n    <DialogViewport>\n      <DialogPopup>\n        <DialogMedia>\n          <Image alt=\"\" height={312} src=\"/feature.jpg\" width={800} />\n        </DialogMedia>\n        <DialogHeader>\n          <DialogTitle>New feature update</DialogTitle>\n          <DialogDescription>\n            You can now drive all your mail accounts.\n          </DialogDescription>\n        </DialogHeader>\n        <DialogFooter>…</DialogFooter>\n      </DialogPopup>\n    </DialogViewport>\n  </DialogPortal>\n</Dialog>",
     },
     {
-      title: "Invite teammate",
-      description:
-        "表单放进 DialogContent；提交后关闭弹层，并在外部显示最近邀请的邮箱。",
-      render: <DialogInviteTeammateDemo />,
-      code: exampleSources["dialog/invite-teammate"],
+      title: "Changelog",
+      code: "import { Dialog, DialogBackdrop, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogPopup, DialogPortal, DialogTitle, DialogViewport } from \"@minthe/ui/dialog\";\n<Dialog variant=\"document\">\n  <DialogPortal>\n    <DialogBackdrop />\n    <DialogViewport>\n      <DialogPopup>\n        <DialogHeader>\n          <DialogTitle>Changelog</DialogTitle>\n          <DialogDescription>Aug 17</DialogDescription>\n        </DialogHeader>\n        <DialogContent>…</DialogContent>\n        <DialogFooter>…</DialogFooter>\n      </DialogPopup>\n    </DialogViewport>\n  </DialogPortal>\n</Dialog>",
+    },
+    {
+      title: "Form in the body, save that may keep it open",
+      code: "import { DialogClose, DialogContent, DialogFooter, DialogTitle } from \"@minthe/ui/dialog\";\n<DialogTitle>New note</DialogTitle>\n<DialogContent>\n  <Textarea.Root name=\"note\">\n    <Textarea.Header><Textarea.Label>Note</Textarea.Label></Textarea.Header>\n    <Textarea.Group><Textarea.Control onValueChange={setNote} value={note} /></Textarea.Group>\n  </Textarea.Root>\n</DialogContent>\n<DialogFooter>\n  <DialogClose render={<Button size=\"base\" variant=\"secondary\">Cancel</Button>} />\n  <Button onClick={handleSave} size=\"base\" variant=\"primary\">Save</Button>\n</DialogFooter>",
     },
   ],
 })

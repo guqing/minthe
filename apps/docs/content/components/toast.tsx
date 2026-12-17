@@ -1,7 +1,6 @@
-import { ToastActionDemo } from "@/components/examples/toast/action"
-import { ToastBasicDemo } from "@/components/examples/toast/basic"
-import { ToastPriorityDemo } from "@/components/examples/toast/priority"
-import { ToastPromiseDemo } from "@/components/examples/toast/promise"
+import { ToastPlayground } from "@/components/playgrounds/toast"
+import ToastActionExample from "@/components/examples/toast/action"
+import ToastProgressExample from "@/components/examples/toast/progress"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -9,238 +8,193 @@ export default defineComponentDoc({
   slug: "toast",
   title: "Toast",
   description:
-    "基于 Base UI Toast 的通知栈：在应用根部挂载一次 ToastProvider 和 Toaster，再用 toast API 或 useToastManager 发出消息。",
+    "Imperative, stacked notifications: mount `Toaster` once, then call `toast()` from client code.",
   group: "Components",
+  playground: <ToastPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic toast",
-      description:
-        "每个演示使用独立 createToastManager，避免同页多个预览互相串消息；示例覆盖默认、success 和 error 三种样式。",
-      render: <ToastBasicDemo />,
-      code: exampleSources["toast/basic"],
-    },
-    {
       id: "action",
-      title: "Action toast",
+      title: "With an action",
       description:
-        "需要按钮操作时在 add 的 actionProps 里传 children 和 onClick；用独立 manager 隔离每个演示。",
-      render: <ToastActionDemo />,
+        "An action adds an action button and a Dismiss button. Pass a `timeout` , or the toast stays until someone closes it.",
+      render: <ToastActionExample />,
       code: exampleSources["toast/action"],
     },
     {
-      id: "priority",
-      title: "Urgent update",
+      id: "progress",
+      title: "Update in place",
       description:
-        "priority=\"high\" 会使用更紧急的播报语义；关键消息同时设置 timeout={0}，由用户手动关闭。",
-      render: <ToastPriorityDemo />,
-      code: exampleSources["toast/priority"],
+        "Start a persistent toast, then update the same card when the work finishes.",
+      render: <ToastProgressExample />,
+      code: exampleSources["toast/progress"],
     },
   ],
-  anatomy: `<ToastProvider>
-  <Toaster />
-  <Button onClick={() => toast.add({ title: "Saved", description: "Draft saved." })}>
-    Save
-  </Button>
-</ToastProvider>
-
-// 自定义渲染时也可以直接用扁平 parts：
-<ToastPortal>
-  <ToastViewport>
-    <Toast toast={toastObject}>
-      <ToastContent>
-        <ToastTitle />
-        <ToastDescription />
-        <ToastAction />
-        <ToastClose />
-      </ToastContent>
-    </Toast>
-  </ToastViewport>
-</ToastPortal>`,
+  anatomy: "// app/layout.tsx — server file is fine, Toaster is already a client component\nimport { Toaster } from \"@minthe/ui/toast\";\n\nexport default function RootLayout({ children }) {\n  return (\n    <html>\n      <body>\n        {children}\n        <Toaster />\n      </body>\n    </html>\n  );\n}\n\n// any client component\n(\"use client\");\nimport { Button } from \"@minthe/ui/button\";\nimport { toast } from \"@minthe/ui/toast\";\n\nconst RenameButton = () => (\n  <Button\n    onClick={() => toast(\"File renamed.\", { variant: \"success\" })}\n    size=\"small\"\n    variant=\"secondary\"\n  >\n    Rename\n  </Button>\n);",
   props: [
     {
-      part: "ToastProvider",
+      part: "Toaster",
       props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "应用内容和 Toaster；整个应用只挂载一次。",
+          name: "limit",
+          type: "number",
+          default: "Default 5",
+          description: "Visible toasts per stack. The oldest beyond it get `data-limited` and hide until newer ones close.",
+        },
+        {
+          name: "position",
+          type: "ToastPosition",
+          default: "Default \"bottom-right\"",
+          description: "The default for `toast()` calls without `position` . Applied in an effect after mount.",
+        },
+      ],
+    },
+    {
+      part: "toast(message, opts?)",
+      props: [
+        {
+          name: "message",
+          type: "string",
+          required: true,
+          description: "The first argument and the only text slot; there is no description.",
+        },
+      ],
+    },
+    {
+      part: "toast opts",
+      props: [
+        {
+          name: "variant",
+          type: "\"default\" | \"destructive\" | \"success\" | \"warning\" | \"info\"",
+          default: "Default \"default\"",
+          description: "Changes only the leading icon and its color.",
+        },
+        {
+          name: "position",
+          type: "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+          description: "Defaults to the `Toaster` `position` . Physical corners, with no right-to-left (RTL) flip.",
         },
         {
           name: "timeout",
           type: "number",
-          default: "5000",
-          description: "默认自动关闭毫秒数；0 表示不自动关闭。",
+          description: "In milliseconds. Defaults to `5000` , or to `0` when `action` is set. `0` means persistent. Pass it explicitly for a timed action toast.",
         },
         {
-          name: "limit",
-          type: "number",
-          default: "3",
-          description: "同时展示的最大数量，超出时旧 toast 标记为 limited。",
+          name: "action",
+          type: "{ label: string; onClick: () => void }",
+          description: "Adds a primary action and a Dismiss button, hides the progress bar, and announces the toast assertively as an `alertdialog` .",
         },
         {
-          name: "toastManager",
+          name: "dismissLabel",
+          type: "string",
+          default: "Default \"Dismiss\"",
+          description: "Rendered only when `action` is set.",
+        },
+        {
+          name: "id, onClose, onRemove",
+          type: "Base UI",
+          description: "`onRemove` fires after the exit animation.",
+        },
+      ],
+    },
+    {
+      part: "toast.close",
+      props: [
+        {
+          name: "(toastId?)",
+          type: "void",
+          description: "Without an argument, it closes every toast.",
+        },
+      ],
+    },
+    {
+      part: "toast.update",
+      props: [
+        {
+          name: "(toastId, { message?, variant?, position?, timeout?, onClose?, onRemove? })",
+          type: "void",
+          description: "A `timeout` restarts the timer; omitting it keeps the stored one. `action` and `dismissLabel` are fixed at creation.",
+        },
+      ],
+    },
+    {
+      part: "useManager()",
+      props: [
+        {
+          name: "add, update, close, toasts",
           type: "ToastManager",
-          description:
-            "自定义 manager；默认使用全局 manager，使 toast API 可用。",
+          description: "The hook returns these. `add({ message, ...opts })` takes the same options, with `message` inside the object.",
         },
       ],
     },
     {
-      part: "Toaster",
+      part: "Toast.Provider",
       props: [
         {
-          name: "className",
-          type: "string",
-          description: "只用于 viewport 的定位和宽度布局类。",
-        },
-        {
-          name: "swipeDirection",
-          type: '"up" | "down" | "left" | "right" | 数组',
-          default: '["down", "right"]',
-          description: "允许滑动关闭的方向。",
+          name: "limit, toastManager, timeout",
+          type: "Base UI",
+          description: "Custom setup only. `timeout` defaults to `0` (Base UI: `5000` ).",
         },
       ],
     },
     {
-      part: "Toast",
+      part: "Toast.Viewport",
       props: [
         {
-          name: "toast",
-          type: "ToastObject",
-          description: "Base UI 提供的 toast 对象，通常来自 useToastManager。",
-        },
-        {
-          name: "swipeDirection",
-          type: '"up" | "down" | "left" | "right" | 数组',
-          description: "单个 toast 的滑动关闭方向。",
-        },
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "换元素时使用；不是 button 时配合 nativeButton={false}。",
+          name: "position, className",
+          type: "ToastPosition",
+          default: "Default \"bottom-right\"",
+          description: "Custom setup only.",
         },
       ],
     },
     {
-      part: "ToastContent / ToastTitle / ToastDescription",
+      part: "Toast.List",
       props: [
         {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；视觉由组件内部 token 样式决定。",
-        },
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "换元素；非按钮元素不需要 nativeButton。",
-        },
-      ],
-    },
-    {
-      part: "ToastAction / ToastClose",
-      props: [
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "换元素；不是原生 button 时加 nativeButton={false}。",
-        },
-        {
-          name: "nativeButton",
-          type: "boolean",
-          default: "true",
-          description: "render 不是 button 时设为 false。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用操作或关闭按钮。",
-        },
-        {
-          name: "aria-label",
-          type: "string",
-          default: '"Close notification"（ToastClose）',
-          description: "图标按钮的可访问名称。",
-        },
-      ],
-    },
-    {
-      part: "toast / useToastManager / createToastManager",
-      props: [
-        {
-          name: "add",
-          type: "(options) => string",
-          description:
-            "添加 toast，返回 id；options 支持 title、description、type、priority、timeout、actionProps、onClose、onRemove。",
-        },
-        {
-          name: "update",
-          type: "(id, options) => void",
-          description: "更新已有 toast 的内容或状态。",
-        },
-        {
-          name: "close",
-          type: "(id?) => void",
-          description: "关闭指定 toast；不传 id 时关闭全部。",
-        },
-        {
-          name: "promise",
-          type: "(promise, { loading, success, error }) => Promise",
-          description: "按 Promise 状态自动切换 loading、success 和 error。",
+          name: "position",
+          type: "ToastPosition",
+          default: "Default \"bottom-right\"",
+          description: "Custom setup only. It takes no `className` .",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "F6", action: "将焦点移到通知区域" },
-    { keys: "Tab / Shift+Tab", action: "在 toast 内的操作和关闭按钮间移动" },
-    { keys: "Escape", action: "关闭当前聚焦的 toast" },
-    { keys: "Enter / Space", action: "触发 ToastAction 或 ToastClose" },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Viewport",
+        accepts: ["z-*", "sm:w-*", "md:w-*", "lg:w-*", "xl:w-*"],
+        lookWith: [""],
+      },
+    ],
+  },
   stylingHooks: [
-    { name: 'data-slot="toast-viewport"', description: "固定定位的通知容器。" },
-    { name: 'data-slot="toast"', description: "单条通知根元素。" },
-    { name: 'data-type="success | error | warning | info"', description: "按 toast type 切换边框语义色。" },
-    { name: "data-starting-style / data-ending-style", description: "进入和退出过渡状态。" },
-    { name: "data-limited", description: "超过 limit 被折叠隐藏的 toast。" },
-    { name: "data-swiping / data-swipe-direction", description: "滑动关闭进行中的状态和方向。" },
-  ],
-  classNameContract: [
     {
-      part: "Toaster",
-      accepts: "fixed placement, inset, width, z-index, gap",
-      guidance: "只调整 viewport 的定位和宽度；toast 卡片视觉由 Toast 决定。",
+      name: "Styling hooks",
+      description: "Values: `toast-viewport`, `toast-stack`, `toast`, `toast-card`, `toast-content`, `toast-icon`, `toast-title`, `toast-actions`, `toast-action`, `toast-close`, `toast-progress-track`, `toast-progress-indicator`. Under `Toaster`, `toast-viewport` is the full-screen live region and each `toast-stack` is one positioned column (change its width here); in a custom setup `toast-viewport` is the column. `toast-card` holds the background, shadow, and radius; `toast` is the moving shell. `toast-action` and `toast-close` are Buttons, so their `data-variant` is the Button variant. `toast` carries `data-position`, `data-variant`, `data-limited`, `data-swiping`, and `data-expanded` (stack hovered or focused); `toast-content` gets `data-behind` on every toast but the front one. Pair through the ancestor: `[data-component-item=\"toast\"][data-variant=\"destructive\"] [data-component-item=\"toast-card\"]`. Everything portals to `<body>`.",
     },
-    {
-      part: "Toast",
-      accepts: "layout, width, max-width, margin",
-      guidance: "背景、圆角、阴影和间距沿用预置 token 样式。",
-    },
-    {
-      part: "ToastContent / ToastTitle / ToastDescription",
-      accepts: "flex, gap, grid, min-w-*, truncate",
-      guidance: "不要在这里重设字号、颜色或字重。",
-    },
-  ],
-  accessibility: [
-    "通知区域由 Base UI 提供 region 语义和 aria-live=\"polite\"；高优先级 toast 使用更紧急的语义。",
-    "ToastTitle 会自动关联到通知的 aria-labelledby，因此每条 toast 至少提供 title。",
-    "ToastClose 在通知未展开且未聚焦时会从辅助技术隐藏；可通过 F6 或点击聚焦 toast 后访问。",
-    "自动关闭的 toast 要留出足够时间；需要用户确认的信息用 timeout={0} 或提供 action。",
   ],
   gotchas: [
-    "ToastProvider 和 Toaster 只在应用根部挂载一次；多个预览同时挂载默认 manager 会重复渲染同一条 toast，演示里用 createToastManager 隔离。",
-    "全局 toast API 使用默认 manager；如果给 Provider 传入自定义 toastManager，记得对该 manager 调用 add / promise / close。",
-    "没有 title 的 toast 仍会渲染，但最好同时提供 title 或通过 aria-label 等维护可访问名称。",
-    "不要在 toast 里放需要复杂焦点的表单；需要交互时使用 Dialog 或 AlertDialog。",
+    "Mount exactly one `Toaster`; the manager is module-global. With two, only the last mounted shows toasts, and unmounting either stops them.",
+    "`toast()` before `Toaster` mounts or during server rendering is dropped. After mount, a toast fired before the card chunk loads (fetched on idle or at the first `toast()`) waits in a queue. Add no `Suspense` or preload.",
+    "Above `limit`, the oldest toasts stay in the DOM hidden, so `toasts.length` can exceed what is visible.",
+    "Firing a toast from inside a modal Dialog or Drawer works with no extra wiring.",
+    "Mobile: the stack spans the full width minus safe-area insets, and a swipe dismisses. RTL swipe mapping needs a Base UI `DirectionProvider`.",
+    "Not available: description text, custom icons, custom children, per-toast `className`, anchored toasts. Use `Alert` or `Popover` instead.",
   ],
   patterns: [
     {
-      title: "Promise feedback",
-      description: "长时间任务用 promise 自动展示加载、成功和失败状态。",
-      render: <ToastPromiseDemo />,
-      code: exampleSources["toast/promise"],
+      title: "Persistent action toast that closes itself",
+      code: "let id = \"\";\nid = toast(\"Updates will affect your live site.\", {\n  action: { label: \"Go to settings\", onClick: () => toast.close(id) },\n  dismissLabel: \"Not now\",\n});",
+    },
+    {
+      title: "Progress then done, same card",
+      code: "const id = toast(\"Uploading 3 files…\", { timeout: 0 });\nawait upload();\ntoast.update(id, {\n  message: \"3 files uploaded.\",\n  variant: \"success\",\n  timeout: 5000,\n});",
+    },
+    {
+      title: "Scoped manager without the global import",
+      code: "const { add } = useManager();\nadd({ message: \"Draft saved.\", variant: \"info\" });",
     },
   ],
 })
