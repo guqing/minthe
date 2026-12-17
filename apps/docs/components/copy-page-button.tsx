@@ -1,16 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Check, ChevronDown, Copy, ExternalLink } from "lucide-react"
-import { Button } from "@minthe/ui/button"
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuLinkItem,
-  MenuSeparator,
-  MenuTrigger,
-} from "@minthe/ui/menu"
 
 export function CopyPageButton({
   markdownUrl,
@@ -28,11 +18,7 @@ export function CopyPageButton({
     return new URL(value, window.location.origin).toString()
   }
 
-  const absoluteMarkdownUrl = resolveUrl(markdownUrl)
   const absolutePageUrl = resolveUrl(pageUrl)
-  const prompt = `Read the Minthe documentation page${title ? ` about ${title}` : ""}: ${absoluteMarkdownUrl}`
-  const claudeUrl = `https://claude.ai/new?q=${encodeURIComponent(prompt)}`
-  const chatgptUrl = `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`
 
   async function copyMarkdown() {
     try {
@@ -53,62 +39,41 @@ export function CopyPageButton({
   }
 
   return (
-    <div className="flex items-center gap-1">
-      <Button
-        variant="secondary"
-        size="small"
-        onClick={copyMarkdown}
-        aria-label="Copy page Markdown"
-      >
-        {copied ? <Check /> : <Copy />}
-        {copied ? "Copied" : "Copy page"}
-      </Button>
-      <Menu>
-        <MenuTrigger
-          render={
-            <Button
-              variant="secondary"
-              size="small"
-              shape="square"
-              aria-label="Page options"
+    <button
+      type="button"
+      onClick={copyMarkdown}
+      aria-label={title ? `Copy ${title} page` : "Copy page"}
+      className="relative inline-flex h-7 cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 px-2 py-1 text-14-bold whitespace-nowrap text-text-main-strong outline-hidden select-none bg-surface-main-surface-2 shadow-weak hover:bg-hover-base-surface-main-surface-2 focus-visible:shadow-weak-focus forced-colors:border [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-main-base"
+    >
+      <span className="flex items-center gap-0.5 transition-[opacity,filter,translate] duration-150 ease-in-out motion-reduce:transition-none">
+        {copied ? (
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+            <path
+              d="M5 12L10 17L19 8"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
             />
-          }
-        >
-          <ChevronDown />
-        </MenuTrigger>
-        <MenuContent align="end">
-          <MenuItem onClick={copyMarkdown}>
-            <Copy />
-            Copy Markdown
-          </MenuItem>
-          <MenuLinkItem
-            href={markdownUrl}
-            target="_blank"
-            rel="noreferrer"
-            closeOnClick
-          >
-            <ExternalLink />
-            View as Markdown
-          </MenuLinkItem>
-          <MenuSeparator />
-          <MenuLinkItem
-            href={claudeUrl}
-            target="_blank"
-            rel="noreferrer"
-            closeOnClick
-          >
-            Open in Claude
-          </MenuLinkItem>
-          <MenuLinkItem
-            href={chatgptUrl}
-            target="_blank"
-            rel="noreferrer"
-            closeOnClick
-          >
-            Open in ChatGPT
-          </MenuLinkItem>
-        </MenuContent>
-      </Menu>
-    </div>
+          </svg>
+        ) : (
+          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+            <path
+              d="M15 5H17C18.1 5 19 5.9 19 7V19C19 20.1 18.1 21 17 21H7C5.9 21 5 20.1 5 19V7C5 5.9 5.9 5 7 5H9M15 5V7H9V5M15 5C15 3.9 14.1 3 13 3H11C9.9 3 9 3.9 9 5"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="2"
+            />
+          </svg>
+        )}
+        <span className="px-1" data-component-item="button-label">
+          {copied ? "Copied" : "Copy page"}
+        </span>
+      </span>
+      <span aria-live="polite" className="sr-only select-none">
+        {copied ? "Copied to clipboard" : ""}
+      </span>
+    </button>
   )
 }

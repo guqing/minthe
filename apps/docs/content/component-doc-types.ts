@@ -44,6 +44,17 @@ export type ClassNameRow = {
   guidance?: string
 }
 
+export type LintContractRow = {
+  part: string
+  accepts: string[]
+  lookWith: string[]
+}
+
+export type LintContract = {
+  intro?: string
+  rows: LintContractRow[]
+}
+
 export type ComponentDoc = {
   slug: string
   title: string
@@ -57,6 +68,7 @@ export type ComponentDoc = {
   keys?: KeyboardRow[]
   stylingHooks?: StylingHook[]
   classNameContract?: ClassNameRow[]
+  lintContract?: LintContract
   accessibility?: string[]
   gotchas?: string[]
   patterns?: Pattern[]

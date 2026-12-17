@@ -1,11 +1,22 @@
 "use client"
 
-import { useEffect, useRef } from "react"
-import type { CodeBlockTab } from "@minthe/ui/code-block"
-import { CodeBlock as UICodeBlock } from "@minthe/ui/code-block"
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react"
 import { cn } from "@minthe/ui/cn"
 
-export type { CodeBlockTab }
+export type CodeBlockTab = {
+  id: string
+  label: string
+  code: string
+  language?: string
+}
 
 export type DocsCodeBlockProps = {
   code?: string
@@ -23,74 +34,193 @@ export type DocsCodeBlockProps = {
   "aria-label"?: string
 }
 
-function useScrollableRegionFocus(
-  rootRef: React.RefObject<HTMLDivElement | null>,
-  label: string
-) {
-  useEffect(() => {
-    const root = rootRef.current
-    if (!root) return
+const KEYWORDS = new Set([
+  "import",
+  "from",
+  "export",
+  "default",
+  "const",
+  "let",
+  "var",
+  "function",
+  "return",
+  "type",
+  "interface",
+  "extends",
+  "implements",
+  "new",
+  "if",
+  "else",
+  "for",
+  "while",
+  "switch",
+  "case",
+  "break",
+  "continue",
+  "async",
+  "await",
+  "true",
+  "false",
+  "null",
+  "undefined",
+  "void",
+  "typeof",
+  "as",
+  "in",
+  "of",
+  "class",
+  "static",
+  "public",
+  "private",
+  "readonly",
+  "throw",
+  "try",
+  "catch",
+])
 
-    let frame = 0
-    const sync = () => {
-      frame = 0
-      const regions = root.querySelectorAll<HTMLElement>(
-        '[data-slot="code-block-scroll"]'
-      )
-      for (const region of regions) {
-        const scrollable =
-          region.scrollWidth > region.clientWidth + 1 ||
-          region.scrollHeight > region.clientHeight + 1
-        if (scrollable) {
-          if (region.getAttribute("tabindex") !== "0") {
-            region.setAttribute("tabindex", "0")
-          }
-          if (region.getAttribute("role") !== "region") {
-            region.setAttribute("role", "region")
-          }
-          if (region.getAttribute("aria-label") !== label) {
-            region.setAttribute("aria-label", label)
-          }
-          if (!region.hasAttribute("data-scrollable")) {
-            region.setAttribute("data-scrollable", "")
-          }
+type Token = { text: string; className?: string }
+
+function tokenizeLine(line: string, language: string): Token[] {
+  if (!line) return [{ text: " " }]
+  const tokens: Token[] = []
+  const push = (text: string, className?: string) => {
+    if (!text) return
+    tokens.push({ text, className })
+  }
+  const isShell = ["bash", "sh", "shell", "zsh"].includes(language)
+  const isCss = language === "css"
+  const isMarkup = ["html", "xml", "md", "markdown"].includes(language)
+
+  if (isShell) {
+    const comment = line.match(/(^|\s)(#.*)$/)
+    if (comment && comment.index !== undefined) {
+      tokenizeLine(line.slice(0, comment.index), "tsx").forEach((t) => tokens.push(t))
+      push(comment[1] ?? "", undefined)
+      push(comment[2], "text-text-main-weak")
+      return tokens
+    }
+  }
+
+  const pattern = isCss
+    ? /(\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|([A-Za-z-]+)(?=\s*:)|([{}();:,])/g
+    : isMarkup
+      ? /(<!--.*?-->)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(<\/?)([A-Za-z][A-Za-z0-9.-]*)|([A-Za-z-]+)(?==)|([{}()<>/=;:,.])/g
+      : /(\/\/.*$)|(\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b([A-Za-z_$][A-Za-z0-9_$]*)\b|(<\/?)([A-Za-z][A-Za-z0-9.]*)|([{}()[\]<>.,;:=?+*/&|!-])/g
+
+  let lastIndex = 0
+  let match: RegExpExecArray | null
+  while ((match = pattern.exec(line)) !== null) {
+    if (match.index > lastIndex) {
+      push(line.slice(lastIndex, match.index))
+    }
+    if (isShell) {
+      const [full, , str, , punct] = match
+      if (str) push(str, "text-brand-11")
+      else if (punct) push(punct, "text-text-main-weak")
+      else push(full, "text-violet-11")
+    } else if (isCss) {
+      const [full, comment, str, prop, punct] = match
+      if (comment) push(comment, "text-text-main-weak")
+      else if (str) push(str, "text-brand-11")
+      else if (prop) push(prop, "text-text-main-strong")
+      else if (punct) push(punct, "text-text-main-weak")
+      else push(full)
+    } else if (isMarkup) {
+      const [full, comment, str, punctOrTag, tag, attr, punct] = match
+      if (comment) push(comment, "text-text-main-weak")
+      else if (str) push(str, "text-brand-11")
+      else if (punctOrTag) {
+        push(punctOrTag, "text-text-main-weak")
+        if (tag) push(tag, "text-blue-11")
+      }
+      else if (attr) push(attr)
+      else if (punct) push(punct, "text-text-main-weak")
+      else push(full)
+    } else {
+      const [full, lineComment, blockComment, str, word, tagOpen, tagName, punct] =
+        match
+      if (lineComment || blockComment) {
+        push(full, "text-text-main-weak")
+      } else if (str) {
+        push(str, "text-brand-11")
+      } else if (tagOpen) {
+        push(tagOpen, "text-text-main-weak")
+        if (tagName) push(tagName, "text-blue-11")
+      } else if (word) {
+        if (KEYWORDS.has(word)) {
+          push(word, "text-violet-11")
+        } else if (word[0] && word[0] >= "A" && word[0] <= "Z") {
+          push(word, "text-blue-11")
         } else {
-          if (region.hasAttribute("tabindex")) region.removeAttribute("tabindex")
-          if (region.getAttribute("role") === "region") {
-            region.removeAttribute("role")
-          }
-          if (region.getAttribute("aria-label") === label) {
-            region.removeAttribute("aria-label")
-          }
-          if (region.hasAttribute("data-scrollable")) {
-            region.removeAttribute("data-scrollable")
-          }
+          push(word)
         }
+      } else if (punct) {
+        push(punct, "text-text-main-weak")
+      } else {
+        push(full)
       }
     }
+    lastIndex = match.index + match[0].length
+  }
+  if (lastIndex < line.length) {
+    push(line.slice(lastIndex))
+  }
+  return tokens
+}
 
-    const schedule = () => {
-      if (frame) return
-      frame = window.requestAnimationFrame(sync)
-    }
+function highlightLine(line: string, language: string): ReactNode {
+  return tokenizeLine(line, language).map((token, index) =>
+    token.className ? (
+      <span key={index} className={token.className}>
+        {token.text}
+      </span>
+    ) : (
+      <span key={index}>{token.text}</span>
+    )
+  )
+}
 
-    sync()
-    const observer = new MutationObserver(schedule)
-    observer.observe(root, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["style", "class", "data-collapsed"],
-    })
-    const resizeObserver = new ResizeObserver(schedule)
-    resizeObserver.observe(root)
+async function copyText(text: string) {
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text)
+    return
+  }
+  if (typeof document === "undefined") throw new Error("Clipboard unavailable")
+  const textarea = document.createElement("textarea")
+  textarea.value = text
+  textarea.setAttribute("readonly", "")
+  textarea.style.position = "fixed"
+  textarea.style.opacity = "0"
+  document.body.appendChild(textarea)
+  textarea.select()
+  const ok =
+    typeof document.execCommand === "function" && document.execCommand("copy")
+  document.body.removeChild(textarea)
+  if (!ok) throw new Error("Clipboard unavailable")
+}
 
-    return () => {
-      if (frame) window.cancelAnimationFrame(frame)
-      observer.disconnect()
-      resizeObserver.disconnect()
-    }
-  }, [rootRef, label])
+type ScrollMetrics = {
+  overflowX: boolean
+  overflowY: boolean
+  thumbXWidth: number
+  thumbXLeft: number
+  trackXWidth: number
+  thumbYHeight: number
+  thumbYTop: number
+  trackYHeight: number
+  scrolling: boolean
+}
+
+const EMPTY_METRICS: ScrollMetrics = {
+  overflowX: false,
+  overflowY: false,
+  thumbXWidth: 0,
+  thumbXLeft: 0,
+  trackXWidth: 0,
+  thumbYHeight: 0,
+  thumbYTop: 0,
+  trackYHeight: 0,
+  scrolling: false,
 }
 
 export function CodeBlock({
@@ -100,45 +230,406 @@ export function CodeBlock({
   title,
   lineNumbers = true,
   collapsible = true,
-  maxLines = 12,
+  maxLines = 10,
   defaultCollapsed,
+  lineMarks,
+  showCopy = true,
   className,
   "aria-label": ariaLabel,
-  ...props
 }: DocsCodeBlockProps) {
-  const rootRef = useRef<HTMLDivElement>(null)
-  const lineCount = Math.max(
-    1,
-    ...(tabs?.length
-      ? tabs.map((tab) => tab.code.split("\n").length)
-      : [code.split("\n").length])
+  const hasTabs = Boolean(tabs && tabs.length > 0)
+  const [activeTabId, setActiveTabId] = useState(tabs?.[0]?.id ?? "")
+  const activeTab = hasTabs
+    ? (tabs?.find((tab) => tab.id === activeTabId) ?? tabs?.[0])
+    : undefined
+  const activeCode = activeTab ? activeTab.code : code
+  const activeLanguage = activeTab?.language ?? language
+  const lines = useMemo(() => activeCode.split("\n"), [activeCode])
+  const lineCount = Math.max(1, lines.length)
+  const canCollapse = collapsible && lineCount > maxLines
+  const [collapsed, setCollapsed] = useState(
+    defaultCollapsed ?? (collapsible && lineCount > maxLines)
   )
-  const shouldCollapse = collapsible && lineCount > maxLines
-  const regionLabel = ariaLabel ?? title ?? `${language} code`
+  const isCollapsed = canCollapse && collapsed
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(
+    "idle"
+  )
+  const copyTimer = useRef<number | null>(null)
+  const controlsId = useId()
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLPreElement>(null)
+  const scrollTimer = useRef<number | null>(null)
+  const [metrics, setMetrics] = useState<ScrollMetrics>(EMPTY_METRICS)
 
-  useScrollableRegionFocus(rootRef, regionLabel)
+  const updateMetrics = useCallback(() => {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    const { scrollWidth, clientWidth, scrollHeight, clientHeight, scrollLeft, scrollTop } =
+      viewport
+    const overflowX = scrollWidth > clientWidth + 1
+    const overflowY = !isCollapsed && scrollHeight > clientHeight + 1
+    const trackXWidth = Math.max(0, clientWidth - 16)
+    const trackYHeight = Math.max(0, clientHeight - 16)
+    const thumbXWidth = overflowX
+      ? Math.max(16, (clientWidth / scrollWidth) * trackXWidth)
+      : 0
+    const maxScrollX = Math.max(1, scrollWidth - clientWidth)
+    const maxLeft = Math.max(0, trackXWidth - thumbXWidth)
+    const thumbXLeft = overflowX ? (scrollLeft / maxScrollX) * maxLeft : 0
+    const thumbYHeight = overflowY
+      ? Math.max(16, (clientHeight / scrollHeight) * trackYHeight)
+      : 0
+    const maxScrollY = Math.max(1, scrollHeight - clientHeight)
+    const maxTop = Math.max(0, trackYHeight - thumbYHeight)
+    const thumbYTop = overflowY ? (scrollTop / maxScrollY) * maxTop : 0
+    setMetrics((prev) => ({
+      overflowX,
+      overflowY,
+      thumbXWidth,
+      thumbXLeft,
+      trackXWidth,
+      thumbYHeight,
+      thumbYTop,
+      trackYHeight,
+      scrolling: prev.scrolling,
+    }))
+  }, [isCollapsed])
+
+  useEffect(() => {
+    updateMetrics()
+    const frame = window.requestAnimationFrame(updateMetrics)
+    return () => window.cancelAnimationFrame(frame)
+  }, [updateMetrics, activeCode, lineNumbers, hasTabs])
+
+  useEffect(() => {
+    const viewport = viewportRef.current
+    const content = contentRef.current
+    if (!viewport) return
+    const onScroll = () => {
+      updateMetrics()
+      setMetrics((prev) => (prev.scrolling ? prev : { ...prev, scrolling: true }))
+      if (scrollTimer.current !== null) window.clearTimeout(scrollTimer.current)
+      scrollTimer.current = window.setTimeout(() => {
+        setMetrics((prev) => ({ ...prev, scrolling: false }))
+      }, 900)
+    }
+    viewport.addEventListener("scroll", onScroll, { passive: true })
+    const observer = new ResizeObserver(() => updateMetrics())
+    observer.observe(viewport)
+    if (content) observer.observe(content)
+    return () => {
+      viewport.removeEventListener("scroll", onScroll)
+      observer.disconnect()
+      if (scrollTimer.current !== null) window.clearTimeout(scrollTimer.current)
+    }
+  }, [updateMetrics])
+
+  useEffect(() => {
+    if (!canCollapse && collapsed) setCollapsed(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [canCollapse])
+
+  useEffect(() => {
+    return () => {
+      if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+    }
+  }, [])
+
+  async function handleCopy() {
+    try {
+      await copyText(activeCode)
+      setCopyState("copied")
+    } catch {
+      setCopyState("error")
+    }
+    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
+    copyTimer.current = window.setTimeout(() => setCopyState("idle"), 1800)
+  }
+
+  function startDrag(axis: "x" | "y", event: React.PointerEvent<HTMLDivElement>) {
+    const viewport = viewportRef.current
+    if (!viewport) return
+    event.preventDefault()
+    event.stopPropagation()
+    const startClient = axis === "x" ? event.clientX : event.clientY
+    const startScroll = axis === "x" ? viewport.scrollLeft : viewport.scrollTop
+    const onMove = (moveEvent: PointerEvent) => {
+      const delta =
+        (axis === "x" ? moveEvent.clientX : moveEvent.clientY) - startClient
+      if (axis === "x") {
+        const maxScroll = viewport.scrollWidth - viewport.clientWidth
+        const maxLeft = Math.max(1, metrics.trackXWidth - metrics.thumbXWidth)
+        viewport.scrollLeft = startScroll + (delta / maxLeft) * maxScroll
+      } else {
+        const maxScroll = viewport.scrollHeight - viewport.clientHeight
+        const maxTop = Math.max(1, metrics.trackYHeight - metrics.thumbYHeight)
+        viewport.scrollTop = startScroll + (delta / maxTop) * maxScroll
+      }
+    }
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove)
+      window.removeEventListener("pointerup", onUp)
+    }
+    window.addEventListener("pointermove", onMove)
+    window.addEventListener("pointerup", onUp)
+  }
+
+  const digits = String(lineCount).length
+  const marks = new Set(lineMarks ?? [])
+  const codeFontClass =
+    "@container/cb relative min-h-0 min-w-0"
+  const copyButtonClass =
+    "relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-6 py-1 text-14-bold text-text-main-base outline-hidden hover:bg-surface-hover-base focus-visible:shadow-weak-focus [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-main-base"
+  const hasHeader = hasTabs || Boolean(title)
+
+  const copyButton = showCopy ? (
+    <button
+      type="button"
+      aria-label={copyState === "copied" ? "Copied" : "Copy code"}
+      onClick={handleCopy}
+      className={cn(copyButtonClass, !hasHeader && "absolute top-2 end-2 z-10")}
+      data-component-item="code-block-copy"
+    >
+      {copyState === "copied" ? (
+        <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+          <path
+            d="M5 12L10 17L19 8"
+            stroke="currentColor"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth="2"
+          />
+        </svg>
+      ) : (
+        <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 16 16" width="16">
+          <path
+            d="M5.83335 3.16663H3.83335C3.46516 3.16663 3.16669 3.4651 3.16669 3.83329V13.5C3.16669 13.8681 3.46516 14.1666 3.83335 14.1666H12.1667C12.5349 14.1666 12.8334 13.8681 12.8334 13.5V3.83329C12.8334 3.4651 12.5349 3.16663 12.1667 3.16663H10.1667"
+            stroke="currentColor"
+            strokeLinecap="square"
+            strokeLinejoin="round"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M5.83331 2.50004C5.83331 2.13185 6.13179 1.83337 6.49998 1.83337H9.49998C9.86817 1.83337 10.1666 2.13185 10.1666 2.50004V4.16671C10.1666 4.5349 9.86817 4.83337 9.49998 4.83337H6.49998C6.13179 4.83337 5.83331 4.5349 5.83331 4.16671V2.50004Z"
+            stroke="currentColor"
+            strokeLinecap="square"
+            strokeLinejoin="round"
+            strokeWidth="1.5"
+          />
+        </svg>
+      )}
+    </button>
+  ) : null
 
   return (
     <div
-      ref={rootRef}
+      data-component-item="code-block"
+      data-slot="code-block"
       className={cn(
-        "docs-code-block w-full min-w-0",
-        lineNumbers && "docs-code-numbers",
+        "flex min-w-0 flex-col gap-1 rounded-box-8 bg-surface-main-surface-sunken-1 p-1",
         className
       )}
     >
-      <UICodeBlock
-        code={code}
-        tabs={tabs}
-        language={language}
-        title={title}
-        collapsible={collapsible}
-        maxLines={maxLines}
-        defaultCollapsed={defaultCollapsed ?? shouldCollapse}
-        showWrapToggle={false}
-        aria-label={ariaLabel}
-        {...props}
-      />
+      {hasHeader ? (
+        <div
+          data-component-item="code-block-header"
+          className="flex h-7 min-w-0 items-center gap-1"
+        >
+          {hasTabs ? (
+            <div
+              role="tablist"
+              className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+            >
+              {tabs?.map((tab) => {
+                const active = tab.id === activeTab?.id
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setActiveTabId(tab.id)}
+                    className={cn(
+                      "flex h-7 shrink-0 items-center rounded-6 px-2 text-14-regular outline-hidden hover:bg-surface-hover-base focus-visible:shadow-focus-ring",
+                      active
+                        ? "text-text-main-strong"
+                        : "text-text-main-base"
+                    )}
+                  >
+                    {tab.label}
+                  </button>
+                )
+              })}
+            </div>
+          ) : (
+            <div
+              data-component-item="code-block-title"
+              className="min-w-0 flex-1 truncate ps-1.5 pe-1 text-start text-15-regular text-text-main-weak"
+            >
+              {title}
+            </div>
+          )}
+          {showCopy ? (
+            <div
+              data-component-item="code-block-actions"
+              className="ms-auto flex shrink-0 items-center gap-px print:hidden"
+            >
+              {copyButton}
+              <span aria-live="polite" className="sr-only select-none">
+                {copyState === "copied" ? "Copied to clipboard" : ""}
+              </span>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div
+        data-component-item="code-block-content"
+        className={cn(
+          "group/code @container/cb relative flex min-h-0 min-w-0 flex-col rounded-(--corner-box-8-inset) grow",
+          codeFontClass
+        )}
+      >
+        <div
+          data-component-item="code-block-card"
+          className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-(--corner-box-8-inset) bg-surface-main-surface-0 pe-(--hairline) text-left shadow-weak-no-inset contain-[layout_paint] [print-color-adjust:exact] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) forced-colors:border"
+        >
+          <div
+            ref={viewportRef}
+            id={controlsId}
+            role="group"
+            aria-label={ariaLabel ?? title ?? `${activeLanguage} code`}
+            data-component-item="code-block-viewport"
+            style={{ ["--cb-collapsed" as string]: maxLines }}
+            className={cn(
+              "min-h-0 flex-1 scrollbar-none rounded-(--corner-box-8-inset) print:max-h-none print:overflow-visible [&::-webkit-scrollbar]:hidden",
+              isCollapsed
+                ? "max-h-[calc(var(--cb-collapsed)*1.75rem+0.5rem)] overflow-y-hidden"
+                : "overflow-auto"
+            )}
+          >
+            <pre
+              ref={contentRef}
+              tabIndex={0}
+              data-component-item="code-block-code"
+              className="m-0 block w-full rounded-(--corner-box-8-inset) py-1 font-mono text-13-mono tab-4 whitespace-pre text-text-main-base outline-hidden focus-visible:shadow-focus-ring"
+              style={{ lineHeight: "1.75rem" }}
+            >
+              <code className="block w-max min-w-full pe-10">
+                {lines.map((line, index) => {
+                  const lineNumber = index + 1
+                  const marked = marks.has(lineNumber)
+                  return (
+                    <span
+                      key={index}
+                      className={cn(
+                        "flex min-h-[1.75rem]",
+                        marked &&
+                          "bg-brand-a2 shadow-[inset_1px_0_0_var(--brand-a8)]"
+                      )}
+                    >
+                      {lineNumbers ? (
+                        <span
+                          aria-hidden="true"
+                          className="sticky left-0 z-[1] shrink-0 select-none bg-surface-main-surface-0 pe-[1.125rem] ps-[0.375rem] text-right text-text-main-weak"
+                          style={{
+                            width: `calc(max(1.25rem, ${digits}ch) + 1.5rem)`,
+                          }}
+                        >
+                          {lineNumber}
+                        </span>
+                      ) : null}
+                      <span className="whitespace-pre">
+                        {highlightLine(line, activeLanguage)}
+                      </span>
+                    </span>
+                  )
+                })}
+              </code>
+            </pre>
+          </div>
+
+          {!hasHeader ? copyButton : null}
+          {!hasHeader ? (
+            <span aria-live="polite" className="sr-only select-none">
+              {copyState === "copied" ? "Copied to clipboard" : ""}
+            </span>
+          ) : null}
+
+          <div
+            aria-hidden="true"
+            data-component-item="code-block-scrollbar"
+            data-orientation="horizontal"
+            data-overflow={metrics.overflowX ? "" : undefined}
+            data-scrolling={metrics.scrolling ? "" : undefined}
+            className="group/scrollbar pointer-events-none absolute inset-x-2 bottom-px z-2 flex h-2 items-center opacity-0 transition-opacity duration-150 motion-reduce:transition-none print:hidden group-hover/code:data-overflow:pointer-events-auto group-hover/code:data-overflow:opacity-100 data-overflow:data-scrolling:opacity-100"
+          >
+            <div
+              data-component-item="code-block-scrollbar-thumb"
+              data-orientation="horizontal"
+              onPointerDown={(event) => startDrag("x", event)}
+              style={{
+                width: `${metrics.thumbXWidth}px`,
+                transform: `translateX(${metrics.thumbXLeft}px)`,
+              }}
+              className="absolute inset-y-0 left-0 flex cursor-interactive touch-none items-center before:h-0.75 before:w-full before:rounded-full before:bg-icon-main-base before:transition-colors group-hover/scrollbar:before:bg-text-main-base motion-reduce:before:transition-none"
+            />
+          </div>
+          <div
+            aria-hidden="true"
+            data-component-item="code-block-scrollbar"
+            data-orientation="vertical"
+            data-overflow={metrics.overflowY ? "" : undefined}
+            data-scrolling={metrics.scrolling ? "" : undefined}
+            className="group/scrollbar-y pointer-events-none absolute inset-y-2 inset-e-px z-2 flex w-2 cursor-interactive flex-col items-center opacity-0 transition-opacity duration-150 motion-reduce:transition-none print:hidden group-hover/code:data-overflow:pointer-events-auto group-hover/code:data-overflow:opacity-100 data-overflow:data-scrolling:opacity-100"
+          >
+            <div
+              data-component-item="code-block-scrollbar-thumb"
+              data-orientation="vertical"
+              onPointerDown={(event) => startDrag("y", event)}
+              style={{
+                height: `${metrics.thumbYHeight}px`,
+                transform: `translateY(${metrics.thumbYTop}px)`,
+              }}
+              className="absolute inset-x-0 top-0 flex cursor-interactive touch-none flex-col items-center before:h-full before:w-0.75 before:rounded-full before:bg-icon-main-base before:transition-colors group-hover/scrollbar-y:before:bg-text-main-base motion-reduce:before:transition-none"
+            />
+          </div>
+        </div>
+      </div>
+
+      {canCollapse ? (
+        <button
+          type="button"
+          aria-controls={controlsId}
+          aria-expanded={!isCollapsed}
+          data-component-item="code-block-expand"
+          onClick={() => setCollapsed((value) => !value)}
+          className="group/expand relative flex h-7 w-full cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold text-text-main-base outline-hidden select-none focus-visible:shadow-focus-ring print:hidden [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-text-main-weak hover:bg-surface-hover-base hover:text-text-main-strong hover:[&>svg]:text-text-main-base"
+        >
+          {isCollapsed ? (
+            <svg aria-hidden="true" data-component-item="code-block-expand-icon" fill="none" height="16" viewBox="0 0 16 16" width="16">
+              <path
+                d="M8 4.5V8M8 8V11.5M8 8H4.5M8 8H11.5"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="1.5"
+              />
+            </svg>
+          ) : (
+            <svg aria-hidden="true" data-component-item="code-block-expand-icon" fill="none" height="16" viewBox="0 0 16 16" width="16">
+              <path
+                d="M4.5 8H11.5"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeWidth="1.5"
+              />
+            </svg>
+          )}
+          <span className="px-1" data-component-item="code-block-expand-label">
+            {isCollapsed ? `Show all ${lineCount} lines` : "Show less"}
+          </span>
+        </button>
+      ) : null}
     </div>
   )
 }

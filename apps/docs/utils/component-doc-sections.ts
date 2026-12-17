@@ -5,39 +5,23 @@ export type TocItem = {
   label: string
 }
 
+export function hasLintContract(doc: ComponentDoc) {
+  return Boolean(
+    doc.lintContract?.rows.length || doc.classNameContract?.length
+  )
+}
+
 export function getComponentDocToc(doc: ComponentDoc): TocItem[] {
   const items: TocItem[] = [{ id: "overview", label: "Overview" }]
 
-  if (doc.playground) {
-    items.push({ id: "preview", label: "Preview" })
-  }
   if (doc.examples.length > 0) {
     items.push({ id: "examples", label: "Examples" })
   }
-  items.push({ id: "installation", label: "Installation" })
-  if (doc.anatomy) {
-    items.push({ id: "anatomy", label: "Anatomy" })
-  }
   if (doc.props?.length) {
-    items.push({ id: "props", label: "Props" })
+    items.push({ id: "api", label: "API" })
   }
-  if (doc.keys?.length) {
-    items.push({ id: "keys", label: "Keys" })
-  }
-  if (doc.stylingHooks?.length) {
-    items.push({ id: "styling-hooks", label: "Styling hooks" })
-  }
-  if (doc.classNameContract?.length) {
-    items.push({ id: "classname-contract", label: "className contract" })
-  }
-  if (doc.accessibility?.length) {
-    items.push({ id: "accessibility", label: "Accessibility" })
-  }
-  if (doc.gotchas?.length) {
-    items.push({ id: "gotchas", label: "Gotchas" })
-  }
-  if (doc.patterns?.length) {
-    items.push({ id: "patterns", label: "Patterns" })
+  if (hasLintContract(doc)) {
+    items.push({ id: "lint-contract", label: "Lint contract" })
   }
 
   return items

@@ -16,22 +16,41 @@ export function PageHeader({
   }
 }) {
   return (
-    <header id="overview" className="flex scroll-mt-20 flex-col gap-3">
-      <p className="text-meta-sm text-muted-foreground">{eyebrow}</p>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <h1 className="text-title text-foreground">{title}</h1>
-        {copyPage ? (
+    <header className="flex flex-col gap-4 max-md:gap-3">
+      <div className="flex flex-col gap-2 max-md:gap-3">
+        <p className="text-13-regular text-text-main-weak">{eyebrow}</p>
+        <div className="flex items-center justify-between gap-4">
+          <h1
+            id="overview"
+            tabIndex={-1}
+            className="text-h1 text-text-main-strong focus-visible:outline-hidden"
+          >
+            {title}
+          </h1>
+          {copyPage ? (
+            <div className="max-md:hidden print:hidden">
+              <CopyPageButton
+                markdownUrl={copyPage.markdownUrl}
+                pageUrl={copyPage.pageUrl}
+                title={title}
+              />
+            </div>
+          ) : null}
+        </div>
+      </div>
+      {description ? (
+        <div className="folium text-pretty">
+          <p>{description}</p>
+        </div>
+      ) : null}
+      {copyPage ? (
+        <div className="pt-2 md:hidden print:hidden">
           <CopyPageButton
             markdownUrl={copyPage.markdownUrl}
             pageUrl={copyPage.pageUrl}
             title={title}
           />
-        ) : null}
-      </div>
-      {description ? (
-        <p className="max-w-[680px] text-body-lg text-muted-foreground">
-          {description}
-        </p>
+        </div>
       ) : null}
     </header>
   )

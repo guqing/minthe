@@ -2,21 +2,20 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { Menu, Search } from "lucide-react"
-import { Button } from "@minthe/ui/button"
 import {
   Dialog,
   DialogContent,
   DialogDescription,
-  DialogHeader,
   DialogTitle,
 } from "@minthe/ui/dialog"
-import { Kbd, KbdGroup } from "@minthe/ui/kbd"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { NavList } from "@/components/nav-list"
 import { SearchDialog } from "@/components/search-dialog"
 import type { NavGroup } from "@/content/docs-nav"
 import type { SearchEntry } from "@/content/search-index"
+
+const iconButtonClass =
+  "relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-6 py-1 text-14-bold whitespace-nowrap text-text-main-base outline-hidden select-none hover:bg-surface-hover-base focus-visible:shadow-weak-focus [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-main-base"
 
 export function SiteHeader({
   navGroups,
@@ -44,49 +43,92 @@ export function SiteHeader({
 
   return (
     <>
-      <header className="sticky top-0 z-40 h-14 w-full border-b border-border bg-background">
-        <div className="mx-auto flex h-14 max-w-[1920px] items-center justify-between gap-2 px-4">
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="ghost"
-              size="small"
-              shape="square"
-              className="min-[1022px]:hidden"
-              aria-label="Open navigation"
-              onClick={() => setNavOpen(true)}
-            >
-              <Menu />
-            </Button>
-            <Link
-              href="/docs"
-              className="flex items-center gap-2 rounded-md outline-none focus-visible:shadow-focus-ring"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground"
+      <header className="sticky top-0 z-20 bg-surface-main-surface-0 shadow-[inset_0_calc(-1*var(--hairline))_0_var(--stroke-main-base)] print:hidden forced-colors:border-b">
+        <div className="mx-auto flex h-14 max-w-480 items-center justify-between gap-3 px-4">
+          <div className="flex items-center gap-3">
+            <div className="min-[1022px]:hidden">
+              <button
+                type="button"
+                aria-expanded={navOpen}
+                aria-haspopup="dialog"
+                aria-label="Open navigation"
+                className={iconButtonClass}
+                onClick={() => setNavOpen(true)}
               >
-                <span className="size-2 rounded-full bg-brand" />
-              </span>
-              <span className="text-label text-foreground">Minthe</span>
-            </Link>
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  className="size-4"
+                >
+                  <path
+                    d="M3 7H21M3 17H21"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                  />
+                </svg>
+              </button>
+            </div>
+            <div className="select-none" data-logo-mark="">
+              <Link
+                aria-label="Minthe"
+                href="/docs"
+                className="relative flex size-8 items-center justify-center rounded-6 before:absolute before:-inset-x-2 before:-inset-y-3 focus-visible:shadow-focus-ring focus-visible:outline-hidden"
+              >
+                <svg
+                  aria-hidden="true"
+                  fill="none"
+                  height="20"
+                  viewBox="0 0 16 16"
+                  width="20"
+                >
+                  <path
+                    d="M16 5.914V0.956C16 0.424 15.568 0 15.044 0H10.088C9.31 0 8.539 0.154 7.822 0.447C7.106 0.748 6.45 1.18 5.903 1.735L5.865 1.773C5.14 2.506 4.624 3.416 4.362 4.418C4.832 4.295 5.317 4.233 5.803 4.226C7.098 4.21 8.37 4.626 9.402 5.405C10.335 6.099 11.044 7.055 11.429 8.158C11.83 9.276 11.876 10.494 11.576 11.643C12.57 11.381 13.487 10.864 14.219 10.14L14.258 10.101C14.805 9.554 15.244 8.898 15.545 8.181C15.846 7.464 15.992 6.693 15.992 5.914H16Z"
+                    fill="var(--text-main-base)"
+                  />
+                  <path
+                    d="M4.215 5.831C4.222 4.31 4.829 2.85 5.896 1.76L1.773 5.885C1.758 5.9 1.742 5.908 1.727 5.923C0.721 6.922 0.114 8.258 0.015 9.672C-0.078 10.993 0.268 12.299 1.005 13.39C1.075 13.494 1.266 13.528 1.374 13.428L3.9 10.908C4.691 10.117 4.936 8.942 4.56 7.89C4.322 7.237 4.207 6.538 4.215 5.831Z"
+                    fill="var(--text-main-strong)"
+                  />
+                  <path
+                    d="M14.233 10.101C13.442 10.877 12.451 11.415 11.377 11.653C10.294 11.891 9.173 11.822 8.129 11.453C8.121 11.453 8.113 11.453 8.113 11.453C7.061 11.077 5.887 11.323 5.096 12.106L2.57 14.626C2.462 14.733 2.478 14.91 2.608 14.995C3.698 15.724 5.004 16.078 6.324 15.986C7.737 15.886 9.065 15.279 10.071 14.273L10.11 14.234L14.233 10.109V10.101Z"
+                    fill="var(--text-main-strong)"
+                  />
+                </svg>
+              </Link>
+            </div>
           </div>
-
-          <div className="flex items-center gap-1.5">
+          <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-expanded={searchOpen}
               aria-haspopup="dialog"
-              aria-label="Search ⌘K"
+              aria-keyshortcuts="Meta+K Control+K"
               onClick={() => setSearchOpen(true)}
-              className="flex h-8 w-9 items-center justify-center rounded-md border border-input bg-surface-raised text-body text-muted-foreground shadow-weak outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:shadow-focus-ring sm:w-[200px] sm:justify-between sm:px-2.5"
+              className="flex h-7 items-center justify-center rounded-6 text-icon-main-base outline-hidden focus-visible:shadow-focus-ring max-md:w-7 max-md:hover:bg-surface-hover-base md:w-50 md:justify-start md:bg-surface-main-surface-1 md:pl-2 md:pr-1.5 md:text-14-regular md:text-text-main-weak md:shadow-weak md:focus-visible:shadow-weak-focus forced-colors:md:border"
             >
-              <span className="flex items-center gap-2">
-                <Search aria-hidden="true" className="size-4" />
-                <span className="hidden sm:inline">Search</span>
+              <span className="size-4 md:hidden">
+                <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+                  <path
+                    d="M11 18C14.87 18 18 14.87 18 11C18 7.13 14.87 4 11 4C7.13 4 4 7.13 4 11C4 14.87 7.13 18 11 18ZM20 20L16.05 16.05"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="2"
+                  />
+                </svg>
               </span>
-              <KbdGroup className="hidden sm:flex" aria-hidden="true">
-                <Kbd>⌘</Kbd>
-                <Kbd>K</Kbd>
-              </KbdGroup>
+              <span className="flex-1 text-start max-md:sr-only max-md:select-none">
+                Search
+              </span>
+              <span aria-hidden="true" className="max-md:hidden">
+                <kbd className="inline-block h-[1.5385em] min-w-[1.5385em] cursor-text rounded-kbd border border-stroke-main-weak bg-surface-main-surface-2 px-[0.3077em] text-center font-sans text-[max(0.8125rem,0.8667em)] leading-[calc(1.5385em-2px)] font-medium tracking-[-0.001em] whitespace-nowrap text-text-main-weak [&>span+span]:ms-[0.2308em]">
+                  <span>⌘</span>
+                  <span>K</span>
+                </kbd>
+              </span>
             </button>
             <ThemeToggle />
           </div>
@@ -94,12 +136,19 @@ export function SiteHeader({
       </header>
 
       <Dialog open={navOpen} onOpenChange={setNavOpen}>
-        <DialogContent className="max-w-sm gap-0 p-0">
-          <DialogHeader className="border-b border-border p-4 pr-10">
-            <DialogTitle>Minthe documentation</DialogTitle>
-            <DialogDescription>Browse all pages and components.</DialogDescription>
-          </DialogHeader>
-          <div className="max-h-[calc(100dvh-10rem)] overflow-y-auto p-3">
+        <DialogContent
+          showCloseButton={false}
+          className="flex flex-col gap-0 overflow-hidden bg-surface-main-surface-1 p-0 shadow-stronger max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:h-auto max-sm:max-h-[calc(100dvh-2rem)] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-t-box-10 sm:inset-y-4 sm:right-4 sm:left-auto sm:h-[calc(100dvh-2rem)] sm:w-137.5 sm:max-w-137.5 sm:translate-x-0 sm:translate-y-0 sm:rounded-box-10"
+        >
+          <DialogTitle className="sr-only">Navigation</DialogTitle>
+          <DialogDescription className="sr-only">
+            Browse all pages and components.
+          </DialogDescription>
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-2 h-1 w-12 shrink-0 rounded-full bg-stroke-main-strong sm:hidden"
+          />
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4 base-ui-disable-scrollbar">
             <NavList groups={navGroups} onNavigate={() => setNavOpen(false)} />
           </div>
         </DialogContent>

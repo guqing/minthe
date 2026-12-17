@@ -49,40 +49,43 @@ export function PlaygroundPanel({
   language = "tsx",
   controls = [],
   previewClassName,
+  ariaLabel = "Component playground preview",
 }: {
   preview: ReactNode
   code: string
   language?: string
   controls?: PlaygroundControl[]
   previewClassName?: string
+  ariaLabel?: string
 }) {
   return (
-    <div className="flex w-full min-w-0 flex-col gap-2">
-      <div className="flex flex-col gap-1 rounded-lg bg-muted p-1">
-        <figure
-          data-slot="preview"
-          className={cn(
-            "docs-dot-grid flex min-h-[180px] w-full items-center justify-center rounded-md bg-background p-8",
-            previewClassName
-          )}
+    <div className="flex w-full min-w-0 flex-col gap-1 rounded-8 bg-surface-main-surface-sunken-1 p-1">
+      <figure
+        data-slot="preview"
+        aria-label={ariaLabel}
+        className={cn(
+          "@container relative z-1 flex min-h-82.5 items-center-safe justify-center-safe overflow-auto rounded-6 bg-surface-main-surface-0 bg-[radial-gradient(circle,var(--gray-6)_0.75px,transparent_0.75px)] bg-size-[16px_16px] bg-repeat-round p-8 shadow-weak-no-inset after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) print:break-inside-avoid print:overflow-visible forced-colors:border",
+          previewClassName
+        )}
+      >
+        {preview}
+      </figure>
+      {controls.length > 0 ? (
+        <div
+          data-slot="playground-controls"
+          className="relative z-1 flex flex-col overflow-hidden rounded-6 bg-surface-main-surface-0 shadow-weak-no-inset after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) print:break-inside-avoid forced-colors:border"
         >
-          {preview}
-        </figure>
-        {controls.length > 0 ? (
-          <div
-            data-slot="playground-controls"
-            className="flex flex-col overflow-hidden rounded-lg border border-border bg-card shadow-weak"
-          >
-            {controls.map((control) => (
-              <div
-                key={control.label}
-                className="flex min-h-11 items-center justify-between gap-4 border-b border-border px-3 py-1.5 last:border-b-0"
-              >
-                <span className="text-body text-foreground">
-                  {control.label}
-                </span>
-                <div className="flex shrink-0 items-center">
-                  {control.type === "select" ? (
+          {controls.map((control) => (
+            <div
+              key={control.label}
+              className="flex min-h-11 items-center gap-4 py-1.5 ps-4 pe-2.5 not-first:shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] forced-colors:not-first:border-t"
+            >
+              <span className="shrink-0 text-14-bold text-text-main-strong">
+                {control.label}
+              </span>
+              <div className="flex min-w-0 flex-1 justify-end">
+                {control.type === "select" ? (
+                  <div className="w-40 max-w-full">
                     <Select
                       items={control.options}
                       value={control.value}
@@ -92,7 +95,7 @@ export function PlaygroundPanel({
                     >
                       <SelectTrigger
                         aria-label={control.label}
-                        className="w-40"
+                        className="w-full"
                       >
                         <SelectValue />
                       </SelectTrigger>
@@ -104,40 +107,43 @@ export function PlaygroundPanel({
                         ))}
                       </SelectContent>
                     </Select>
-                  ) : control.type === "segmented" ? (
-                    <SegmentedControl
-                      aria-label={control.label}
-                      value={[control.value]}
-                      onValueChange={(values) => {
-                        const next = Array.isArray(values)
-                          ? values[0]
-                          : values
-                        if (typeof next === "string") control.onChange(next)
-                      }}
-                    >
-                      {control.options.map((option) => (
-                        <SegmentedControlItem
-                          key={option.value}
-                          value={option.value}
-                        >
-                          {option.label}
-                        </SegmentedControlItem>
-                      ))}
-                    </SegmentedControl>
-                  ) : (
-                    <Switch
-                      aria-label={control.label}
-                      checked={control.checked}
-                      onCheckedChange={control.onChange}
-                    />
-                  )}
-                </div>
+                  </div>
+                ) : control.type === "segmented" ? (
+                  <SegmentedControl
+                    aria-label={control.label}
+                    value={[control.value]}
+                    onValueChange={(values) => {
+                      const next = Array.isArray(values) ? values[0] : values
+                      if (typeof next === "string") control.onChange(next)
+                    }}
+                  >
+                    {control.options.map((option) => (
+                      <SegmentedControlItem
+                        key={option.value}
+                        value={option.value}
+                      >
+                        {option.label}
+                      </SegmentedControlItem>
+                    ))}
+                  </SegmentedControl>
+                ) : (
+                  <Switch
+                    aria-label={control.label}
+                    checked={control.checked}
+                    onCheckedChange={control.onChange}
+                  />
+                )}
               </div>
-            ))}
-          </div>
-        ) : null}
-      </div>
-      <CodeBlock code={code} language={language} collapsible={false} />
+            </div>
+          ))}
+        </div>
+      ) : null}
+      <CodeBlock
+        className="-m-1 max-w-none"
+        code={code}
+        language={language}
+        collapsible={false}
+      />
     </div>
   )
 }

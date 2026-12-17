@@ -1,5 +1,6 @@
 "use client"
 
+import { useId } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@minthe/ui/cn"
@@ -13,39 +14,48 @@ export function NavList({
   onNavigate?: () => void
 }) {
   const pathname = usePathname()
+  const baseId = useId()
 
   return (
-    <div className="flex flex-col gap-5">
-      {groups.map((group) => (
-        <div key={group.title} className="flex flex-col gap-1">
-          <div className="px-2 text-meta-sm text-muted-foreground">
-            {group.title}
+    <div className="flex flex-col gap-7">
+      {groups.map((group, groupIndex) => {
+        const headingId = `${baseId}-${groupIndex}`
+        return (
+          <div key={group.title} className="flex flex-col gap-0.5">
+            <p
+              id={headingId}
+              className="flex h-7 items-center px-2 text-13-regular text-text-main-weak"
+            >
+              {group.title}
+            </p>
+            <ul
+              aria-labelledby={headingId}
+              className="flex flex-col gap-0.5"
+            >
+              {group.items.map((item) => {
+                const active = pathname === item.href
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex h-7 items-center gap-2 rounded-6 px-2 transition-colors duration-150 outline-hidden focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                        active
+                          ? "bg-surface-hover-base-strong text-14-bold text-text-main-strong"
+                          : "text-14-regular text-text-main-base hover:bg-surface-hover-base hover:text-text-main-strong"
+                      )}
+                    >
+                      <span className="truncate">{item.title}</span>
+                    </Link>
+                  </li>
+                )
+              })}
+            </ul>
           </div>
-          <ul className="flex flex-col gap-0.5">
-            {group.items.map((item) => {
-              const active = pathname === item.href
-              return (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    onClick={onNavigate}
-                    aria-current={active ? "page" : undefined}
-                    className={cn(
-                      "flex h-8 items-center rounded-md px-2 text-body transition-colors outline-none",
-                      active
-                        ? "bg-muted text-foreground"
-                        : "text-muted-foreground hover:bg-accent hover:text-foreground",
-                      "focus-visible:shadow-focus-ring"
-                    )}
-                  >
-                    <span className="truncate">{item.title}</span>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        </div>
-      ))}
+        )
+      })}
     </div>
   )
 }

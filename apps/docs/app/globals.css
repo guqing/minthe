@@ -10,17 +10,16 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-surface-main-surface-0 text-text-main-base;
   }
 
   html {
     scroll-padding-top: 5rem;
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
+  ::selection {
+    background-color: var(--surface-selection);
+    color: var(--text-selection);
   }
 }
 
@@ -28,68 +27,333 @@
 .docs-dot-grid {
   background-image: radial-gradient(
     circle,
-    var(--icon-subtle) 0.75px,
+    var(--gray-6) 0.75px,
     transparent 0.75px
   );
   background-size: 16px 16px;
   background-position: 0 0;
 }
 
-/* Docs code blocks reuse Minthe Shiki tokens through semantic color variables.
-   Override the low-contrast scale tokens inside docs only. */
-.docs-code-block {
-  --chart-1: var(--info);
-  --chart-2: var(--muted-foreground);
+/* Mintlify prose (.folium) equivalents for page leads, example descriptions
+   and API field descriptions. */
+.folium {
+  --_folium-s: 1em;
+  color: var(--folium-body, var(--text-main-base));
+  font-size: var(--folium-size, 0.9375rem);
+  line-height: var(--folium-leading, calc(26 / 15));
+  overflow-wrap: break-word;
 }
 
-.docs-code-block [data-slot="code-block-scroll"]:focus-visible {
-  outline: none;
-  box-shadow: var(--shadow-focus-ring);
+.folium > p {
+  margin: 0;
+  text-wrap: pretty;
 }
 
-/* Mintlify-style hairline inset frame for docs code blocks. */
-.docs-code-block [data-slot="code-block"] {
+.folium > * + * {
+  margin-top: calc(var(--_folium-s) * 16 / 15);
+}
+
+.folium :is(h1, h2, h3, h4, h5, h6) {
+  color: var(--folium-heading, var(--text-main-strong));
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.folium h1 {
+  letter-spacing: -0.02em;
+  font-size: 2.13333em;
+  line-height: 1.25;
+}
+
+.folium h2 {
+  letter-spacing: -0.016em;
+  font-size: 1.6em;
+  line-height: 1.33333;
+}
+
+.folium h3 {
+  letter-spacing: -0.01em;
+  font-size: 1.2em;
+  line-height: 1.55556;
+}
+
+.folium h4 {
+  letter-spacing: -0.005em;
+  font-size: 1.06667em;
+  line-height: 1.5;
+}
+
+.folium a[href] {
+  color: var(--link-text, var(--text-main-strong));
+  border-block-end: 1px solid var(--link-stroke, var(--stroke-main-strong));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+  padding-block-end: 0.1667em;
+  text-decoration: none;
+}
+
+.folium :is(strong, b) {
+  color: var(--folium-strong, var(--folium-heading, var(--text-main-strong)));
+  font-weight: 600;
+}
+
+.folium :is(a, h1, h2, h3, h4, h5, h6) :is(strong, b, code) {
+  color: inherit;
+}
+
+.folium code {
+  color: var(--folium-code, var(--folium-heading, var(--text-main-strong)));
+  font-family: var(--font-mono);
+  border: 1px solid var(--folium-code-stroke, var(--stroke-main-weak));
+  border-radius: var(--corner-kbd);
+  background: var(--folium-code-bg, var(--surface-main-surface-2));
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  overflow-wrap: anywhere;
+  padding: 0.1154em 0.3077em;
+  font-size: max(0.75rem, 0.866667em);
+}
+
+.folium pre {
+  color: var(--folium-heading, var(--text-main-strong));
+  font-family: var(--font-mono);
+  border-radius: var(--corner-8, 8px);
+  background: var(--folium-code-bg, var(--surface-main-surface-sunken-1));
+  white-space: pre;
+  overflow-wrap: normal;
+  tab-size: 2;
+  text-align: left;
+  padding: 0.75rem 1rem;
+  font-size: max(0.75rem, 0.866667em);
+  line-height: 1.53846;
+  overflow-x: auto;
+}
+
+.folium :is(code, pre) {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.folium blockquote {
+  border-inline-start: 2px solid var(--folium-quote, var(--stroke-main-strong));
+  padding-inline-start: 0.75rem;
+}
+
+.folium hr {
+  border: 0;
+  border-block-start: 1px solid var(--folium-rule-strong, var(--stroke-main-base));
+  height: 0;
+  color: inherit;
+}
+
+.folium ul {
+  padding-inline-start: 1.5em;
+  list-style-type: disc;
+}
+
+.folium ol {
+  padding-inline-start: 1.75em;
+  list-style-type: decimal;
+}
+
+.folium li {
+  padding-inline-start: 0.25em;
+}
+
+.folium li + li {
+  margin-block-start: calc(var(--_folium-s) * 8 / 15);
+}
+
+.folium ul li::marker {
+  color: var(--folium-marker, var(--icon-main-weak));
+}
+
+.folium ol li::marker {
+  color: var(--folium-marker, var(--folium-muted, var(--text-main-base)));
+}
+
+.folium table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  inline-size: 100%;
+  font-size: 0.933333em;
+  line-height: 1.42857;
+  display: table;
+}
+
+.folium :is(th, td) {
+  border-block-end: 1px solid var(--folium-rule, var(--stroke-main-weak));
+  vertical-align: top;
+  padding: 0.571429em 0.857143em;
+  text-align: start;
+}
+
+.folium th {
+  border-block-end-color: var(--folium-rule-strong, var(--stroke-main-base));
+}
+
+.folium table tr > :is(th, td):first-child {
+  padding-inline-start: 0;
+}
+
+.folium table tr > :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+/* Playground controls: restyle @minthe/ui primitives to the Mintlify recipe
+   inside the docs playground only. */
+[data-slot="playground-controls"] [data-slot="select-trigger"] {
+  height: 1.75rem;
+  border-width: 0;
+  border-radius: var(--corner-6);
+  background-color: var(--surface-main-surface-1);
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 400;
+  letter-spacing: -0.001em;
+  color: var(--text-main-strong);
+  box-shadow: var(--shadow-weak);
+  gap: 0.375rem;
+}
+
+[data-slot="playground-controls"] [data-slot="select-trigger"]:hover,
+[data-slot="playground-controls"] [data-slot="select-trigger"][data-popup-open] {
+  background-color: color-mix(
+    in srgb,
+    rgb(from var(--surface-hover-base) r g b / 1) 2%,
+    var(--surface-main-surface-1)
+  );
+}
+
+[data-slot="playground-controls"] [data-slot="select-trigger"]:focus-visible {
   border-color: transparent;
-  box-shadow:
-    inset 0 0 0 var(--hairline) var(--border),
-    var(--shadow-part-layer-1);
+  box-shadow: var(--shadow-weak-focus);
 }
 
-/* Line-number gutter for Shiki output and the plain <pre> fallback. */
-.docs-code-numbers [data-slot="code-block-highlighted"] pre {
-  counter-reset: docs-code-line;
+[data-slot="playground-controls"] [data-slot="select-trigger"] [data-slot="select-value"] {
+  padding-inline: 0.125rem;
+  color: var(--text-main-strong);
 }
 
-.docs-code-numbers [data-slot="code-block-highlighted"] .line {
-  counter-increment: docs-code-line;
+[data-slot="playground-controls"] [data-slot="select-trigger"] [data-slot="select-icon"] {
+  color: var(--icon-main-weak);
 }
 
-.docs-code-numbers [data-slot="code-block-highlighted"] .line::before {
-  content: counter(docs-code-line);
-  display: inline-block;
+[data-slot="playground-controls"] [data-slot="select-trigger"] [data-slot="select-icon"] svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+[data-slot="playground-controls"] [data-slot="segmented-control"] {
+  gap: 1px;
+  padding: 2px;
+  border-radius: var(--corner-6);
+  background-color: var(--surface-main-surface-sunken-1);
+}
+
+[data-slot="playground-controls"] [data-slot="segmented-control-item"] {
+  height: 1.5rem;
+  border-radius: var(--corner-4);
+  padding: 0.125rem 0.375rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.001em;
+  color: var(--text-main-base);
+  background-color: transparent;
+  box-shadow: none;
+  transition:
+    background-color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-slot="playground-controls"] [data-slot="segmented-control-item"]:hover {
+  background-color: var(--surface-hover-base);
+}
+
+[data-slot="playground-controls"] [data-slot="segmented-control-item"][data-pressed],
+[data-slot="playground-controls"] [data-slot="segmented-control-item"][aria-pressed="true"] {
+  color: var(--text-main-strong);
+  background-color: var(--surface-main-surface-2);
+  box-shadow: var(--shadow-weak);
+}
+
+[data-slot="playground-controls"] [data-slot="switch"] {
   width: 1.75rem;
-  margin-right: 0.75rem;
-  text-align: right;
-  color: var(--muted-foreground);
-  user-select: none;
-  -webkit-user-select: none;
+  height: 0.9375rem;
+  margin: 0;
+  padding: 1px;
+  border-width: 0;
+  border-radius: var(--corner-3);
+  background-color: var(--surface-main-surface-sunken-1);
+  box-shadow: var(--shadow-part-border-inverse), var(--shadow-part-layer-1);
+  align-items: flex-start;
+  justify-content: flex-start;
+  transition: background-color 150ms ease-out;
 }
 
-.docs-code-numbers [data-slot="code-block-pre"] {
-  counter-reset: docs-code-line;
+[data-slot="playground-controls"] [data-slot="switch"]:hover {
+  background-color: color-mix(
+    in srgb,
+    rgb(from var(--surface-hover-base-strong) r g b / 1) 4%,
+    var(--surface-main-surface-sunken-1)
+  );
 }
 
-.docs-code-numbers [data-slot="code-block-line"] {
-  counter-increment: docs-code-line;
+[data-slot="playground-controls"] [data-slot="switch"][data-checked] {
+  background-color: var(--surface-brand-base);
 }
 
-.docs-code-numbers [data-slot="code-block-line"]::before {
-  content: counter(docs-code-line);
-  display: inline-block;
-  width: 1.75rem;
-  margin-right: 0.75rem;
-  text-align: right;
-  color: var(--muted-foreground);
-  user-select: none;
-  -webkit-user-select: none;
+[data-slot="playground-controls"] [data-slot="switch-thumb"] {
+  width: 0.75rem;
+  height: 0.8125rem;
+  margin: 0;
+  border-radius: var(--corner-2);
+  background-color: var(--text-main-on-color);
+  box-shadow: var(--shadow-weak);
+  transform: none;
+  translate: none;
+  transition:
+    margin-inline-start 150ms ease-out,
+    background-color 150ms ease-out;
+}
+
+[data-slot="playground-controls"] [data-slot="switch"][data-checked] [data-slot="switch-thumb"] {
+  margin-inline-start: calc(100% - 0.75rem);
+  background-color: var(--text-main-on-brand);
+  box-shadow: var(--shadow-weak-no-inset);
+  transform: none;
+  translate: none;
+}
+
+/* Code block overlay scrollbars: show on hover or while scrolling. */
+.group\/code:hover [data-component-item="code-block-scrollbar"][data-overflow],
+[data-component-item="code-block-scrollbar"][data-overflow][data-scrolling] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Search dialog shell overrides over the shared Dialog primitive. */
+[data-slot="dialog-content"][data-search-dialog] {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 38.75rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.25rem;
+  border-radius: var(--corner-box-8);
+  background-color: var(--surface-main-surface-sunken-1);
+  box-shadow: var(--shadow-stronger);
+  color: var(--text-main-base);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  letter-spacing: -0.001em;
+}
+
+@media (min-width: 640px) {
+  [data-slot="dialog-content"][data-search-dialog] {
+    max-width: 38.75rem;
+  }
 }
