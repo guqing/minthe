@@ -15,7 +15,7 @@ export function QuotePlayground() {
   const [variant, setVariant] = useState<QuoteVariant>("rule");
 
   const code = [
-    'import { Quote } from "@minthe/ui/quote"',
+    'import { Quote, QuoteAttribution, QuoteText } from "@minthe/ui/quote"',
     "",
     `<Quote variant="${variant}">`,
     "  <QuoteText>",
@@ -27,6 +27,7 @@ export function QuotePlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Quote playground preview"
       code={code}
       preview={
         <Quote className="w-full max-w-120" variant={variant}>

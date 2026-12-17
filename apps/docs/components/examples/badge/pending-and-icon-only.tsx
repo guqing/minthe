@@ -1,3 +1,5 @@
+"use client"
+
 import { Badge } from "@minthe/ui/badge";
 import { Spinner } from "@minthe/ui/spinner";
 

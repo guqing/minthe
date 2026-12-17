@@ -93,6 +93,19 @@
   -webkit-box-decoration-break: clone;
 }
 
+.content :where(p, li) a[href]:hover {
+  color: color-mix(
+    in srgb,
+    rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
+    var(--text-main-strong)
+  );
+  border-color: color-mix(
+    in srgb,
+    rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
+    var(--stroke-main-strong)
+  );
+}
+
 .content :where(strong, b) {
   color: var(--text-main-strong);
   font-weight: 600;
@@ -134,6 +147,27 @@
 .content > ol {
   padding-inline-start: 1.75em;
   list-style-type: decimal;
+}
+
+.content > ul :is(ul, ol) {
+  padding-inline-start: 1.5em;
+}
+
+.content > ul ul,
+.content > ol ul {
+  list-style-type: circle;
+}
+
+.content > :is(ul, ol) :is(ul, ol) ul {
+  list-style-type: square;
+}
+
+.content > :is(ul, ol) ol:not([type]) {
+  list-style-type: lower-alpha;
+}
+
+.content > :is(ul, ol) :is(ul, ol) ol:not([type]) {
+  list-style-type: lower-roman;
 }
 
 .content > ul > li,

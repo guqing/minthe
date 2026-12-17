@@ -1,6 +1,6 @@
 "use client"
 
-import { ZoomIn, ZoomOut } from "lucide-react"
+import { ZoomInIcon, ZoomOutIcon } from "./icons"
 import {
   Mermaid,
   MermaidActions,
@@ -22,11 +22,11 @@ export function MermaidErrorDemo() {
       <MermaidHeader>
         <MermaidActions>
           <MermaidZoomOut>
-            <ZoomOut aria-hidden="true" size={16} />
+            <ZoomOutIcon />
             <MermaidLabel>Zoom out</MermaidLabel>
           </MermaidZoomOut>
           <MermaidZoomIn>
-            <ZoomIn aria-hidden="true" size={16} />
+            <ZoomInIcon />
             <MermaidLabel>Zoom in</MermaidLabel>
           </MermaidZoomIn>
         </MermaidActions>

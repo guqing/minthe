@@ -64,7 +64,7 @@ export function ChangelogMonthsDemo() {
             <ChangelogMarker>
               <Tooltip>
                 <TooltipTrigger
-                  render={<Badge variant="secondary" size="small" />}
+                  render={<Badge size="inline" type="color" />}
                 >
                   {month.count}
                 </TooltipTrigger>

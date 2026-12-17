@@ -170,7 +170,10 @@ const ACCORDION_OVERRIDE =
   "[[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-sunken-2 dark:[[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-0"
 
 const INLINE_CLASSES =
-  "whitespace-nowrap *:data-[component-item=badge-label]:inline-block *:data-[component-item=badge-label]:max-w-[min(13.875rem,100%)] *:data-[component-item=badge-label]:align-top *:data-[component-item=badge-label]:not-first:max-w-[min(12.75rem,calc(100%-1.0625rem))] [&>:not([data-component-item=badge-label])]:inline-block [&>:not([data-component-item=badge-label])]:align-top [&>:not([data-component-item=badge-label])]:not-last:me-0.5 inline-block px-1 py-px [&>:not([data-component-item=badge-label])]:my-0.5"
+  "whitespace-nowrap *:data-[component-item=badge-label]:inline-block *:data-[component-item=badge-label]:max-w-[min(13.875rem,100%)] *:data-[component-item=badge-label]:align-top *:data-[component-item=badge-label]:not-first:max-w-[min(12.75rem,calc(100%-1.0625rem))] [&>:not([data-component-item=badge-label])]:inline-block [&>:not([data-component-item=badge-label])]:align-top [&>:not([data-component-item=badge-label])]:not-last:me-0.5 inline-block"
+
+const INLINE_TEXT_PADDING = "px-1 py-px [&>:not([data-component-item=badge-label])]:my-0.5"
+const INLINE_ICON_PADDING = "p-0.75 leading-0"
 
 export interface BadgeProps
   extends Omit<React.ComponentProps<"span">, "color"> {
@@ -260,6 +263,7 @@ function Badge({
             )
           : cn(
               INLINE_CLASSES,
+              iconOnly ? INLINE_ICON_PADDING : INLINE_TEXT_PADDING,
               resolvedType === "default"
                 ? cn(config.defaultColor, ACCORDION_OVERRIDE)
                 : cn(config.color, config.selection)

@@ -163,11 +163,31 @@ function resolvePresetRange(
   return { start, end };
 }
 
+function partName(type: unknown): string {
+  if (typeof type === "function") {
+    const fn = type as { displayName?: string; name?: string };
+    return fn.displayName ?? fn.name ?? "";
+  }
+  if (type && typeof type === "object") {
+    try {
+      const ref = type as { displayName?: string; name?: string };
+      return ref.displayName ?? (typeof ref.name === "string" ? ref.name : "");
+    } catch {
+      return "";
+    }
+  }
+  return "";
+}
+
 function collectPresets(children: React.ReactNode, acc: ResolvedPreset[]) {
   React.Children.forEach(children, (child) => {
     if (!React.isValidElement(child)) return;
-    if (child.type === DateRangePickerPreset) {
-      const props = child.props as DateRangePresetProps;
+    const props = child.props as DateRangePresetProps;
+    const isPreset =
+      child.type === DateRangePickerPreset ||
+      partName(child.type) === "DateRangePickerPreset" ||
+      (props.value !== undefined && props.range !== undefined);
+    if (isPreset) {
       acc.push({
         value: props.value,
         range: props.range,

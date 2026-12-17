@@ -39,6 +39,7 @@ export function DateRangePickerPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Date range picker playground preview"
       code={code}
       preview={
         <DateRangePicker

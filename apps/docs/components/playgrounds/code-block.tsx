@@ -45,6 +45,7 @@ export function CodeBlockPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Code block playground preview"
       code={code}
       preview={
         <CodeBlock className="w-full" layout={layout} scheme={scheme}>

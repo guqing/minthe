@@ -73,6 +73,7 @@ export function PopoverPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Popover playground preview"
       language="tsx"
       code={buildCode(side, align)}
       preview={

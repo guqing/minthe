@@ -168,6 +168,7 @@ export function DialogPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Dialog playground preview"
       language="tsx"
       code={code}
       preview={

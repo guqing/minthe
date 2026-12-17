@@ -1,3 +1,5 @@
+"use client"
+
 import { ColorPicker, ColorPickerAlphaSlider, ColorPickerArea, ColorPickerClose, ColorPickerControl, ColorPickerEyedropper, ColorPickerGroup, ColorPickerHeader, ColorPickerHueSlider, ColorPickerLabel, ColorPickerOpacity, ColorPickerPortal, ColorPickerPositioner, ColorPickerPopup, ColorPickerSwatch, ColorPickerToolbar } from "@minthe/ui/color-picker"
 
 export function ColorPickerOpacityDemo() {

@@ -2,31 +2,28 @@
 
 import { Button } from "@minthe/ui/button"
 import { Frame, FrameCaption, FrameContent } from "@minthe/ui/frame"
-import { Input } from "@minthe/ui/input"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const code = `import { Button } from "@minthe/ui/button";
 import { Frame, FrameCaption, FrameContent } from "@minthe/ui/frame";
-import { Input } from "@minthe/ui/input";
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input";
 
 <Frame className="w-full max-w-120">
   <FrameContent>
     <div className="flex items-end gap-2 py-3 sm:px-6">
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <label
-          className="text-13-bold text-text-main-strong"
-          htmlFor="frame-email"
-        >
-          Invite a teammate
-        </label>
-        <Input
-          autoComplete="email"
-          id="frame-email"
-          name="email"
-          placeholder="name@acme.com"
-          type="email"
-        />
-      </div>
+      <InputRoot className="flex-1" name="email">
+        <InputHeader>
+          <InputLabel>Invite a teammate</InputLabel>
+        </InputHeader>
+        <InputGroup size="base">
+          <InputControl
+            autoComplete="email"
+            placeholder="name@acme.com"
+            type="email"
+          />
+        </InputGroup>
+      </InputRoot>
       <Button size="base" variant="primary">
         Send invite
       </Button>
@@ -41,27 +38,25 @@ import { Input } from "@minthe/ui/input";
 export function FramePlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="Frame playground preview"
       language="tsx"
       code={code}
       preview={
         <Frame className="w-full max-w-120">
           <FrameContent>
             <div className="flex items-end gap-2 py-3 sm:px-6">
-              <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-                <label
-                  className="text-13-bold text-text-main-strong"
-                  htmlFor="frame-email"
-                >
-                  Invite a teammate
-                </label>
-                <Input
-                  autoComplete="email"
-                  id="frame-email"
-                  name="email"
-                  placeholder="name@acme.com"
-                  type="email"
-                />
-              </div>
+              <InputRoot className="flex-1" name="email">
+                <InputHeader>
+                  <InputLabel>Invite a teammate</InputLabel>
+                </InputHeader>
+                <InputGroup size="base">
+                  <InputControl
+                    autoComplete="email"
+                    placeholder="name@acme.com"
+                    type="email"
+                  />
+                </InputGroup>
+              </InputRoot>
               <Button size="base" variant="primary">
                 Send invite
               </Button>

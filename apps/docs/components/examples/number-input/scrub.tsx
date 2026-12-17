@@ -1,3 +1,5 @@
+"use client"
+
 import { NumberInput, NumberInputControl, NumberInputGroup, NumberInputHeader, NumberInputLabel, NumberInputScrubArea } from "@minthe/ui/number-input"
 
 export function NumberInputScrubDemo() {

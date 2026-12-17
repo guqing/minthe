@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect, useRef } from "react"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
 import type { NavGroup } from "@/content/docs-nav"
 import { NavList } from "@/components/nav-list"
@@ -11,41 +10,60 @@ export function DocsSidebar({ groups }: { groups: NavGroup[] }) {
   const pathname = usePathname()
 
   useEffect(() => {
-    const frame = window.requestAnimationFrame(() => {
-      const root = rootRef.current
-      if (!root) return
-      const scroller = root.closest<HTMLElement>("[data-sidebar-scroll]")
-      const active = root.querySelector<HTMLElement>(
-        'a[aria-current="page"]'
-      )
-      if (!scroller || !active) return
-      const scrollerRect = scroller.getBoundingClientRect()
-      const activeRect = active.getBoundingClientRect()
-      const centeredTop =
-        scroller.scrollTop +
-        activeRect.top -
-        scrollerRect.top -
-        (scrollerRect.height - activeRect.height) / 2
-      scroller.scrollTop = Math.max(0, centeredTop)
-    })
-    return () => window.cancelAnimationFrame(frame)
+    const root = rootRef.current
+    if (!root) return
+    const scroller = root.closest<HTMLElement>("[data-sidebar-scroll]")
+    if (!scroller) return
+    const key = "minthe-sidebar-scroll"
+
+    try {
+      const navigation = performance.getEntriesByType("navigation")[0] as
+        | PerformanceNavigationTiming
+        | undefined
+      const type = navigation?.type
+      const saved: unknown = JSON.parse(sessionStorage.getItem(key) ?? "null")
+      if (
+        (type === "reload" || type === "back_forward") &&
+        typeof saved === "number" &&
+        Number.isFinite(saved)
+      ) {
+        scroller.scrollTop = saved
+      }
+    } catch {
+      // Storage can be unavailable in embedded previews.
+    }
+
+    const current = root.querySelector<HTMLElement>('a[aria-current="page"]')
+    if (current) {
+      const view = scroller.getBoundingClientRect()
+      const link = current.getBoundingClientRect()
+      if (link.top < view.top + 56 || link.bottom > view.bottom - 56) {
+        scroller.scrollTop +=
+          link.top - view.top - (view.height - link.height) / 2
+      }
+    }
+
+    const save = () => {
+      try {
+        sessionStorage.setItem(key, JSON.stringify(scroller.scrollTop))
+      } catch {
+        // Storage can be unavailable in embedded previews.
+      }
+    }
+    const onVisibilityChange = () => {
+      if (document.visibilityState === "hidden") save()
+    }
+    window.addEventListener("pagehide", save)
+    document.addEventListener("visibilitychange", onVisibilityChange)
+    return () => {
+      window.removeEventListener("pagehide", save)
+      document.removeEventListener("visibilitychange", onVisibilityChange)
+    }
   }, [pathname])
 
   return (
-    <div ref={rootRef} className="flex w-full min-w-0 flex-col px-2 py-7">
-      <nav aria-label="Documentation navigation">
-        <NavList groups={groups} />
-      </nav>
-      <p className="mt-7 px-2 text-13-regular text-text-main-weak">
-        Every page is plain Markdown for agents. The index is at{" "}
-        <Link
-          href="/llms.txt"
-          className="text-text-main-base underline underline-offset-2 outline-hidden hover:text-text-main-strong focus-visible:shadow-focus-ring"
-        >
-          /llms.txt
-        </Link>
-        .
-      </p>
+    <div ref={rootRef} className="flex w-full min-w-0 flex-col">
+      <NavList groups={groups} />
     </div>
   )
 }

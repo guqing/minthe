@@ -24,6 +24,12 @@ export function PreviewCard({
   surface?: "dotted" | "plain" | "card"
   ariaLabel?: string
 }) {
+  const codeAriaLabel = ariaLabel
+    ? `${ariaLabel.replace(/ (?:demo|preview)$/u, "")} code`
+    : title
+      ? `${title} code`
+      : undefined
+
   return (
     <div
       className={cn(
@@ -54,6 +60,8 @@ export function PreviewCard({
           title={title}
           collapsible
           maxLines={10}
+          showCopy={false}
+          aria-label={codeAriaLabel}
         />
       ) : null}
     </div>

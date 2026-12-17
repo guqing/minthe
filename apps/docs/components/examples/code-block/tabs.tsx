@@ -1,3 +1,5 @@
+"use client"
+
 import { CodeBlock, CodeBlockActions, CodeBlockCode, CodeBlockContent, CodeBlockCopy, CodeBlockHeader, CodeBlockPanel, CodeBlockTab, CodeBlockTabs } from "@minthe/ui/code-block"
 
 const CURL = "curl https://api.acme.dev/projects"

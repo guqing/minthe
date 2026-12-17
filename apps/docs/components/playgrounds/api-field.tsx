@@ -44,6 +44,7 @@ const code = `import {
 export function ApiFieldPlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="API field playground preview"
       language="tsx"
       code={code}
       preview={

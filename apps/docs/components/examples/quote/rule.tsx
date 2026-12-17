@@ -1,3 +1,5 @@
+"use client"
+
 import { Quote, QuoteAttribution, QuoteText } from "@minthe/ui/quote"
 
 export function QuoteRuleDemo() {

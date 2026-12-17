@@ -2,6 +2,8 @@
 @import "katex/dist/katex.min.css";
 @import "../../../packages/theme/src/theme.css";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source "../../../packages/ui/src";
 
 @layer base {
@@ -14,12 +16,23 @@
   }
 
   html {
+    scrollbar-gutter: stable;
     scroll-padding-top: 5rem;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, main)[tabindex="-1"]:focus {
+    outline: none;
   }
 
   ::selection {
     background-color: var(--surface-selection);
     color: var(--text-selection);
+  }
+}
+
+@media (min-width: 48rem) and (not (min-width: 1324px)) {
+  html {
+    scroll-padding-top: 7rem;
   }
 }
 
@@ -35,170 +48,356 @@
 }
 
 /* Mintlify prose (.folium) equivalents for page leads, example descriptions
-   and API field descriptions. */
-.folium {
-  --_folium-s: 1em;
-  color: var(--folium-body, var(--text-main-base));
-  font-size: var(--folium-size, 0.9375rem);
-  line-height: var(--folium-leading, calc(26 / 15));
-  overflow-wrap: break-word;
-}
+   and API field descriptions. Kept in the components layer so utilities on
+   child elements still win, as they do on the live site. */
+@layer components {
+  .folium {
+    --_folium-s: 1em;
+    color: var(--folium-body, var(--text-main-base));
+    font-size: var(--folium-size, 0.9375rem);
+    line-height: var(--folium-leading, calc(26 / 15));
+    overflow-wrap: break-word;
+  }
 
-.folium > p {
-  margin: 0;
-  text-wrap: pretty;
-}
+  .folium > * {
+    margin-block: 0;
+  }
 
-.folium > * + * {
-  margin-top: calc(var(--_folium-s) * 16 / 15);
-}
+  .folium > :is(p, ul, ol, dl) {
+    --_folium-mt: calc(var(--_folium-s) * 16 / 15);
+  }
 
-.folium :is(h1, h2, h3, h4, h5, h6) {
-  color: var(--folium-heading, var(--text-main-strong));
-  font-weight: 600;
-  text-wrap: balance;
-}
+  .folium > :is(
+    pre,
+    table,
+    figure,
+    blockquote,
+    details,
+    div,
+    section,
+    aside,
+    img,
+    picture,
+    svg,
+    video,
+    iframe,
+    h4,
+    h5,
+    h6
+  ) {
+    --_folium-mt: calc(var(--_folium-s) * 1.6);
+  }
 
-.folium h1 {
-  letter-spacing: -0.02em;
-  font-size: 2.13333em;
-  line-height: 1.25;
-}
+  .folium > h3 {
+    --_folium-mt: calc(var(--_folium-s) * 32 / 15);
+  }
 
-.folium h2 {
-  letter-spacing: -0.016em;
-  font-size: 1.6em;
-  line-height: 1.33333;
-}
+  .folium > :is(h1, h2, hr) {
+    --_folium-mt: calc(var(--_folium-s) * 3.2);
+  }
 
-.folium h3 {
-  letter-spacing: -0.01em;
-  font-size: 1.2em;
-  line-height: 1.55556;
-}
+  .folium > * + * {
+    margin-block-start: var(--_folium-mt, calc(var(--_folium-s) * 1.6));
+  }
 
-.folium h4 {
-  letter-spacing: -0.005em;
-  font-size: 1.06667em;
-  line-height: 1.5;
-}
+  .folium
+    > :is(
+      pre,
+      table,
+      figure,
+      blockquote,
+      details,
+      div,
+      section,
+      aside,
+      img,
+      picture,
+      svg,
+      video,
+      iframe
+    )
+    + :not(h1, h2, h3, h4, h5, h6, hr) {
+    --_folium-mt: calc(var(--_folium-s) * 1.6);
+  }
 
-.folium a[href] {
-  color: var(--link-text, var(--text-main-strong));
-  border-block-end: 1px solid var(--link-stroke, var(--stroke-main-strong));
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  overflow-wrap: anywhere;
-  padding-block-end: 0.1667em;
-  text-decoration: none;
-}
+  .folium > :is(h1, h2) + :not(h1, h2, h3, h4, h5, h6) {
+    --_folium-mt: calc(var(--_folium-s) * 0.8);
+  }
 
-.folium :is(strong, b) {
-  color: var(--folium-strong, var(--folium-heading, var(--text-main-strong)));
-  font-weight: 600;
-}
+  .folium > :is(h3, h4) + :not(h1, h2, h3, h4, h5, h6) {
+    --_folium-mt: calc(var(--_folium-s) * 8 / 15);
+  }
 
-.folium :is(a, h1, h2, h3, h4, h5, h6) :is(strong, b, code) {
-  color: inherit;
-}
+  .folium > :is(h5, h6) + :not(h1, h2, h3, h4, h5, h6) {
+    --_folium-mt: calc(var(--_folium-s) * 4 / 15);
+  }
 
-.folium code {
-  color: var(--folium-code, var(--folium-heading, var(--text-main-strong)));
-  font-family: var(--font-mono);
-  border: 1px solid var(--folium-code-stroke, var(--stroke-main-weak));
-  border-radius: var(--corner-kbd);
-  background: var(--folium-code-bg, var(--surface-main-surface-2));
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  overflow-wrap: anywhere;
-  padding: 0.1154em 0.3077em;
-  font-size: max(0.75rem, 0.866667em);
-}
+  .folium > hr + * {
+    --_folium-mt: calc(var(--_folium-s) * 3.2);
+  }
 
-.folium pre {
-  color: var(--folium-heading, var(--text-main-strong));
-  font-family: var(--font-mono);
-  border-radius: var(--corner-8, 8px);
-  background: var(--folium-code-bg, var(--surface-main-surface-sunken-1));
-  white-space: pre;
-  overflow-wrap: normal;
-  tab-size: 2;
-  text-align: left;
-  padding: 0.75rem 1rem;
-  font-size: max(0.75rem, 0.866667em);
-  line-height: 1.53846;
-  overflow-x: auto;
-}
+  .folium > :is(h1, h2) + :is(h3, h4, h5, h6),
+  .folium > h1 + h2 {
+    --_folium-mt: calc(var(--_folium-s) * 16 / 15);
+  }
 
-.folium :is(code, pre) {
-  direction: ltr;
-  unicode-bidi: isolate;
-}
+  .folium > h3 + :is(h4, h5, h6),
+  .folium > h4 + :is(h5, h6) {
+    --_folium-mt: calc(var(--_folium-s) * 0.8);
+  }
 
-.folium blockquote {
-  border-inline-start: 2px solid var(--folium-quote, var(--stroke-main-strong));
-  padding-inline-start: 0.75rem;
-}
+  .folium > p {
+    text-wrap: pretty;
+  }
 
-.folium hr {
-  border: 0;
-  border-block-start: 1px solid var(--folium-rule-strong, var(--stroke-main-base));
-  height: 0;
-  color: inherit;
-}
+  .folium :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--folium-heading, var(--text-main-strong));
+    font-family: var(--folium-heading-font, inherit);
+    font-weight: var(--folium-heading-weight, 600);
+    text-wrap: balance;
+  }
 
-.folium ul {
-  padding-inline-start: 1.5em;
-  list-style-type: disc;
-}
+  .folium h1 {
+    letter-spacing: -0.02em;
+    font-size: 2.13333em;
+    line-height: 1.25;
+  }
 
-.folium ol {
-  padding-inline-start: 1.75em;
-  list-style-type: decimal;
-}
+  .folium h2 {
+    letter-spacing: -0.016em;
+    font-size: 1.6em;
+    line-height: 1.33333;
+  }
 
-.folium li {
-  padding-inline-start: 0.25em;
-}
+  .folium h3 {
+    letter-spacing: -0.01em;
+    font-size: 1.2em;
+    line-height: 1.55556;
+  }
 
-.folium li + li {
-  margin-block-start: calc(var(--_folium-s) * 8 / 15);
-}
+  .folium h4 {
+    letter-spacing: -0.005em;
+    font-size: 1.06667em;
+    line-height: 1.5;
+  }
 
-.folium ul li::marker {
-  color: var(--folium-marker, var(--icon-main-weak));
-}
+  .folium h5 {
+    font-size: 1em;
+    font-weight: 500;
+    line-height: 1.6;
+  }
 
-.folium ol li::marker {
-  color: var(--folium-marker, var(--folium-muted, var(--text-main-base)));
-}
+  .folium h6 {
+    color: var(--folium-muted, var(--text-main-base));
+    font-size: 0.933333em;
+    font-weight: 500;
+    line-height: 1.42857;
+  }
 
-.folium table {
-  border-collapse: collapse;
-  font-variant-numeric: tabular-nums;
-  inline-size: 100%;
-  font-size: 0.933333em;
-  line-height: 1.42857;
-  display: table;
-}
+  .folium a[href] {
+    color: var(--link-text, var(--text-main-strong));
+    border-block-end: 1px solid var(--link-stroke, var(--stroke-main-strong));
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    overflow-wrap: anywhere;
+    padding-block-end: 0.1667em;
+    text-decoration: none;
+  }
 
-.folium :is(th, td) {
-  border-block-end: 1px solid var(--folium-rule, var(--stroke-main-weak));
-  vertical-align: top;
-  padding: 0.571429em 0.857143em;
-  text-align: start;
-}
+  .folium a[href]:has(> :is(img, picture, svg, video):only-child) {
+    border: 0;
+    padding: 0;
+  }
 
-.folium th {
-  border-block-end-color: var(--folium-rule-strong, var(--stroke-main-base));
-}
+  .folium a[href]:hover {
+    color: color-mix(
+      in srgb,
+      rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
+      var(--link-text, var(--text-main-strong))
+    );
+    border-color: color-mix(
+      in srgb,
+      rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
+      var(--link-stroke, var(--stroke-main-strong))
+    );
+  }
 
-.folium table tr > :is(th, td):first-child {
-  padding-inline-start: 0;
-}
+  .folium :is(strong, b, dt, summary, th) {
+    color: var(--folium-strong, var(--folium-heading, var(--text-main-strong)));
+    font-weight: var(--folium-strong-weight, 600);
+  }
 
-.folium table tr > :is(th, td):last-child {
-  padding-inline-end: 0;
+  .folium :is(a, h1, h2, h3, h4, h5, h6) :is(strong, b, code) {
+    color: inherit;
+  }
+
+  .folium code:not(pre code) {
+    color: var(--folium-code, var(--folium-heading, var(--text-main-strong)));
+    font-family: var(--font-mono);
+    border: 1px solid var(--folium-code-stroke, var(--stroke-main-weak));
+    border-radius: var(--corner-kbd);
+    background: var(--folium-code-bg, var(--surface-main-surface-2));
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    overflow-wrap: anywhere;
+    padding: 0.1154em 0.3077em;
+    font-size: max(0.75rem, 0.866667em);
+  }
+
+  .folium pre {
+    color: var(--folium-heading, var(--text-main-strong));
+    font-family: var(--font-mono);
+    border-radius: var(--corner-8, 8px);
+    background: var(--folium-code-bg, var(--surface-main-surface-sunken-1));
+    white-space: pre;
+    overflow-wrap: normal;
+    tab-size: 2;
+    text-align: left;
+    padding: 0.75rem 1rem;
+    font-size: max(0.75rem, 0.866667em);
+    line-height: 1.53846;
+    overflow-x: auto;
+  }
+
+  .folium pre code {
+    font: inherit;
+    background: none;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .folium :is(code, pre) {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+
+  .folium blockquote {
+    border-inline-start: 2px solid var(--folium-quote, var(--stroke-main-strong));
+    padding-inline-start: 0.75rem;
+  }
+
+  .folium hr {
+    border: 0;
+    border-block-start: 1px solid
+      var(--folium-rule-strong, var(--stroke-main-base));
+    height: 0;
+    color: inherit;
+  }
+
+  .folium ul {
+    padding-inline-start: 1.5em;
+    list-style-type: disc;
+  }
+
+  .folium ol {
+    padding-inline-start: 1.75em;
+    list-style-type: decimal;
+  }
+
+  .folium :is(ul, ol) ul {
+    list-style-type: circle;
+  }
+
+  .folium :is(ul, ol) :is(ul, ol) ul {
+    list-style-type: square;
+  }
+
+  .folium :is(ul, ol) ol:not([type]) {
+    list-style-type: lower-alpha;
+  }
+
+  .folium :is(ul, ol) :is(ul, ol) ol:not([type]) {
+    list-style-type: lower-roman;
+  }
+
+  .folium li {
+    padding-inline-start: 0.25em;
+  }
+
+  .folium li + li {
+    margin-block-start: calc(var(--_folium-s) * 8 / 15);
+  }
+
+  .folium ul li::marker {
+    color: var(--folium-marker, var(--icon-main-weak));
+  }
+
+  .folium ol li::marker {
+    color: var(--folium-marker, var(--folium-muted, var(--text-main-base)));
+  }
+
+  .folium table {
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    inline-size: max-content;
+    max-inline-size: 100%;
+    font-size: 0.933333em;
+    line-height: 1.42857;
+    display: block;
+    overflow-x: auto;
+  }
+
+  .folium :is(th, td) {
+    border-block-end: 1px solid var(--folium-rule, var(--stroke-main-weak));
+    vertical-align: top;
+    padding: 0.571429em 0.857143em;
+  }
+
+  .folium :is(th, td):not([align]) {
+    text-align: start;
+  }
+
+  .folium th {
+    border-block-end-color: var(--folium-rule-strong, var(--stroke-main-base));
+  }
+
+  .folium :is(th, td) code {
+    overflow-wrap: normal;
+  }
+
+  .folium :is(th, td):not(:has(> code:only-child)) {
+    min-inline-size: 10em;
+  }
+
+  .folium
+    table:not(:has([rowspan]:not([rowspan="1"])))
+    tr
+    > :is(th, td):first-child {
+    padding-inline-start: 0;
+  }
+
+  .folium
+    table:not(:has([rowspan]:not([rowspan="1"])))
+    tr
+    > :is(th, td):last-child {
+    padding-inline-end: 0;
+  }
+
+  .folium figcaption {
+    color: var(--folium-muted, var(--text-main-base));
+    margin-block-start: calc(var(--_folium-s) * 8 / 15);
+    font-size: 0.866667em;
+    line-height: 1.53846;
+  }
+
+  .folium :is(img, video, iframe, svg, picture) {
+    display: block;
+  }
+
+  .folium :is(img, video, iframe) {
+    max-inline-size: 100%;
+  }
+
+  .folium :is(p, li, td, th, dd, a, figcaption, h1, h2, h3, h4, h5, h6)
+    > :is(img, svg, picture) {
+    vertical-align: middle;
+    display: inline-block;
+  }
+
+  .folium :is(img, video):not([height]:not([width])) {
+    block-size: auto;
+  }
 }
 
 /* Playground controls: restyle @minthe/ui primitives to the Mintlify recipe
@@ -333,6 +532,80 @@
 [data-component-item="code-block-scrollbar"][data-overflow][data-scrolling] {
   opacity: 1;
   pointer-events: auto;
+}
+
+/* ScrollArea scrollbar recipe from the Mintlify docs shell: a thin thumb that
+   stays transparent until the scroller is hovered. */
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  .scroll-area-scrollbar::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  @supports selector(::-webkit-scrollbar-thumb) {
+    .scroll-area-scrollbar::-webkit-scrollbar {
+      cursor: var(--cursor-interactive);
+      background-color: transparent;
+    }
+
+    .scroll-area-scrollbar::-webkit-scrollbar-track {
+      cursor: var(--cursor-interactive);
+      background-color: transparent;
+    }
+
+    .scroll-area-scrollbar::-webkit-scrollbar-track:vertical {
+      margin: 8px 0;
+    }
+
+    .scroll-area-scrollbar::-webkit-scrollbar-track:horizontal {
+      margin: 0 8px;
+    }
+
+    .scroll-area-scrollbar::-webkit-scrollbar-corner,
+    .scroll-area-scrollbar::-webkit-resizer {
+      background-color: transparent;
+    }
+
+    .scroll-area-scrollbar::-webkit-scrollbar-thumb {
+      cursor: var(--cursor-interactive);
+      background-color: transparent;
+      background-clip: padding-box;
+      border: 3.5px solid transparent;
+      border-radius: 9999px;
+    }
+
+    .scroll-area-scrollbar:hover::-webkit-scrollbar-thumb {
+      background-color: var(--icon-main-base);
+    }
+
+    .scroll-area-scrollbar::-webkit-scrollbar-thumb:hover,
+    .scroll-area-scrollbar::-webkit-scrollbar-thumb:active {
+      background-color: var(--text-main-base);
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar-thumb) {
+    .scroll-area-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+      transition: scrollbar-color var(--default-transition-duration)
+        var(--default-transition-timing-function);
+    }
+
+    .scroll-area-scrollbar:hover {
+      scrollbar-color: var(--icon-main-base) transparent;
+    }
+
+    .scroll-area-scrollbar :where(*) {
+      scrollbar-color: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-area-scrollbar {
+        transition: none;
+      }
+    }
+  }
 }
 
 /* Search dialog shell overrides over the shared Dialog primitive. */

@@ -121,11 +121,20 @@ export function TextTable({
       )}
     >
       {caption ? <p>{caption}</p> : null}
-      <table className="block w-full text-14-regular text-text-main-base [--term-width:20.625rem]">
+      <table
+        data-component-item="markdown-table"
+        data-variant="text"
+        className="block w-full text-14-regular text-text-main-base [--term-width:20.625rem]"
+      >
         <thead className="sr-only select-none">
           <tr>
             {head.map((cell) => (
-              <th key={cell} scope="col" className="text-start font-normal">
+              <th
+                key={cell}
+                scope="col"
+                data-component-item="markdown-table-cell"
+                className="text-start font-normal"
+              >
                 {cell}
               </th>
             ))}
@@ -140,6 +149,7 @@ export function TextTable({
               {row.map((cell, cellIndex) => (
                 <td
                   key={cellIndex}
+                  data-component-item="markdown-table-cell"
                   className={cn(
                     "block min-w-0 text-start [&_code]:box-decoration-clone [&_code]:wrap-anywhere [&_code]:whitespace-normal",
                     cellIndex === 1 && "md:col-start-2"

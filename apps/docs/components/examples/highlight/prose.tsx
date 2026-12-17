@@ -1,3 +1,5 @@
+"use client"
+
 import { Highlight } from "@minthe/ui/highlight"
 import { Link } from "@minthe/ui/link"
 

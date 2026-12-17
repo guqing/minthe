@@ -36,6 +36,7 @@ export function DatePickerPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Date picker playground preview"
       code={code}
       preview={
         <DatePicker

@@ -1,3 +1,5 @@
+"use client"
+
 import { Spinner } from "@minthe/ui/spinner";
 
 const ColorExample = () => (

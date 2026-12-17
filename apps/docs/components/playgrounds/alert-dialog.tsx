@@ -92,6 +92,7 @@ const adaptedCode = code
 export function AlertDialogPlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="Alert dialog playground preview"
       language="tsx"
       code={adaptedCode}
       preview={

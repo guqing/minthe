@@ -17,6 +17,7 @@ export default SpinnerHero;`
 export function SpinnerPlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="Spinner playground preview"
       language="tsx"
       code={code}
       preview={

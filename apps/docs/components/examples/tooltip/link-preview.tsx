@@ -1,3 +1,5 @@
+"use client"
+
 import { TooltipLink } from "@minthe/ui/tooltip"
 
 const TooltipLinkPreviewExample = () => (

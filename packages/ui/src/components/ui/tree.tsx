@@ -296,7 +296,9 @@ function collectLeafInfo(
 }
 
 type TreeRootContextValue = {
+  treeId: string
   expanded: string[]
+  collapsed: string[]
   setExpandedItem: (value: string, open: boolean) => void
   expandDefault: (value: string) => void
   expandedControlled: boolean
@@ -364,7 +366,7 @@ const itemHighlightClassRoot =
   "[--tree-guide:var(--brand-a5)] before:pointer-events-none before:absolute before:inset-y-0 before:inset-e-0 before:-z-1 before:bg-brand-a2 before:content-[''] before:inset-s-0 before:border-s before:border-s-brand-a5"
 
 const rowBaseClass =
-  "group/tree-row flex min-h-8 min-w-0 touch-manipulation items-center gap-1.5 rounded-4 py-1.5 ps-[calc(0.375rem+var(--tree-depth)*1.25rem)] pe-3 text-14-regular text-text-main-base select-none not-data-disabled:hover:bg-surface-hover-base in-data-[component-item=frame-content]:not-data-disabled:hover:bg-black-a2 dark:in-data-[component-item=frame-content]:not-data-disabled:hover:bg-white-a3 data-disabled:cursor-not-allowed data-disabled:*:opacity-50"
+  "group/tree-row flex min-h-8 min-w-0 touch-manipulation items-center gap-1.5 rounded-4 py-1.5 ps-[calc(0.375rem+var(--tree-depth)*1.25rem)] pe-3 text-14-regular text-text-main-base select-none not-data-disabled:hover:bg-surface-hover-base in-data-[component-item=frame-content]:not-data-disabled:hover:bg-black-a2 dark:in-data-[component-item=frame-content]:not-data-disabled:hover:bg-white-a3 data-disabled:*:opacity-50"
 
 export interface TreeRootProps
   extends Omit<
@@ -398,6 +400,7 @@ function TreeRoot({
   const [internalExpanded, setInternalExpanded] = React.useState<string[]>(
     () => defaultExpanded ?? defaultExpandedIds ?? []
   )
+  const [collapsed, setCollapsed] = React.useState<string[]>([])
   const expanded = controlledExpanded ?? internalExpanded
 
   const checkboxMode =
@@ -409,7 +412,8 @@ function TreeRoot({
   )
   const checked = checkedProp ?? internalChecked
 
-  const highlightId = `${React.useId()}-highlight`
+  const treeId = React.useId()
+  const highlightId = `${treeId}-highlight`
   const rootRef = React.useRef<HTMLDivElement | null>(null)
   const [activeValue, setActiveValue] = React.useState<string | null>(null)
 
@@ -422,11 +426,21 @@ function TreeRoot({
     const next = open
       ? Array.from(new Set([...expanded, value]))
       : expanded.filter((item) => item !== value)
+    if (controlledExpanded === undefined) {
+      setCollapsed((prev) =>
+        open
+          ? prev.filter((item) => item !== value)
+          : prev.includes(value)
+            ? prev
+            : [...prev, value]
+      )
+    }
     commitExpanded(next)
   }
 
   const expandDefault = (value: string) => {
     if (controlledExpanded !== undefined) return
+    setCollapsed((prev) => prev.filter((item) => item !== value))
     setInternalExpanded((prev) =>
       prev.includes(value) ? prev : [...prev, value]
     )
@@ -611,7 +625,9 @@ function TreeRoot({
   return (
     <TreeRootContext.Provider
       value={{
+        treeId,
         expanded,
+        collapsed,
         setExpandedItem,
         expandDefault,
         expandedControlled: controlledExpanded !== undefined,
@@ -624,24 +640,27 @@ function TreeRoot({
         rootRef,
       }}
     >
-      <div
-        ref={rootRef}
-        role="tree"
-        data-slot="tree"
-        data-component="tree"
-        data-component-item="tree"
-        className={cn(
-          "flex min-w-0 flex-col [--tree-guide:var(--stroke-main-base)] [print-color-adjust:exact] in-data-[component-item=frame-content]:[--tree-guide:var(--stroke-main-strong)]",
-          className
-        )}
-        onKeyDown={handleKeyDown}
-        {...props}
-      >
-        {children}
+      <>
+        <div
+          ref={rootRef}
+          role="tree"
+          aria-multiselectable={checkboxMode || undefined}
+          data-slot="tree"
+          data-component="tree"
+          data-component-item="tree"
+          className={cn(
+            "flex min-w-0 flex-col [--tree-guide:var(--stroke-main-base)] [print-color-adjust:exact] in-data-[component-item=frame-content]:[--tree-guide:var(--stroke-main-strong)]",
+            className
+          )}
+          onKeyDown={handleKeyDown}
+          {...props}
+        >
+          {children}
+        </div>
         <span hidden id={highlightId}>
           Highlighted
         </span>
-      </div>
+      </>
     </TreeRootContext.Provider>
   )
 }
@@ -687,14 +706,13 @@ function TreeItem({
   const expandable = Boolean(
     group && hasRenderableChildren(groupChildren?.children)
   )
-  const open = expandable && root.expanded.includes(value)
+  const open =
+    expandable &&
+    (root.expanded.includes(value) ||
+      (defaultExpanded &&
+        !root.expandedControlled &&
+        !root.collapsed.includes(value)))
   const inHighlight = parentHighlight || highlight
-
-  React.useEffect(() => {
-    if (defaultExpanded && expandable) root.expandDefault(value)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [defaultExpanded, expandable, value])
-
   const leaves = expandable
     ? collectLeafInfo(groupChildren?.children, disabled)
     : [{ value, disabled }]
@@ -738,9 +756,11 @@ function TreeItem({
     <TreeItemContext.Provider value={itemCtx}>
       <div
         role="treeitem"
+        id={props.id ?? value}
         data-slot="tree-item"
         data-component-item="tree-item"
         data-depth={depth}
+        data-tree-id={root.treeId}
         data-tree-value={value}
         aria-level={depth + 1}
         aria-expanded={expandable ? open : undefined}
@@ -793,9 +813,7 @@ function TreeRow({ className, children, onClick, ...props }: TreeRowProps) {
       data-active={item.highlight ? "" : undefined}
       className={cn(
         rowBaseClass,
-        (item.expandable || item.checkboxMode) &&
-          !item.disabled &&
-          "cursor-pointer",
+        item.expandable && "cursor-interactive",
         className
       )}
       onClick={(event) => {
@@ -1021,7 +1039,7 @@ function TreeCheckbox({ className, ...props }: TreeCheckboxProps) {
         data-checked={item.checked ? "" : undefined}
         data-indeterminate={item.indeterminate ? "" : undefined}
         data-disabled={item.disabled ? "" : undefined}
-        className="relative flex size-3.75 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-check bg-surface-main-surface-1 p-px text-text-main-on-brand shadow-weak transition-colors duration-150 ease-out [print-color-adjust:exact] after:absolute after:-inset-1.25 after:content-[''] motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] not-data-disabled:hover:bg-hover-base-strong-surface-main-surface-1 group-data-checked/tree-row:bg-surface-brand-base group-data-checked/tree-row:shadow-weak-brand group-data-indeterminate/tree-row:bg-surface-brand-base group-data-indeterminate/tree-row:shadow-weak-brand forced-colors:text-[HighlightText] forced-colors:group-data-checked/tree-row:bg-[Highlight] forced-colors:group-data-indeterminate/tree-row:bg-[Highlight] not-data-disabled:group-data-checked/tree-row:hover:bg-hover-inverse-surface-brand-base not-data-disabled:group-data-indeterminate/tree-row:hover:bg-hover-inverse-surface-brand-base forced-colors:not-data-disabled:group-data-checked/tree-row:hover:bg-[Highlight] forced-colors:not-data-disabled:group-data-indeterminate/tree-row:hover:bg-[Highlight] data-disabled:cursor-not-allowed"
+        className="relative flex size-3.75 shrink-0 cursor-interactive touch-manipulation items-center justify-center rounded-check bg-surface-main-surface-1 p-px text-text-main-on-brand shadow-weak transition-colors duration-150 ease-out [print-color-adjust:exact] after:absolute after:-inset-1.25 after:content-[''] motion-reduce:transition-none forced-colors:border forced-colors:border-[CanvasText] not-data-disabled:hover:bg-hover-base-strong-surface-main-surface-1 group-data-checked/tree-row:bg-surface-brand-base group-data-checked/tree-row:shadow-weak-brand group-data-indeterminate/tree-row:bg-surface-brand-base group-data-indeterminate/tree-row:shadow-weak-brand forced-colors:text-[HighlightText] forced-colors:group-data-checked/tree-row:bg-[Highlight] forced-colors:group-data-indeterminate/tree-row:bg-[Highlight] not-data-disabled:group-data-checked/tree-row:hover:bg-hover-inverse-surface-brand-base not-data-disabled:group-data-indeterminate/tree-row:hover:bg-hover-inverse-surface-brand-base forced-colors:not-data-disabled:group-data-checked/tree-row:hover:bg-[Highlight] forced-colors:not-data-disabled:group-data-indeterminate/tree-row:hover:bg-[Highlight] data-disabled:cursor-not-allowed"
       >
         {item.checked ? (
           <svg

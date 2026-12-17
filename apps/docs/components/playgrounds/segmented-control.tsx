@@ -28,24 +28,6 @@ const Icon = ({ children, className }: IconProps) => (
   </svg>
 )
 
-const Grid = () => (
-  <Icon>
-    <rect height="4" rx="1" width="4" x="2.75" y="2.75" />
-    <rect height="4" rx="1" width="4" x="9.25" y="2.75" />
-    <rect height="4" rx="1" width="4" x="2.75" y="9.25" />
-    <rect height="4" rx="1" width="4" x="9.25" y="9.25" />
-  </Icon>
-)
-
-const ListIcon = () => (
-  <Icon>
-    <path d="M6 4h7.25M6 8h7.25M6 12h7.25" />
-    <circle cx="3" cy="4" fill="currentColor" r="1" stroke="none" />
-    <circle cx="3" cy="8" fill="currentColor" r="1" stroke="none" />
-    <circle cx="3" cy="12" fill="currentColor" r="1" stroke="none" />
-  </Icon>
-)
-
 const iconHelpers = `type IconProps = { children: React.ReactNode; className?: string };
 
 const Icon = ({ children, className }: IconProps) => (
@@ -74,62 +56,35 @@ const Grid = () => (
   </Icon>
 );`
 
-const listIconCode = `const ListIcon = () => (
-  <Icon>
-    <path d="M6 4h7.25M6 8h7.25M6 12h7.25" />
-    <circle cx="3" cy="4" fill="currentColor" r="1" stroke="none" />
-    <circle cx="3" cy="8" fill="currentColor" r="1" stroke="none" />
-    <circle cx="3" cy="12" fill="currentColor" r="1" stroke="none" />
-  </Icon>
-);`
-
-const listIconHelpers = `${iconHelpers}
-
-${listIconCode}`
-
 export function SegmentedControlPlayground() {
   const [size, setSize] = useState<SegmentedControlSize>("base")
   const [surface, setSurface] = useState<SegmentedControlSurface>(1)
-  const [icons, setIcons] = useState(false)
-  const [disabled, setDisabled] = useState(false)
-  const listIcon = icons ? " iconLeft={<ListIcon />}" : ""
-  const gridIcon = icons ? " iconLeft={<Grid />}" : ""
 
   const code = [
     `import { SegmentedControl, SegmentedControlItem } from "@minthe/ui/segmented-control";`,
     "",
-    icons ? listIconHelpers : iconHelpers,
+    iconHelpers,
     "",
-    `<SegmentedControl aria-label="Layout" defaultValue="list"${disabled ? " disabled" : ""}${size === "small" ? ' size="small"' : ""}${surface === 2 ? " surface={2}" : ""}>`,
-    `  <SegmentedControlItem${listIcon} value="list">List</SegmentedControlItem>`,
-    `  <SegmentedControlItem${gridIcon} value="grid">Grid</SegmentedControlItem>`,
+    `<SegmentedControl aria-label="Layout" defaultValue="list"${size === "small" ? ' size="small"' : ""}${surface === 2 ? " surface={2}" : ""}>`,
+    '  <SegmentedControlItem value="list">List</SegmentedControlItem>',
+    '  <SegmentedControlItem value="grid">Grid</SegmentedControlItem>',
     "</SegmentedControl>",
   ].join("\n")
 
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Segmented control playground preview"
       code={code}
       preview={
         <SegmentedControl
           aria-label="Layout"
           defaultValue="list"
-          disabled={disabled}
           size={size}
           surface={surface}
         >
-          <SegmentedControlItem
-            iconLeft={icons ? <ListIcon /> : undefined}
-            value="list"
-          >
-            List
-          </SegmentedControlItem>
-          <SegmentedControlItem
-            iconLeft={icons ? <Grid /> : undefined}
-            value="grid"
-          >
-            Grid
-          </SegmentedControlItem>
+          <SegmentedControlItem value="list">List</SegmentedControlItem>
+          <SegmentedControlItem value="grid">Grid</SegmentedControlItem>
         </SegmentedControl>
       }
       controls={[
@@ -152,18 +107,6 @@ export function SegmentedControlPlayground() {
             { label: "2", value: "2" },
           ],
           onChange: (value) => setSurface(Number(value) as SegmentedControlSurface),
-        },
-        {
-          type: "switch",
-          label: "icons",
-          checked: icons,
-          onChange: setIcons,
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

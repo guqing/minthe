@@ -1,11 +1,5 @@
+import type { CSSProperties } from "react"
 import Link from "next/link"
-import { Bot, Palette, Puzzle, Terminal } from "lucide-react"
-import {
-  Card,
-  CardDescription,
-  CardMedia,
-  CardTitle,
-} from "@minthe/ui/card"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
@@ -33,36 +27,73 @@ function Code({ children }: { children: React.ReactNode }) {
   )
 }
 
-function WhereToGoCard({
+function RouteCard({
   href,
   title,
   description,
-  icon,
-  visual,
+  patternId,
+  prefix,
+  token,
+  suffix,
+  chars,
 }: {
   href: string
   title: string
   description: string
-  icon: React.ReactNode
-  visual: React.ReactNode
+  patternId: string
+  prefix?: string
+  token: string
+  suffix?: string
+  chars: number
 }) {
   return (
-    <Card className="gap-3">
-      <CardMedia className="flex h-24 items-center justify-center p-4">
-        {visual}
-      </CardMedia>
-      <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-2">
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-icon [&_svg]:size-3.5">
-            {icon}
+    <li className="relative isolate m-0 flex min-w-0 flex-col overflow-hidden rounded-10 bg-surface-main-surface-1 p-0 shadow-weak transition-[background-color,box-shadow] duration-150 has-[a:focus-visible]:shadow-weak-focus motion-reduce:transition-none print:break-inside-avoid forced-colors:border [@media(hover:hover)]:has-[a:hover]:bg-surface-main-surface-2">
+      <div
+        aria-hidden="true"
+        className="@container relative m-(--hairline) mb-0 h-35.25 shrink-0 overflow-hidden rounded-t-[calc(var(--corner-10)-var(--hairline))] bg-surface-main-surface-0 shadow-[inset_0_calc(var(--hairline)*-1)_0_var(--stroke-main-base)]"
+      >
+        <svg aria-hidden="true" className="absolute inset-0 size-full" fill="none">
+          <defs>
+            <pattern
+              id={patternId}
+              width="47"
+              height="47"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                className="stroke-stroke-main-weak"
+                d="M47 0V47M0 47H47"
+                strokeWidth="1"
+              />
+            </pattern>
+          </defs>
+          <rect fill={`url(#${patternId})`} width="100%" height="100%" />
+        </svg>
+        <div
+          className="absolute inset-s-4 bottom-4 flex items-center font-mono text-[min(15px,calc((100cqi-2rem)/(var(--chars)*0.61)))]/6 font-medium whitespace-pre text-text-main-weak"
+          dir="ltr"
+          style={{ "--chars": chars } as CSSProperties}
+        >
+          {prefix ? <span>{prefix}</span> : null}
+          <span className="bg-brand-a4 px-px text-text-main-strong">
+            {token}
           </span>
-          <CardTitle href={href} stretched>
-            {title}
-          </CardTitle>
+          <span className="h-5.5 w-[1.5px] shrink-0 bg-text-main-strong" />
+          {suffix ? <span>{suffix}</span> : null}
         </div>
-        <CardDescription>{description}</CardDescription>
       </div>
-    </Card>
+      <div className="flex flex-col gap-0.5 px-4 pt-3.5 pb-4">
+        <h3 className="m-0 text-15-bold text-text-main-strong">
+          <Link
+            className="text-inherit no-underline after:absolute after:inset-0 after:rounded-10 focus-visible:outline-hidden"
+            href={href}
+          >
+            {title}
+          </Link>
+        </h3>
+        <p className="m-0 text-14-regular text-text-main-base">{description}</p>
+      </div>
+    </li>
   )
 }
 
@@ -117,59 +148,51 @@ export default function DocsPage() {
         <Heading as="h2" id="where-to-go">
           Where to go
         </Heading>
-        <div className="grid gap-3 sm:grid-cols-2">
-          <WhereToGoCard
-            href="/docs/get-started/install"
-            title="Install"
-            description="The registry, one CSS import, and the root layout."
-            icon={<Terminal />}
-            visual={
-              <code className="rounded-md bg-card px-2.5 py-1.5 font-mono text-code-sm text-foreground shadow-weak">
-                pnpm dlx shadcn add @minthe/button
-              </code>
-            }
-          />
-          <WhereToGoCard
-            href="/docs/get-started/for-agents"
-            title="For agents"
-            description="The rules, the lint plugin, and llms.txt."
-            icon={<Bot />}
-            visual={
-              <span className="flex items-center gap-2 font-mono text-code-sm text-foreground">
-                <span className="rounded-md bg-card px-2 py-1 shadow-weak">
-                  /llms.txt
-                </span>
-                <span className="rounded-md bg-card px-2 py-1 shadow-weak">
-                  AGENTS.md
-                </span>
-              </span>
-            }
-          />
-          <WhereToGoCard
-            href="/docs/foundations/color"
-            title="Foundations"
-            description="Color, type, radius, shadows, and more."
-            icon={<Palette />}
-            visual={
-              <span className="flex items-center gap-1.5">
-                <span className="size-7 rounded-md border border-border bg-background" />
-                <span className="size-7 rounded-md border border-border bg-card" />
-                <span className="size-7 rounded-md border border-border bg-muted" />
-                <span className="size-7 rounded-md border border-border bg-brand" />
-              </span>
-            }
-          />
-          <WhereToGoCard
-            href="/docs/components/accordion"
-            title="Components"
-            description="Every component, with props and examples."
-            icon={<Puzzle />}
-            visual={
-              <code className="rounded-md bg-card px-2.5 py-1.5 font-mono text-code-sm text-foreground shadow-weak">
-                {'<Dialog />'}
-              </code>
-            }
-          />
+        <div className="not-folium">
+          <div className="@container">
+            <ul
+              role="list"
+              className="m-0 grid list-none grid-cols-1 gap-4 p-0 @xl:grid-cols-2"
+            >
+              <RouteCard
+                href="/docs/get-started/install"
+                title="Install"
+                description="The registry, one CSS import, and the root layout."
+                patternId="route-grid-install"
+                prefix="pnpm dlx shadcn@latest add "
+                token="@minthe/button"
+                chars={41}
+              />
+              <RouteCard
+                href="/docs/get-started/for-agents"
+                title="For agents"
+                description="The rules, the lint plugin, and llms.txt."
+                patternId="route-grid-agents"
+                prefix="curl "
+                token="/llms.txt"
+                chars={14}
+              />
+              <RouteCard
+                href="/docs/foundations/color"
+                title="Foundations"
+                description="Color, type, radius, shadows, and more."
+                patternId="route-grid-foundations"
+                prefix="bg-"
+                token="surface-main-surface-1"
+                chars={25}
+              />
+              <RouteCard
+                href="/docs/components/accordion"
+                title="Components"
+                description="Every component, with props and examples."
+                patternId="route-grid-components"
+                prefix="<"
+                token="DialogContent"
+                suffix=" />"
+                chars={17}
+              />
+            </ul>
+          </div>
         </div>
       </FoundationContent>
 

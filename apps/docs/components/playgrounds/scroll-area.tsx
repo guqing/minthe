@@ -62,7 +62,7 @@ export function ScrollAreaPlayground() {
     <PlaygroundPanel
       language="tsx"
       code={code}
-      ariaLabel="Scroll area demo"
+      ariaLabel="Scroll area playground preview"
       preview={
         <ScrollArea className="h-48 w-60 max-w-full rounded-box-6 bg-surface-main-surface-1 after:shadow-weak">
           <ScrollAreaViewport

@@ -11,14 +11,14 @@ import {
 } from "@minthe/ui/tabs"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-function buildCode(variant: TabsVariant, disabled: boolean) {
+function buildCode(variant: TabsVariant) {
   return `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@minthe/ui/tabs";
 
 <Tabs defaultValue="overview"${variant === "underline" ? "" : ` variant="${variant}"`}>
   <TabsList aria-label="Workspace sections">
     <TabsTab value="overview">Overview</TabsTab>
     <TabsTab value="projects">Projects</TabsTab>
-    <TabsTab value="settings"${disabled ? " disabled" : ""}>Settings</TabsTab>
+    <TabsTab value="settings">Settings</TabsTab>
     <TabsIndicator />
   </TabsList>
   <TabsPanel value="overview">Traffic and recent edits.</TabsPanel>
@@ -29,15 +29,15 @@ function buildCode(variant: TabsVariant, disabled: boolean) {
 
 export function TabsPlayground() {
   const [variant, setVariant] = useState<TabsVariant>("underline")
-  const [disabled, setDisabled] = useState(false)
 
   return (
     <PlaygroundPanel
       language="tsx"
-      code={buildCode(variant, disabled)}
+      ariaLabel="Tabs playground preview"
+      code={buildCode(variant)}
       preview={
         <Tabs
-          key={`${variant}-${disabled}`}
+          key={variant}
           className="w-fit max-w-80"
           defaultValue="overview"
           variant={variant}
@@ -45,7 +45,7 @@ export function TabsPlayground() {
           <TabsList aria-label="Workspace sections">
             <TabsTab value="overview">Overview</TabsTab>
             <TabsTab value="projects">Projects</TabsTab>
-            <TabsTab value="settings" disabled={disabled}>Settings</TabsTab>
+            <TabsTab value="settings">Settings</TabsTab>
             <TabsIndicator />
           </TabsList>
           <TabsPanel value="overview">Traffic and recent edits.</TabsPanel>
@@ -63,12 +63,6 @@ export function TabsPlayground() {
             { label: "segmented", value: "segmented" },
           ],
           onChange: (value) => setVariant(value as TabsVariant),
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

@@ -1,3 +1,5 @@
+"use client"
+
 import { Kbd } from "@minthe/ui/kbd";
 
 const KeysExample = () => (

@@ -18,13 +18,11 @@ type Addon = "none" | "start" | "end"
 export function InputPlayground() {
   const [size, setSize] = useState<InputSize>("base")
   const [addon, setAddon] = useState<Addon>("none")
-  const [invalid, setInvalid] = useState(false)
-  const [disabled, setDisabled] = useState(false)
 
   const code = [
-    'import { InputRoot, InputGroup, InputControl } from "@minthe/ui/input"',
+    'import { InputControl, InputDescription, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"',
     "",
-    `<InputRoot${invalid ? " invalid" : ""}${disabled ? " disabled" : ""} name="subdomain">`,
+    '<InputRoot name="subdomain">',
     "  <InputHeader>",
     "    <InputLabel>Subdomain</InputLabel>",
     "  </InputHeader>",
@@ -44,10 +42,11 @@ export function InputPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Input playground preview"
       code={code}
       preview={
         <div className="w-full max-w-60">
-          <InputRoot invalid={invalid} disabled={disabled} name="subdomain">
+          <InputRoot name="subdomain">
             <InputHeader>
               <InputLabel>Subdomain</InputLabel>
             </InputHeader>
@@ -87,18 +86,6 @@ export function InputPlayground() {
             { label: "End", value: "end" },
           ],
           onChange: (value) => setAddon(value as Addon),
-        },
-        {
-          type: "switch",
-          label: "invalid",
-          checked: invalid,
-          onChange: setInvalid,
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

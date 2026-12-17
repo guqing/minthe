@@ -1,5 +1,7 @@
+"use client"
+
 import { Button } from "@minthe/ui/button"
-import { Input } from "@minthe/ui/input"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
 import {
   Popover,
   PopoverClose,
@@ -31,10 +33,14 @@ const PopoverRenameExample = () => (
               The slug updates with the title.
             </PopoverDescription>
           </PopoverHeader>
-          <div className="flex flex-col gap-1.5">
-            <label className="text-13-bold text-text-main-strong">Title</label>
-            <Input defaultValue="Getting started" name="title" />
-          </div>
+          <InputRoot name="title">
+            <InputHeader>
+              <InputLabel>Title</InputLabel>
+            </InputHeader>
+            <InputGroup size="base" surface={2}>
+              <InputControl defaultValue="Getting started" />
+            </InputGroup>
+          </InputRoot>
           <PopoverFooter>
             <PopoverClose
               render={

@@ -1,24 +1,29 @@
-import { Button } from "@minthe/ui/button";
-import { Input } from "@minthe/ui/input";
-import { Kbd } from "@minthe/ui/kbd";
+"use client"
+
+import { Button } from "@minthe/ui/button"
+import {
+  InputControl,
+  InputGroup,
+  InputRoot,
+  InputShortcut,
+} from "@minthe/ui/input"
+import { Kbd } from "@minthe/ui/kbd"
 
 const InControlsExample = () => (
   <div className="flex flex-wrap items-center justify-center gap-3">
-    <div className="relative w-60">
-      <Input
-        aria-keyshortcuts="Meta+K Control+K"
-        aria-label="Search"
-        className="pe-12"
-        placeholder="Search docs"
-        type="search"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 end-1.5 flex items-center touch:hidden"
-      >
-        <Kbd meta>K</Kbd>
-      </span>
-    </div>
+    <InputRoot className="w-60" name="search">
+      <InputGroup size="base">
+        <InputControl
+          aria-keyshortcuts="Meta+K Control+K"
+          aria-label="Search"
+          placeholder="Search docs"
+          type="search"
+        />
+        <InputShortcut>
+          <Kbd meta>K</Kbd>
+        </InputShortcut>
+      </InputGroup>
+    </InputRoot>
     <Button
       aria-keyshortcuts="Meta+Enter Control+Enter"
       shortcut={<Kbd enter meta />}
@@ -28,6 +33,6 @@ const InControlsExample = () => (
       Publish
     </Button>
   </div>
-);
+)
 
-export default InControlsExample;
+export default InControlsExample

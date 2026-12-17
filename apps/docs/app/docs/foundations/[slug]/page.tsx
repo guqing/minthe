@@ -2,7 +2,6 @@ import { notFound } from "next/navigation"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
-import { FoundationContent } from "@/components/foundations/foundation-primitives"
 import { getDocsNavItem } from "@/content/docs-nav"
 import { foundationDocs } from "@/content/foundation-docs"
 
@@ -35,7 +34,7 @@ export default async function FoundationPage({
           pageUrl: `/docs/foundations/${doc.slug}`,
         }}
       />
-      <FoundationContent>{doc.content}</FoundationContent>
+      {doc.content}
       <PrevNext prev={prev} next={next} />
     </DocsPageShell>
   )

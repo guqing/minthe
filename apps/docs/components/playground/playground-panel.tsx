@@ -1,6 +1,6 @@
 "use client"
 
-import type { ReactNode } from "react"
+import { useId, type ReactNode } from "react"
 import { cn } from "@minthe/ui/cn"
 import {
   Select,
@@ -58,6 +58,8 @@ export function PlaygroundPanel({
   previewClassName?: string
   ariaLabel?: string
 }) {
+  const controlIdBase = useId()
+
   return (
     <div className="flex w-full min-w-0 flex-col gap-1 rounded-8 bg-surface-main-surface-sunken-1 p-1">
       <figure
@@ -75,12 +77,17 @@ export function PlaygroundPanel({
           data-slot="playground-controls"
           className="relative z-1 flex flex-col overflow-hidden rounded-6 bg-surface-main-surface-0 shadow-weak-no-inset after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) print:break-inside-avoid forced-colors:border"
         >
-          {controls.map((control) => (
+          {controls.map((control, index) => {
+            const labelId = `${controlIdBase}-${index}`
+            return (
             <div
               key={control.label}
               className="flex min-h-11 items-center gap-4 py-1.5 ps-4 pe-2.5 not-first:shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] forced-colors:not-first:border-t"
             >
-              <span className="shrink-0 text-14-bold text-text-main-strong">
+              <span
+                id={labelId}
+                className="shrink-0 text-14-bold text-text-main-strong"
+              >
                 {control.label}
               </span>
               <div className="flex min-w-0 flex-1 justify-end">
@@ -94,7 +101,8 @@ export function PlaygroundPanel({
                       }}
                     >
                       <SelectTrigger
-                        aria-label={control.label}
+                        aria-labelledby={labelId}
+                        size="small"
                         className="w-full"
                       >
                         <SelectValue />
@@ -110,7 +118,8 @@ export function PlaygroundPanel({
                   </div>
                 ) : control.type === "segmented" ? (
                   <SegmentedControl
-                    aria-label={control.label}
+                    aria-labelledby={labelId}
+                    size="small"
                     value={[control.value]}
                     onValueChange={(values) => {
                       const next = Array.isArray(values) ? values[0] : values
@@ -128,14 +137,15 @@ export function PlaygroundPanel({
                   </SegmentedControl>
                 ) : (
                   <Switch
-                    aria-label={control.label}
+                    aria-labelledby={labelId}
                     checked={control.checked}
                     onCheckedChange={control.onChange}
                   />
                 )}
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
       ) : null}
       <CodeBlock
@@ -143,6 +153,8 @@ export function PlaygroundPanel({
         code={code}
         language={language}
         collapsible={false}
+        showCopy={false}
+        aria-label={`${ariaLabel.replace(/ (?:demo|preview)$/u, "")} code`}
       />
     </div>
   )

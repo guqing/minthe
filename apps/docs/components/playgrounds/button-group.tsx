@@ -121,6 +121,7 @@ export function ButtonGroupPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Button group playground preview"
       language="tsx"
       code={code}
       preview={

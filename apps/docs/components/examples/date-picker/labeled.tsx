@@ -1,3 +1,5 @@
+"use client"
+
 import { DatePicker, DatePickerCalendar, DatePickerDescription, DatePickerHeader, DatePickerLabel, DatePickerPortal, DatePickerPositioner, DatePickerPopup, DatePickerTrigger } from "@minthe/ui/date-picker"
 
 export function DatePickerLabeledDemo() {

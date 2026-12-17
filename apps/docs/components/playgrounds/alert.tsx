@@ -66,8 +66,6 @@ function buildCode(
 export function AlertPlayground() {
   const [variant, setVariant] = useState<AlertVariant>("warning")
   const [layout, setLayout] = useState<AlertLayout>("default")
-  const [description, setDescription] = useState(true)
-  const [showActions, setShowActions] = useState(true)
 
   const actions =
     layout === "banner" ? (
@@ -85,19 +83,18 @@ export function AlertPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
-      code={buildCode(variant, layout, description, showActions)}
+      ariaLabel="Alert playground preview"
+      code={buildCode(variant, layout, true, true)}
       preview={
         <div className="w-full">
           <Alert layout={layout} variant={variant}>
             <AlertContent>
               <AlertTitle variant={variant}>Unpublished changes</AlertTitle>
-              {description ? (
-                <AlertDescription>
-                  Visitors see your edits after you publish.
-                </AlertDescription>
-              ) : null}
+              <AlertDescription>
+                Visitors see your edits after you publish.
+              </AlertDescription>
             </AlertContent>
-            {showActions ? <AlertActions>{actions}</AlertActions> : null}
+            <AlertActions>{actions}</AlertActions>
           </Alert>
         </div>
       }
@@ -115,18 +112,6 @@ export function AlertPlayground() {
           value: layout,
           options: layoutOptions,
           onChange: (value) => setLayout(value as AlertLayout),
-        },
-        {
-          type: "switch",
-          label: "description",
-          checked: description,
-          onChange: setDescription,
-        },
-        {
-          type: "switch",
-          label: "actions",
-          checked: showActions,
-          onChange: setShowActions,
         },
       ]}
     />

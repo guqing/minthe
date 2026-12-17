@@ -169,17 +169,16 @@ function Avatar({
             <path d={createSeedPath(seed)} />
           </svg>
         ) : null}
-        <span
-          aria-hidden="true"
-          data-loading={imageLoading ? "" : undefined}
-          className={cn(
-            SHIMMER_BASE,
-            imageLoading
-              ? "animate-skeleton-shimmer opacity-100 motion-reduce:animate-none rtl:animate-skeleton-shimmer-rtl"
-              : "opacity-0",
-            !hasImage && "hidden"
-          )}
-        />
+        {imageLoading ? (
+          <span
+            aria-hidden="true"
+            data-loading=""
+            className={cn(
+              SHIMMER_BASE,
+              "animate-skeleton-shimmer opacity-100 motion-reduce:animate-none rtl:animate-skeleton-shimmer-rtl"
+            )}
+          />
+        ) : null}
         {children}
       </AvatarPrimitive.Root>
     </AvatarContext.Provider>

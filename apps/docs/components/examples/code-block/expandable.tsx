@@ -1,3 +1,5 @@
+"use client"
+
 import { CodeBlock, CodeBlockActions, CodeBlockCode, CodeBlockContent, CodeBlockCopy, CodeBlockExpand, CodeBlockHeader, CodeBlockTitle } from "@minthe/ui/code-block"
 
 const SOURCE = `name: Deploy docs

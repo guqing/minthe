@@ -198,7 +198,7 @@ function tokenizeLine(line: string, language: string): Token[] {
     ? /(\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|([A-Za-z-]+)(?=\s*:)|([{}();:,])/g
     : isMarkup
       ? /(<!--.*?-->)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|(<\/?)([A-Za-z][A-Za-z0-9.-]*)|([A-Za-z-]+)(?==)|([{}()<>/=;:,.])/g
-      : /(\/\/.*$)|(\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b([A-Za-z_$][A-Za-z0-9_$]*)\b|(<\/?)([A-Za-z][A-Za-z0-9.]*)|([{}()[\]<>.,;:=?+*/&|!-])/g
+      : /(\/\/.*$)|(\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)|\b([A-Za-z_$][A-Za-z0-9_$]*)\b|(<\/?)([A-Za-z][A-Za-z0-9.]*)|(=>|[{}()[\]<>.,;:=?+*/&|!-])/g
 
   let lastIndex = 0
   let match: RegExpExecArray | null
@@ -238,12 +238,15 @@ function tokenizeLine(line: string, language: string): Token[] {
         if (KEYWORDS.has(word)) {
           push(word, "text-violet-11")
         } else if (word[0] && word[0] >= "A" && word[0] <= "Z") {
-          push(word, "text-blue-11")
+          push(word, "text-text-main-strong")
         } else {
           push(word)
         }
       } else if (punct) {
-        push(punct, "text-text-main-weak")
+        push(
+          punct,
+          punct === "=>" ? "text-violet-11" : "text-text-main-weak"
+        )
       } else {
         push(full)
       }
@@ -541,7 +544,7 @@ export function CodeBlock({
       data-component-item="code-block"
       data-slot="code-block"
       className={cn(
-        "flex min-w-0 flex-col gap-1 rounded-box-8 bg-surface-main-surface-sunken-1 p-1",
+        "flex min-w-0 flex-col gap-1 rounded-box-8 bg-surface-main-surface-sunken-1 p-1 [print-color-adjust:exact] forced-colors:border",
         className
       )}
     >
@@ -610,13 +613,13 @@ export function CodeBlock({
       <div
         data-component-item="code-block-content"
         className={cn(
-          "group/code @container/cb relative flex min-h-0 min-w-0 flex-col rounded-(--corner-box-8-inset) grow",
+          "group/code @container/cb relative flex min-h-0 min-w-0 flex-col rounded-(--corner-box-8-inset) grow print:h-auto! print:max-h-none! print:block",
           codeFontClass
         )}
       >
         <div
           data-component-item="code-block-card"
-          className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-(--corner-box-8-inset) bg-surface-main-surface-0 pe-(--hairline) text-left shadow-weak-no-inset contain-[layout_paint] [print-color-adjust:exact] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) forced-colors:border"
+          className="relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-(--corner-box-8-inset) bg-surface-main-surface-0 pe-(--hairline) text-left shadow-weak-no-inset contain-[layout_paint] [print-color-adjust:exact] after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) print:block print:overflow-visible print:contain-none forced-colors:border"
         >
           <div
             ref={viewportRef}
@@ -639,7 +642,7 @@ export function CodeBlock({
               ref={contentRef}
               tabIndex={0}
               data-component-item="code-block-code"
-              className="m-0 block w-full rounded-(--corner-box-8-inset) py-1 font-mono text-13-mono tab-4 whitespace-pre text-text-main-base outline-hidden focus-visible:shadow-focus-ring"
+              className="m-0 block w-full rounded-(--corner-box-8-inset) py-1 font-mono text-13-mono tab-4 whitespace-pre text-text-main-base outline-hidden focus-visible:shadow-focus-ring forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2"
               style={{ lineHeight: "1.75rem" }}
             >
               <code className="block w-max min-w-full pe-10">
@@ -689,7 +692,7 @@ export function CodeBlock({
             data-orientation="horizontal"
             data-overflow={metrics.overflowX ? "" : undefined}
             data-scrolling={metrics.scrolling ? "" : undefined}
-            className="group/scrollbar pointer-events-none absolute inset-x-2 bottom-px z-2 flex h-2 items-center opacity-0 transition-opacity duration-150 motion-reduce:transition-none print:hidden group-hover/code:data-overflow:pointer-events-auto group-hover/code:data-overflow:opacity-100 data-overflow:data-scrolling:opacity-100"
+            className="group/scrollbar pointer-events-none absolute inset-x-2 bottom-px z-2 flex h-2 cursor-interactive items-center opacity-0 transition-opacity duration-150 motion-reduce:transition-none print:hidden group-hover/code:data-overflow:pointer-events-auto group-hover/code:data-overflow:opacity-100 data-overflow:data-scrolling:opacity-100"
           >
             <div
               data-component-item="code-block-scrollbar-thumb"
@@ -699,7 +702,7 @@ export function CodeBlock({
                 width: `${metrics.thumbXWidth}px`,
                 transform: `translateX(${metrics.thumbXLeft}px)`,
               }}
-              className="absolute inset-y-0 left-0 flex cursor-interactive touch-none items-center before:h-0.75 before:w-full before:rounded-full before:bg-icon-main-base before:transition-colors group-hover/scrollbar:before:bg-text-main-base motion-reduce:before:transition-none"
+              className="absolute inset-y-0 left-0 flex cursor-interactive touch-none items-center before:h-0.75 before:w-full before:rounded-full before:bg-icon-main-base before:transition-colors group-hover/scrollbar:before:bg-text-main-base motion-reduce:before:transition-none forced-colors:before:bg-[CanvasText]"
             />
           </div>
           <div
@@ -718,7 +721,7 @@ export function CodeBlock({
                 height: `${metrics.thumbYHeight}px`,
                 transform: `translateY(${metrics.thumbYTop}px)`,
               }}
-              className="absolute inset-x-0 top-0 flex cursor-interactive touch-none flex-col items-center before:h-full before:w-0.75 before:rounded-full before:bg-icon-main-base before:transition-colors group-hover/scrollbar-y:before:bg-text-main-base motion-reduce:before:transition-none"
+              className="absolute inset-x-0 top-0 flex cursor-interactive touch-none flex-col items-center before:h-full before:w-0.75 before:rounded-full before:bg-icon-main-base before:transition-colors group-hover/scrollbar-y:before:bg-text-main-base motion-reduce:before:transition-none forced-colors:before:bg-[CanvasText]"
             />
           </div>
         </div>

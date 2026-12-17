@@ -38,6 +38,7 @@ export function ColorPickerPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Color picker playground preview"
       code={code}
       preview={
         <ColorPicker

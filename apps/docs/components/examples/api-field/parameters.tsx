@@ -1,6 +1,5 @@
 "use client"
 
-import { Sunset } from "lucide-react"
 import { Badge } from "@minthe/ui/badge"
 import {
   ApiField,
@@ -15,6 +14,23 @@ import {
   ApiFieldRequired,
   ApiFieldType,
 } from "@minthe/ui/api-field"
+
+const Sunset = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      clipRule="evenodd"
+      d="M2.5 8.67a.5.5 0 0 1-.5-.5V8a6 6 0 0 1 12 0v.17a.5.5 0 0 1-.5.5h-11ZM.67 10.83a.5.5 0 0 1 .5-.5h13.66a.5.5 0 0 1 0 1H1.17a.5.5 0 0 1-.5-.5ZM4 13.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5Z"
+      fill="currentColor"
+      fillRule="evenodd"
+    />
+  </svg>
+)
 
 export function ApiFieldParametersDemo() {
   return (
@@ -42,7 +58,7 @@ export function ApiFieldParametersDemo() {
             <ApiFieldDescription>Items to return.</ApiFieldDescription>
           </ApiFieldContent>
           <ApiFieldChin>
-            <Badge variant="secondary" size="small">
+            <Badge color="gray" size="inline" type="color">
               Max 100
             </Badge>
           </ApiFieldChin>
@@ -57,11 +73,10 @@ export function ApiFieldParametersDemo() {
               <ApiFieldBadges>
                 <Badge
                   aria-label="Deprecated"
-                  variant="warning"
-                  size="small"
-                >
-                  <Sunset aria-hidden="true" />
-                </Badge>
+                  color="warning"
+                  icon={<Sunset />}
+                  size="inline"
+                />
               </ApiFieldBadges>
             </ApiFieldHeader>
             <ApiFieldDescription>

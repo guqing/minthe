@@ -6,7 +6,7 @@ import { Heading } from "@/components/docs-heading"
 import { InlineMarkdown } from "@/components/inline-markdown"
 import { PageHeader } from "@/components/page-header"
 import { PreviewCard } from "@/components/preview-card"
-import { PrevNext } from "@/components/prev-next"
+import { PrevNext, type PrevNextItem } from "@/components/prev-next"
 import {
   getComponentDocToc,
   hasLintContract,
@@ -43,7 +43,7 @@ function ExampleBody({
           {render}
         </PreviewCard>
       ) : code ? (
-        <CodeBlock code={code} language="tsx" className="-m-1 max-w-none" />
+        <CodeBlock code={code} language="tsx" className="-m-1 max-w-none" showCopy={false} />
       ) : null}
     </div>
   )
@@ -206,7 +206,7 @@ function LintContractTable({ doc }: { doc: ComponentDoc }) {
         <div className="flex flex-col gap-6">
           {intro ? (
             <div className="folium">
-              <p>{intro}</p>
+              <p><InlineMarkdown text={intro} /></p>
             </div>
           ) : (
             <div className="folium">
@@ -229,7 +229,7 @@ function LintContractTable({ doc }: { doc: ComponentDoc }) {
               <tr className="text-14-bold text-text-main-strong">
                 <th
                   scope="col"
-                  className="py-2 pr-3 text-start align-middle shadow-[inset_0_-1px_0_var(--stroke-main-base)] forced-colors:border-b"
+                  className="py-2 pe-3 text-start align-middle shadow-[inset_0_-1px_0_var(--stroke-main-base)] forced-colors:border-b"
                 >
                   Part
                 </th>
@@ -256,11 +256,11 @@ function LintContractTable({ doc }: { doc: ComponentDoc }) {
                   >
                     <th
                       scope="row"
-                      className="text-start align-baseline max-md:text-14-bold max-md:text-text-main-strong md:py-2 md:pr-3 md:font-normal md:shadow-[inset_0_-1px_0_var(--stroke-main-weak)] forced-colors:md:border-b"
+                      className="text-start align-baseline max-md:text-14-bold max-md:text-text-main-strong md:py-2 md:pe-3 md:font-normal md:shadow-[inset_0_-1px_0_var(--stroke-main-weak)] forced-colors:md:border-b"
                     >
                       {row.part}
                     </th>
-                    <td className="text-start align-baseline max-md:flex max-md:flex-col max-md:gap-1.5 max-md:empty:hidden md:py-2 md:shadow-[inset_0_-1px_0_var(--stroke-main-weak)] md:last:pl-3 md:first-of-type:pl-3 md:first-of-type:pr-3 forced-colors:md:border-b">
+                    <td className="text-start align-baseline max-md:flex max-md:flex-col max-md:gap-1.5 max-md:empty:hidden md:py-2 md:shadow-[inset_0_-1px_0_var(--stroke-main-weak)] md:last:ps-3 md:first-of-type:px-3 forced-colors:md:border-b">
                       <span
                         aria-hidden="true"
                         className="text-13-regular text-text-main-weak select-none md:hidden"
@@ -275,7 +275,7 @@ function LintContractTable({ doc }: { doc: ComponentDoc }) {
                         </span>
                       )}
                     </td>
-                    <td className="text-start align-baseline max-md:flex max-md:flex-col max-md:gap-1.5 max-md:empty:hidden md:py-2 md:shadow-[inset_0_-1px_0_var(--stroke-main-weak)] md:last:pl-3 md:first-of-type:pl-3 md:first-of-type:pr-3 forced-colors:md:border-b">
+                    <td className="text-start align-baseline max-md:flex max-md:flex-col max-md:gap-1.5 max-md:empty:hidden md:py-2 md:shadow-[inset_0_-1px_0_var(--stroke-main-weak)] md:last:ps-3 md:first-of-type:px-3 forced-colors:md:border-b">
                       <span
                         aria-hidden="true"
                         className="text-13-regular text-text-main-weak select-none md:hidden"
@@ -304,8 +304,8 @@ export function ComponentDocView({
   next,
 }: {
   doc: ComponentDoc
-  prev?: ComponentDoc
-  next?: ComponentDoc
+  prev?: PrevNextItem
+  next?: PrevNextItem
 }) {
   const toc = getComponentDocToc(doc)
   const nextHeadingId = createHeadingIdFactory(toc.map((item) => item.id))
@@ -392,24 +392,7 @@ export function ComponentDocView({
 
       {hasLintContract(doc) ? <LintContractTable doc={doc} /> : null}
 
-      <PrevNext
-        prev={
-          prev
-            ? {
-                title: prev.title,
-                href: `/docs/components/${prev.slug}`,
-              }
-            : undefined
-        }
-        next={
-          next
-            ? {
-                title: next.title,
-                href: `/docs/components/${next.slug}`,
-              }
-            : undefined
-        }
-      />
+      <PrevNext prev={prev} next={next} />
     </DocsPageShell>
   )
 }

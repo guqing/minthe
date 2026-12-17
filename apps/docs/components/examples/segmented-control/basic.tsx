@@ -1,3 +1,5 @@
+"use client"
+
 import { SegmentedControl, SegmentedControlItem } from "@minthe/ui/segmented-control";
 
 const BasicExample = () => (

@@ -1,3 +1,5 @@
+"use client"
+
 import { Highlight } from "@minthe/ui/highlight"
 
 export function HighlightMarkDemo() {

@@ -15,7 +15,7 @@ import {
   DrawerTrigger,
   DrawerViewport,
 } from "@minthe/ui/drawer"
-import { Input } from "@minthe/ui/input"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
 import { useState } from "react"
 
 const DrawerEditProfileExample = () => {
@@ -49,18 +49,25 @@ const DrawerEditProfileExample = () => {
                   setOpen(false)
                 }}
               >
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-13-bold text-text-main-strong">
-                    Name
-                  </label>
-                  <Input autoComplete="name" defaultValue="Ada Park" name="name" />
-                </div>
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-13-bold text-text-main-strong">
-                    Role
-                  </label>
-                  <Input defaultValue="Developer advocate" name="role" />
-                </div>
+                <InputRoot name="name">
+                  <InputHeader>
+                    <InputLabel>Name</InputLabel>
+                  </InputHeader>
+                  <InputGroup size="base" surface={2}>
+                    <InputControl
+                      autoComplete="name"
+                      defaultValue="Ada Park"
+                    />
+                  </InputGroup>
+                </InputRoot>
+                <InputRoot name="role">
+                  <InputHeader>
+                    <InputLabel>Role</InputLabel>
+                  </InputHeader>
+                  <InputGroup size="base" surface={2}>
+                    <InputControl defaultValue="Developer advocate" />
+                  </InputGroup>
+                </InputRoot>
               </form>
             </DrawerContent>
             <DrawerFooter>

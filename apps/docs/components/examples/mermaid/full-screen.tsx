@@ -1,6 +1,14 @@
 "use client"
 
-import { Maximize, Minus, Plus, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react"
+import {
+  CloseIcon,
+  FullScreenIcon,
+  MinusIcon,
+  PlusIcon,
+  ResetIcon,
+  ZoomInIcon,
+  ZoomOutIcon,
+} from "./icons"
 import {
   Mermaid,
   MermaidActions,
@@ -37,15 +45,15 @@ export function MermaidFullScreenDemo() {
         <MermaidTitle>Release flow</MermaidTitle>
         <MermaidActions>
           <MermaidZoomOut>
-            <ZoomOut aria-hidden="true" size={16} />
+            <ZoomOutIcon />
             <MermaidLabel>Zoom out</MermaidLabel>
           </MermaidZoomOut>
           <MermaidZoomIn>
-            <ZoomIn aria-hidden="true" size={16} />
+            <ZoomInIcon />
             <MermaidLabel>Zoom in</MermaidLabel>
           </MermaidZoomIn>
           <MermaidExpand>
-            <Maximize aria-hidden="true" size={16} />
+            <FullScreenIcon />
             <MermaidLabel>Open full screen</MermaidLabel>
           </MermaidExpand>
         </MermaidActions>
@@ -59,7 +67,7 @@ export function MermaidFullScreenDemo() {
         <MermaidDialogHeader>
           <MermaidDialogTitle>Release flow</MermaidDialogTitle>
           <MermaidDialogClose>
-            <X aria-hidden="true" size={16} />
+            <CloseIcon />
             <MermaidLabel>Close</MermaidLabel>
           </MermaidDialogClose>
         </MermaidDialogHeader>
@@ -67,18 +75,18 @@ export function MermaidFullScreenDemo() {
           <MermaidDialogToolbar>
             <MermaidDialogZoom>
               <MermaidZoomOut>
-                <Minus aria-hidden="true" size={16} />
+                <MinusIcon />
                 <MermaidLabel>Zoom out</MermaidLabel>
               </MermaidZoomOut>
               <MermaidDialogZoomLevel />
               <MermaidZoomIn>
-                <Plus aria-hidden="true" size={16} />
+                <PlusIcon />
                 <MermaidLabel>Zoom in</MermaidLabel>
               </MermaidZoomIn>
             </MermaidDialogZoom>
             <MermaidDialogReset>
               <MermaidDialogResetIcon>
-                <RotateCcw aria-hidden="true" size={16} />
+                <ResetIcon />
               </MermaidDialogResetIcon>
               Reset
             </MermaidDialogReset>

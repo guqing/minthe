@@ -34,6 +34,7 @@ export function HighlightPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Highlight playground preview"
       code={code}
       preview={
         <div className="folium max-w-120">

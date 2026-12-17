@@ -1,3 +1,5 @@
+"use client"
+
 import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 
 const AlertVariantsExample = () => (

@@ -20,6 +20,7 @@ export function ListPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="List playground preview"
       language="tsx"
       code={code}
       preview={

@@ -1,3 +1,5 @@
+"use client"
+
 import { ColorPicker, ColorPickerControl, ColorPickerDescription, ColorPickerGroup, ColorPickerHeader, ColorPickerLabel, ColorPickerPortal, ColorPickerPositioner, ColorPickerPopup, ColorPickerSwatch } from "@minthe/ui/color-picker"
 
 export function ColorPickerLabeledDemo() {

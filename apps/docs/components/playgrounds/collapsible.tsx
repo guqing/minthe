@@ -6,12 +6,12 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@minthe/ui/collapsible"
-import { Input } from "@minthe/ui/input"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const code = `import { Button } from "@minthe/ui/button";
 import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@minthe/ui/collapsible";
-import { Input } from "@minthe/ui/input";
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input";
 
 const CollapsibleHero = () => (
   <Collapsible className="flex w-60 flex-col" defaultOpen>
@@ -24,10 +24,14 @@ const CollapsibleHero = () => (
     />
     <CollapsiblePanel>
       <div className="px-0.5 pt-2.5 pb-1">
-        <label className="flex flex-col gap-1.5">
-          <span className="text-13-bold text-text-main-strong">Base path</span>
-          <Input placeholder="/docs" />
-        </label>
+        <InputRoot name="base-path">
+          <InputHeader>
+            <InputLabel>Base path</InputLabel>
+          </InputHeader>
+          <InputGroup size="base">
+            <InputControl placeholder="/docs" />
+          </InputGroup>
+        </InputRoot>
       </div>
     </CollapsiblePanel>
   </Collapsible>
@@ -38,7 +42,7 @@ export function CollapsiblePlayground() {
     <PlaygroundPanel
       language="tsx"
       code={code}
-      ariaLabel="Collapsible demo"
+      ariaLabel="Collapsible playground preview"
       preview={
         <Collapsible className="flex w-60 flex-col" defaultOpen>
           <CollapsibleTrigger
@@ -50,12 +54,14 @@ export function CollapsiblePlayground() {
           />
           <CollapsiblePanel>
             <div className="px-0.5 pt-2.5 pb-1">
-              <label className="flex flex-col gap-1.5">
-                <span className="text-13-bold text-text-main-strong">
-                  Base path
-                </span>
-                <Input placeholder="/docs" />
-              </label>
+              <InputRoot name="base-path">
+                <InputHeader>
+                  <InputLabel>Base path</InputLabel>
+                </InputHeader>
+                <InputGroup size="base">
+                  <InputControl placeholder="/docs" />
+                </InputGroup>
+              </InputRoot>
             </div>
           </CollapsiblePanel>
         </Collapsible>

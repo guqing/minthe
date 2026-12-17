@@ -1,3 +1,5 @@
+"use client"
+
 import { Link } from "@minthe/ui/link";
 
 const SizesExample = () => (

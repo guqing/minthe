@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@minthe/ui/button"
 import { Kbd } from "@minthe/ui/kbd"
 import {
@@ -66,18 +68,17 @@ const TooltipToolbarExample = () => (
               <Button
                 aria-keyshortcuts={action.keys}
                 aria-label={action.label}
+                iconLeft={action.icon}
                 shape="square"
                 size="base"
                 variant="ghost"
-              >
-                {action.icon}
-              </Button>
+              />
             }
           />
           <TooltipPortal>
             <TooltipPositioner>
               <TooltipPopup>
-                <TooltipTitle shortcut={<Kbd>{`⌘${action.key}`}</Kbd>}>
+                <TooltipTitle shortcut={<Kbd meta>{action.key}</Kbd>}>
                   {action.label}
                 </TooltipTitle>
               </TooltipPopup>

@@ -33,11 +33,9 @@ const REGIONS: Region[] = [
 
 export function ComboboxPlayground() {
   const [size, setSize] = useState<ComboboxSize>("base")
-  const [invalid, setInvalid] = useState(false)
-  const [disabled, setDisabled] = useState(false)
 
   const code = [
-    'import { Combobox, ComboboxField } from "@minthe/ui/combobox"',
+    'import { Combobox, ComboboxClear, ComboboxDescription, ComboboxEmpty, ComboboxField, ComboboxHeader, ComboboxInput, ComboboxInputGroup, ComboboxItem, ComboboxItemIndicator, ComboboxItemText, ComboboxLabel, ComboboxList, ComboboxPopup, ComboboxPortal, ComboboxPositioner, ComboboxTrigger } from "@minthe/ui/combobox"',
     "",
     "type Region = { label: string; value: string }",
     "",
@@ -47,7 +45,7 @@ export function ComboboxPlayground() {
     '  { label: "Tokyo", value: "hnd1" },',
     "]",
     "",
-    `<ComboboxField${invalid ? " invalid" : ""}${disabled ? " disabled" : ""} name="region">`,
+    '<ComboboxField name="region">',
     "  <ComboboxHeader>",
     "    <ComboboxLabel>Region</ComboboxLabel>",
     "  </ComboboxHeader>",
@@ -80,10 +78,11 @@ export function ComboboxPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Combobox playground preview"
       code={code}
       preview={
         <div className="w-60">
-          <ComboboxField invalid={invalid} disabled={disabled} name="region">
+          <ComboboxField name="region">
             <ComboboxHeader>
               <ComboboxLabel>Region</ComboboxLabel>
             </ComboboxHeader>
@@ -125,18 +124,6 @@ export function ComboboxPlayground() {
             { label: "small", value: "small" },
           ],
           onChange: (value) => setSize(value as ComboboxSize),
-        },
-        {
-          type: "switch",
-          label: "invalid",
-          checked: invalid,
-          onChange: setInvalid,
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

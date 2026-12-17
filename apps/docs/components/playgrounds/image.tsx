@@ -20,6 +20,7 @@ const code = `import { Image, ImageMedia } from "@minthe/ui/image";
 export function ImagePlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="Image playground preview"
       language="tsx"
       code={code}
       preview={

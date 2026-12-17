@@ -1,4 +1,6 @@
-import { Alert, AlertTitle } from "@minthe/ui/alert";
+"use client"
+
+import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert";
 import { Badge } from "@minthe/ui/badge";
 import { Spinner } from "@minthe/ui/spinner";
 
@@ -8,8 +10,9 @@ const InComponentsExample = () => (
       Deploying…
     </Badge>
     <Alert>
-      <Spinner />
-      <AlertTitle>Importing 12 pages…</AlertTitle>
+      <AlertContent>
+        <AlertTitle icon={<Spinner />}>Importing 12 pages…</AlertTitle>
+      </AlertContent>
     </Alert>
   </div>
 );

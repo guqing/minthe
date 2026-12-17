@@ -25,6 +25,7 @@ import {
   StepsContent,
   StepsIndicator,
   StepsItem,
+  StepsTitle,
 } from "@minthe/ui/steps"
 
 const agentLintRows: [string, string][] = [
@@ -55,12 +56,14 @@ export default function ForAgentsPage() {
 
       <Steps>
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="add-one-line-to-agents-md">
+                Add one line to AGENTS.md
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="add-one-line-to-agents-md">
-              Add one line to AGENTS.md
-            </Heading>
             <Prose>
               Agents read <InlineCode>AGENTS.md</InlineCode> on every task, so
               the note makes them open the rules and the agent docs before they
@@ -87,12 +90,14 @@ export default function ForAgentsPage() {
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="load-the-docs">
+                Load the docs
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="load-the-docs">
-              Load the docs
-            </Heading>
             <Prose>
               Every page is also plain Markdown, so an agent can read the docs
               without a browser. Allow the docs domain in your agent&apos;s
@@ -109,12 +114,14 @@ export default function ForAgentsPage() {
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="turn-on-the-lint">
+                Turn on the lint
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="turn-on-the-lint">
-              Turn on the lint
-            </Heading>
             <Prose>
               Add <InlineCode>@minthe/eslint-plugin</InlineCode> to your flat
               config and turn on the five rules. Each error names what the part

@@ -1,6 +1,7 @@
 "use client"
 
 import { Fragment } from "react"
+import { Badge } from "@minthe/ui/badge"
 import {
   Select,
   SelectField,
@@ -41,14 +42,6 @@ const GROUPS = [
 
 const ITEMS = GROUPS.flatMap((group) => group.items)
 
-function CountBadge({ count }: { count: number }) {
-  return (
-    <span className="inline-block max-w-57.5 items-center justify-center rounded-4 bg-surface-main-surface-sunken-1 px-1 py-px align-middle text-13-bold whitespace-nowrap text-text-main-base tabular-nums">
-      <span className="truncate px-0.5">{count}</span>
-    </span>
-  )
-}
-
 export function SelectGroupsDemo() {
   return (
     <SelectField className="w-full max-w-60" name="section">
@@ -74,7 +67,9 @@ export function SelectGroupsDemo() {
                           <SelectItemIndicator />
                           <SelectItemText>{item.label}</SelectItemText>
                           <SelectItemEnd>
-                            <CountBadge count={item.count} />
+                            <Badge color="gray" size="inline">
+                              {item.count}
+                            </Badge>
                           </SelectItemEnd>
                         </SelectItem>
                       ))}

@@ -1,3 +1,5 @@
+"use client"
+
 import { Prompt, PromptActions, PromptCopied, PromptCopiedIcon, PromptCopy, PromptCopyIcon, PromptCopyLabel, PromptGroup, PromptHeader, PromptMenu, PromptMenuLabel, PromptMenuTrigger, PromptOpenIn, PromptTitle } from "@minthe/ui/prompt"
 
 const Clipboard = () => (

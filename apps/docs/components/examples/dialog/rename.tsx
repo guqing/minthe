@@ -15,7 +15,7 @@ import {
   DialogTrigger,
   DialogViewport,
 } from "@minthe/ui/dialog"
-import { Input } from "@minthe/ui/input"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
 import { useState } from "react"
 
 const DialogRenameExample = () => {
@@ -42,16 +42,17 @@ const DialogRenameExample = () => {
               </DialogDescription>
             </DialogHeader>
             <DialogContent>
-              <div className="flex flex-col gap-1.5">
-                <label className="text-13-bold text-text-main-strong">
-                  Title
-                </label>
-                <Input
-                  name="title"
-                  onChange={(event) => setTitle(event.target.value)}
-                  value={title}
-                />
-              </div>
+              <InputRoot name="title">
+                <InputHeader>
+                  <InputLabel>Title</InputLabel>
+                </InputHeader>
+                <InputGroup size="base">
+                  <InputControl
+                    onChange={(event) => setTitle(event.target.value)}
+                    value={title}
+                  />
+                </InputGroup>
+              </InputRoot>
             </DialogContent>
             <DialogFooter>
               <DialogClose

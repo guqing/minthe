@@ -170,6 +170,26 @@ function useCodeBlockContext() {
   return context;
 }
 
+function partName(type: unknown): string {
+  if (typeof type === "function") {
+    const fn = type as { displayName?: string; name?: string };
+    return fn.displayName ?? fn.name ?? "";
+  }
+  if (type && typeof type === "object") {
+    try {
+      const ref = type as { displayName?: string; name?: string };
+      return ref.displayName ?? (typeof ref.name === "string" ? ref.name : "");
+    } catch {
+      return "";
+    }
+  }
+  return "";
+}
+
+function isPart(type: unknown, component: unknown, name: string) {
+  return type === component || partName(type) === name;
+}
+
 function collectValues(children: React.ReactNode, acc: string[]) {
   React.Children.forEach(children, (child) => {
     if (!React.isValidElement(child)) return;
@@ -181,7 +201,11 @@ function collectValues(children: React.ReactNode, acc: string[]) {
       lines?: LineMarks;
       children?: React.ReactNode;
     };
-    if (type === CodeBlockTab || type === CodeBlockPanel) {
+    if (
+      isPart(type, CodeBlockTab, "CodeBlockTab") ||
+      isPart(type, CodeBlockPanel, "CodeBlockPanel") ||
+      typeof props.value === "string"
+    ) {
       if (typeof props.value === "string") acc.push(props.value);
     }
     if (props.children) collectValues(props.children, acc);
@@ -208,7 +232,8 @@ function findActiveCode(
         children?: React.ReactNode;
       };
       const isCodeBlockCode =
-        type === CodeBlockCode && typeof props.code === "string";
+        isPart(type, CodeBlockCode, "CodeBlockCode") ||
+        typeof props.code === "string";
       if (isCodeBlockCode) {
         const entry = {
           code: props.code as string,
@@ -219,11 +244,11 @@ function findActiveCode(
         if (insideActivePanel && !active) active = entry;
       }
       if (props.children) {
-        walk(
-          props.children,
-          insideActivePanel ||
-            (type === CodeBlockPanel && props.value === activeValue),
-        );
+        const isActivePanel =
+          props.value === activeValue &&
+          (isPart(type, CodeBlockPanel, "CodeBlockPanel") ||
+            typeof props.value === "string");
+        walk(props.children, insideActivePanel || isActivePanel);
       }
     });
   };
@@ -838,6 +863,9 @@ function CodeBlockCode({
           overflowX: context.wrapped ? "clip" : "auto",
           overflowY: "hidden",
           scrollbarWidth: "none",
+          paddingInlineStart: showGutter
+            ? `calc(${gutterWidth} + 1.5rem)`
+            : undefined,
           scrollPaddingInlineStart: `calc(${gutterWidth} + 1.5rem)`,
           ...style,
         } as React.CSSProperties
@@ -850,7 +878,13 @@ function CodeBlockCode({
           data-component-item="code-block-gutter"
           className="cb-g pointer-events-none sticky start-0 block h-0 overflow-visible select-none"
         >
-          <span className="block" style={{ background: "var(--cb-bg)" }}>
+          <span
+            className="block w-fit"
+            style={{
+              background: "var(--cb-bg)",
+              marginInlineStart: "calc(-1.5rem - var(--cb-gutter))",
+            }}
+          >
             {lineList.map((_, index) => {
               const lineNo = index + 1;
               const isAdd = add.has(lineNo);
@@ -997,7 +1031,7 @@ function CodeBlockTabs({
       data-component-item="tabs-scroll-area"
       role="presentation"
       className={cn(
-        "relative z-1 ms-0 -mt-1 mb-[-0.28125rem] min-w-0 flex-1 self-stretch ps-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "relative z-1 ms-0 -mt-1 mb-[-0.28125rem] min-w-0 flex-1 self-stretch overflow-x-auto overscroll-x-none ps-1.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className,
       )}
       {...props}
@@ -1125,14 +1159,18 @@ function CodeBlockExpand({
 }: React.ComponentProps<"button">) {
   const context = useCodeBlockContext();
   const childArray = React.Children.toArray(children);
-  const expandLabel = childArray.find(
-    (child) =>
-      React.isValidElement(child) && child.type === CodeBlockExpandLabel,
+  const isLabel = (child: React.ReactNode, component: unknown, name: string) =>
+    React.isValidElement(child) && isPart(child.type, component, name);
+  let expandLabel = childArray.find((child) =>
+    isLabel(child, CodeBlockExpandLabel, "CodeBlockExpandLabel"),
   );
-  const collapseLabel = childArray.find(
-    (child) =>
-      React.isValidElement(child) && child.type === CodeBlockCollapseLabel,
+  let collapseLabel = childArray.find((child) =>
+    isLabel(child, CodeBlockCollapseLabel, "CodeBlockCollapseLabel"),
   );
+  if (expandLabel === undefined && collapseLabel === undefined) {
+    expandLabel = childArray[0];
+    collapseLabel = childArray[1] ?? childArray[0];
+  }
   const hasChildren = childArray.length > 0;
   return (
     <button

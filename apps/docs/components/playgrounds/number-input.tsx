@@ -32,6 +32,7 @@ export function NumberInputPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Number input playground preview"
       code={code}
       preview={
         <NumberInput

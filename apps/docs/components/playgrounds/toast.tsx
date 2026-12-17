@@ -55,6 +55,7 @@ export function ToastPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Toast playground preview"
       language="tsx"
       code={buildCode(variant, position)}
       preview={

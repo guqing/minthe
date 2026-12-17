@@ -7,27 +7,33 @@ import {
   CollapsiblePanel,
   CollapsibleTrigger,
 } from "@minthe/ui/collapsible"
-import { Input } from "@minthe/ui/input"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
 
 export function CollapsibleAdvancedOptionsDemo() {
   return (
     <Collapsible className="flex w-60 flex-col">
       <CollapsibleTrigger
         render={
-          <Button className="w-fit" size="small" variant="ghost">
-            <CollapsibleIcon />
+          <Button
+            className="w-fit"
+            iconLeft={<CollapsibleIcon />}
+            size="small"
+            variant="ghost"
+          >
             Advanced options
           </Button>
         }
       />
       <CollapsiblePanel>
         <div className="px-0.5 pt-2.5 pb-1">
-          <label className="flex flex-col gap-1.5">
-            <span className="text-13-bold text-text-main-strong">
-              Deploy branch
-            </span>
-            <Input defaultValue="main" />
-          </label>
+          <InputRoot name="branch">
+            <InputHeader>
+              <InputLabel>Deploy branch</InputLabel>
+            </InputHeader>
+            <InputGroup size="base">
+              <InputControl defaultValue="main" />
+            </InputGroup>
+          </InputRoot>
         </div>
       </CollapsiblePanel>
     </Collapsible>

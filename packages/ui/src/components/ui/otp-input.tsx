@@ -280,6 +280,12 @@ const OTPInputSlot = React.forwardRef<
       root.querySelectorAll('[data-component-item="otp-input-slot"]'),
     );
     const index = slots.indexOf(node);
+    if (index > 0) {
+      node.setAttribute("data-1p-ignore", "");
+      node.setAttribute("data-bwignore", "");
+      node.setAttribute("data-lpignore", "true");
+      node.setAttribute("data-protonpass-ignore", "true");
+    }
     setComputedLabel(
       index > 0 ? `Character ${index + 1} of ${slots.length}` : undefined,
     );

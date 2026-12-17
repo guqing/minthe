@@ -14,6 +14,7 @@ const code = `import { MiddleTruncation } from "@minthe/ui/middle-truncation";
 export function MiddleTruncationPlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="Middle truncation playground preview"
       language="tsx"
       code={code}
       preview={

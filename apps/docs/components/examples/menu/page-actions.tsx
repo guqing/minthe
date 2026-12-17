@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@minthe/ui/button"
 import { Kbd } from "@minthe/ui/kbd"
 import {
@@ -71,12 +73,11 @@ const MenuPageActionsExample = () => (
       render={
         <Button
           aria-label="Page actions"
+          iconLeft={<Dots />}
           shape="square"
           size="base"
           variant="secondary"
-        >
-          <Dots />
-        </Button>
+        />
       }
     />
     <MenuPortal>
@@ -86,14 +87,14 @@ const MenuPageActionsExample = () => (
             <Pencil />
             Edit page
             <MenuItemShortcut>
-              <Kbd>⌘E</Kbd>
+              <Kbd meta>E</Kbd>
             </MenuItemShortcut>
           </MenuItem>
           <MenuItem aria-keyshortcuts="Meta+D">
             <Copy />
             Duplicate
             <MenuItemShortcut>
-              <Kbd>⌘D</Kbd>
+              <Kbd meta>D</Kbd>
             </MenuItemShortcut>
           </MenuItem>
           <MenuItem>

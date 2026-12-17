@@ -49,6 +49,7 @@ export default KbdHero;`
 export function KbdPlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="Kbd playground preview"
       language="tsx"
       code={code}
       preview={

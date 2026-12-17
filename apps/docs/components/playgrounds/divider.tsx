@@ -31,6 +31,7 @@ export function DividerPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Divider playground preview"
       language="tsx"
       code={code}
       preview={

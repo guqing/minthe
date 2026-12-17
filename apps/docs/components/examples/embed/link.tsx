@@ -1,6 +1,5 @@
 "use client"
 
-import { Link2 } from "lucide-react"
 import {
   Embed,
   EmbedContent,
@@ -9,6 +8,17 @@ import {
   EmbedThumbnail,
   EmbedTitle,
 } from "@minthe/ui/embed"
+
+const LinkIcon = () => (
+  <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">
+    <path
+      d="M6.5 10h7M8 6H5.5a4 4 0 0 0 0 8H8m4-8h2.5a4 4 0 0 1 0 8H12"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
 
 export function EmbedLinkDemo() {
   return (
@@ -36,7 +46,7 @@ export function EmbedLinkDemo() {
           <EmbedDescription>mintlify.com/blog</EmbedDescription>
         </EmbedContent>
         <EmbedThumbnail>
-          <Link2 aria-hidden="true" />
+          <LinkIcon />
         </EmbedThumbnail>
       </Embed>
     </div>

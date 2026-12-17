@@ -22,7 +22,9 @@ export function ThemeToggle() {
   return (
     <button
       type="button"
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
+      aria-label="Switch theme"
+      data-component-item="button"
+      data-variant="ghost"
       onClick={toggle}
       className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-6 py-1 text-14-bold whitespace-nowrap text-text-main-base outline-hidden hover:bg-surface-hover-base focus-visible:shadow-weak-focus [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-main-base"
     >

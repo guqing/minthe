@@ -22,6 +22,7 @@ export function SkeletonPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Skeleton playground preview"
       language="tsx"
       code={code}
       preview={

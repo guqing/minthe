@@ -101,7 +101,8 @@ describe("Link", () => {
     const link = screen.getByRole("link", { name: "A long migration guide" })
     expect(link.className).toContain("max-w-full")
     expect(
-      link.querySelector('[data-component-item="link-label"]')!.className
+      link.querySelector('[data-component-item="link-label"]')!.parentElement!
+        .className
     ).toContain("truncate")
   })
 

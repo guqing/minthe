@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 import { ComponentDocView } from "@/components/component-doc-view"
+import { getDocsNavItem } from "@/content/docs-nav"
 import { allComponentDocs } from "@/utils/component-docs"
 
 export function generateStaticParams() {
@@ -13,17 +14,13 @@ export default async function ComponentPage({
 }) {
   const { slug } = await params
   const docs = allComponentDocs()
-  const index = docs.findIndex((doc) => doc.slug === slug)
+  const doc = docs.find((item) => item.slug === slug)
 
-  if (index === -1) {
+  if (!doc) {
     notFound()
   }
 
-  return (
-    <ComponentDocView
-      doc={docs[index]}
-      prev={docs[index - 1]}
-      next={docs[index + 1]}
-    />
-  )
+  const { prev, next } = getDocsNavItem(`/docs/components/${slug}`)
+
+  return <ComponentDocView doc={doc} prev={prev} next={next} />
 }

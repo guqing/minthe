@@ -257,35 +257,34 @@ const WINDOWS_WORDS: Record<SymbolName, string | null> = {
 const macIconBaseClasses =
   "inline-block overflow-clip indent-[-1.5em] align-top tracking-[3em] whitespace-pre text-transparent forced-color-adjust-none"
 
-function SymbolIcon({
-  name,
-  windowsWord,
-}: {
-  name: SymbolName
-  windowsWord?: string | null
-}) {
+const symbolWidthClasses: Record<string, { box: string; offset: string }> = {
+  "0.6923em": { box: "w-[0.6923em]", offset: "-ms-[0.6923em]" },
+  "0.8403em": { box: "w-[0.8403em]", offset: "-ms-[0.8403em]" },
+}
+
+function SymbolIcon({ name }: { name: SymbolName }) {
   const spec = SYMBOLS[name]
+  const width = symbolWidthClasses[spec.width] ?? symbolWidthClasses["0.6923em"]
   return (
     <>
       <span
         aria-label={spec.label}
-        className={windowsWord ? "win:hidden" : undefined}
+        className="win:hidden"
         data-symbol={spec.glyph}
         role="img"
       >
-        <span
-          className={cn(macIconBaseClasses)}
-          style={{ width: spec.width }}
-        >
+        <span className={cn(macIconBaseClasses, width.box)}>
           {spec.glyph}
         </span>
         <svg
           aria-hidden="true"
-          className="inline-block translate-y-[-0.0769em] align-middle"
+          className={cn(
+            width.offset,
+            "inline-block translate-y-[-0.0769em] align-middle"
+          )}
           data-component-item="kbd-icon"
           fill="none"
           height={spec.height}
-          style={{ marginInlineStart: `-${spec.width}` }}
           viewBox={spec.viewBox}
           width={spec.width}
         >

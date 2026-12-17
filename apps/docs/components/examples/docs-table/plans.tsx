@@ -82,7 +82,7 @@ export function DocsTablePlansDemo() {
             <DocsTableRow key={plan.name}>
               <DocsTableCell variant="strong">{plan.name}</DocsTableCell>
               <DocsTableCell>
-                <Badge size="small">{plan.status}</Badge>
+                <Badge size="inline">{plan.status}</Badge>
               </DocsTableCell>
               <DocsTableCell>
                 <DocsTableCopy text={plan.key}>

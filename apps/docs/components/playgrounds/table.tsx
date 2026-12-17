@@ -26,15 +26,10 @@ const ROWS: Member[] = [
 type SortMode = "none" | "single"
 type RowSelectionMode = "none" | "multiple"
 
-function buildCode(
-  sortMode: SortMode,
-  rowSelectionMode: RowSelectionMode,
-  loading: boolean
-) {
+function buildCode(sortMode: SortMode, rowSelectionMode: RowSelectionMode) {
   const props = [
     'aria-label="Members"',
     "columns={COLUMNS}",
-    loading ? "loading" : null,
     "rows={ROWS}",
     sortMode === "none" ? null : 'sortMode="single"',
     rowSelectionMode === "none" ? null : 'rowSelectionMode="multiple"',
@@ -70,19 +65,18 @@ export function TablePlayground() {
   const [sortMode, setSortMode] = useState<SortMode>("none")
   const [rowSelectionMode, setRowSelectionMode] =
     useState<RowSelectionMode>("none")
-  const [loading, setLoading] = useState(false)
 
   return (
     <PlaygroundPanel
       language="tsx"
-      code={buildCode(sortMode, rowSelectionMode, loading)}
+      ariaLabel="Table playground preview"
+      code={buildCode(sortMode, rowSelectionMode)}
       preview={
         <div className="w-full">
           <Table
-            key={`${sortMode}-${rowSelectionMode}-${loading}`}
+            key={`${sortMode}-${rowSelectionMode}`}
             aria-label="Members"
             columns={COLUMNS}
-            loading={loading}
             rows={ROWS}
             rowSelectionMode={rowSelectionMode}
             sortMode={sortMode}
@@ -109,12 +103,6 @@ export function TablePlayground() {
             { label: "multiple", value: "multiple" },
           ],
           onChange: (value) => setRowSelectionMode(value as RowSelectionMode),
-        },
-        {
-          type: "switch",
-          label: "loading",
-          checked: loading,
-          onChange: setLoading,
         },
       ]}
     />

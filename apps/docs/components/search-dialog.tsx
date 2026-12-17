@@ -135,7 +135,7 @@ export function SearchDialog({
         <div className="relative flex h-76 min-h-0 w-full shrink flex-col overflow-hidden rounded-(--corner-box-8-inset) bg-surface-main-surface-0 shadow-weak">
           <div
             tabIndex={0}
-            className="min-h-0 flex-1 overflow-auto overscroll-contain p-1 outline-hidden base-ui-disable-scrollbar focus-visible:shadow-focus-ring"
+            className="scroll-area-scrollbar min-h-0 flex-1 overflow-auto overscroll-contain p-1 outline-hidden focus-visible:shadow-focus-ring"
           >
             {filtered.length === 0 ? (
               <div

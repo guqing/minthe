@@ -37,6 +37,7 @@ export function OTPInputPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="OTP input playground preview"
       code={code}
       preview={
         <OTPInput length={6} name="code">

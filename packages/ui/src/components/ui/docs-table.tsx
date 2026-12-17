@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cn } from "@/lib/cn"
+import { Button } from "@/components/ui/button"
 
 export type DocsTableVariant = "minimal" | "grid"
 export type DocsTableLayout = "equal" | "auto"
@@ -18,10 +19,10 @@ const TableStatusContext = React.createContext<TableStatusContextValue>({
 })
 
 const rootBase =
-  "relative flex min-w-0 flex-col gap-3 [--docs-table-line:var(--stroke-main-base)] not-in-[.folium]:text-15-regular in-data-[component-item=alert]:[--docs-table-line:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--docs-table-line:var(--stroke-main-strong)] in-[.not-folium]:text-15-regular print:block [--docs-table-cell-py:1.25rem] [--docs-table-edge:0px] [--docs-table-frame:0px] [--docs-table-head-bg:transparent] [--docs-table-head-py:0.75rem] [--docs-table-line-bottom:1px] [--docs-table-line-start:0px] [--docs-table-line-top:0px] [--docs-table-radius:0px] [--docs-table-body-bg:transparent] [--docs-table-rail:0px] [--docs-table-room:2px] [--docs-table-track:-1.5px] [--docs-table-shift:0px] has-[[rowspan]:not([rowspan='1'])]:[--docs-table-edge:0.75rem]"
+  "relative flex min-w-0 flex-col gap-3 [--docs-table-line:var(--stroke-main-base)] not-in-[.folium]:text-15-regular in-data-[component-item=alert]:[--docs-table-line:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--docs-table-line:var(--stroke-main-strong)] in-[.not-folium]:text-15-regular print:block [[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:[--docs-table-line:var(--stroke-main-strong)] [--docs-table-cell-py:1.25rem] [--docs-table-edge:0px] [--docs-table-frame:0px] [--docs-table-head-bg:transparent] [--docs-table-head-py:0.75rem] [--docs-table-line-bottom:1px] [--docs-table-line-start:0px] [--docs-table-line-top:0px] [--docs-table-radius:0px] [--docs-table-body-bg:transparent] [--docs-table-rail:0px] [--docs-table-room:2px] [--docs-table-track:-1.5px] [--docs-table-shift:0px] has-[[rowspan]:not([rowspan='1'])]:[--docs-table-edge:0.75rem]"
 
 const gridRoot =
-  "[--docs-table-cell-py:0.625rem] [--docs-table-edge:0.75rem] [--docs-table-frame:1px] [--docs-table-head-bg:var(--surface-main-surface-sunken-1)] [--docs-table-head-py:0.25rem] [--docs-table-line-bottom:0px] [--docs-table-line-start:1px] [--docs-table-line-top:1px] [--docs-table-radius:var(--corner-box-6)] [--docs-table-rail:1px] [--docs-table-room:0px] [--docs-table-track:8px] [--docs-table-shift:1px] [[data-component-item=alert]:not([data-variant=default])_&]:[--docs-table-head-bg:var(--alert-stroke)] [--docs-table-body-bg:transparent] in-data-[component-item=frame-content]:[--docs-table-body-bg:var(--surface-main-surface-0)]"
+  "[--docs-table-cell-py:0.625rem] [--docs-table-edge:0.75rem] [--docs-table-frame:1px] [--docs-table-head-bg:var(--surface-main-surface-sunken-1)] [--docs-table-head-py:0.25rem] [--docs-table-line-bottom:0px] [--docs-table-line-start:1px] [--docs-table-line-top:1px] [--docs-table-radius:var(--corner-box-6)] [--docs-table-rail:1px] [--docs-table-room:0px] [--docs-table-track:8px] [--docs-table-shift:1px] [[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:[--docs-table-line:var(--stroke-main-strong)] [[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:[--docs-table-head-bg:var(--surface-main-surface-sunken-2)] dark:[[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:[--docs-table-head-bg:var(--surface-main-surface-0)] [[data-component-item=alert]:not([data-variant=default])_&]:[--docs-table-head-bg:var(--alert-stroke)] [--docs-table-body-bg:transparent] in-data-[component-item=frame-content]:[--docs-table-body-bg:var(--surface-main-surface-0)]"
 
 export interface DocsTableRootProps
   extends React.ComponentProps<"div"> {
@@ -61,7 +62,7 @@ function DocsTableRoot({
 }
 
 const scrollerClass =
-  "group/docs-table-scroller relative -mx-(--docs-table-room) overflow-x-auto overflow-y-hidden overscroll-x-none rounded-(--docs-table-radius) border-(length:--docs-table-frame) border-(--docs-table-line) bg-(--docs-table-body-bg) px-(--docs-table-room) outline-hidden focus-visible:shadow-focus-ring [scrollbar-width:thin] [scrollbar-color:transparent_transparent] [&::-webkit-scrollbar]:h-2.5 [&::-webkit-scrollbar]:w-2.5 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-track:horizontal]:mx-(--docs-table-track) [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-[3.5px] [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-clip-padding [&::-webkit-scrollbar-thumb]:bg-transparent [&::-webkit-scrollbar-corner]:bg-transparent [&:hover::-webkit-scrollbar-thumb]:bg-icon-main-base supports-[not_selector(::-webkit-scrollbar-thumb)]:data-overflowing:[scrollbar-color:var(--icon-main-base)_transparent] print:overflow-visible print:rounded-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 data-overflowing:[&::-webkit-scrollbar-thumb]:bg-icon-main-base"
+  "group/docs-table-scroller scroll-area-scrollbar relative -mx-(--docs-table-room) overflow-x-auto overflow-y-hidden overscroll-x-none rounded-(--docs-table-radius) border-(length:--docs-table-frame) border-(--docs-table-line) bg-(--docs-table-body-bg) px-(--docs-table-room) outline-hidden focus-visible:shadow-focus-ring supports-[not_selector(::-webkit-scrollbar-thumb)]:data-overflowing:[scrollbar-color:var(--icon-main-base)_transparent] print:overflow-visible print:rounded-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 data-overflowing:[&::-webkit-scrollbar-thumb]:bg-icon-main-base [&::-webkit-scrollbar-track:horizontal]:mx-(--docs-table-track)"
 
 const tableBase =
   "-ms-(--docs-table-shift) -mt-(--docs-table-shift) border-separate border-spacing-0 border-(--docs-table-line) group-data-rail/docs-table-scroller:border-b-(length:--docs-table-rail) print:w-full print:table-auto"
@@ -377,7 +378,7 @@ function DocsTableCopy({ text, children, className }: DocsTableCopyProps) {
         data-slot="docs-table-copy"
         data-component-item="docs-table-copy"
         className={cn(
-          "flex h-[1lh] min-w-0 items-center gap-1.5 print:h-auto",
+          "flex h-lh min-w-0 items-center gap-1.5 print:h-auto",
           className
         )}
       >
@@ -390,17 +391,18 @@ function DocsTableCopy({ text, children, className }: DocsTableCopyProps) {
         >
           {valueChildren}
         </span>
-        <button
+        <Button
           type="button"
           data-slot="docs-table-copy-button"
           data-component-item="docs-table-copy-button"
-          data-variant="tertiary"
           aria-labelledby={labelId}
-          className="inline-flex h-7 w-7 shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-0.5 rounded-6 bg-surface-special-gray p-0 text-14-bold whitespace-nowrap text-text-main-strong no-underline outline-hidden transition-colors duration-150 select-none not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-special-gray focus-visible:shadow-weak-focus focus-visible:outline-hidden [&_svg]:size-4 [&_svg]:shrink-0 [&_:where(svg)]:text-icon-main-base print:hidden"
+          variant="tertiary"
+          size="small"
+          shape="square"
+          className="static shrink-0 print:hidden noscript:hidden [[data-solo]>[data-component-item=docs-table-copy]>&]:after:absolute [[data-solo]>[data-component-item=docs-table-copy]>&]:after:inset-0"
+          iconLeft={iconChildren}
           onClick={handleCopy}
-        >
-          {iconChildren}
-        </button>
+        />
         <span hidden>
           {hiddenChildren.length > 0 ? (
             hiddenChildren
@@ -461,7 +463,7 @@ function DocsTablePaginationControls({
 }
 
 const pagerButtonClass =
-  "flex size-6 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-6 text-(--alert-ink,var(--icon-main-base)) outline-hidden transition-colors duration-150 ease-out select-none not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-(--alert-ink,var(--text-main-strong)) focus-visible:shadow-weak-focus data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:data-disabled:text-[GrayText] [&_svg]:size-4 [&_svg]:shrink-0 rtl:[&_svg]:rotate-180"
+  "flex size-6 shrink-0 cursor-interactive touch-manipulation items-center justify-center rounded-6 text-(--alert-ink,var(--icon-main-base)) outline-hidden transition-colors duration-150 ease-out select-none not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-(--alert-ink,var(--text-main-strong)) focus-visible:shadow-weak-focus data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:data-disabled:text-[GrayText] [&_svg]:size-4 [&_svg]:shrink-0 rtl:[&_svg]:rotate-180"
 
 function DocsTablePaginationPrevious({
   className,

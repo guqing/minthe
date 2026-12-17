@@ -33,6 +33,23 @@ export interface LinkProps
 const iconWrapperClasses =
   "inline text-(--link-icon,var(--icon-main-weaker)) group-not-data-disabled/link:group-hover/link:text-hover-inverse-link-icon [&_svg]:my-[calc((1lh-1.0667em)/2)] [&_svg]:inline [&_svg]:size-[1.0667em] [&_svg]:shrink-0 [&_svg]:align-top"
 
+const labelClasses =
+  "border-b border-(--link-stroke,var(--stroke-main-strong)) box-decoration-clone pb-[0.1667em] group-not-data-disabled/link:group-hover/link:border-hover-inverse-link [&_svg]:inline"
+
+function splitTrailingCharacter(children: React.ReactNode): {
+  rest: React.ReactNode
+  last: string | null
+} {
+  if (typeof children !== "string" || children.length === 0) {
+    return { rest: children, last: null }
+  }
+  const chars = Array.from(children)
+  return {
+    rest: chars.slice(0, -1).join(""),
+    last: chars[chars.length - 1] ?? null,
+  }
+}
+
 function isHandlerKey(key: string) {
   return /^on[A-Z]/.test(key)
 }
@@ -62,13 +79,29 @@ function Link({
       iconRight
     )
 
+  const { rest: labelContent, last: trailingLabelCharacter } = endIcon
+    ? splitTrailingCharacter(children)
+    : { rest: children, last: null }
+
+  const label = (content: React.ReactNode) => (
+    <span
+      data-component-item="link-label"
+      data-slot="link-label"
+      className={labelClasses}
+    >
+      {content}
+    </span>
+  )
+
   const content = (
     <span
       data-component-item="link-box"
       data-slot="link-box"
       className={cn(
-        "rounded-2 box-decoration-clone pt-[0.1667em] pb-[0.2333em] group-focus-visible/link:shadow-focus-ring",
-        truncate && "flex min-w-0 max-w-full items-center"
+        "rounded-2 pt-[0.1667em] pb-[0.2333em] group-focus-visible/link:shadow-focus-ring",
+        truncate
+          ? "flex min-w-0 mt-[-0.1667em] mb-[-0.2333em]"
+          : "box-decoration-clone"
       )}
     >
       {startIcon ? (
@@ -82,24 +115,29 @@ function Link({
           </span>
         </span>
       ) : null}
-      <span
-        data-component-item="link-label"
-        data-slot="link-label"
-        className={cn(
-          "border-b border-(--link-stroke,var(--stroke-main-strong)) box-decoration-clone pb-[0.1667em] group-not-data-disabled/link:group-hover/link:border-hover-inverse-link [&_svg]:inline",
-          truncate && "min-w-0 truncate"
-        )}
-      >
-        {children}
-      </span>
+      {truncate ? (
+        <span
+          className="mb-[-0.2333em] min-w-0 self-baseline truncate pb-[0.2333em]"
+          dir="auto"
+        >
+          {label(labelContent)}
+        </span>
+      ) : (
+        label(labelContent)
+      )}
       {endIcon ? (
-        <span aria-hidden="true" className="whitespace-nowrap">
-          <span
-            data-component-item="link-end-icon"
-            data-slot="link-end-icon"
-            className={cn(iconWrapperClasses, "ms-[0.2em] self-end")}
-          >
-            {endIcon}
+        <span className="whitespace-nowrap">
+          {trailingLabelCharacter !== null
+            ? label(trailingLabelCharacter)
+            : null}
+          <span aria-hidden="true" className={"before:content-['‌']"}>
+            <span
+              data-component-item="link-end-icon"
+              data-slot="link-end-icon"
+              className={cn(iconWrapperClasses, "ms-[0.2em] self-end")}
+            >
+              {endIcon}
+            </span>
           </span>
         </span>
       ) : null}
@@ -107,8 +145,10 @@ function Link({
   )
 
   const anchorClassName = cn(
-    "inline wrap-anywhere group/link touch-manipulation text-15-regular text-(--link-text,var(--text-main-strong)) no-underline focus-visible:outline-hidden in-[.folium]:tracking-[inherit] in-[.folium]:[font:inherit] data-disabled:cursor-not-allowed data-disabled:opacity-50 not-data-disabled:hover:text-hover-inverse-link",
-    truncate && "flex max-w-full min-w-0 items-center",
+    "group/link touch-manipulation text-15-regular text-(--link-text,var(--text-main-strong)) no-underline focus-visible:outline-hidden in-[.folium]:tracking-[inherit] in-[.folium]:[font:inherit] data-disabled:cursor-not-allowed data-disabled:opacity-50 not-data-disabled:hover:text-hover-inverse-link",
+    truncate
+      ? "inline-flex max-w-full min-w-0 align-baseline"
+      : "inline wrap-anywhere",
     className
   )
 

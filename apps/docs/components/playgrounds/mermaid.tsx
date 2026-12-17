@@ -1,6 +1,6 @@
 "use client"
 
-import { ZoomIn, ZoomOut } from "lucide-react"
+import { ZoomInIcon, ZoomOutIcon } from "@/components/examples/mermaid/icons"
 import {
   Mermaid,
   MermaidActions,
@@ -50,6 +50,7 @@ const SOURCE = \`flowchart LR
 export function MermaidPlayground() {
   return (
     <PlaygroundPanel
+      ariaLabel="Mermaid playground preview"
       language="tsx"
       code={code}
       preview={
@@ -58,11 +59,11 @@ export function MermaidPlayground() {
             <MermaidTitle>Publish flow</MermaidTitle>
             <MermaidActions>
               <MermaidZoomOut>
-                <ZoomOut aria-hidden="true" size={16} />
+                <ZoomOutIcon />
                 <MermaidLabel>Zoom out</MermaidLabel>
               </MermaidZoomOut>
               <MermaidZoomIn>
-                <ZoomIn aria-hidden="true" size={16} />
+                <ZoomInIcon />
                 <MermaidLabel>Zoom in</MermaidLabel>
               </MermaidZoomIn>
             </MermaidActions>

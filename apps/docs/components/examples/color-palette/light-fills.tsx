@@ -1,3 +1,5 @@
+"use client"
+
 import { ColorPalette, ColorPaletteItem, ColorPaletteItems, ColorPaletteName, ColorPaletteValue } from "@minthe/ui/color-palette"
 
 const COLORS = [

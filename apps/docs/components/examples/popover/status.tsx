@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@minthe/ui/button"
 import {
   Popover,
@@ -45,12 +47,11 @@ const PopoverStatusExample = () => (
       render={
         <Button
           aria-label="Site status"
+          iconLeft={<Info />}
           shape="square"
           size="base"
           variant="secondary"
-        >
-          <Info />
-        </Button>
+        />
       }
     />
     <PopoverPortal>

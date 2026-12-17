@@ -1,3 +1,5 @@
+"use client"
+
 import { OTPInput, OTPInputDescription, OTPInputGroup, OTPInputHeader, OTPInputLabel, OTPInputSlot } from "@minthe/ui/otp-input"
 
 export function OTPInputPinDemo() {

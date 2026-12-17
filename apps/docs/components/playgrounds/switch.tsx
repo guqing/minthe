@@ -17,12 +17,15 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel"
 export function SwitchPlayground() {
   const [side, setSide] = useState<SwitchFieldSide>("start")
   const [size, setSize] = useState<SwitchSize>("small")
-  const [disabled, setDisabled] = useState(false)
 
+  const fieldAttrs = [
+    side === "start" ? "" : ` side="${side}"`,
+    size === "small" ? "" : ` size="${size}"`,
+  ].join("")
   const code = [
     'import { Switch, SwitchField } from "@minthe/ui/switch"',
     "",
-    `<SwitchField${disabled ? " disabled" : ""} side="${side}" size="${size}">`,
+    `<SwitchField${fieldAttrs}>`,
     '  <Switch defaultChecked size="small">',
     "    <SwitchThumb />",
     "  </Switch>",
@@ -40,10 +43,11 @@ export function SwitchPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Switch playground preview"
       code={code}
       preview={
         <div className="w-fit max-w-80">
-          <SwitchField disabled={disabled} side={side} size={size}>
+          <SwitchField side={side} size={size}>
             <Switch defaultChecked size="small">
               <SwitchThumb />
             </Switch>
@@ -78,12 +82,6 @@ export function SwitchPlayground() {
             { label: "base", value: "base" },
           ],
           onChange: (value) => setSize(value as SwitchSize),
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

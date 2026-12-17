@@ -1,3 +1,5 @@
+"use client"
+
 import { Avatar, AvatarFallback, AvatarImage } from "@minthe/ui/avatar"
 import { Quote, QuoteAttribution, QuoteText } from "@minthe/ui/quote"
 

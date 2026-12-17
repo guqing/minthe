@@ -1,3 +1,5 @@
+"use client"
+
 import { Alert, AlertContent, AlertDescription, AlertTitle } from "@minthe/ui/alert"
 import { Spinner } from "@minthe/ui/spinner"
 

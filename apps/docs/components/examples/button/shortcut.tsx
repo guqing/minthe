@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@minthe/ui/button";
 import { Kbd } from "@minthe/ui/kbd";
 

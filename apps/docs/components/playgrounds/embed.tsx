@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Download, Link2 } from "lucide-react"
 import {
   Embed,
   EmbedContent,
@@ -15,6 +14,35 @@ import {
   EmbedTitle,
 } from "@minthe/ui/embed"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
+
+const LinkIcon = () => (
+  <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">
+    <path
+      d="M6.5 10h7M8 6H5.5a4 4 0 0 0 0 8H8m4-8h2.5a4 4 0 0 1 0 8H12"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
+
+const Download = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M8 2.5v8m0 0L5 7.5m3 3 3-3M3 13.5h10"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
 
 type EmbedType = "link" | "file"
 type Thumbnail = "image" | "icon"
@@ -61,14 +89,34 @@ function EmbedPreview({
         {thumbnail === "image" ? (
           <img alt="" loading="lazy" src="/dialog/announcement.jpg" />
         ) : (
-          <Link2 aria-hidden="true" />
+          <LinkIcon />
         )}
       </EmbedThumbnail>
     </Embed>
   )
 }
 
-const linkCode = `import {
+function linkCode(thumbnail: Thumbnail) {
+  const iconHelpers =
+    thumbnail === "icon"
+      ? `
+const LinkIcon = () => (
+  <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">
+    <path
+      d="M6.5 10h7M8 6H5.5a4 4 0 0 0 0 8H8m4-8h2.5a4 4 0 0 1 0 8H12"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
+`
+      : ""
+  const thumbnailContent =
+    thumbnail === "icon"
+      ? `    <LinkIcon />`
+      : `    <img alt="" loading="lazy" src="/dialog/announcement.jpg" />`
+  return `import {
   Embed,
   EmbedContent,
   EmbedDescription,
@@ -76,7 +124,7 @@ const linkCode = `import {
   EmbedThumbnail,
   EmbedTitle,
 } from "@minthe/ui/embed";
-
+${iconHelpers}
 <Embed>
   <EmbedContent>
     <EmbedTitle>
@@ -87,12 +135,12 @@ const linkCode = `import {
     <EmbedDescription>mintlify.com/docs/settings/global</EmbedDescription>
   </EmbedContent>
   <EmbedThumbnail>
-    <img alt="" loading="lazy" src="/dialog/announcement.jpg" />
+${thumbnailContent}
   </EmbedThumbnail>
 </Embed>`
+}
 
-const fileCode = `import { Download } from "lucide-react";
-import {
+const fileCode = `import {
   Embed,
   EmbedContent,
   EmbedIcon,
@@ -102,6 +150,24 @@ import {
   EmbedTile,
   EmbedTitle,
 } from "@minthe/ui/embed";
+
+const Download = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M8 2.5v8m0 0L5 7.5m3 3 3-3M3 13.5h10"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
 
 <Embed className="w-full max-w-120">
   <EmbedTile />
@@ -127,8 +193,9 @@ export function EmbedPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Embed playground preview"
       language="tsx"
-      code={type === "file" ? fileCode : linkCode}
+      code={type === "file" ? fileCode : linkCode(thumbnail)}
       preview={<EmbedPreview type={type} thumbnail={thumbnail} />}
       controls={[
         {

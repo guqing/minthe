@@ -25,6 +25,7 @@ const buildColumns = (revoke: (id: string) => void): TableColumn<ApiKey>[] => [
         onClick={() => {
           revoke(row.id)
         }}
+        variant="destructive"
       >
         Revoke
       </MenuItem>

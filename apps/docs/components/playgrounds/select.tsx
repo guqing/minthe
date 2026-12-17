@@ -29,11 +29,9 @@ const REGIONS = [
 
 export function SelectPlayground() {
   const [size, setSize] = useState<SelectSize>("base")
-  const [invalid, setInvalid] = useState(false)
-  const [disabled, setDisabled] = useState(false)
 
   const code = [
-    'import { Select, SelectField } from "@minthe/ui/select"',
+    'import { Select, SelectDescription, SelectField, SelectHeader, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectLabel, SelectList, SelectPopup, SelectPortal, SelectPositioner, SelectTrigger, SelectValue } from "@minthe/ui/select"',
     "",
     "const REGIONS = [",
     '  { label: "Frankfurt", value: "fra1" },',
@@ -41,7 +39,7 @@ export function SelectPlayground() {
     '  { label: "Tokyo", value: "hnd1" },',
     "]",
     "",
-    `<SelectField${invalid ? " invalid" : ""}${disabled ? " disabled" : ""} name="region">`,
+    '<SelectField name="region">',
     "  <SelectHeader>",
     "    <SelectLabel>Region</SelectLabel>",
     "  </SelectHeader>",
@@ -72,10 +70,11 @@ export function SelectPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Select playground preview"
       code={code}
       preview={
         <div className="w-full max-w-60">
-          <SelectField invalid={invalid} disabled={disabled} name="region">
+          <SelectField name="region">
             <SelectHeader>
               <SelectLabel>Region</SelectLabel>
             </SelectHeader>
@@ -115,18 +114,6 @@ export function SelectPlayground() {
             { label: "small", value: "small" },
           ],
           onChange: (value) => setSize(value as SelectSize),
-        },
-        {
-          type: "switch",
-          label: "invalid",
-          checked: invalid,
-          onChange: setInvalid,
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

@@ -1,6 +1,6 @@
 "use client"
 
-import { Checkbox } from "@minthe/ui/checkbox"
+import { Checkbox, CheckboxIndicator } from "@minthe/ui/checkbox"
 import { List, ListItem, ListMarker } from "@minthe/ui/list"
 
 const TASKS = [
@@ -15,7 +15,9 @@ export function ListChecklistDemo() {
       {TASKS.map(({ done, task }) => (
         <ListItem key={task}>
           <ListMarker>
-            <Checkbox aria-label={task} checked={done} readOnly />
+            <Checkbox aria-label={task} checked={done} readOnly>
+              <CheckboxIndicator />
+            </Checkbox>
           </ListMarker>
           {task}
         </ListItem>

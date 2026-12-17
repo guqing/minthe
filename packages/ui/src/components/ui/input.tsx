@@ -273,7 +273,7 @@ function InputShortcut({
         props.onMouseDown?.(event)
       }}
       className={cn(
-        "flex cursor-text items-center self-stretch ps-1 pe-1.5 text-14-regular *:pointer-events-none [@media(pointer:coarse)]:hidden group-data-disabled/field:cursor-not-allowed",
+        "flex cursor-text items-center self-stretch ps-1 pe-1.5 text-14-regular *:pointer-events-none touch:hidden group-data-disabled/field:cursor-not-allowed",
         className
       )}
       {...props}

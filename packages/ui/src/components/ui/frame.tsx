@@ -11,6 +11,11 @@ function Frame({
   caption?: React.ReactNode
   contentClassName?: string
 }) {
+  const hasExplicitParts = React.Children.toArray(children).some(
+    (child) =>
+      React.isValidElement(child) &&
+      (child.type === FrameContent || child.type === FrameCaption)
+  )
   return (
     <figure
       data-slot="frame"
@@ -22,16 +27,20 @@ function Frame({
       )}
       {...props}
     >
-      <div
-        data-slot="frame-content"
-        data-component-item="frame-content"
-        className={cn(
-          "grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 overflow-clip rounded-[calc(var(--corner-box-10)-4px)] p-3 wrap-break-word *:my-0 not-in-[.folium,.prose]:text-15-regular not-in-[.folium,.prose]:text-text-main-base [&:not([data-text]):has(>:is(img,picture,video,iframe):only-child)]:p-0 [&:not([data-text])>picture>img]:block data-text:block [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:gap-1 [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:p-0 [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))>:where(img,picture,video,template,noscript,script,style,link)]:h-auto [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))>:where(img,picture,video,template,noscript,script,style,link)]:w-full [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))>:where(img,picture,video,template,noscript,script,style,link)]:rounded-[calc(var(--corner-box-10)-4px)] [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:[&>picture]:overflow-clip [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:[&>picture>img]:h-auto [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:[&>picture>img]:w-full",
-          contentClassName
-        )}
-      >
-        {children}
-      </div>
+      {hasExplicitParts ? (
+        children
+      ) : (
+        <div
+          data-slot="frame-content"
+          data-component-item="frame-content"
+          className={cn(
+            "grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 overflow-clip rounded-[calc(var(--corner-box-10)-4px)] p-3 wrap-break-word *:my-0 not-in-[.folium,.prose]:text-15-regular not-in-[.folium,.prose]:text-text-main-base [&:not([data-text]):has(>:is(img,picture,video,iframe):only-child)]:p-0 [&:not([data-text])>picture>img]:block data-text:block [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:gap-1 [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:p-0 [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))>:where(img,picture,video,template,noscript,script,style,link)]:h-auto [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))>:where(img,picture,video,template,noscript,script,style,link)]:w-full [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))>:where(img,picture,video,template,noscript,script,style,link)]:rounded-[calc(var(--corner-box-10)-4px)] [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:[&>picture]:overflow-clip [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:[&>picture>img]:h-auto [&:not([data-text]):has(>:is(img,picture,video)~:is(img,picture,video)):not(:has(>:not(img,picture,video,template,noscript,script,style,link)))]:[&>picture>img]:w-full",
+            contentClassName
+          )}
+        >
+          {children}
+        </div>
+      )}
       {caption ? (
         <figcaption
           data-slot="frame-caption"

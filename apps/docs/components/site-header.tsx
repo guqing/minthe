@@ -49,6 +49,8 @@ export function SiteHeader({
             <div className="min-[1022px]:hidden">
               <button
                 type="button"
+                data-component-item="button"
+                data-variant="ghost"
                 aria-expanded={navOpen}
                 aria-haspopup="dialog"
                 aria-label="Open navigation"
@@ -107,7 +109,7 @@ export function SiteHeader({
               aria-haspopup="dialog"
               aria-keyshortcuts="Meta+K Control+K"
               onClick={() => setSearchOpen(true)}
-              className="flex h-7 items-center justify-center rounded-6 text-icon-main-base outline-hidden focus-visible:shadow-focus-ring max-md:w-7 max-md:hover:bg-surface-hover-base md:w-50 md:justify-start md:bg-surface-main-surface-1 md:pl-2 md:pr-1.5 md:text-14-regular md:text-text-main-weak md:shadow-weak md:focus-visible:shadow-weak-focus forced-colors:md:border"
+              className="flex h-7 items-center justify-center rounded-6 text-icon-main-base outline-hidden focus-visible:shadow-focus-ring max-md:w-7 max-md:hover:bg-surface-hover-base md:w-50 md:justify-start md:bg-surface-main-surface-1 md:ps-2 md:pe-1.5 md:text-14-regular md:text-text-main-weak md:shadow-weak md:focus-visible:shadow-weak-focus forced-colors:md:border"
             >
               <span className="size-4 md:hidden">
                 <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
@@ -124,8 +126,46 @@ export function SiteHeader({
                 Search
               </span>
               <span aria-hidden="true" className="max-md:hidden">
-                <kbd className="inline-block h-[1.5385em] min-w-[1.5385em] cursor-text rounded-kbd border border-stroke-main-weak bg-surface-main-surface-2 px-[0.3077em] text-center font-sans text-[max(0.8125rem,0.8667em)] leading-[calc(1.5385em-2px)] font-medium tracking-[-0.001em] whitespace-nowrap text-text-main-weak [&>span+span]:ms-[0.2308em]">
-                  <span>⌘</span>
+                <kbd
+                  className="inline-block h-[1.5385em] min-w-[1.5385em] cursor-text rounded-kbd border border-(--kbd-stroke,var(--stroke-main-weak)) bg-(--kbd-bg,var(--surface-main-surface-2)) px-[0.3077em] text-center font-sans text-[max(0.8125rem,0.8667em)] leading-[calc(1.5385em-2px)] font-medium tracking-[-0.001em] whitespace-nowrap text-(--kbd-text,var(--text-main-weak)) [print-color-adjust:exact] [&_[data-symbol]~[data-symbol]]:ms-[0.3077em] [&>span+span]:ms-[0.2308em] [&>span>svg]:size-auto [&>span>svg]:overflow-visible [&>span>svg]:text-current data-[surface=1]:bg-surface-main-surface-1 data-[surface=2]:bg-surface-main-surface-2"
+                  data-component-item="kbd"
+                  data-folium-inline=""
+                  dir="ltr"
+                >
+                  <span
+                    aria-label="Command"
+                    className="win:hidden"
+                    data-symbol="⌘"
+                    role="img"
+                  >
+                    <span className="inline-block w-[0.6923em] overflow-clip indent-[-1.5em] align-top tracking-[3em] whitespace-pre text-transparent forced-color-adjust-none">
+                      ⌘
+                    </span>
+                    <svg
+                      aria-hidden="true"
+                      fill="none"
+                      height="0.6923em"
+                      viewBox="3 3 18 18"
+                      width="0.6923em"
+                      className="-ms-[0.6923em] inline-block translate-y-[-0.0769em] align-middle"
+                      data-component-item="kbd-icon"
+                    >
+                      <path
+                        d="M9 9V6.5C9 5.11929 7.88071 4 6.5 4C5.11929 4 4 5.11929 4 6.5C4 7.88071 5.11929 9 6.5 9H9ZM9 9H15M9 9V15M15 9V6.5C15 5.11929 16.1193 4 17.5 4C18.8807 4 20 5.11929 20 6.5C20 7.88071 18.8807 9 17.5 9H15ZM15 9V15M15 15H9M15 15V17.5C15 18.8807 16.1193 20 17.5 20C18.8807 20 20 18.8807 20 17.5C20 16.1193 18.8807 15 17.5 15H15ZM9 15V17.5C9 18.8807 7.88071 20 6.5 20C5.11929 20 4 18.8807 4 17.5C4 16.1193 5.11929 15 6.5 15H9Z"
+                        stroke="currentColor"
+                        strokeLinecap="square"
+                        strokeWidth="2"
+                      />
+                    </svg>
+                  </span>
+                  <span className="hidden win:inline">Ctrl</span>
+                  <span
+                    aria-hidden="true"
+                    className="hidden win:inline"
+                    data-component-item="kbd-separator"
+                  >
+                    +
+                  </span>
                   <span>K</span>
                 </kbd>
               </span>

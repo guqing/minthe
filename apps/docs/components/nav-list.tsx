@@ -41,13 +41,13 @@ export function NavList({
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex h-7 items-center gap-2 rounded-6 px-2 transition-colors duration-150 outline-hidden focus-visible:shadow-focus-ring motion-reduce:transition-none",
+                        "flex h-7 items-center gap-2 rounded-6 px-2 transition-colors duration-150 focus-visible:shadow-focus-ring focus-visible:outline-hidden motion-reduce:transition-none",
                         active
-                          ? "bg-surface-hover-base-strong text-14-bold text-text-main-strong"
+                          ? "bg-surface-hover-base-strong text-14-bold text-text-main-strong forced-colors:border forced-colors:border-[Highlight] forced-colors:px-[calc(--spacing(2)-1px)]"
                           : "text-14-regular text-text-main-base hover:bg-surface-hover-base hover:text-text-main-strong"
                       )}
                     >
-                      <span className="truncate">{item.title}</span>
+                      {item.title}
                     </Link>
                   </li>
                 )

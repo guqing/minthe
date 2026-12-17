@@ -72,6 +72,7 @@ export function MenuPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Menu playground preview"
       language="tsx"
       code={buildCode(side, align)}
       preview={

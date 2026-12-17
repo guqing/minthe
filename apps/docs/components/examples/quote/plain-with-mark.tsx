@@ -1,3 +1,5 @@
+"use client"
+
 import { Quote, QuoteAttribution, QuoteMark, QuoteText } from "@minthe/ui/quote"
 
 const QuoteMarkIcon = () => (

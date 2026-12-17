@@ -1,6 +1,5 @@
 "use client"
 
-import { Download } from "lucide-react"
 import {
   Embed,
   EmbedContent,
@@ -11,6 +10,24 @@ import {
   EmbedTile,
   EmbedTitle,
 } from "@minthe/ui/embed"
+
+const Download = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M8 2.5v8m0 0L5 7.5m3 3 3-3M3 13.5h10"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
 
 export function EmbedFileDemo() {
   return (

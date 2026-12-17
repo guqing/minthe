@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cn } from "@/lib/cn";
+import { ButtonGroup } from "@/components/ui/button-group";
 
 export type PromptProvider = "claude" | "chatgpt" | "cursor";
 
@@ -272,12 +273,9 @@ const promptButtonBase =
 
 function PromptGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
-    <div
+    <ButtonGroup
       data-component-item="button-group"
-      className={cn(
-        "relative isolate inline-flex w-fit items-stretch rounded-6 align-middle [print-color-adjust:exact] [&>:not(:first-child)]:rounded-s-none [&>:not(:last-child)]:rounded-e-none [&>:not(:first-child)]:before:pointer-events-none [&>:not(:first-child)]:before:absolute [&>:not(:first-child)]:before:inset-y-(--hairline) [&>:not(:first-child)]:before:inset-s-0 [&>:not(:first-child)]:before:w-(--hairline) [&>:not(:first-child)]:before:bg-stroke-main-base",
-        className,
-      )}
+      className={className}
       {...props}
     />
   );
@@ -314,11 +312,30 @@ function PromptCopiedIcon({ children }: React.ComponentProps<"span">) {
   return <>{children}</>;
 }
 
+function partName(type: unknown): string {
+  if (typeof type === "function") {
+    const fn = type as { displayName?: string; name?: string };
+    return fn.displayName ?? fn.name ?? "";
+  }
+  if (type && typeof type === "object") {
+    try {
+      const ref = type as { displayName?: string; name?: string };
+      return ref.displayName ?? (typeof ref.name === "string" ? ref.name : "");
+    } catch {
+      return "";
+    }
+  }
+  return "";
+}
+
 function isElementOfType(
   child: React.ReactNode,
   type: React.ComponentType<any>,
 ): child is React.ReactElement {
-  return React.isValidElement(child) && child.type === type;
+  if (!React.isValidElement(child)) return false;
+  if (child.type === type) return true;
+  const expected = partName(type);
+  return expected !== "" && partName(child.type) === expected;
 }
 
 function PromptCopy({
@@ -391,7 +408,7 @@ function PromptMenuTrigger({
       data-variant="tertiary"
       className={cn(
         promptButtonBase,
-        "w-7 px-0 bg-surface-special-gray text-text-main-strong [&_:where(svg)]:text-icon-main-base not-data-disabled:not-aria-busy:not-data-active:hover:bg-surface-hover-base data-popup-open:bg-hover-base-surface-special-gray data-active:bg-hover-base-surface-special-gray data-popup-open:bg-hover-base-surface-special-gray",
+        "w-7 px-0 bg-surface-special-gray text-text-main-strong [&_:where(svg)]:text-icon-main-base not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-special-gray data-popup-open:bg-hover-base-surface-special-gray data-active:bg-hover-base-surface-special-gray",
         className,
       )}
       {...props}

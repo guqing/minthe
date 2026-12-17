@@ -24,7 +24,7 @@ export function PageHeader({
           <h1
             id="overview"
             tabIndex={-1}
-            className="text-h1 text-text-main-strong focus-visible:outline-hidden"
+            className="text-h1 text-text-main-strong"
           >
             {title}
           </h1>

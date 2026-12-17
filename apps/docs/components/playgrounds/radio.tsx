@@ -23,15 +23,19 @@ export function RadioPlayground() {
     useState<RadioOptionVariant>("default")
   const [side, setSide] = useState<RadioOptionSide>("start")
   const [size, setSize] = useState<RadioOptionSize>("small")
-  const [disabled, setDisabled] = useState(false)
 
+  const optionAttrs = [
+    variant === "default" ? "" : ` variant="${variant}"`,
+    side === "start" ? "" : ` side="${side}"`,
+    size === "small" ? "" : ` size="${size}"`,
+  ].join("")
   const code = [
-    'import { Radio, RadioField, RadioGroup } from "@minthe/ui/radio"',
+    'import { Radio, RadioContent, RadioDescription, RadioField, RadioGroup, RadioHeader, RadioIndicator, RadioLabel, RadioLegend, RadioOption } from "@minthe/ui/radio"',
     "",
-    `<RadioField${disabled ? " disabled" : ""} name="deploys">`,
+    '<RadioField name="deploys">',
     '  <RadioGroup defaultValue="auto">',
     "    <RadioLegend>Deploys</RadioLegend>",
-    `    <RadioOption variant="${variant}" side="${side}" size="${size}">`,
+    `    <RadioOption${optionAttrs}>`,
     '      <Radio value="auto">',
     "        <RadioIndicator />",
     "      </Radio>",
@@ -42,7 +46,7 @@ export function RadioPlayground() {
     "        <RadioDescription>Every merge to main goes live.</RadioDescription>",
     "      </RadioContent>",
     "    </RadioOption>",
-    `    <RadioOption variant="${variant}" side="${side}" size="${size}">`,
+    `    <RadioOption${optionAttrs}>`,
     '      <Radio value="manual">',
     "        <RadioIndicator />",
     "      </Radio>",
@@ -60,10 +64,11 @@ export function RadioPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Radio playground preview"
       code={code}
       preview={
         <div className="w-fit max-w-80">
-          <RadioField disabled={disabled} name="deploys">
+          <RadioField name="deploys">
             <RadioGroup defaultValue="auto">
               <RadioLegend>Deploys</RadioLegend>
               <RadioOption variant={variant} side={side} size={size}>
@@ -126,12 +131,6 @@ export function RadioPlayground() {
             { label: "base", value: "base" },
           ],
           onChange: (value) => setSize(value as RadioOptionSize),
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

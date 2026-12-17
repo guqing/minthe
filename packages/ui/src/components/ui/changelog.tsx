@@ -5,6 +5,9 @@ const changelogStyles = `
 .mentha-changelog-root {
   container: changelog / inline-size;
 }
+.mentha-changelog-root .mentha-changelog-marker [data-component-item="badge"] {
+  font-variant-numeric: tabular-nums;
+}
 .mentha-changelog-root .mentha-changelog-month {
   position: relative;
   display: flex;
@@ -253,7 +256,7 @@ function Changelog({
       data-component-item="changelog"
       data-component="changelog"
       className={cn(
-        "mentha-changelog-root flex min-w-0 flex-col text-15-regular text-text-main-base [print-color-adjust:exact]",
+        "@container/changelog mentha-changelog-root flex min-w-0 flex-col text-15-regular text-text-main-base [print-color-adjust:exact]",
         className
       )}
       {...props}
@@ -270,7 +273,7 @@ function ChangelogMonth({ className, ...props }: React.ComponentProps<"section">
       data-slot="changelog-month"
       data-component-item="changelog-month"
       className={cn(
-        "mentha-changelog-month relative flex min-w-0 flex-col pt-14 not-has-[>[data-component-item=changelog-entry]:not([hidden])]:hidden has-[>[data-component-item=changelog-marker]]:ps-9 @max-[36rem]/changelog:pt-0 @max-[36rem]/changelog:has-[>[data-component-item=changelog-marker]]:ps-0 [&>[data-component-item=changelog-entry]:first-child]:-mt-14 @max-[36rem]/changelog:[&>[data-component-item=changelog-entry]:first-child]:mt-0 [&>[data-component-item=changelog-entry]:last-child]:order-2 print:[&>[data-component-item=changelog-entry]:last-child]:order-0",
+        "mentha-changelog-month relative flex min-w-0 flex-col pt-14 not-has-[>[data-component-item=changelog-entry]:not([hidden])]:hidden has-[>[data-component-item=changelog-marker]]:ps-9 @max-[36rem]/changelog:pt-0 @max-[36rem]/changelog:has-[>[data-component-item=changelog-marker]]:ps-0 [&>[data-component-item=changelog-entry]:nth-child(1_of_[data-component-item=changelog-entry]:not([hidden]))]:-mt-14 @max-[36rem]/changelog:[&>[data-component-item=changelog-entry]:nth-child(1_of_[data-component-item=changelog-entry]:not([hidden]))]:mt-0 [&>[data-component-item=changelog-entry]:nth-last-child(1_of_[data-component-item=changelog-entry]:not([hidden]))]:order-2 print:[&>[data-component-item=changelog-entry]:nth-last-child(1_of_[data-component-item=changelog-entry]:not([hidden]))]:order-0",
         className
       )}
       {...props}

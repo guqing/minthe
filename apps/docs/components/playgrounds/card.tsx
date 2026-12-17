@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { Play } from "lucide-react"
 import {
   Card,
   CardContent,
@@ -13,6 +12,31 @@ import {
   type CardVariant,
 } from "@minthe/ui/card"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
+
+type IconProps = { children: React.ReactNode; className?: string }
+
+const Icon = ({ children, className }: IconProps) => (
+  <svg
+    aria-hidden="true"
+    className={className}
+    fill="none"
+    height="16"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth="1.5"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    {children}
+  </svg>
+)
+
+const Play = () => (
+  <Icon>
+    <path d="M4.5 3.25v9.5L12 8Z" />
+  </Icon>
+)
 
 export function CardPlayground() {
   const [variant, setVariant] = useState<CardVariant>("background")
@@ -26,7 +50,31 @@ export function CardPlayground() {
   CardLink,
   CardTitle,
 } from "@minthe/ui/card";
-import { Play } from "lucide-react";
+
+type IconProps = { children: React.ReactNode; className?: string };
+
+const Icon = ({ children, className }: IconProps) => (
+  <svg
+    aria-hidden="true"
+    className={className}
+    fill="none"
+    height="16"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth="1.5"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    {children}
+  </svg>
+);
+
+const Play = () => (
+  <Icon>
+    <path d="M4.5 3.25v9.5L12 8Z" />
+  </Icon>
+);
 
 <Card variant="${variant}"${orientation === "horizontal" ? ' orientation="horizontal"' : ""}>
   <CardIcon>
@@ -44,6 +92,7 @@ import { Play } from "lucide-react";
 
   return (
     <PlaygroundPanel
+      ariaLabel="Card playground preview"
       language="tsx"
       code={code}
       preview={

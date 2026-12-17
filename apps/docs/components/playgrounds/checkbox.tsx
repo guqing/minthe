@@ -20,14 +20,17 @@ export function CheckboxPlayground() {
     useState<CheckboxFieldVariant>("default")
   const [side, setSide] = useState<CheckboxFieldSide>("start")
   const [size, setSize] = useState<CheckboxFieldSize>("small")
-  const [indeterminate, setIndeterminate] = useState(false)
-  const [disabled, setDisabled] = useState(false)
 
+  const fieldAttrs = [
+    variant === "default" ? "" : ` variant="${variant}"`,
+    side === "start" ? "" : ` side="${side}"`,
+    size === "small" ? "" : ` size="${size}"`,
+  ].join("")
   const code = [
-    'import { Checkbox, CheckboxField } from "@minthe/ui/checkbox"',
+    'import { Checkbox, CheckboxContent, CheckboxDescription, CheckboxField, CheckboxHeader, CheckboxIndicator, CheckboxLabel } from "@minthe/ui/checkbox"',
     "",
-    `<CheckboxField${disabled ? " disabled" : ""} variant="${variant}" side="${side}" size="${size}">`,
-    `  <Checkbox${indeterminate ? " indeterminate" : ""} defaultChecked>`,
+    `<CheckboxField${fieldAttrs}>`,
+    "  <Checkbox defaultChecked>",
     "    <CheckboxIndicator />",
     "  </Checkbox>",
     "  <CheckboxContent>",
@@ -44,11 +47,12 @@ export function CheckboxPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Checkbox playground preview"
       code={code}
       preview={
         <div className="w-fit max-w-80">
-          <CheckboxField disabled={disabled} variant={variant} side={side} size={size}>
-            <Checkbox defaultChecked indeterminate={indeterminate}>
+          <CheckboxField variant={variant} side={side} size={size}>
+            <Checkbox defaultChecked>
               <CheckboxIndicator />
             </Checkbox>
             <CheckboxContent>
@@ -92,18 +96,6 @@ export function CheckboxPlayground() {
             { label: "base", value: "base" },
           ],
           onChange: (value) => setSize(value as CheckboxFieldSize),
-        },
-        {
-          type: "switch",
-          label: "indeterminate",
-          checked: indeterminate,
-          onChange: setIndeterminate,
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />

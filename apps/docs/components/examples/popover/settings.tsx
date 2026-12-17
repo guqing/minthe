@@ -1,3 +1,5 @@
+"use client"
+
 import { Button } from "@minthe/ui/button"
 import {
   Popover,
@@ -8,7 +10,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@minthe/ui/popover"
-import { Switch } from "@minthe/ui/switch"
+import { Switch, SwitchContent, SwitchField, SwitchHeader, SwitchLabel, SwitchThumb } from "@minthe/ui/switch"
 
 const PopoverSettingsExample = () => (
   <Popover>
@@ -25,18 +27,26 @@ const PopoverSettingsExample = () => (
           <PopoverHeader>
             <PopoverTitle>Page settings</PopoverTitle>
           </PopoverHeader>
-          <label className="flex items-center justify-between gap-3">
-            <span className="text-13-bold text-text-main-strong">
-              Show in navigation
-            </span>
-            <Switch defaultChecked size="small" />
-          </label>
-          <label className="flex items-center justify-between gap-3">
-            <span className="text-13-bold text-text-main-strong">
-              Hide from search
-            </span>
-            <Switch size="small" />
-          </label>
+          <SwitchField side="end">
+            <Switch defaultChecked size="small">
+              <SwitchThumb />
+            </Switch>
+            <SwitchContent>
+              <SwitchHeader>
+                <SwitchLabel>Show in navigation</SwitchLabel>
+              </SwitchHeader>
+            </SwitchContent>
+          </SwitchField>
+          <SwitchField side="end">
+            <Switch size="small">
+              <SwitchThumb />
+            </Switch>
+            <SwitchContent>
+              <SwitchHeader>
+                <SwitchLabel>Hide from search</SwitchLabel>
+              </SwitchHeader>
+            </SwitchContent>
+          </SwitchField>
         </PopoverPopup>
       </PopoverPositioner>
     </PopoverPortal>

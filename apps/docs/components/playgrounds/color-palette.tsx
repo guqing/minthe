@@ -22,9 +22,9 @@ export function ColorPalettePlayground() {
   const [variant, setVariant] = useState<ColorPaletteVariant>("compact");
 
   const code = [
-    'import { ColorPalette } from "@minthe/ui/color-palette"',
+    'import { ColorPalette, ColorPaletteItem, ColorPaletteItems, ColorPaletteName, ColorPaletteValue } from "@minthe/ui/color-palette"',
     "",
-    `<ColorPalette variant="${variant}">`,
+    `<ColorPalette${variant === "compact" ? "" : ` variant="${variant}"`}>`,
     "  <ColorPaletteItems>",
     ...COLORS.flatMap((color) => [
       `    <ColorPaletteItem color="${color.value}">`,
@@ -38,6 +38,7 @@ export function ColorPalettePlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Color palette playground preview"
       code={code}
       preview={
         <ColorPalette className="w-full" variant={variant}>

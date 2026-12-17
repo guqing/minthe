@@ -144,6 +144,7 @@ export function AvatarPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Avatar playground preview"
       language="tsx"
       code={code}
       preview={preview}

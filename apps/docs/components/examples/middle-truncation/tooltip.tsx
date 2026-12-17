@@ -14,8 +14,8 @@ function BranchLink({ branch }: { branch: string }) {
   const [truncated, setTruncated] = useState(false)
 
   return (
-    <Tooltip disabled={!truncated}>
-      <TooltipTrigger render={<Link href="#branches" />}>
+    <Tooltip disableHoverablePopup disabled={!truncated}>
+      <TooltipTrigger render={<Link href="#branches" truncate />}>
         <MiddleTruncation onTruncatedChange={setTruncated}>
           {branch}
         </MiddleTruncation>

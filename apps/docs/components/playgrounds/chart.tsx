@@ -69,6 +69,7 @@ export function ChartPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Chart playground preview"
       language="tsx"
       code={code}
       preview={

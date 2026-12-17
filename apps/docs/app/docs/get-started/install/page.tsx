@@ -31,6 +31,7 @@ import {
   StepsContent,
   StepsIndicator,
   StepsItem,
+  StepsTitle,
 } from "@minthe/ui/steps"
 
 export const metadata = {
@@ -53,12 +54,14 @@ export default function InstallPage() {
 
       <Steps>
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="install-the-package">
+                Install the package
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="install-the-package">
-              Install the package
-            </Heading>
             <Prose>
               Minthe is distributed through a shadcn registry. Register the{" "}
               <InlineCode>@minthe</InlineCode> namespace once with your shadcn
@@ -86,12 +89,14 @@ export default function InstallPage() {
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="add-the-css">
+                Add the CSS
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="add-the-css">
-              Add the CSS
-            </Heading>
             <Prose>
               The theme entry includes Tailwind and Minthe&apos;s tokens. Import it
               once in your global stylesheet, then enable the class-based dark
@@ -107,12 +112,14 @@ export default function InstallPage() {
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="load-the-fonts">
+                Load the fonts
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="load-the-fonts">
-              Load the fonts
-            </Heading>
             <Prose>
               Minthe ships no font files. The theme imports Inter and Paper Mono
               from <InlineCode>@fontsource-variable</InlineCode> and exposes
@@ -140,12 +147,14 @@ export default function InstallPage() {
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="add-the-root-layout">
+                Add the root layout
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="add-the-root-layout">
-              Add the root layout
-            </Heading>
             <Prose>
               A small theme script runs before the first paint, one toast
               provider serves the whole app, and a single tooltip provider
@@ -161,12 +170,14 @@ export default function InstallPage() {
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
-          <StepsContent className="gap-0">
+          <StepsIndicator />
+          <StepsContent>
+            <StepsTitle>
+              <Heading as="h2" id="use-minthes-cn">
+                Use Minthe&apos;s cn
+              </Heading>
+            </StepsTitle>
             <FoundationContent>
-            <Heading as="h2" id="use-minthes-cn">
-              Use Minthe&apos;s cn
-            </Heading>
             <Prose>
               A standard <InlineCode>cn</InlineCode> built on{" "}
               <InlineCode>clsx</InlineCode> and{" "}

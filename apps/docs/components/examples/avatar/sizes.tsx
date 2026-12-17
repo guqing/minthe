@@ -1,3 +1,5 @@
+"use client"
+
 import { Avatar, AvatarFallback, type AvatarSize } from "@minthe/ui/avatar";
 
 const SIZES: AvatarSize[] = [16, 18, 20, 24, 28, 32, 40, 48];

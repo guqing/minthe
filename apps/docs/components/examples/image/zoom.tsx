@@ -1,6 +1,5 @@
 "use client"
 
-import { Expand, Minus, Plus, X } from "lucide-react"
 import {
   Image,
   ImageLightboxActions,
@@ -16,6 +15,75 @@ import {
   ImageLightboxZoomOut,
   ImageMedia,
 } from "@minthe/ui/image"
+
+const Expand = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5 9 7M2.5 13.5 7 9"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
+
+const Plus = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M8 3.5V8M8 8V12.5M8 8H3.5M8 8H12.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
+
+const Minus = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M3.5 8H12.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
+
+const Cross = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M4 4l8 8M12 4l-8 8"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
 
 export function ImageZoomDemo() {
   return (
@@ -46,7 +114,7 @@ export function ImageZoomDemo() {
                   <Plus />
                 </ImageLightboxZoomIn>
                 <ImageLightboxClose aria-label="Close">
-                  <X />
+                  <Cross />
                 </ImageLightboxClose>
               </ImageLightboxActions>
             </ImageLightboxContent>

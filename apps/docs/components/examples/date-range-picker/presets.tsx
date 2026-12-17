@@ -1,3 +1,5 @@
+"use client"
+
 import { DateRangePicker, DateRangePickerCalendar, DateRangePickerHeader, DateRangePickerLabel, DateRangePickerPortal, DateRangePickerPositioner, DateRangePickerPopup, DateRangePickerPreset, DateRangePickerPresets, DateRangePickerTrigger } from "@minthe/ui/date-range-picker"
 
 export function DateRangePickerPresetsDemo() {

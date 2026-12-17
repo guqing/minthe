@@ -41,6 +41,8 @@ export function CopyPageButton({
   return (
     <button
       type="button"
+      data-component-item="button"
+      data-variant="secondary"
       onClick={copyMarkdown}
       aria-label={title ? `Copy ${title} page` : "Copy page"}
       className="relative inline-flex h-7 cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 px-2 py-1 text-14-bold whitespace-nowrap text-text-main-strong outline-hidden select-none bg-surface-main-surface-2 shadow-weak hover:bg-hover-base-surface-main-surface-2 focus-visible:shadow-weak-focus forced-colors:border [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-main-base"

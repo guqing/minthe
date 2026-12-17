@@ -28,6 +28,45 @@ type MermaidRenderResult =
   | { svg: string; width: number; height: number; type: string }
   | { error: { message: string } }
 
+
+function sequenceConfig(
+  themeVariables?: Record<string, string>
+): Record<string, unknown> {
+  return {
+    theme: "base",
+    themeVariables: {
+      fontSize: "13px",
+      fontFamily: "var(--font-sans)",
+      ...themeVariables,
+    },
+    flowchart: {
+      diagramPadding: 4,
+      nodeSpacing: 30,
+      rankSpacing: 40,
+      padding: 8,
+      wrappingWidth: 100,
+      minNodeWidth: 80,
+    },
+    sequence: {
+      actorFontSize: 13,
+      actorFontFamily: "var(--font-sans)",
+      messageFontSize: 11,
+      messageFontFamily: "var(--font-sans)",
+      noteFontSize: 13,
+      noteFontFamily: "var(--font-sans)",
+      actorMargin: 40,
+      width: 84,
+      height: 40,
+      boxMargin: { x: 10, y: 10 },
+      boxTextMargin: { x: 5, y: 5 },
+      noteMargin: { x: 10, y: 10 },
+      messageMargin: 24,
+      mirrorActors: true,
+      useMaxWidth: true,
+    },
+  }
+}
+
 export async function renderMermaid(
   source: string,
   options: { id: string; measurer?: TextMeasurer; now?: Date | number }
@@ -44,16 +83,22 @@ export async function renderMermaid(
     const mod = await import("mermaid")
     const mermaid = (mod.default ?? mod) as unknown as {
       initialize: (config: Record<string, unknown>) => void
-      render: (id: string, text: string) => Promise<{ svg: string }>
+      render: (
+        id: string,
+        text: string,
+        options?: Record<string, unknown>
+      ) => Promise<{ svg: string }>
     }
+    const config = sequenceConfig()
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: "strict",
-      theme: "base",
+      ...config,
     })
     const { svg } = await mermaid.render(
       `minthe-mermaid-${options.id.replace(/[^a-zA-Z0-9_-]/g, "")}`,
-      source
+      source,
+      { config }
     )
     const dims = parseSvgDimensions(svg)
     return {
@@ -139,8 +184,22 @@ function readThemeVariables(): Record<string, string> | undefined {
     ["titleColor", "--text-main-strong"],
     ["textColor", "--text-main-base"],
     ["edgeLabelBackground", "--surface-main-surface-1"],
+    ["actorBkg", "--surface-main-surface-1"],
+    ["actorBorder", "--stroke-main-base"],
+    ["actorTextColor", "--text-main-strong"],
+    ["actorLineColor", "--stroke-main-base"],
+    ["signalColor", "--stroke-main-strong"],
+    ["signalTextColor", "--text-main-weak"],
+    ["labelTextColor", "--text-main-weak"],
+    ["loopTextColor", "--text-main-weak"],
+    ["noteBkgColor", "--surface-main-surface-1"],
+    ["noteBorderColor", "--stroke-main-base"],
+    ["noteTextColor", "--text-main-strong"],
+    ["activationBkgColor", "--surface-main-surface-sunken-1"],
+    ["activationBorderColor", "--stroke-main-base"],
+    ["sequenceNumberColor", "--text-main-on-color"],
     ["fontFamily", "--font-inter"],
-    ["fontSize", "14px"],
+    ["fontSize", "13px"],
   ]
   const variables = entries
     .map(([key, token]): [string, string] => [
@@ -148,6 +207,10 @@ function readThemeVariables(): Record<string, string> | undefined {
       styles.getPropertyValue(token).trim(),
     ])
     .filter(([, value]) => value.length > 0)
+  variables.push(
+    ["labelBoxBkgColor", "transparent"],
+    ["labelBoxBorderColor", "transparent"]
+  )
   return variables.length > 0 ? Object.fromEntries(variables) : undefined
 }
 
@@ -155,7 +218,7 @@ const CANVAS_CLASS =
   "relative min-w-0 cursor-grab touch-pan-y overflow-hidden rounded-(--corner-box-8-inset) bg-surface-main-surface-0 shadow-weak-no-inset outline-hidden select-none after:pointer-events-none after:absolute after:inset-0 after:z-1 after:rounded-(--corner-box-8-inset) after:shadow-(--shadow-part-inset) focus-visible:shadow-weak-focus data-dragging:cursor-grabbing forced-colors:border forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 bg-[radial-gradient(circle,var(--stroke-main-base)_1px,transparent_1px)] bg-size-[16px_16px] print:overflow-visible print:bg-none [--pele-accent:var(--text-main-base)] [--pele-bg:var(--surface-main-surface-0)] [--pele-border:var(--stroke-main-base)] [--pele-fg-on-dark:var(--text-main-on-color)] [--pele-fg-on-light:var(--black-a12)] [--pele-fg:var(--text-main-base)] [--pele-font-mono:var(--font-mono)] [--pele-font:var(--font-sans)] [--pele-line:var(--stroke-main-strong)] [--pele-muted:var(--text-main-weak)] [--pele-radius:var(--corner-6)] [--pele-surface-alt:var(--surface-main-surface-sunken-1)] [--pele-surface:var(--surface-main-surface-1)] [--pele-series-1:var(--icon-special-chart-gray)] [--pele-series-2:var(--icon-special-violet)] [--pele-series-3:var(--icon-special-crimson)] [--pele-series-4:var(--icon-special-sky)] [--pele-series-5:var(--icon-special-teal)] [--pele-series-6:var(--icon-special-chart-gray)] [--pele-series-7:var(--icon-special-violet)] [--pele-series-8:var(--icon-special-crimson)] forced-colors:[--pele-accent:LinkText] forced-colors:[--pele-bg:Canvas] forced-colors:[--pele-border:CanvasText] forced-colors:[--pele-fg-on-dark:CanvasText] forced-colors:[--pele-fg-on-light:CanvasText] forced-colors:[--pele-fg:CanvasText] forced-colors:[--pele-line:CanvasText] forced-colors:[--pele-muted:CanvasText] forced-colors:[--pele-surface-alt:Canvas] forced-colors:[--pele-surface:Canvas] [&_.pele-cluster>rect]:stroke-none [&_.pele-cluster>rect]:[fill-opacity:1] forced-colors:[&_.pele-cluster>rect]:stroke-[CanvasText] [&_.pele-edge-label_text]:fill-text-main-weak forced-colors:[&_.pele-edge-label_text]:fill-[CanvasText] [&_.pele-edges]:stroke-[1.25] [&_.pele-slice-labels]:fill-text-main-strong [&_.pele-slice-labels]:stroke-surface-main-surface-0 [&_.pele-slice-labels]:stroke-3 [&_.pele-slice-labels]:[paint-order:stroke]"
 
 const STAGE_CLASS =
-  "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none max-w-full min-w-(--mermaid-min-width) print:min-w-0 print:translate-none! print:scale-100! [&_svg]:h-auto [&_svg]:max-w-none! [&_svg]:w-[min(var(--mermaid-width),calc(max(30rem,var(--mermaid-min-height))*var(--mermaid-ratio)))] print:[&_svg]:max-w-full"
+  "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none max-w-full min-w-(--mermaid-min-width) print:min-w-0 print:translate-none! print:scale-100! [&_svg]:h-auto [&_svg]:max-w-full! [&_svg]:w-[min(var(--mermaid-width),calc(max(30rem,var(--mermaid-min-height))*var(--mermaid-ratio)))] print:[&_svg]:max-w-full [--mermaid-actorBkg:var(--surface-main-surface-1)] [--mermaid-actorBorder:var(--stroke-main-base)] [--mermaid-actorTextColor:var(--text-main-strong)] [--mermaid-actorLineColor:var(--stroke-main-base)] [--mermaid-fontSize:13px] [--mermaid-signalColor:var(--stroke-main-strong)] [--mermaid-signalTextColor:var(--text-main-weak)] [--mermaid-strokeWidth:1.25px] [--mermaid-mainBkg:var(--surface-main-surface-1)] [--mermaid-nodeBorder:var(--stroke-main-base)] [--mermaid-nodeTextColor:var(--text-main-strong)] [--mermaid-lineColor:var(--stroke-main-strong)] [--mermaid-arrowheadColor:var(--stroke-main-strong)] [--mermaid-edgeLabelBackground:var(--surface-main-surface-1)] [--mermaid-flowchartEdgeLabelColor:var(--text-main-weak)] [&_rect.actor]:[rx:var(--corner-6)] [&_g.node_rect]:[rx:var(--corner-6)]"
 
 const ACTION_BUTTON_CLASS =
   "relative inline-flex cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border forced-colors:[&_:where(svg)]:text-current focus-visible:shadow-weak-focus focus-visible:outline-hidden [a]:cursor-pointer data-disabled:cursor-not-allowed not-aria-busy:data-disabled:opacity-50 forced-colors:data-active:outline-2 forced-colors:data-active:-outline-offset-2 forced-colors:data-active:outline-[Highlight] forced-colors:data-active:outline-solid forced-colors:data-active:focus-visible:outline-offset-2 forced-colors:data-active:focus-visible:outline-[ButtonText] aria-busy:cursor-not-allowed [&_svg]:size-4 [&_svg]:shrink-0 h-7 py-1 text-text-main-base [&_:where(svg)]:text-icon-main-base not-data-disabled:not-aria-busy:not-data-active:hover:bg-surface-hover-base data-popup-open:bg-surface-hover-base data-active:bg-surface-special-gray data-active:text-text-main-strong w-7 px-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:not-data-disabled:hover:bg-transparent"
@@ -214,18 +277,23 @@ function Mermaid({
         const mod = await import("mermaid")
         const mermaid = (mod.default ?? mod) as unknown as {
           initialize: (config: Record<string, unknown>) => void
-          render: (id: string, text: string) => Promise<{ svg: string }>
+          render: (
+        id: string,
+        text: string,
+        options?: Record<string, unknown>
+      ) => Promise<{ svg: string }>
         }
         const themeVariables = readThemeVariables()
+        const config = sequenceConfig(themeVariables)
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
-          theme: "base",
-          ...(themeVariables ? { themeVariables } : {}),
+          ...config,
         })
         const { svg } = await mermaid.render(
           `minthe-mermaid-${reactId}`,
-          sourceText
+          sourceText,
+          { config }
         )
         if (!cancelled) {
           setRendered({
@@ -484,7 +552,7 @@ function MermaidStage({
       style={style}
       className={cn(
         dialog
-          ? "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none absolute inset-s-0 top-0 [&_svg]:max-w-none!"
+          ? "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none absolute inset-s-0 top-0 [&_svg]:max-w-full!"
           : STAGE_CLASS,
         className
       )}

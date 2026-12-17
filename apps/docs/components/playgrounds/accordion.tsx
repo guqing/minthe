@@ -20,20 +20,9 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const ITEMS = [
   {
-    answer:
-      "Yes. Mintlify creates a private repository for you, and you can connect one later.",
+    answer: "Yes. Mintlify creates a private repository for you.",
     question: "Can I skip connecting a Git provider?",
     value: "git",
-  },
-  {
-    answer: "Yes. Every push builds a new preview.",
-    question: "Do previews update on every push?",
-    value: "previews",
-  },
-  {
-    answer: "Yes. Add it under Settings.",
-    question: "Can I use my own domain?",
-    value: "domain",
   },
 ]
 
@@ -122,21 +111,21 @@ function buildCode({
   const chevron = side === "end" ? "<ChevronDown />" : "<ChevronRight />"
   const indicator = plusMinus
     ? `\
-        <Accordion.Indicator>
-          <Accordion.ExpandIcon>
+        <AccordionIndicator>
+          <AccordionExpandIcon>
             <Plus />
-          </Accordion.ExpandIcon>
-          <Accordion.CollapseIcon>
+          </AccordionExpandIcon>
+          <AccordionCollapseIcon>
             <Minus />
-          </Accordion.CollapseIcon>
-        </Accordion.Indicator>`
+          </AccordionCollapseIcon>
+        </AccordionIndicator>`
     : `\
-        <Accordion.Indicator${side === "end" ? " rotation={180}" : ""}>
+        <AccordionIndicator${side === "end" ? " rotation={180}" : ""}>
           ${chevron}
-        </Accordion.Indicator>`
+        </AccordionIndicator>`
 
   return [
-    'import { Accordion } from "@minthe/ui/accordion";',
+    'import { Accordion, AccordionCollapseIcon, AccordionExpandIcon, AccordionHeader, AccordionIndicator, AccordionItem, AccordionPanel, AccordionTitle, AccordionTrigger } from "@minthe/ui/accordion";',
     "",
     'const ChevronRight = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2.67 10.86 7.53a.67.67 0 0 1 0 .94L6 13.33" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;',
     ...(side === "end"
@@ -151,19 +140,19 @@ function buildCode({
         ]
       : []),
     "",
-    `<Accordion.Root defaultValue={["git"]} size="${size}" side="${side}" variant="${variant}">`,
+    `<Accordion defaultValue={["git"]} size="${size}"${side === "start" ? "" : ` side="${side}"`} variant="${variant}">`,
     ...ITEMS.flatMap((item) => [
-      `  <Accordion.Item value="${item.value}">`,
-      "    <Accordion.Header>",
-      "      <Accordion.Trigger>",
+      `  <AccordionItem value="${item.value}">`,
+      "    <AccordionHeader>",
+      "      <AccordionTrigger>",
       indicator,
-      `        <Accordion.Title>${item.question}</Accordion.Title>`,
-      "      </Accordion.Trigger>",
-      "    </Accordion.Header>",
-      `    <Accordion.Panel>${item.answer}</Accordion.Panel>`,
-      "  </Accordion.Item>",
+      `        <AccordionTitle>${item.question}</AccordionTitle>`,
+      "      </AccordionTrigger>",
+      "    </AccordionHeader>",
+      `    <AccordionPanel>${item.answer}</AccordionPanel>`,
+      "  </AccordionItem>",
     ]),
-    "</Accordion.Root>",
+    "</Accordion>",
   ].join("\n")
 }
 
@@ -177,6 +166,7 @@ export function AccordionPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Accordion playground preview"
       language="tsx"
       code={buildCode({ variant, size, side, icon })}
       preview={

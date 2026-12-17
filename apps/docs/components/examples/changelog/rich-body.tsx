@@ -23,7 +23,7 @@ export function ChangelogRichBodyDemo() {
             </ChangelogTitle>
             <ChangelogVersion>v2.4.0</ChangelogVersion>
             <ChangelogTags>
-              <Badge variant="secondary" size="small">
+              <Badge size="inline" type="color">
                 Assistant
               </Badge>
             </ChangelogTags>

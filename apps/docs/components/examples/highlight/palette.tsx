@@ -1,3 +1,5 @@
+"use client"
+
 import { Highlight, type HighlightBackground, type HighlightColor } from "@minthe/ui/highlight"
 
 const COLORS: HighlightColor[] = ["red", "orange", "green", "blue", "violet", "plum"]

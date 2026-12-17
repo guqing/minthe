@@ -1442,7 +1442,7 @@ function DataTable<Row extends { id: TableRowId }>({
         data-component-item="table-viewport"
         data-scrollbar-type="overlay"
         role="presentation"
-        className="scroll-ps-(--table-pinned-start) scroll-pe-(--table-pinned-end) overflow-x-auto overflow-y-hidden overscroll-x-none base-ui-disable-scrollbar [&::-webkit-scrollbar]:hidden"
+        className="scroll-ps-(--table-pinned-start) scroll-pe-(--table-pinned-end) overflow-x-auto overflow-y-hidden! overscroll-x-none print:data-print-columns:*:data-[component-item=table-grid]:grid-cols-(--table-print-columns)! internal-base-ui-mosaic-viewport base-ui-disable-scrollbar [&::-webkit-scrollbar]:hidden"
       >
         <div
           ref={gridRef}
@@ -1489,11 +1489,21 @@ function DataTable<Row extends { id: TableRowId }>({
             }}
           >
             <div
-              data-slot="table-header-row"
-              data-component-item="table-header-row"
-              role="row"
-              aria-rowindex={1}
-              className="h-8!"
+              role="presentation"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "subgrid",
+                gridColumn: "1 / -1",
+                gridAutoRows: "max-content",
+                overflow: "clip",
+              }}
+            >
+              <div
+                data-slot="table-header-row"
+                data-component-item="table-header-row"
+                role="row"
+                aria-rowindex={1}
+                className="h-8!"
               style={{
                 display: "grid",
                 gridTemplateColumns: "subgrid",
@@ -1518,6 +1528,13 @@ function DataTable<Row extends { id: TableRowId }>({
                   style={{ boxSizing: "border-box", gridRow: 1, gridColumn: 1 }}
                   onFocus={() => setActiveCell({ row: 0, col: 0 })}
                 >
+                  <span
+                    className="min-w-0 truncate sr-only select-none"
+                    dir="auto"
+                    role="presentation"
+                  >
+                    Select
+                  </span>
                   <button
                     type="button"
                     role="checkbox"
@@ -1608,10 +1625,10 @@ function DataTable<Row extends { id: TableRowId }>({
                         : cellGapRest,
                       isEndAligned && "justify-end text-end",
                       sortable &&
-                        "cursor-pointer gap-1 select-none hover:text-hover-inverse-text-main-base",
+                        "cursor-interactive gap-1 select-none hover:text-hover-inverse-text-main-base",
                       kind === "avatar" &&
                         "ps-[calc(var(--table-cell-gap-start)+2.125rem)]",
-                      isEndAligned && sortable && "flex-row-reverse"
+                      isEndAligned && "flex-row-reverse"
                     )}
                     style={{
                       boxSizing: "border-box",
@@ -1643,7 +1660,13 @@ function DataTable<Row extends { id: TableRowId }>({
                 )
               })}
             </div>
+            </div>
           </div>
+
+          <div
+            role="presentation"
+            style={{ height: 0, gridColumn: "1 / -1" }}
+          />
 
           <div
             data-slot="table-body"
@@ -1657,7 +1680,26 @@ function DataTable<Row extends { id: TableRowId }>({
               gridAutoRows: "max-content",
             }}
           >
-            {displayRows.map(({ row, depth, expanded, expandable }, rowIndex) => {
+            <div
+              role="presentation"
+              style={{
+                display: "grid",
+                gridTemplateColumns: "subgrid",
+                gridColumn: "1 / -1",
+                gridAutoRows: "max-content",
+              }}
+            >
+              <div
+                role="presentation"
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "subgrid",
+                  gridColumn: "1 / -1",
+                  gridAutoRows: "max-content",
+                  overflow: "clip",
+                }}
+              >
+                {displayRows.map(({ row, depth, expanded, expandable }, rowIndex) => {
               const rowId = row.id
               const isSelectable =
                 rowSelectionMode !== "none" &&
@@ -1895,19 +1937,25 @@ function DataTable<Row extends { id: TableRowId }>({
                 </div>
               )
             })}
+              </div>
+            </div>
           </div>
 
           <div
-            aria-atomic="true"
-            aria-live="polite"
-            data-slot="table-empty"
-            data-component-item="table-empty"
-            role="status"
-            className="not-empty:flex not-empty:min-h-44 not-empty:items-center not-empty:justify-center not-empty:text-center not-empty:text-14-regular not-empty:text-text-main-weak"
-            style={{ gridColumn: "1 / -1" }}
-          >
-            {!loading && rows.length === 0 ? empty : null}
-          </div>
+            role="presentation"
+            style={{ height: 0, gridColumn: "1 / -1" }}
+          />
+        </div>
+
+        <div
+          aria-atomic="true"
+          aria-live="polite"
+          data-slot="table-empty"
+          data-component-item="table-empty"
+          role="status"
+          className="not-empty:flex not-empty:min-h-44 not-empty:items-center not-empty:justify-center not-empty:text-center not-empty:text-14-regular not-empty:text-text-main-weak"
+        >
+          {!loading && rows.length === 0 ? empty : null}
         </div>
       </div>
 

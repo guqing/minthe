@@ -106,6 +106,7 @@ export function TooltipPlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Tooltip playground preview"
       language="tsx"
       code={buildCode(side)}
       preview={

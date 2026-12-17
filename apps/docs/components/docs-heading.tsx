@@ -17,8 +17,9 @@ export function Heading({
       id={id}
       tabIndex={-1}
       className={cn(
-        "text-text-main-strong focus-visible:outline-hidden",
+        "group/heading focus-visible:outline-hidden",
         Tag === "h2" ? "text-h2" : "text-h3",
+        "text-text-main-strong",
         className
       )}
     >

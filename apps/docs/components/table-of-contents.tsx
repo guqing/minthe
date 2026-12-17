@@ -61,7 +61,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
         >
           On this page
         </p>
-        <ul className="flex flex-col shadow-[inset_1px_0_0_var(--stroke-main-weak)] forced-colors:border-s">
+        <ul className="flex flex-col shadow-[inset_1px_0_0_var(--stroke-main-weak)] rtl:shadow-[inset_-1px_0_0_var(--stroke-main-weak)] forced-colors:border-s">
           {items.map((item) => {
             const active = activeId === item.id
             return (
@@ -72,7 +72,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
                   className={cn(
                     "flex min-h-7 items-center ps-3 transition-colors duration-150 hover:text-text-main-strong focus-visible:shadow-focus-ring focus-visible:outline-hidden motion-reduce:transition-none",
                     active
-                      ? "text-13-bold text-text-main-strong shadow-[inset_1px_0_0_var(--text-main-strong)] forced-colors:-ms-px forced-colors:border-s-2 forced-colors:border-[Highlight]"
+                      ? "text-13-bold text-text-main-strong shadow-[inset_1px_0_0_var(--text-main-strong)] rtl:shadow-[inset_-1px_0_0_var(--text-main-strong)] forced-colors:-ms-px forced-colors:border-s-2 forced-colors:border-[Highlight]"
                       : "text-13-regular text-text-main-weak"
                   )}
                 >
@@ -104,7 +104,7 @@ export function MobileToc({ items }: { items: TocItem[] }) {
   const circumference = 6 * 2 * Math.PI
 
   return (
-    <div className="sticky top-14 z-10 flex h-11 items-center bg-surface-main-surface-0 ps-[max(--spacing(2),calc((100%-45rem)/2-var(--spacing)*2))] pe-[max(--spacing(4),calc((100%-45rem)/2))] shadow-[inset_0_calc(-1*var(--hairline))_0_var(--stroke-main-base)] min-[1324px]:hidden print:hidden forced-colors:border-b">
+    <div className="sticky top-14 z-10 flex h-11 items-center bg-surface-main-surface-0 ps-[max(--spacing(2),calc((100%-45rem)/2-var(--spacing)*2))] pe-[max(--spacing(4),calc((100%-45rem)/2))] shadow-[inset_0_calc(-1*var(--hairline))_0_var(--stroke-main-base)] max-md:hidden min-[1324px]:hidden print:hidden forced-colors:border-b">
       <button
         type="button"
         aria-expanded={open}

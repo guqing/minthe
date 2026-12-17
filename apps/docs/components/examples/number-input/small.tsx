@@ -1,3 +1,5 @@
+"use client"
+
 import { NumberInput, NumberInputControl, NumberInputDecrement, NumberInputGroup, NumberInputHeader, NumberInputIncrement, NumberInputLabel } from "@minthe/ui/number-input"
 
 export function NumberInputSmallDemo() {

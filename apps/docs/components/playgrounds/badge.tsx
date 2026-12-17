@@ -29,6 +29,7 @@ export function BadgePlayground() {
 
   return (
     <PlaygroundPanel
+      ariaLabel="Badge playground preview"
       language="tsx"
       code={code}
       preview={

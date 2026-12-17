@@ -33,12 +33,10 @@ const markerOptions: StepsMarkerVariant[] = ["box", "circle", "number", "dot"]
 export function StepsPlayground() {
   const [variant, setVariant] = useState<StepsVariant>("timeline")
   const [marker, setMarker] = useState<StepsMarkerVariant>("box")
-  const [dashed, setDashed] = useState(false)
 
   const attrs = [
     variant === "timeline" ? "" : ` variant="${variant}"`,
     variant === "timeline" && marker !== "box" ? ` marker="${marker}"` : "",
-    variant === "timeline" && dashed ? ' line="dashed"' : "",
   ].join("")
 
   const code = `import { Steps, StepsContent, StepsDescription, StepsItem, StepsMarker, StepsTitle } from "@minthe/ui/steps";
@@ -70,13 +68,13 @@ export function StepsPlayground() {
   return (
     <PlaygroundPanel
       language="tsx"
+      ariaLabel="Steps playground preview"
       code={code}
       preview={
         <Steps
-          key={`${variant}-${marker}-${dashed}`}
+          key={`${variant}-${marker}`}
           className="w-fit max-w-80"
           marker={variant === "timeline" ? marker : "box"}
-          line={variant === "timeline" && dashed ? "dashed" : "solid"}
           variant={variant}
         >
           {ITEMS.map((item) => (
@@ -110,12 +108,6 @@ export function StepsPlayground() {
             value: item,
           })),
           onChange: (value) => setMarker(value as StepsMarkerVariant),
-        },
-        {
-          type: "switch",
-          label: "dashed",
-          checked: dashed,
-          onChange: setDashed,
         },
       ]}
     />

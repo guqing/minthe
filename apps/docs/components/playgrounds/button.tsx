@@ -67,9 +67,6 @@ export function ButtonPlayground() {
   const [variant, setVariant] = useState<ButtonVariant>("primary")
   const [size, setSize] = useState<ButtonSize>("base")
   const [shape, setShape] = useState<ButtonShape>("default")
-  const [iconLeft, setIconLeft] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [disabled, setDisabled] = useState(false)
 
   const square = shape === "square"
   const code = square
@@ -78,13 +75,12 @@ export function ButtonPlayground() {
         "",
         iconHelpers,
         "",
-        `<Button aria-label="New page" iconLeft={<Plus />}${loading ? " loading" : " loading={false}"} shape="square" size="${size}"${disabled ? " disabled" : ""} variant="${variant}" />`,
+        `<Button aria-label="New page" iconLeft={<Plus />} loading={false} shape="square" size="${size}" variant="${variant}" />`,
       ].join("\n")
     : [
         `import { Button } from "@minthe/ui/button";`,
-        ...(iconLeft ? ["", iconHelpers] : []),
         "",
-        `<Button${disabled ? " disabled" : ""}${iconLeft ? " iconLeft={<Plus />}" : ""}${loading ? " loading" : " loading={false}"} size="${size}" variant="${variant}">`,
+        `<Button loading={false} size="${size}" variant="${variant}">`,
         "  New page",
         "</Button>",
       ].join("\n")
@@ -93,26 +89,19 @@ export function ButtonPlayground() {
     <PlaygroundPanel
       language="tsx"
       code={code}
+      ariaLabel="Button playground preview"
       preview={
         square ? (
           <Button
             aria-label="New page"
-            disabled={disabled}
             iconLeft={<Plus />}
-            loading={loading}
+            loading={false}
             shape="square"
             size={size}
             variant={variant}
           />
         ) : (
-          <Button
-            disabled={disabled}
-            iconLeft={iconLeft ? <Plus /> : undefined}
-            loading={loading}
-            shape={shape}
-            size={size}
-            variant={variant}
-          >
+          <Button loading={false} shape={shape} size={size} variant={variant}>
             New page
           </Button>
         )
@@ -144,24 +133,6 @@ export function ButtonPlayground() {
             { label: "square", value: "square" },
           ],
           onChange: (value) => setShape(value as ButtonShape),
-        },
-        {
-          type: "switch",
-          label: "iconLeft",
-          checked: iconLeft,
-          onChange: setIconLeft,
-        },
-        {
-          type: "switch",
-          label: "loading",
-          checked: loading,
-          onChange: setLoading,
-        },
-        {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
         },
       ]}
     />
