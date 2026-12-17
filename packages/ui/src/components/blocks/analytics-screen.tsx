@@ -207,17 +207,17 @@ function AnalyticsPanel({
 }
 
 function AnalyticsSectionHeading({
-  id,
+  headingId,
   title,
   children,
 }: {
-  id: AnalyticsSection
+  headingId: string
   title: string
   children?: React.ReactNode
 }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h2 id={`analytics-${id}-heading`} className="text-label text-foreground">
+      <h2 id={headingId} className="text-label text-foreground">
         {title}
       </h2>
       {children}
@@ -273,15 +273,28 @@ function AnalyticsScreen({
   const [filterMenuOpen, setFilterMenuOpen] = React.useState(false)
   const [rankingMetric, setRankingMetric] = React.useState("human")
   const [exportStatus, setExportStatus] = React.useState("")
+  const uid = React.useId()
+  const sectionRefs = React.useRef<
+    Record<AnalyticsSection, HTMLElement | null>
+  >({
+    traffic: null,
+    rankings: null,
+    assistant: null,
+    search: null,
+    automations: null,
+    feedback: null,
+  })
+  const sectionId = (section: AnalyticsSection) => `${uid}-${section}`
+  const headingId = (section: AnalyticsSection) =>
+    `${uid}-${section}-heading`
 
   const handleSectionClick = (section: AnalyticsSection) => {
     setActiveSection(section)
     onSectionChange?.(section)
-    if (typeof document !== "undefined") {
-      document
-        .getElementById(`analytics-${section}`)
-        ?.scrollIntoView?.({ behavior: "smooth", block: "start" })
-    }
+    sectionRefs.current[section]?.scrollIntoView?.({
+      behavior: "smooth",
+      block: "start",
+    })
   }
 
   const handleExport = () => {
@@ -450,11 +463,17 @@ function AnalyticsScreen({
           </header>
 
           <section
-            id="analytics-traffic"
-            aria-labelledby="analytics-traffic-heading"
+            ref={(node) => {
+              sectionRefs.current.traffic = node
+            }}
+            id={sectionId("traffic")}
+            aria-labelledby={headingId("traffic")}
             className="flex scroll-mt-4 flex-col gap-4"
           >
-            <AnalyticsSectionHeading id="traffic" title="Traffic" />
+            <AnalyticsSectionHeading
+              headingId={headingId("traffic")}
+              title="Traffic"
+            />
             <AnalyticsStatGroup>
               <AnalyticsStatCard
                 label="Human visitors"
@@ -488,12 +507,15 @@ function AnalyticsScreen({
           </section>
 
           <section
-            id="analytics-rankings"
-            aria-labelledby="analytics-rankings-heading"
+            ref={(node) => {
+              sectionRefs.current.rankings = node
+            }}
+            id={sectionId("rankings")}
+            aria-labelledby={headingId("rankings")}
             className="flex scroll-mt-4 flex-col gap-3"
           >
             <AnalyticsSectionHeading
-              id="rankings"
+              headingId={headingId("rankings")}
               title="Rankings"
             >
               <Select
@@ -530,12 +552,14 @@ function AnalyticsScreen({
                 </TableHeader>
                 <TableBody>
                   <TableRow>
-                    <TableCell className="tabular-nums text-muted-foreground">
-                      1
+                    <TableCell>
+                      <span className="tabular-nums text-muted-foreground">
+                        1
+                      </span>
                     </TableCell>
                     <TableCell>/</TableCell>
-                    <TableCell className="text-right tabular-nums">
-                      4
+                    <TableCell className="text-right">
+                      <span className="tabular-nums">4</span>
                     </TableCell>
                   </TableRow>
                 </TableBody>
@@ -546,11 +570,17 @@ function AnalyticsScreen({
           </section>
 
           <section
-            id="analytics-assistant"
-            aria-labelledby="analytics-assistant-heading"
+            ref={(node) => {
+              sectionRefs.current.assistant = node
+            }}
+            id={sectionId("assistant")}
+            aria-labelledby={headingId("assistant")}
             className="flex scroll-mt-4 flex-col gap-4"
           >
-            <AnalyticsSectionHeading id="assistant" title="Assistant" />
+            <AnalyticsSectionHeading
+              headingId={headingId("assistant")}
+              title="Assistant"
+            />
             <AnalyticsStatGroup>
               <AnalyticsStatCard
                 label="Total conversations"
@@ -601,11 +631,17 @@ function AnalyticsScreen({
           </section>
 
           <section
-            id="analytics-search"
-            aria-labelledby="analytics-search-heading"
+            ref={(node) => {
+              sectionRefs.current.search = node
+            }}
+            id={sectionId("search")}
+            aria-labelledby={headingId("search")}
             className="flex scroll-mt-4 flex-col gap-4"
           >
-            <AnalyticsSectionHeading id="search" title="Search" />
+            <AnalyticsSectionHeading
+              headingId={headingId("search")}
+              title="Search"
+            />
             <AnalyticsStatGroup>
               <AnalyticsStatCard label="Unique queries" value="0" />
               <AnalyticsStatCard label="Zero-result searches" value="0" />
@@ -622,11 +658,17 @@ function AnalyticsScreen({
           </section>
 
           <section
-            id="analytics-automations"
-            aria-labelledby="analytics-automations-heading"
+            ref={(node) => {
+              sectionRefs.current.automations = node
+            }}
+            id={sectionId("automations")}
+            aria-labelledby={headingId("automations")}
             className="flex scroll-mt-4 flex-col gap-4"
           >
-            <AnalyticsSectionHeading id="automations" title="Automations" />
+            <AnalyticsSectionHeading
+              headingId={headingId("automations")}
+              title="Automations"
+            />
             <AnalyticsStatGroup>
               <AnalyticsStatCard label="PRs generated" value="0" />
               <AnalyticsStatCard label="PRs merged" value="0" />
@@ -637,11 +679,17 @@ function AnalyticsScreen({
           </section>
 
           <section
-            id="analytics-feedback"
-            aria-labelledby="analytics-feedback-heading"
+            ref={(node) => {
+              sectionRefs.current.feedback = node
+            }}
+            id={sectionId("feedback")}
+            aria-labelledby={headingId("feedback")}
             className="flex scroll-mt-4 flex-col gap-4"
           >
-            <AnalyticsSectionHeading id="feedback" title="Feedback" />
+            <AnalyticsSectionHeading
+              headingId={headingId("feedback")}
+              title="Feedback"
+            />
             <div className="grid gap-4 md:grid-cols-2">
               <AnalyticsPanel title="Page ratings">
                 <AnalyticsEmptyState title="No page ratings for this range" />

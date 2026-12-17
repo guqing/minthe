@@ -43,7 +43,7 @@ export function ButtonGroupRenderDemo() {
         <Button
           variant="secondary"
           size="base"
-          render={<a href="#examples" />}
+          render={<a href="/docs" />}
           nativeButton={false}
         >
           Docs

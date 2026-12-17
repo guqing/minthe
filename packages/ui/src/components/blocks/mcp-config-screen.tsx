@@ -162,6 +162,11 @@ function McpConfigScreen({
   const [copied, setCopied] = React.useState(false)
   const [credentials, setCredentials] = React.useState<McpCredential[]>([])
   const [installStatus, setInstallStatus] = React.useState("")
+  const uid = React.useId()
+  const connectHeadingId = `${uid}-connect-heading`
+  const publishingHeadingId = `${uid}-publishing-heading`
+  const publishSwitchId = `${uid}-publish-switch`
+  const redirectHeadingId = `${uid}-redirect-heading`
 
   const handlePageChange = (next: McpPage) => {
     if (page === undefined) setInternalPage(next)
@@ -241,7 +246,7 @@ function McpConfigScreen({
         className="flex w-[280px] shrink-0 flex-col gap-5 overflow-y-auto border-r border-sidebar-border bg-sidebar px-3 py-4 text-sidebar-foreground"
       >
         <div className="px-2 text-label text-muted-foreground">MCP</div>
-        <nav aria-label="MCP pages">
+        <nav aria-label="MCP pages" className="flex flex-1 flex-col gap-5">
           <ul className="flex flex-col gap-0.5">
             <li>
               <button
@@ -262,28 +267,28 @@ function McpConfigScreen({
               </button>
             </li>
           </ul>
-        </nav>
-        <div className="flex flex-col gap-0.5">
-          <div className="px-2 pb-1 text-meta text-muted-foreground">
-            Access
+          <div className="flex flex-col gap-0.5">
+            <div className="px-2 pb-1 text-meta text-muted-foreground">
+              Access
+            </div>
+            <button
+              type="button"
+              data-slot="mcp-nav-item"
+              data-active={activePage === "credentials" ? "" : undefined}
+              aria-current={activePage === "credentials" ? "page" : undefined}
+              onClick={() => handlePageChange("credentials")}
+              className={cn(
+                "flex h-8 w-full items-center gap-2 rounded-sm px-2 text-left text-body outline-none focus-visible:shadow-focus-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon",
+                activePage === "credentials"
+                  ? "bg-accent text-foreground"
+                  : "text-muted-foreground hover:bg-accent hover:text-foreground"
+              )}
+            >
+              <KeyRound aria-hidden="true" />
+              Credentials
+            </button>
           </div>
-          <button
-            type="button"
-            data-slot="mcp-nav-item"
-            data-active={activePage === "credentials" ? "" : undefined}
-            aria-current={activePage === "credentials" ? "page" : undefined}
-            onClick={() => handlePageChange("credentials")}
-            className={cn(
-              "flex h-8 w-full items-center gap-2 rounded-sm px-2 text-left text-body outline-none focus-visible:shadow-focus-ring [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon",
-              activePage === "credentials"
-                ? "bg-accent text-foreground"
-                : "text-muted-foreground hover:bg-accent hover:text-foreground"
-            )}
-          >
-            <KeyRound aria-hidden="true" />
-            Credentials
-          </button>
-        </div>
+        </nav>
       </aside>
 
       <main
@@ -298,15 +303,19 @@ function McpConfigScreen({
             <>
               <section
                 data-slot="mcp-section"
-                aria-labelledby="mcp-connect-heading"
+                aria-labelledby={connectHeadingId}
                 className="flex flex-col gap-2"
               >
                 <h2
-                  id="mcp-connect-heading"
+                  id={connectHeadingId}
                   className="text-body text-muted-foreground"
                 >
                   Connect
                 </h2>
+                <div
+                  data-slot="mcp-connect-card"
+                  className="overflow-hidden rounded-lg border border-border bg-card shadow-weak"
+                >
                 <Tabs
                   value={client}
                   onValueChange={(value) => {
@@ -317,7 +326,7 @@ function McpConfigScreen({
                       handleClientChange(value as McpClientId)
                     }
                   }}
-                  className="gap-0 rounded-lg border border-border bg-card shadow-weak"
+                  className="gap-0"
                 >
                   <div className="border-b border-border p-3">
                     <TabsList aria-label="MCP client">
@@ -332,11 +341,7 @@ function McpConfigScreen({
                   {CLIENTS.map((item) => {
                     const itemCommand = item.command(serverUrl)
                     return (
-                      <TabsContent
-                        key={item.id}
-                        value={item.id}
-                        className="flex flex-col gap-0 p-0"
-                      >
+                      <TabsContent key={item.id} value={item.id}>
                         <div className="flex flex-wrap items-start justify-between gap-3 p-4">
                           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                             <h3 className="text-label text-foreground">
@@ -399,6 +404,7 @@ function McpConfigScreen({
                     )
                   })}
                 </Tabs>
+                </div>
                 <span
                   role="status"
                   aria-live="polite"
@@ -410,11 +416,11 @@ function McpConfigScreen({
 
               <section
                 data-slot="mcp-section"
-                aria-labelledby="mcp-publishing-heading"
+                aria-labelledby={publishingHeadingId}
                 className="flex flex-col gap-2"
               >
                 <h2
-                  id="mcp-publishing-heading"
+                  id={publishingHeadingId}
                   className="text-body text-muted-foreground"
                 >
                   Publishing
@@ -423,7 +429,7 @@ function McpConfigScreen({
                   <div className="flex items-start gap-3 px-4 py-3">
                     <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                       <label
-                        htmlFor="mcp-publish-switch"
+                        htmlFor={publishSwitchId}
                         className="cursor-pointer text-label text-foreground"
                       >
                         Push directly to your deploy branch
@@ -434,7 +440,7 @@ function McpConfigScreen({
                       </p>
                     </div>
                     <Switch
-                      id="mcp-publish-switch"
+                      id={publishSwitchId}
                       checked={publish}
                       onCheckedChange={(checked) => {
                         setPublish(Boolean(checked))
@@ -447,11 +453,11 @@ function McpConfigScreen({
 
               <section
                 data-slot="mcp-section"
-                aria-labelledby="mcp-redirect-heading"
+                aria-labelledby={redirectHeadingId}
                 className="flex flex-col gap-2"
               >
                 <h2
-                  id="mcp-redirect-heading"
+                  id={redirectHeadingId}
                   className="text-body text-muted-foreground"
                 >
                   Redirect URIs

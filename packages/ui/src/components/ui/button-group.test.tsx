@@ -1,3 +1,4 @@
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
@@ -23,7 +24,8 @@ describe("ButtonGroup", () => {
     expect(group).toHaveAttribute("data-orientation", "horizontal")
     expect(container.querySelector('[data-orientation="horizontal"]')).toBe(group)
     expect(group.className).toContain("[&>*:not(:first-child)]:[margin-inline-start:-1px]")
-    expect(group.className).toContain("[&>*:first-child]:rounded-l-md")
+    expect(group.className).toContain("[&>*:first-child]:rounded-s-md")
+    expect(group.className).toContain("[&>*:last-child]:rounded-e-md")
   })
 
   it("switches to vertical seams when orientation is vertical", () => {
@@ -90,6 +92,29 @@ describe("ButtonGroup", () => {
     expect(nav).toHaveAttribute("data-slot", "button-group")
     expect(nav).toHaveAttribute("data-orientation", "horizontal")
     expect(nav.querySelector("a")).toHaveAttribute("href", "/docs")
+  })
+
+  it("uses logical start and end rounding so it works in RTL", () => {
+    render(
+      <DirectionProvider direction="rtl">
+        <ButtonGroup aria-label="Publish actions">
+          <Button variant="secondary" size="base">
+            Preview
+          </Button>
+          <Button variant="primary" size="base">
+            Publish
+          </Button>
+        </ButtonGroup>
+      </DirectionProvider>
+    )
+
+    const group = screen.getByRole("group", { name: "Publish actions" })
+    expect(group.className).toContain("[&>*:first-child]:rounded-s-md")
+    expect(group.className).toContain("[&>*:last-child]:rounded-e-md")
+    expect(group.className).not.toContain("rounded-l-md")
+    expect(group.className).not.toContain("rounded-r-md")
+    expect(group.className).toContain("[margin-inline-start:-1px")
+    expect(group).toHaveAttribute("data-orientation", "horizontal")
   })
 
   it("allows an explicit aria role override", () => {

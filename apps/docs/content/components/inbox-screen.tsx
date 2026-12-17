@@ -60,7 +60,8 @@ export default defineComponentDoc({
           name: "defaultSection / section",
           type: '"all" | "suggestion" | "comment" | "request" | "verification"',
           default: '"all"',
-          description: "受控或非受控的当前分区；切换分区会重置该分区的筛选项。",
+          description:
+            "受控或非受控的当前分区；分区变化时（包括外部传入新的 section）会把筛选项重置为该分区的默认值。",
         },
         {
           name: "onSectionChange",
@@ -72,7 +73,7 @@ export default defineComponentDoc({
           type: "InboxItem[]",
           default: "[]",
           description:
-            "收件箱条目；每项包含 id、section、可选 category/kind/page/time/description 以及 unread 状态。",
+            "收件箱条目；每项包含 id、section、可选 category/kind/page/time/description 以及 unread 状态。传入新数组时会同步替换内部列表。",
         },
         {
           name: "onDateRangeChange",
@@ -160,7 +161,7 @@ export default defineComponentDoc({
     "有 items 时每个条目是可聚焦按钮，未读状态同时用品牌色圆点和 data-unread 属性表达，不只靠颜色区分。",
   ],
   gotchas: [
-    "items 只在首次渲染时复制进内部状态；父层后续传入新的 items 数组不会自动覆盖当前列表，需要受控数据时请透传回调自行维护。",
+    "items 通过 effect 同步到内部状态，传入新的数组引用会替换当前列表（包括重置已读修改）；父层应保持稳定引用或在数据变化时重新传入。",
     "section 与 comment 等分区的筛选项依赖 item.category 精确匹配（例如 mentions、my-pages、agent）；未设置 category 的条目在非 All 筛选项下不会显示。",
     "All 分区的筛选值是 unread / read，按 item.unread 判定；item.unread 省略时视为未读。",
     "点击 Mark all as read 会把本地全部条目改为已读，因此当前在 Unread 筛选下会立即变成空状态。",

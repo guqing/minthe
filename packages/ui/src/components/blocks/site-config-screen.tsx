@@ -496,24 +496,21 @@ function SiteConfigScreen({
   const [redirectDestination, setRedirectDestination] = React.useState("")
   const [variableKey, setVariableKey] = React.useState("")
   const [variableValue, setVariableValue] = React.useState("")
+  const sourceModeInputId = React.useId()
 
   const update = <K extends keyof SiteConfigValue>(
     key: K,
     value: SiteConfigValue[K]
   ) => {
-    setConfig((current) => {
-      const next = { ...current, [key]: value }
-      onChange?.(next)
-      return next
-    })
+    const next = { ...config, [key]: value }
+    setConfig(next)
+    onChange?.(next)
   }
 
   const updateMany = (patch: Partial<SiteConfigValue>) => {
-    setConfig((current) => {
-      const next = { ...current, ...patch }
-      onChange?.(next)
-      return next
-    })
+    const next = { ...config, ...patch }
+    setConfig(next)
+    onChange?.(next)
   }
 
   const handleSection = (section: SiteSectionId) => {
@@ -1115,13 +1112,13 @@ function SiteConfigScreen({
         </nav>
         <div className="flex items-center justify-between gap-2 border-t border-sidebar-border px-2 pt-3">
           <label
-            htmlFor="site-config-source-mode"
+            htmlFor={sourceModeInputId}
             className="cursor-pointer text-label text-foreground"
           >
             Source mode
           </label>
           <Switch
-            id="site-config-source-mode"
+            id={sourceModeInputId}
             checked={sourceMode}
             onCheckedChange={handleSourceMode}
           />

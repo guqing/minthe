@@ -104,8 +104,8 @@ describe("InboxScreen", () => {
       />
     )
 
-    expect(screen.getAllByRole("listitem")).toBeTruthy()
-    expect(screen.getByRole("list", { name: "Inbox items" })).toBeInTheDocument()
+    const inboxList = screen.getByRole("list", { name: "Inbox items" })
+    expect(within(inboxList).getAllByRole("listitem")).toHaveLength(3)
     expect(
       screen.getByRole("button", { name: /Update the quickstart/ })
     ).toBeInTheDocument()
@@ -133,6 +133,48 @@ describe("InboxScreen", () => {
     )
     expect(onMarkAllRead).toHaveBeenCalledOnce()
     expect(screen.getByText("Nothing needs your attention")).toBeInTheDocument()
+  })
+
+  it("syncs when the items prop changes", () => {
+    const { rerender } = render(<InboxScreen items={[ITEMS[0]!]} />)
+
+    expect(
+      screen.getByRole("button", { name: /Update the quickstart/ })
+    ).toBeInTheDocument()
+
+    rerender(<InboxScreen items={[ITEMS[2]!]} />)
+
+    expect(
+      screen.queryByRole("button", { name: /Update the quickstart/ })
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: /Request access to docs/ })
+    ).toBeInTheDocument()
+  })
+
+  it("resets the filter when the controlled section changes externally", async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(
+      <InboxScreen section="comment" items={ITEMS} />
+    )
+
+    const filterGroup = screen.getByRole("group", { name: "Inbox filter" })
+    expect(
+      within(filterGroup).getByRole("button", { name: "All" })
+    ).toHaveAttribute("aria-pressed", "true")
+
+    rerender(<InboxScreen section="verification" items={ITEMS} />)
+
+    expect(
+      within(filterGroup).getByRole("button", { name: "For me" })
+    ).toHaveAttribute("aria-pressed", "true")
+    expect(
+      within(filterGroup).queryByRole("button", { name: "All" })
+    ).not.toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Needs verification" }))
+    expect(
+      screen.getByRole("button", { name: /Page needs verification/ })
+    ).toBeInTheDocument()
   })
 
   it("switches the filter options for the verification section", async () => {

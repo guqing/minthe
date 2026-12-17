@@ -214,6 +214,10 @@ function AssistantConfigScreen({
   const [questionInput, setQuestionInput] = React.useState("")
   const [bannerVisible, setBannerVisible] = React.useState(showTrialBanner)
   const [savedStatus, setSavedStatus] = React.useState("")
+  const uid = React.useId()
+  const responseHeadingId = `${uid}-response-heading`
+  const learnMoreId = `${uid}-learn-more`
+  const botProtectionLabelId = `${uid}-bot-protection-label`
 
   const dirty =
     supportEmail !== savedEmails.supportEmail ||
@@ -337,12 +341,12 @@ function AssistantConfigScreen({
 
           <section
             data-slot="assistant-section"
-            aria-labelledby="assistant-response-heading"
+            aria-labelledby={responseHeadingId}
             className="flex flex-col gap-2"
           >
             <div className="flex items-center justify-between gap-2">
               <h2
-                id="assistant-response-heading"
+                id={responseHeadingId}
                 className="text-body text-muted-foreground"
               >
                 Response handling
@@ -350,9 +354,9 @@ function AssistantConfigScreen({
               <Button
                 variant="tertiary"
                 size="small"
-                render={<a href="#assistant-learn-more" />}
+                render={<a href={`#${learnMoreId}`} />}
                 nativeButton={false}
-                id="assistant-learn-more"
+                id={learnMoreId}
               >
                 Learn more
               </Button>
@@ -525,7 +529,7 @@ function AssistantConfigScreen({
                   <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <div className="flex items-center gap-2">
                       <span
-                        id="assistant-bot-protection-label"
+                        id={botProtectionLabelId}
                         className="text-label text-foreground"
                       >
                         Bot protection
@@ -541,7 +545,7 @@ function AssistantConfigScreen({
                     </p>
                   </div>
                   <SegmentedControl
-                    aria-labelledby="assistant-bot-protection-label"
+                    aria-labelledby={botProtectionLabelId}
                     value={[botProtection]}
                     onValueChange={(value) => {
                       const next = Array.isArray(value) ? value[0] : value

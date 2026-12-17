@@ -76,7 +76,7 @@ export default defineComponentDoc({
           name: "render",
           type: "ReactElement | function",
           description:
-            "替换根元素，默认 Tabs 之外的原生 div；使用 render 时若未显式传 role 则不覆盖目标元素的原生语义。",
+            "替换根元素，默认渲染原生 div；使用 render 时若未显式传 role 则不覆盖目标元素的原生语义。",
         },
         {
           name: "role",

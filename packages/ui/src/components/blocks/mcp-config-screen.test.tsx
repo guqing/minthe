@@ -21,6 +21,9 @@ describe("McpConfigScreen", () => {
       "aria-current",
       "page"
     )
+    expect(
+      within(nav).getByRole("button", { name: "Credentials" })
+    ).toBeInTheDocument()
 
     expect(screen.getByRole("tab", { name: "Claude" })).toHaveAttribute(
       "aria-selected",
@@ -85,6 +88,25 @@ describe("McpConfigScreen", () => {
     expect(
       screen.queryByRole("list", { name: "Allowed domains" })
     ).not.toBeInTheDocument()
+  })
+
+  it("supports a controlled page and calls onPageChange", async () => {
+    const user = userEvent.setup()
+    const onPageChange = vi.fn()
+    const { rerender } = render(
+      <McpConfigScreen page="configure" onPageChange={onPageChange} />
+    )
+
+    await user.click(screen.getByRole("button", { name: "Credentials" }))
+    expect(onPageChange).toHaveBeenCalledWith("credentials")
+    expect(screen.getByRole("tab", { name: "Claude" })).toBeInTheDocument()
+
+    rerender(
+      <McpConfigScreen page="credentials" onPageChange={onPageChange} />
+    )
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Credentials" })
+    ).toBeInTheDocument()
   })
 
   it("shows the credentials empty state and creates a credential", async () => {

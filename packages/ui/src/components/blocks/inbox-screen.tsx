@@ -134,6 +134,8 @@ const SECTION_ORDER: InboxSection[] = [
   "verification",
 ]
 
+const EMPTY_ITEMS: InboxItem[] = []
+
 const DATE_PRESETS = [
   "Today",
   "Yesterday",
@@ -322,7 +324,7 @@ function InboxScreen({
   defaultSection = "all",
   section,
   onSectionChange,
-  items = [],
+  items = EMPTY_ITEMS,
   onDateRangeChange,
   onMarkAllRead,
   onItemSelect,
@@ -338,12 +340,19 @@ function InboxScreen({
   const [dateMenuOpen, setDateMenuOpen] = React.useState(false)
   const [itemList, setItemList] = React.useState<InboxItem[]>(items)
 
+  React.useEffect(() => {
+    setItemList(items)
+  }, [items])
+
+  React.useEffect(() => {
+    setFilter(SECTION_CONFIG[activeSection].defaultFilter)
+  }, [activeSection])
+
   const config = SECTION_CONFIG[activeSection]
   const sectionLabel = config.label
 
   const handleSectionChange = (next: InboxSection) => {
     if (section === undefined) setInternalSection(next)
-    setFilter(SECTION_CONFIG[next].defaultFilter)
     onSectionChange?.(next)
   }
 

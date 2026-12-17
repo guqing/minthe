@@ -38,7 +38,7 @@ function ButtonGroup({
       className: cn(
         "inline-flex w-fit items-stretch [&>*]:relative [&>*]:rounded-none [&>*:focus-visible]:z-10",
         orientation === "horizontal" &&
-          "flex-row [&>*:first-child]:rounded-l-md [&>*:last-child]:rounded-r-md [&>*:not(:first-child)]:[margin-inline-start:-1px] [&>*:not(:first-child)]:[border-inline-start-color:var(--color-border)]",
+          "flex-row [&>*:first-child]:rounded-s-md [&>*:last-child]:rounded-e-md [&>*:not(:first-child)]:[margin-inline-start:-1px] [&>*:not(:first-child)]:[border-inline-start-color:var(--color-border)]",
         orientation === "vertical" &&
           "flex-col [&>*:first-child]:rounded-t-md [&>*:last-child]:rounded-b-md [&>*:not(:first-child)]:[margin-block-start:-1px] [&>*:not(:first-child)]:[border-block-start-color:var(--color-border)]",
         className

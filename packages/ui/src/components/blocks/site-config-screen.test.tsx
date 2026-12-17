@@ -118,6 +118,26 @@ describe("SiteConfigScreen", () => {
     ).toBeInTheDocument()
   })
 
+  it("calls onChange with the full config when a field changes", async () => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+
+    render(<SiteConfigScreen defaultSection="styling" onChange={onChange} />)
+
+    await user.click(
+      screen.getByRole("switch", { name: "Show light & dark toggle" })
+    )
+
+    expect(onChange).toHaveBeenCalledTimes(1)
+    expect(onChange).toHaveBeenCalledWith(
+      expect.objectContaining({
+        name: "Mintlify Starter Kit",
+        theme: "mint",
+        showModeToggle: false,
+      })
+    )
+  })
+
   it("adds redirects, navigation items and variables", async () => {
     const user = userEvent.setup()
     render(<SiteConfigScreen />)
