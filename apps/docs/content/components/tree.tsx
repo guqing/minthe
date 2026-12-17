@@ -1,7 +1,7 @@
-import { TreeBasicDemo } from "@/components/examples/tree/basic"
-import { TreeControlledDemo } from "@/components/examples/tree/controlled"
-import { TreeLinksDemo } from "@/components/examples/tree/links"
-import { TreeNavigationSidebarDemo } from "@/components/examples/tree/navigation-sidebar"
+import { TreePlayground } from "@/components/playgrounds/tree"
+import { TreeHighlightDemo } from "@/components/examples/tree/highlight"
+import { TreeNavigationDemo } from "@/components/examples/tree/navigation"
+import { TreeCheckboxesDemo } from "@/components/examples/tree/checkboxes"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -9,170 +9,205 @@ export default defineComponentDoc({
   slug: "tree",
   title: "Tree",
   description:
-    "用 Collapsible 和 Button 组合的导航树：支持展开/收起、选中项、链接项、禁用项、图标、行尾操作和方向键导航。",
+    'A file or navigation tree ( `role="tree"` ) with folders that open in place, indent guides, and an optional highlighted branch.',
   group: "Components",
+  playground: <TreePlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
+      id: "highlight",
+      title: "Highlighted item",
       description:
-        "传 items 渲染层级；点击带子项的标题会同时展开/收起并选中，下方显示当前选中和展开状态。",
-      render: <TreeBasicDemo />,
-      code: exampleSources["tree/basic"],
+        "`highlight` on an item draws a brand band over it and everything inside it.",
+      render: <TreeHighlightDemo />,
+      code: exampleSources["tree/highlight"],
     },
     {
-      id: "controlled",
-      title: "Controlled",
+      id: "navigation",
+      title: "Chevrons and counts",
       description:
-        "selectedId 和 expandedIds 由父组件控制，配合 onSelect / onExpandedChange 更新，可一键展开或收起全部。",
-      render: <TreeControlledDemo />,
-      code: exampleSources["tree/controlled"],
+        "Chevrons on every row keep the labels aligned, and `Tree.End` shows a trailing count.",
+      render: <TreeNavigationDemo />,
+      code: exampleSources["tree/navigation"],
     },
     {
-      id: "links",
-      title: "Links",
+      id: "checkboxes",
+      title: "Checkboxes",
       description:
-        "叶子项传 href 会渲染为锚点，同时保留选中回调；父项仍用按钮展开。",
-      render: <TreeLinksDemo />,
-      code: exampleSources["tree/links"],
+        "Checking a folder checks its pages. A partly checked folder shows a minus.",
+      render: <TreeCheckboxesDemo />,
+      code: exampleSources["tree/checkboxes"],
     },
   ],
-  anatomy: `<Tree
-  items={items}
-  defaultSelectedId="introduction"
-  defaultExpandedIds={["start"]}
-  aria-label="Documentation pages"
->
-  {/* items 由 TreeItem 数组提供 */}
+  anatomy: `<Tree aria-label="Project files">
+  <TreeItem defaultExpanded value="src">
+    <TreeRow>
+      <TreeFolderIcon />
+      <TreeLabel>src</TreeLabel>
+    </TreeRow>
+    <TreeGroup>
+      <TreeItem highlight>
+        <TreeRow>
+          <TreeFileIcon />
+          <TreeLabel>index.ts</TreeLabel>
+        </TreeRow>
+      </TreeItem>
+    </TreeGroup>
+  </TreeItem>
 </Tree>`,
   props: [
     {
-      part: "Tree",
+      part: "Root",
       props: [
         {
-          name: "items",
-          type: "TreeItem[]",
-          description: "必填。树的节点数组，每项可带 children。",
-        },
-        {
-          name: "selectedId / defaultSelectedId",
+          name: "aria-label, aria-labelledby",
           type: "string",
-          description: "受控或非受控的选中项 id。",
-        },
-        {
-          name: "onSelect",
-          type: "(item: TreeItem) => void",
-          description: "点击行时触发；禁用的项不会触发。",
-        },
-        {
-          name: "expandedIds / defaultExpandedIds",
-          type: "string[]",
           description:
-            "受控或非受控的展开项 id 列表；不传时读取每项的 defaultOpen。",
+            "One of the two is required. Name the tree in the page language.",
+        },
+        {
+          name: "expanded",
+          type: "string[]",
+          description: "The controlled open folders, by item `value` .",
         },
         {
           name: "onExpandedChange",
-          type: "(ids: string[]) => void",
-          description: "展开/收起或方向键切换时触发新的展开 id 列表。",
+          type: "(values: string[]) => void",
+          description: "Fires on every open and close, controlled or not.",
         },
         {
-          name: "className",
-          type: "string",
-          description: "只接受布局类，例如宽度和 gap。",
+          name: "checked, defaultChecked",
+          type: "string[]",
+          description:
+            "The checked leaf values. Any of the three check props turns checkboxes on.",
+        },
+        {
+          name: "onCheckedChange",
+          type: "(values: string[]) => void",
+          description:
+            "Receives leaf values only; folder states are derived.",
         },
       ],
     },
     {
-      part: "TreeItem",
+      part: "Item",
       props: [
-        {
-          name: "id",
-          type: "string",
-          description: "必填。唯一标识，用于选中和展开状态。",
-        },
-        {
-          name: "label",
-          type: "ReactNode",
-          description: "必填。行文本；应保持简短以配合 truncate。",
-        },
-        {
-          name: "icon",
-          type: "ReactNode",
-          description: "可选的前置图标。",
-        },
-        {
-          name: "href",
-          type: "string",
-          description: "叶子项传 href 时渲染为链接；有 children 的项忽略 href。",
-        },
-        {
-          name: "children",
-          type: "TreeItem[]",
-          description: "子节点；存在时渲染为可展开分组。",
-        },
-        {
-          name: "defaultOpen",
-          type: "boolean",
-          description: "非受控模式下默认展开该分组。",
-        },
-        {
-          name: "actions",
-          type: "ReactNode",
-          description: "行尾操作区，只在 hover 或内部聚焦时显示。",
-        },
         {
           name: "disabled",
           type: "boolean",
-          description: "禁用整行及展开交互。",
+          default: "false",
+          description:
+            "The item stays focusable and cannot be checked. A folder's checked state counts only its enabled items, unless all of them are disabled.",
+        },
+        {
+          name: "value",
+          type: "string",
+          description:
+            "Defaults to a generated id. Set it when `Root` is controlled.",
+        },
+        {
+          name: "defaultExpanded",
+          type: "boolean",
+          default: "false",
+          description: "The uncontrolled initial state.",
+        },
+        {
+          name: "highlight",
+          type: "boolean",
+          default: "false",
+          description:
+            'Draws a brand band over the item and everything inside it. Every row in the band gets the description "Highlighted".',
         },
       ],
     },
   ],
+  lintContract: {
+    intro:
+      "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [{ part: "Root", accepts: ["*"], lookWith: [""] }],
+  },
   keys: [
-    { keys: "ArrowDown / ArrowUp", action: "在可见行之间移动焦点" },
-    { keys: "Home / End", action: "跳到首行 / 末行" },
-    { keys: "ArrowRight", action: "展开当前聚焦的分组" },
-    { keys: "ArrowLeft", action: "收起当前聚焦的分组" },
-    { keys: "Enter / Space", action: "激活当前行（选中、展开或导航）" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="tree"', description: "根 ul 元素，带 role=\"tree\"。" },
-    { name: "data-tree-row", description: "每个可交互行（按钮或链接）。" },
-    { name: "data-tree-id", description: "行对应的 item id，键盘展开/收起依赖它。" },
-    { name: 'role="treeitem"', description: "行外层 li，带 aria-selected / aria-expanded。" },
-    { name: 'role="group"', description: "子节点 ul。" },
-    { name: "group/row", description: "行级 group，用于 hover 显示 actions。" },
-  ],
-  classNameContract: [
+    { keys: "↓ / ↑", action: "Moves to the next or previous item" },
     {
-      part: "Tree",
-      accepts: "width, max-width, gap, margin, grid placement",
-      guidance: "负责纵向列表布局；背景、圆角和内边距由外层容器组合。",
+      keys: "→",
+      action: "Opens a closed folder, or moves to the first child of an open one",
+    },
+    { keys: "←", action: "Closes an open folder, or moves to the parent folder" },
+    { keys: "Home / End", action: "Jumps to the first or last item" },
+    { keys: "Enter", action: "Opens or closes the focused folder" },
+    {
+      keys: "Space",
+      action: "Opens or closes the focused folder; in a checkbox tree, checks the item",
     },
     {
-      part: "TreeItem label / icon / actions",
-      accepts: "不接收 className；通过渲染元素自行控制",
-      guidance: "图标会自动缩放到 16px；行高、内边距和选中背景由组件决定。",
+      keys: "Shift+Space",
+      action:
+        "In a checkbox tree, copies the last clicked item's state to every item between it and this one",
     },
+    { keys: "*", action: "Opens every sibling folder" },
   ],
   accessibility: [
-    "给 Tree 传 aria-label 或 aria-labelledby 说明树的用途。",
-    "Tree 内部维护 role=\"tree\"、role=\"treeitem\"、role=\"group\" 及 aria-expanded / aria-selected。",
-    "请始终设置 defaultSelectedId 或受控 selectedId，保证有一个行处于 tabIndex=0，键盘可以进入树。",
-    "带 children 的行用按钮展开；传 href 的叶子行渲染为真实链接，保留原生导航语义。",
+    "One Tab stop for the whole tree: the first highlighted visible item, otherwise the first item. Typing jumps to an item by name, and ← and → swap in RTL. When a folder closes with focus inside it, focus moves to the folder.",
+  ],
+  stylingHooks: [
+    {
+      name: "data-component-item",
+      description:
+        "`tree`, `tree-item`, `tree-row`, `tree-group`, `tree-label`, `tree-icon`, `tree-folder-icon`, `tree-file-icon`, `tree-chevron`, `tree-checkbox`, `tree-checkbox-box` (the visible 15px box inside `tree-checkbox`), `tree-end`. `HighlightDescription` renders no DOM. `Root`, `Item`, `Row`, and `Group` drop their value when you pass `render`, so the element you render keeps its own.",
+    },
+    {
+      name: "State attributes",
+      description:
+        "Present only when true: `data-depth` (from 0) on item and row; `data-open`, `data-expandable` (a folder, not a leaf), `data-checked`, `data-indeterminate`, and `data-disabled` on the row; `data-checked`, `data-indeterminate`, and `data-disabled` on `tree-checkbox` and `tree-checkbox-box`; `data-active` on the outermost highlighted item and its row. Items nest, so `[data-component-item=\"tree-item\"] [data-component-item=\"tree-label\"]` matches every level below; scope to the row or to `data-depth`. In a checkbox tree, a closed group stays in the DOM with `hidden`, so a `display` rule on `tree-group` shows it.",
+    },
   ],
   gotchas: [
-    "selectedId 和 expandedIds 都是受控模式：一旦传入，内部交互只通过回调通知，必须在父组件回写状态。",
-    "未设置选中项时所有行都是 tabIndex=-1，键盘用户无法 Tab 进入；至少提供 defaultSelectedId。",
-    "defaultOpen 只对含 children 的项生效；传 defaultExpandedIds 时会覆盖它。",
-    "Tree 没有 typeahead 文本搜索；行数很长时配合筛选或折叠使用。",
+    "An item is a folder only when its `TreeGroup` has children; an empty `Group` makes a leaf.",
+    "Children of `Root` and `Group` must be `TreeItem` elements. Your own wrapper components are fine if they render no DOM; a wrapper `<div>` hides the tree from VoiceOver (a development warning says so).",
+    "Closed folders render nothing, so find in page and print skip their contents. In a checkbox tree they stay in the DOM, hidden, so a closed folder still shows checked or mixed.",
+    "For checkboxes, give every item a `value`. Checking a folder checks its enabled descendants; a partly checked folder shows a minus and checks everything on click. Clicking the checkbox checks; clicking the row opens. Shift-click works like ⇧Space.",
+    "Keep a checkbox tree to a few thousand items, because it renders every closed folder hidden.",
+    "Put `TreeChevron` on every row of a tree that uses chevrons; leaves keep an empty slot so labels line up.",
+    "`Chevron`, `Checkbox`, and `FolderIcon` read their state from the `TreeRow` they sit in; render them inside `TreeRow`.",
+    "`TreeFileIcon` and `TreeFolderIcon` (open and closed glyphs) are built in; pass any other 16px glyph to `TreeIcon`.",
+    "To hide an item, leave it out of the JSX: CSS-hidden items still count in keyboard order and in \"x of y\".",
+    "Long names truncate. `TreeLabel` sets `title` to its text; when a child component renders the text, pass `title` yourself.",
   ],
   patterns: [
     {
-      title: "Navigation sidebar",
-      description: "把 Tree 放进侧栏表面，显示当前页面并保留展开层级。",
-      render: <TreeNavigationSidebarDemo />,
-      code: exampleSources["tree/navigation-sidebar"],
+      title: "Controlled, with expand all",
+      code: `const [expanded, setExpanded] = useState<string[]>([]);
+<Button onClick={() => setExpanded(["guides", "api"])}>Expand all</Button>
+<Tree aria-label="Pages" expanded={expanded} onExpandedChange={setExpanded}>
+  <TreeItem value="guides">…</TreeItem>
+</Tree>;`,
+    },
+    {
+      title: "Checkbox tree",
+      code: `const [checked, setChecked] = useState<string[]>([]);
+<Tree
+  aria-label="Pages to export"
+  checked={checked}
+  onCheckedChange={setChecked}
+>
+  <TreeItem value="guides">
+    <TreeRow>
+      <TreeCheckbox />
+      <TreeChevron />
+      <TreeFolderIcon />
+      <TreeLabel>Guides</TreeLabel>
+    </TreeRow>
+    <TreeGroup>…</TreeGroup>
+  </TreeItem>
+</Tree>`,
+    },
+    {
+      title: "Chevron row with a count",
+      code: `<TreeRow>
+  <TreeChevron />
+  <TreeFolderIcon />
+  <TreeLabel>Getting started</TreeLabel>
+  <TreeEnd>24</TreeEnd>
+</TreeRow>`,
     },
   ],
 })

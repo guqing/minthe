@@ -1,7 +1,6 @@
-import { StepsTimelineDemo } from "@/components/examples/steps/timeline"
+import { StepsPlayground } from "@/components/playgrounds/steps"
 import { StepsDividedDemo } from "@/components/examples/steps/divided"
-import { StepsErrorDemo } from "@/components/examples/steps/error"
-import { StepsProgressComputedFromStepDemo } from "@/components/examples/steps/progress-computed-from-step"
+import { StepsRichContentDemo } from "@/components/examples/steps/rich-content"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -9,163 +8,115 @@ export default defineComponentDoc({
   slug: "steps",
   title: "Steps",
   description:
-    "把有序步骤渲染成时间线 timeline 或分隔行 divided 两种布局，支持 pending、current、complete、error 状态和自动编号。",
+    "An ordered list of steps, each with a title and a description, drawn as a timeline with a line between the markers or as divided rows.",
   group: "Components",
+  playground: <StepsPlayground />,
   examples: [
     {
-      id: "timeline",
-      title: "Timeline",
-      description:
-        "时间线用左侧竖线连接编号圆点，最后一个步骤自动隐藏连线；状态控制编号的颜色和底色。当前步骤可加 aria-current=\"step\"。",
-      render: <StepsTimelineDemo />,
-      code: exampleSources["steps/timeline"],
-    },
-    {
       id: "divided",
-      title: "Divided rows",
+      title: "Divided",
       description:
-        "divided 用横向分隔线代替时间线；演示通过 Back / Next step 切换当前步骤，并自动把之前的步骤标成 complete。",
+        "Padded rows with a rule between them. Here `background` adds a gray card behind each step. Numbers pad to two digits.",
       render: <StepsDividedDemo />,
       code: exampleSources["steps/divided"],
     },
     {
-      id: "error",
-      title: "Error state",
+      id: "rich-content",
+      title: "Icons and rich content",
       description:
-        "error 状态使用 destructive token 标出失败步骤，并保留后续 pending 步骤，方便说明下一步。",
-      render: <StepsErrorDemo />,
-      code: exampleSources["steps/error"],
+        "An icon replaces the number. A heading with an `id` makes a step linkable, and the content takes any block.",
+      render: <StepsRichContentDemo />,
+      code: exampleSources["steps/rich-content"],
     },
   ],
-  anatomy: `<Steps variant="timeline">
-  <StepsItem status="current">
-    <StepsIndicator />
+  anatomy: `<Steps marker="circle" line="dashed">
+  <StepsItem>
+    <StepsMarker />
     <StepsContent>
-      <StepsTitle>Configure</StepsTitle>
-      <StepsDescription>Import the theme tokens once.</StepsDescription>
+      <StepsTitle>Install the CLI</StepsTitle>
+      <StepsDescription>Run the install command in your terminal.</StepsDescription>
     </StepsContent>
   </StepsItem>
-</Steps>`,
+  <StepsItem>
+    <StepsMarker>
+      <TerminalIcon />
+    </StepsMarker>
+    <StepsContent>
+      <StepsTitle>
+        <h3 id="deploy">Deploy your docs</h3>
+      </StepsTitle>
+      <p>Any rich content goes here: paragraphs, code blocks, nested Steps.</p>
+    </StepsContent>
+  </StepsItem>
+</Steps>
+
+<Steps variant="divided" background>…</Steps>`,
   props: [
     {
-      part: "Steps",
+      part: "Root",
       props: [
         {
           name: "variant",
           type: '"timeline" | "divided"',
           default: '"timeline"',
-          description: "时间线或带分隔线的行布局。",
+          description:
+            '`"timeline"` joins the markers with a 1px line; `"divided"` draws padded rows with a 1px rule between them.',
         },
         {
-          name: "children",
-          type: "ReactNode",
-          description: "直接子 StepsItem 会自动分配从 1 开始的 index。",
+          name: "marker",
+          type: '"box" | "circle" | "number" | "dot"',
+          default: '"box"',
+          description:
+            'Timeline only. `"box"` and `"circle"` sit on a gray square or circle, `"number"` is the bare digit, and `"dot"` is a 7px dot without a number.',
         },
-      ],
-    },
-    {
-      part: "StepsItem",
-      props: [
         {
-          name: "index",
+          name: "line",
+          type: '"solid" | "dashed"',
+          default: '"solid"',
+          description: "Timeline only.",
+        },
+        {
+          name: "background",
+          type: "boolean",
+          default: "false",
+          description: "Divided only: a gray card behind each step.",
+        },
+        {
+          name: "start",
           type: "number",
-          default: "自动序号",
-          description: "覆盖自动编号，例如列表被 fragment 包裹时显式传入。",
-        },
-        {
-          name: "status",
-          type: '"pending" | "current" | "complete" | "error"',
-          default: '"pending"',
-          description: "步骤状态，决定编号样式和 data-status。",
-        },
-        {
-          name: "aria-current",
-          type: '"step"',
-          description: "可由调用方传给当前步骤，补充无障碍语义。",
-        },
-      ],
-    },
-    {
-      part: "StepsIndicator",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "可选自定义标记；不传时显示自动编号。",
-        },
-      ],
-    },
-    {
-      part: "StepsContent",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "标题和说明的纵向容器。",
-        },
-      ],
-    },
-    {
-      part: "StepsTitle",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "步骤标题，14px label。",
-        },
-      ],
-    },
-    {
-      part: "StepsDescription",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "步骤补充说明。",
+          default: "1",
+          description: "The first step number, also set as the `start` attribute of the ` ` .",
         },
       ],
     },
   ],
-  keys: [{ keys: "—", action: "无内置键盘交互；步骤内的操作按钮保留自身键盘行为" }],
+  lintContract: {
+    intro:
+      "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: ["variant", "marker", "line"],
+      },
+    ],
+  },
   stylingHooks: [
-    { name: 'data-slot="steps"', description: "ol 根元素，带 group/steps。" },
-    { name: 'data-variant="timeline"', description: "控制时间线或分隔行布局。" },
-    { name: 'data-slot="steps-item"', description: "li 步骤项。" },
-    { name: 'data-status="current"', description: "步骤状态，同时透传到指示器。" },
-    { name: 'data-slot="steps-indicator"', description: "编号圆点。" },
-    { name: 'data-slot="steps-content"', description: "内容列。" },
-  ],
-  classNameContract: [
     {
-      part: "Steps",
-      accepts: "width, max-width, margin, placement",
-      guidance: "只改布局。间距、连线、分隔线和状态色由 variant / status 决定。",
+      name: "data-component-item",
+      description:
+        "`steps`, `steps-item`, `steps-marker`, `steps-marker-symbol`, `steps-content`, `steps-title`, `steps-description`. Root has `data-variant` (`timeline`, `divided`). The line is the `::after` of `steps-marker`, the number or dot is the `::before` of `steps-marker-symbol`, and the divided rule is the `::before` of `steps-item`. Use the child combinator when Steps can nest.",
     },
-    {
-      part: "StepsIndicator",
-      accepts: "margin, align-self",
-      guidance: "尺寸、圆角和状态色由组件和 status 控制。",
-    },
-  ],
-  accessibility: [
-    "根元素是原生 <ol>、步骤是 <li>，读屏器可以播报顺序和总数。",
-    "状态颜色不是唯一信息：建议标题或说明里写明步骤结果。",
-    "当前步骤可传 aria-current=\"step\"，让读屏器知道进行到哪一步。",
-    "自定义 StepsIndicator 内容时保证可读，例如用 Check 图标配 sr-only 文本。",
   ],
   gotchas: [
-    "自动编号只作用于 Steps 的直接 StepsItem 子元素；用 Fragment 包一层或嵌套其他组件时，给 StepsItem 显式传 index。",
-    "timeline 的连线绘制在 StepsItem 的 before 伪元素上，最后一个自动隐藏；给 StepsItem 加自定义背景可能盖住连线。",
-    "Steps 不提供步骤切换状态，current / complete 由调用方根据业务状态计算。",
-    "StepsIndicator 是 span，不是标题；标题层级请由页面外层决定。",
-  ],
-  patterns: [
-    {
-      title: "Task checklist",
-      description:
-        "每个任务项自带 Mark done / Reopen 操作，status 由已完成集合推导，当前进行项是第一个未完成任务。",
-      render: <StepsProgressComputedFromStepDemo />,
-      code: exampleSources["steps/progress-computed-from-step"],
-    },
+    "Numbers come from a CSS counter and screen readers read them from the marker, so never type them. `variant=\"divided\"` pads them to two digits (`01`).",
+    "For a different number on one step, pass text: `<StepsMarker>7</StepsMarker>`. The next step still counts by position; `Item` takes no `value`. An empty `Marker` (no children, `false`, `null`) shows the number or dot.",
+    "`Item` must be a direct child of `Root`, and `Marker` and `Content` direct children of `Item`, because the last step drops its line and bottom padding through that structure.",
+    "For an anchor, pass an `<h2>` or `<h3>` with an `id` as the `Title` child, and put a link or copy button beside it in `Title`, not in `Marker`. The heading takes the title style and loses its margins.",
+    "`Content` trims its first child's top margin and last child's bottom margin, so prose keeps the 4px title gap and 28px to the next step.",
+    "A nested `Steps` in `Content` starts its own count and takes its own `marker`.",
+    "`marker` and `line` work only with the timeline, `background` only with divided; the types reject other combinations.",
+    "Inside `.folium`, the text takes the surrounding size and leading, including `--folium-size`; marker sizes do not change. Elsewhere it is 15/24.",
+    "`Title` and `Description` set `dir=\"auto\"` but stay aligned to the list's side, so an English title on a right-to-left page sits next to its marker.",
   ],
 })

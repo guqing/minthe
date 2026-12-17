@@ -1,184 +1,252 @@
-import { TabsDefaultDemo } from "@/components/examples/tabs/default"
-import { TabsLineDemo } from "@/components/examples/tabs/line"
-import { TabsControlledDemo } from "@/components/examples/tabs/controlled"
-import { TabsVerticalDemo } from "@/components/examples/tabs/vertical"
-import { TabsPageViewsDemo } from "@/components/examples/tabs/page-views"
 import { TabsPlayground } from "@/components/playgrounds/tabs"
+import { TabsSegmentedDemo } from "@/components/examples/tabs/segmented"
+import { TabsWithIconsDemo } from "@/components/examples/tabs/with-icons"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "tabs",
   title: "Tabs",
-  group: "Components",
   description:
-    "在同一区域切换多个视图，基于 Base UI Tabs。支持默认分段样式和 line 下划线样式，键盘方向键切换标签。",
+    'A horizontal tab strip with one panel visible at a time, in two looks: `variant="underline"` (default) has a 1px underline that slides to the active tab; `variant="segmented"` puts the tabs in a gray track with a raised card under the active tab. Both are real tabs ( `tablist` , `tab` , `tabpanel` ).',
+  group: "Components",
   playground: <TabsPlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default",
+      id: "segmented",
+      title: "Segmented",
       description:
-        "TabsList 默认使用灰底分段样式，选中项抬升并带弱阴影；onValueChange 同步当前标签。",
-      render: <TabsDefaultDemo />,
-      code: exampleSources["tabs/default"],
+        '`variant="segmented"` puts the tabs in a gray track, with a raised card under the active one.',
+      render: <TabsSegmentedDemo />,
+      code: exampleSources["tabs/segmented"],
     },
     {
-      id: "line",
-      title: "Line",
+      id: "with-icons",
+      title: "With icons",
       description:
-        "TabsList 传 variant=\"line\" 时使用下划线指示器，适合页面级视图切换。",
-      render: <TabsLineDemo />,
-      code: exampleSources["tabs/line"],
-    },
-    {
-      id: "controlled",
-      title: "Controlled tabs",
-      description:
-        "通过 value 和 onValueChange 接管当前标签；外部 Previous / Next view 按钮也能切换面板。",
-      render: <TabsControlledDemo />,
-      code: exampleSources["tabs/controlled"],
-    },
-    {
-      id: "vertical",
-      title: "Vertical tabs",
-      description:
-        "orientation=\"vertical\" 时标签纵向排列，方向键改为上下移动，适合设置分区。",
-      render: <TabsVerticalDemo />,
-      code: exampleSources["tabs/vertical"],
+        "An `<svg>` before the label is sized to 16px and follows the label color.",
+      render: <TabsWithIconsDemo />,
+      code: exampleSources["tabs/with-icons"],
     },
   ],
   anatomy: `<Tabs defaultValue="overview">
-  <TabsList>
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
+  <TabsList aria-label="Workspace sections">
+    <TabsTab value="overview">Overview</TabsTab>
+    <TabsTab value="projects">Projects</TabsTab>
+    <TabsTab value="settings">Settings</TabsTab>
+    <TabsIndicator />
   </TabsList>
-  <TabsContent value="overview">Panel content</TabsContent>
-  <TabsContent value="activity">Panel content</TabsContent>
+  <TabsPanel value="overview">Workspace stats and recent activity.</TabsPanel>
+  <TabsPanel value="projects">Milestones, deadlines, and owners.</TabsPanel>
+  <TabsPanel value="settings">Profile and workspace preferences.</TabsPanel>
 </Tabs>`,
   props: [
     {
-      part: "Tabs",
+      part: "Root",
       props: [
         {
-          name: "value / defaultValue",
-          type: "string",
-          description: "受控或非受控的当前标签值。",
+          name: "variant",
+          type: '"underline" | "segmented"',
+          default: '"underline"',
+          description:
+            "Picks the look for this Root only. Nested Tabs keep their own variant.",
+        },
+        {
+          name: "defaultValue",
+          type: "string | number",
+          default: "0",
+          description:
+            "The default is an index, so with string values always set `defaultValue` or `value` .",
+        },
+        {
+          name: "value",
+          type: "string | number | null",
+          description: "The controlled active tab. `null` means no tab is active.",
         },
         {
           name: "onValueChange",
           type: "(value, eventDetails) => void",
-          description: "切换标签回调，保留 Base UI eventDetails。",
+          description: "",
         },
         {
           name: "orientation",
-          type: '"horizontal" | "vertical"',
-          default: '"horizontal"',
-          description: "标签排列方向，决定方向键行为。",
+          type: "never",
+          description: "Removed. Horizontal only; passing it is a type error.",
         },
       ],
     },
     {
-      part: "TabsList",
+      part: "List",
       props: [
         {
-          name: "variant",
-          type: '"default" | "line"',
-          default: '"default"',
-          description: "分段背景样式或下划线样式。",
+          name: "aria-label",
+          required: true,
+          type: "string",
+          description:
+            "Required in practice, not by type: the list has no visible label.",
         },
         {
-          name: "className",
-          type: "string",
-          description: "只接受布局类，例如宽度、margin 或位置。",
+          name: "activateOnFocus",
+          type: "boolean",
+          default: "false",
+          description:
+            "The arrow keys move focus; Enter or Space activates. Set `true` to activate a tab as soon as it gets focus.",
+        },
+        {
+          name: "loopFocus",
+          type: "boolean",
+          default: "true",
+          description: "",
         },
       ],
     },
     {
-      part: "TabsTrigger",
+      part: "Tab",
       props: [
         {
           name: "value",
-          type: "string",
-          description: "必填。与 TabsContent 的 value 对应。",
+          required: true,
+          type: "string | number",
+          description: "",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "禁用当前标签。",
+          description:
+            "Stays focusable, cannot activate, dims to 50%. If the first tab is disabled, set `defaultValue` to an enabled one: server rendering does not skip it.",
+        },
+        {
+          name: "render",
+          type: "ReactElement | function",
+          description:
+            "The Base UI render prop. Add `nativeButton={false}` when it does not render a ` ` .",
         },
       ],
     },
     {
-      part: "TabsContent",
+      part: "Panel",
       props: [
         {
           name: "value",
-          type: "string",
-          description: "必填。与 TabsTrigger 的 value 对应。",
+          required: true,
+          type: "string | number",
+          description: "Must match a `Tab` value.",
         },
         {
           name: "keepMounted",
           type: "boolean",
           default: "false",
-          description: "隐藏时保留面板 DOM。",
+          description:
+            "Without it, hidden panels unmount and their inputs and state reset on tab switch.",
         },
       ],
     },
   ],
+  lintContract: {
+    intro:
+      "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: [
+          "w-*",
+          "min-w-*",
+          "max-w-*",
+          "h-*",
+          "min-h-*",
+          "max-h-*",
+          "m-*",
+          "order-*",
+          "self-*",
+          "col-*",
+        ],
+        lookWith: ["variant"],
+      },
+      {
+        part: "List",
+        accepts: ["m-*", "order-*", "self-*", "col-*", "justify-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Panel",
+        accepts: [
+          "pt-*",
+          "min-h-*",
+          "flex",
+          "flex-col",
+          "flex-row",
+          "grid",
+          "grid-cols-*",
+          "gap-*",
+        ],
+        lookWith: [""],
+      },
+    ],
+  },
   keys: [
-    { keys: "← / →", action: "横向标签之间切换并激活" },
-    { keys: "↑ / ↓", action: "纵向标签之间切换并激活" },
-    { keys: "Home / End", action: "跳到第一个或最后一个标签" },
-    { keys: "Tab", action: "进入当前面板内容" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="tabs"', description: "根容器，带 data-orientation。" },
     {
-      name: 'data-slot="tabs-list"',
-      description: "标签列表，带 data-variant 和 data-orientation。",
+      keys: "← / →",
+      action: "Moves focus to the previous or next tab, wrapping at the ends",
     },
-    {
-      name: 'data-slot="tabs-trigger"',
-      description: "标签按钮，选中时带 data-active。",
-    },
-    { name: 'data-slot="tabs-content"', description: "内容面板。" },
-  ],
-  classNameContract: [
-    {
-      part: "Tabs",
-      accepts: "width, max-width, margin, grid placement",
-      guidance: "只改容器布局；方向、间距和标签样式由组件决定。",
-    },
-    {
-      part: "TabsList",
-      accepts: "width, margin, position",
-      guidance: "样式由 variant 决定，不要用 className 重设背景或圆角。",
-    },
-    {
-      part: "TabsContent",
-      accepts: "width, margin, padding, grid placement",
-      guidance: "面板字号由组件设置；文字颜色放在内部元素上。",
-    },
+    { keys: "Home / End", action: "Moves focus to the first or last tab" },
+    { keys: "Enter / Space", action: "Activates the focused tab" },
   ],
   accessibility: [
-    "每个 TabsTrigger 必须有可见文字，不要只放图标。",
-    "Base UI 自动维护 tablist、tab、tabpanel 角色和 aria-controls。",
-    "方向键在标签之间移动并选中，Tab 键离开标签列表进入面板。",
+    "Both looks use real `tablist`, `tab`, and `tabpanel` roles with arrow-key, Home, and End navigation.",
+    "The list has no visible label, so pass a required `aria-label`.",
+    "Disabled tabs stay focusable, cannot activate, and dim to 50%.",
   ],
   gotchas: [
-    "Tabs 的 value 与 defaultValue 类型是单个 string；与 Segmented control 的数组值不同。",
-    "line 样式需要 Tabs 容器提供宽度，否则下划线只覆盖标签本身。",
-    "不要在 TabsContent 中再嵌套 Tabs 而不改 value 名称，避免面板 id 冲突。",
+    "Tab children are inline text plus an optional leading `<svg>`, never block elements. Rich titles (text with `<code>`, `<strong>`, or a count badge) keep their spaces.",
+    "No vertical layout, count or close slots, or overflow menu; long lists scroll horizontally.",
+    'The segmented look is `variant="segmented"`, not `SegmentedControl`, which is a radio group with no panels.',
+    "`Indicator` uses physical `left-0` and `translate-x` on purpose and is correct in right-to-left layouts; don't override it with `start-0`.",
+    "The `--tabs-*` custom properties on `Root` are internal, not a public API; don't set them.",
+  ],
+  stylingHooks: [
+    {
+      name: "data-component-item",
+      description:
+        "`tabs`, `tabs-scroll-area` (the wrapper that takes `List`'s `className`), `tabs-list`, `tabs-tab`, `tabs-tab-label`, `tabs-indicator`, `tabs-panel`, and `tabs-panel-label` (a panel heading rendered only for print). A part given `render` skips its value.",
+    },
+    {
+      name: "State attributes",
+      description:
+        "Pair them with the states Base UI writes: `data-active` and `data-disabled` on the tab, `data-hidden` on a `keepMounted` panel that is not shown. Put state selectors on the tab, not the label: `[data-component-item=\"tabs-tab\"][data-active] [data-component-item=\"tabs-tab-label\"]`. Nested tabs match both levels, so scope with child combinators. `Indicator` keeps the HTML `hidden` attribute until it measures the active tab; setting `display` on it shows an unplaced bar.",
+    },
   ],
   patterns: [
     {
-      title: "Page views",
+      title: "Controlled, with the value in React state",
       description:
-        "页面级切换用 line 变体，内容区保持同一宽度；每个面板的面板内容用卡片承载。",
-      render: <TabsPageViewsDemo />,
-      code: exampleSources["tabs/page-views"],
+        "To sync it to a URL parameter, read and write the parameter instead of `useState`:",
+      code: `"use client";
+const [tab, setTab] = useState("overview");
+<Tabs onValueChange={(v) => setTab(String(v))} value={tab}>
+  …
+</Tabs>;`,
+    },
+    {
+      title: "Docs switcher with icons",
+      code: `<Tabs defaultValue="npm" variant="segmented">
+  <TabsList aria-label="Package manager">
+    <TabsTab value="npm">
+      <NpmIcon />
+      npm
+    </TabsTab>
+    <TabsTab value="pnpm">pnpm</TabsTab>
+    <TabsIndicator />
+  </TabsList>
+  <TabsPanel value="npm">…</TabsPanel>
+  <TabsPanel value="pnpm">…</TabsPanel>
+</Tabs>`,
+    },
+    {
+      title: "Keep form state across tabs",
+      code: `<TabsPanel keepMounted value="billing">
+  <BillingForm />
+</TabsPanel>`,
     },
   ],
 })

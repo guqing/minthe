@@ -1,8 +1,7 @@
-import { DocsTableDefaultDemo } from "@/components/examples/docs-table/default"
-import { DocsTablePagerDemo } from "@/components/examples/docs-table/pager"
-import { DocsTableEmptyStateDemo } from "@/components/examples/docs-table/empty-state"
-import { DocsTableApiParameterDemo } from "@/components/examples/docs-table/api-parameter-table"
-import { DocsTablePagedContentDemo } from "@/components/examples/docs-table/paged-content-table"
+import { DocsTablePlayground } from "@/components/playgrounds/docs-table"
+import { DocsTablePlansDemo } from "@/components/examples/docs-table/plans"
+import { DocsTableGridDemo } from "@/components/examples/docs-table/grid"
+import { DocsTablePaginationDemo } from "@/components/examples/docs-table/pagination"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -10,191 +9,208 @@ export default defineComponentDoc({
   slug: "docs-table",
   title: "Docs table",
   description:
-    "文档内容表：原生 table 基础上支持表头行与行标题列、Badge、Link、可复制值，以及可选的基于 Pagination 的分页器。",
+    "A static content table built from a native `<table>` , with an optional header row, an optional header column, text, badges, links, a value to copy, and an optional pager.",
   group: "Components",
+  playground: <DocsTablePlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default",
+      id: "plans",
+      title: "Minimal with copy",
       description:
-        "列和行用数据描述；rowHeader 把第一列渲染成 th scope=\"row\"。单元格对象支持 text、badge、link、copyable 四种内容，复制成功后按钮切换状态并触发 onCopy。",
-      render: <DocsTableDefaultDemo />,
-      code: exampleSources["docs-table/default"],
+        "The minimal look draws a line under every row. Cells can hold a badge or a value to copy.",
+      render: <DocsTablePlansDemo />,
+      code: exampleSources["docs-table/plans"],
     },
     {
-      id: "pager",
-      title: "Optional pager",
+      id: "grid",
+      title: "Grid with row headers",
       description:
-        "传入 pageSize 后按页切片行，并在底部显示 Pagination；pageCount 大于 1 时才渲染分页器。",
-      render: <DocsTablePagerDemo />,
-      code: exampleSources["docs-table/pager"],
+        "The grid look with a header column. The empty corner is a plain cell, and numeric cells marked `data-numeric` get tabular figures.",
+      render: <DocsTableGridDemo />,
+      code: exampleSources["docs-table/grid"],
     },
     {
-      id: "empty-state",
-      title: "Empty state",
+      id: "pagination",
+      title: "Pagination",
       description:
-        "rows 为空时保留表头，用 emptyMessage 显示跨列的占位说明。",
-      render: <DocsTableEmptyStateDemo />,
-      code: exampleSources["docs-table/empty-state"],
+        "You own the page state: render the current rows, update the status text, and set the row indexes.",
+      render: <DocsTablePaginationDemo />,
+      code: exampleSources["docs-table/pagination"],
     },
   ],
-  anatomy: `<DocsTable
-  columns={[{ key: "field", header: "Field" }]}
-  rows={[
-    {
-      id: "cursor",
-      cells: {
-        field: {
-          text: "cursor",
-          badge: { label: "Optional", variant: "outline" },
-          link: { href: "/docs/pagination", label: "Pagination guide" },
-          copyable: "abc123",
-        },
-      },
-    },
-  ]}
-  rowHeader
-  caption="Request fields"
-  pageSize={10}
-/>`,
+  anatomy: `<DocsTable variant="grid">
+  <DocsTableContent aria-label="Rate limits" layout="equal">
+    <DocsTableHeader>
+      <DocsTableRow>
+        <DocsTableHeaderCell>Plan</DocsTableHeaderCell>
+        <DocsTableHeaderCell align="end">Requests</DocsTableHeaderCell>
+        <DocsTableHeaderCell>Key</DocsTableHeaderCell>
+      </DocsTableRow>
+    </DocsTableHeader>
+    <DocsTableBody>
+      <DocsTableRow>
+        <DocsTableRowHeader>Free</DocsTableRowHeader>
+        <DocsTableCell align="end" data-numeric variant="strong">
+          100
+        </DocsTableCell>
+        <DocsTableCell>
+          <DocsTableCopy text="sk_free_123">
+            sk_free_123
+            <DocsTableCopyIcon>
+              <ClipboardIcon />
+            </DocsTableCopyIcon>
+            <DocsTableCopiedIcon>
+              <CheckIcon />
+            </DocsTableCopiedIcon>
+            <DocsTableCopyLabel>Copy the Free key</DocsTableCopyLabel>
+            <DocsTableCopied>Copied</DocsTableCopied>
+            <DocsTableCopyFailed>
+              Copy failed, the key is selected
+            </DocsTableCopyFailed>
+          </DocsTableCopy>
+        </DocsTableCell>
+      </DocsTableRow>
+    </DocsTableBody>
+  </DocsTableContent>
+  <DocsTablePagination>
+    <DocsTablePaginationStatus>Showing 1 to 4 of 12 rows</DocsTablePaginationStatus>
+    <DocsTablePaginationControls>
+      <DocsTablePaginationPrevious
+        aria-label="Previous page"
+        disabled={page === 0}
+        onClick={previous}
+      >
+        <ChevronLeft />
+      </DocsTablePaginationPrevious>
+      <DocsTablePaginationPage>1 / 3</DocsTablePaginationPage>
+      <DocsTablePaginationNext
+        aria-label="Next page"
+        disabled={page === last}
+        onClick={next}
+      >
+        <ChevronRight />
+      </DocsTablePaginationNext>
+    </DocsTablePaginationControls>
+  </DocsTablePagination>
+</DocsTable>`,
   props: [
     {
-      part: "DocsTable",
+      part: "Root",
       props: [
         {
-          name: "columns",
-          type: "DocsTableColumn[]",
+          name: "variant",
+          type: '"minimal" | "grid"',
+          default: '"minimal"',
           description:
-            "必填。每列包含 key、header 和可选 align（left / center / right）。",
+            "`minimal` : a line under every row, no frame. `grid` : a frame, lines between cells, sunken header fill.",
         },
+      ],
+    },
+    {
+      part: "Content",
+      props: [
         {
-          name: "rows",
-          type: "DocsTableRow[]",
+          name: "layout",
+          type: '"equal" | "auto"',
+          default: '"equal"',
           description:
-            "必填。每行包含可选 id 和按列 key 索引的 cells；单元格可以是 ReactNode 或内容对象。",
+            "`equal` : same-width columns with a 120px floor, then sideways scroll; long words break. `auto` : columns size to content; long words don't break.",
         },
         {
-          name: "caption",
-          type: "ReactNode",
-          description: "可选。渲染为 TableCaption，同时作为表格的可访问名称。",
+          name: "aria-label, aria-labelledby",
+          type: "string",
+          description:
+            "Names the table and its scroll stop. Other props land on the ` ` .",
+        },
+      ],
+    },
+    {
+      part: "Cell",
+      props: [
+        {
+          name: "variant",
+          type: '"subtle" | "strong"',
+          default: '"subtle"',
+          description:
+            "Text color: `text-main-weak` or `text-main-base` .",
+        },
+      ],
+    },
+    {
+      part: "Copy",
+      props: [
+        {
+          name: "text",
+          required: true,
+          type: "string",
+          description:
+            "Written to the clipboard. The other children are the visible value.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
+        {
+          name: "align",
+          type: '"start" | "center" | "end"',
+          default: '"start"',
+          description: "An inline `style.textAlign` still wins.",
         },
         {
-          name: "rowHeader",
+          name: "disabled",
           type: "boolean",
-          default: "false",
           description:
-            "为 true 时第一列渲染为 th scope=\"row\" 与 TableHead variant=\"row\"。",
-        },
-        {
-          name: "emptyMessage",
-          type: "ReactNode",
-          default: '"No data"',
-          description: "rows 为空时显示的跨列占位行。",
-        },
-        {
-          name: "pageSize",
-          type: "number",
-          description:
-            "可选。大于 0 时启用分页切片和底部 pager；总页数大于 1 时显示 Pagination。",
-        },
-        {
-          name: "page / defaultPage",
-          type: "number",
-          default: "1",
-          description: "受控或非受控的当前页。",
-        },
-        {
-          name: "onPageChange",
-          type: "(page: number) => void",
-          description: "翻页回调；受控模式需要配合 page。",
-        },
-        {
-          name: "onCopy",
-          type: "(value: string) => void",
-          description: "可复制值成功写入剪贴板后的回调。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；传给根容器。",
-        },
-      ],
-    },
-    {
-      part: "DocsTableCopyValue",
-      props: [
-        {
-          name: "value",
-          type: "string",
-          description: "必填。以 mono 代码片显示并可复制的值。",
-        },
-        {
-          name: "copyLabel",
-          type: "string",
-          default: '`Copy ${value}`',
-          description: "复制按钮未复制状态下的 aria-label。",
-        },
-        {
-          name: "onCopy",
-          type: "(value: string) => void",
-          description: "复制成功回调。",
+            "Stays focusable with `aria-disabled` , so focus isn't lost at the first or last page.",
+          default: "PaginationPrevious",
         },
       ],
     },
   ],
+  lintContract: {
+    intro:
+      "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: ["variant"],
+      },
+    ],
+  },
   keys: [
-    { keys: "Tab", action: "在链接、复制按钮和分页按钮之间移动" },
-    { keys: "Enter / Space", action: "激活链接、复制当前值或切换页码" },
-    { keys: "Tab", action: "在 Pagination 内移动并读取 aria-live 计数" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="docs-table"', description: "根容器。" },
-    { name: 'data-slot="docs-table-pager"', description: "底部分页器容器。" },
-    { name: 'data-slot="docs-table-cell-content"', description: "单元格对象内容的 flex 容器。" },
-    { name: 'data-slot="docs-table-cell-text"', description: "单元格 text 字段。" },
-    { name: 'data-slot="docs-table-copyable"', description: "可复制值容器。" },
-    { name: 'data-slot="docs-table-copyable-value"', description: "mono 代码片。" },
-    { name: 'data-component="docs-table-copy-button"', description: "复制按钮（保留底层 Button 的 data-slot=\"button\"）；复制成功后 aria-label 变为 Copied。" },
-    { name: "table data-slots", description: "内部沿用 Table 的 table-container / table / table-head / table-cell 等槽。" },
-  ],
-  classNameContract: [
     {
-      part: "DocsTable",
-      accepts: "width, max-w-*, margin, placement, gap-*",
-      guidance: "只改整体布局；表格边框、单元格内边距和分页器间距固定。",
+      keys: "Tab",
+      action:
+        "A table that doesn't fit is one stop, named after the table; one that fits adds none",
     },
     {
-      part: "DocsTableCopyValue",
-      accepts: "width, max-w-*, margin, placement",
-      guidance: "值背景、mono 字号和复制按钮样式由组件控制。",
+      keys: "Enter / Space",
+      action: "Activates the focused copy or pager button",
     },
-  ],
-  accessibility: [
-    "使用原生表格语义；表头行是列标题，rowHeader 为 true 时第一列是 th scope=\"row\" 并使用 TableHead variant=\"row\"。",
-    "复制按钮的可访问名称默认为 Copy <value>，复制成功后切换为 Copied，让状态可被读出。",
-    "复制失败时不会错误提示成功；onCopy 只在写入剪贴板成功后触发。",
-    "链接使用 Link 组件保留 href；外链沿用 external 属性与图标。",
-    "分页器复用 Pagination 的 nav 标签、aria-current 和 aria-live 计数。",
-    "Badge 只作补充信息时，单元格仍保留可读文本或链接名称，不依赖颜色表达含义。",
+    {
+      keys: "aria-label",
+      action: "On Content, PaginationPrevious, and PaginationNext",
+    },
+    {
+      keys: "aria-rowcount",
+      action:
+        "On Content when other pages' rows aren't rendered, with `aria-rowindex` on each Row",
+    },
   ],
   gotchas: [
-    "复制依赖 navigator.clipboard.writeText，需要安全上下文（HTTPS 或 localhost）以及浏览器剪贴板权限。",
-    "单元格传普通对象时会被识别为内容对象；需要渲染自定义 React 元素时直接传 ReactNode，不要用普通对象包一层。",
-    "pageSize 未传、为 0 或小于 0 时不会切片也不会渲染分页器。",
-    "rowHeader 只影响第一列；行标题单元格默认使用 TableHead variant=\"row\" 的 14px 正文样式，{ text } 会渲染成普通 span 而不是 mono。需要 mono 字段名时直接传 ReactNode，例如 <code className=\"font-mono text-code-sm\">cursor</code>。",
+    `"CopyLabel" is the whole accessible name of the copy button. Say what is copied ("Copy the Free key") so two buttons don't share a name.`,
+    "Page state is yours. Render only the current page's rows and keep the status text one string that changes on every page. Rows on other pages don't print or match find in page; render every row while printing if that matters.",
+    "A cell holds any content: paragraphs, lists, inline code, a code block.",
+    '`Copy` truncates its value with `layout="equal"`; with `auto`, the column grows to fit.',
+    "Only a `Cell` with `data-numeric` gets tabular figures. Put it on cells that hold a number, not text that mentions one.",
+    "The copy button is hidden without JavaScript and in print. The pager is hidden in print.",
   ],
-  patterns: [
+  stylingHooks: [
     {
-      title: "API parameter table",
-      description: "字段名作为行标题，类型和默认值保持 mono；状态用 Badge，引用用 Link。",
-      render: <DocsTableApiParameterDemo />,
-      code: exampleSources["docs-table/api-parameter-table"],
-    },
-    {
-      title: "Paged content table",
-      description: "行数较多时传 pageSize；Pagination 会自动显示 Showing X–Y of N。",
-      render: <DocsTablePagedContentDemo />,
-      code: exampleSources["docs-table/paged-content-table"],
+      name: "data-component-item",
+      description:
+        "`docs-table` (Root), `docs-table-scroller`, `docs-table-content` (the `<table>`), `docs-table-header`, `docs-table-body`, `docs-table-row`, `docs-table-header-cell`, `docs-table-row-header`, `docs-table-cell`, `docs-table-copy`, `docs-table-copy-value`, `docs-table-copy-button`, `docs-table-status` (hidden live region announcing copy results), `docs-table-pagination`, `docs-table-pagination-status`, `docs-table-pagination-controls`, `docs-table-pagination-previous`, `docs-table-pagination-page`, `docs-table-pagination-next`.",
     },
   ],
 })
