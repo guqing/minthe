@@ -1,25 +1,15 @@
-"use client"
+import { Avatar, AvatarFallback, type AvatarSize } from "@minthe/ui/avatar";
 
-import { Avatar, AvatarFallback } from "@minthe/ui/avatar"
+const SIZES: AvatarSize[] = [16, 18, 20, 24, 28, 32, 40, 48];
 
-export function AvatarSizesDemo() {
-  return (
-    <div className="flex flex-wrap items-center gap-3">
-      <Avatar size="xs">
-        <AvatarFallback name="Ada Lovelace" />
+const SizesExample = () => (
+  <div className="flex flex-wrap items-center justify-center gap-3 @max-[19.5rem]:grid @max-[19.5rem]:grid-cols-4 @max-[19.5rem]:justify-items-center">
+    {SIZES.map((size) => (
+      <Avatar aria-label="Ada Lovelace" key={size} size={size}>
+        <AvatarFallback>Ada Lovelace</AvatarFallback>
       </Avatar>
-      <Avatar size="sm">
-        <AvatarFallback name="Grace Hopper" />
-      </Avatar>
-      <Avatar size="md">
-        <AvatarFallback name="Linus Torvalds" />
-      </Avatar>
-      <Avatar size="lg">
-        <AvatarFallback name="Margaret Hamilton" />
-      </Avatar>
-      <Avatar size="xl">
-        <AvatarFallback name="Katherine Johnson" />
-      </Avatar>
-    </div>
-  )
-}
+    ))}
+  </div>
+);
+
+export default SizesExample;

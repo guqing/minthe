@@ -1,15 +1,17 @@
-"use client"
+import { Skeleton } from "@minthe/ui/skeleton";
 
-import { Skeleton } from "@minthe/ui/skeleton"
-
-export function SkeletonCardDemo() {
-  return (
-    <div className="flex w-full max-w-sm items-center gap-3">
-      <Skeleton className="size-10 rounded-full" />
-      <div className="flex flex-1 flex-col gap-2">
-        <Skeleton className="h-4 w-1/2" />
-        <Skeleton className="h-3 w-full" />
-      </div>
+const CardExample = () => (
+  <div
+    aria-busy="true"
+    className="flex w-80 flex-col gap-4 rounded-box-8 bg-surface-main-surface-1 p-4 shadow-weak forced-colors:border"
+  >
+    <Skeleton className="h-5 w-24" />
+    <Skeleton className="h-40 w-full rounded-box-6" />
+    <div className="flex flex-col gap-2">
+      <Skeleton className="h-4 w-full" />
+      <Skeleton className="h-4 w-2/3" />
     </div>
-  )
-}
+  </div>
+);
+
+export default CardExample;

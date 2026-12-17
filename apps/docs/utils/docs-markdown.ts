@@ -211,7 +211,23 @@ export function componentDocToMarkdown(
     )
   }
 
-  if (doc.classNameContract?.length) {
+  if (doc.lintContract?.rows.length) {
+    lines.push("## Lint contract", "")
+    if (doc.lintContract.intro) {
+      lines.push(oneLine(doc.lintContract.intro), "")
+    }
+    lines.push(
+      markdownTable(
+        ["Part", "className accepts", "Change the look with"],
+        doc.lintContract.rows.map((row) => [
+          row.part,
+          row.accepts.join(", "),
+          row.lookWith.join(", "),
+        ])
+      ),
+      ""
+    )
+  } else if (doc.classNameContract?.length) {
     lines.push(
       "## className contract",
       "",

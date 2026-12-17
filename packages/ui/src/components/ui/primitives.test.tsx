@@ -16,18 +16,25 @@ describe("primitives", () => {
       </div>
     )
 
-    expect(screen.getByText("Default")).toHaveAttribute("data-slot", "badge")
-    expect(screen.getByText("Published")).toHaveClass("text-success")
+    expect(screen.getByText("Default").closest("[data-slot=badge]")).toHaveAttribute(
+      "data-slot",
+      "badge"
+    )
+    expect(screen.getByText("Published").closest("[data-slot=badge]")).toHaveClass(
+      "bg-surface-alert-success"
+    )
   })
 
   it("renders Kbd", () => {
-    render(<Kbd>⌘K</Kbd>)
-    expect(screen.getByText("⌘K")).toHaveAttribute("data-slot", "kbd")
+    const { container } = render(<Kbd>K</Kbd>)
+    const kbd = container.querySelector("kbd")!
+    expect(kbd).toHaveAttribute("data-slot", "kbd")
+    expect(kbd).toHaveTextContent("K")
   })
 
-  it("announces Spinner as a status", () => {
-    render(<Spinner />)
-    expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument()
+  it("renders Spinner as a hidden svg", () => {
+    const { container } = render(<Spinner />)
+    expect(container.querySelector("svg")).toHaveAttribute("aria-hidden", "true")
   })
 
   it("renders Skeleton and Separator", () => {
@@ -38,7 +45,10 @@ describe("primitives", () => {
       </div>
     )
 
-    expect(screen.getByTestId("skeleton")).toHaveClass("animate-pulse")
+    expect(screen.getByTestId("skeleton")).toHaveAttribute(
+      "data-component-item",
+      "skeleton"
+    )
     expect(screen.getByRole("separator")).toBeInTheDocument()
   })
 

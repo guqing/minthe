@@ -120,13 +120,13 @@ describe("AssistantConfigScreen", () => {
 
     render(<AssistantConfigScreen onAddStarterQuestion={onAddStarterQuestion} />)
 
-    expect(screen.getByRole("button", { name: "Invisible" })).toHaveAttribute(
-      "aria-pressed",
+    expect(screen.getByRole("radio", { name: "Invisible" })).toHaveAttribute(
+      "aria-checked",
       "true"
     )
-    await user.click(screen.getByRole("button", { name: "CAPTCHA" }))
-    expect(screen.getByRole("button", { name: "CAPTCHA" })).toHaveAttribute(
-      "aria-pressed",
+    await user.click(screen.getByRole("radio", { name: "CAPTCHA" }))
+    expect(screen.getByRole("radio", { name: "CAPTCHA" })).toHaveAttribute(
+      "aria-checked",
       "true"
     )
 

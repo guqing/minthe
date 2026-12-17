@@ -52,8 +52,8 @@ describe("InboxScreen", () => {
       "aria-current",
       "page"
     )
-    expect(screen.getByRole("button", { name: "Unread" })).toHaveAttribute(
-      "aria-pressed",
+    expect(screen.getByRole("radio", { name: "Unread" })).toHaveAttribute(
+      "aria-checked",
       "true"
     )
     expect(
@@ -68,7 +68,7 @@ describe("InboxScreen", () => {
     ).toHaveAttribute("aria-current", "page")
     expect(screen.getByText("No suggestions right now")).toBeInTheDocument()
     expect(
-      screen.getByRole("button", { name: "From the agent" })
+      screen.getByRole("radio", { name: "From the agent" })
     ).toBeInTheDocument()
   })
 
@@ -113,7 +113,7 @@ describe("InboxScreen", () => {
       screen.queryByRole("button", { name: /Mention in Introduction/ })
     ).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole("button", { name: "Read" }))
+    await user.click(screen.getByRole("radio", { name: "Read" }))
     expect(
       screen.getByRole("button", { name: /Mention in Introduction/ })
     ).toBeInTheDocument()
@@ -121,7 +121,7 @@ describe("InboxScreen", () => {
       screen.queryByRole("button", { name: /Update the quickstart/ })
     ).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole("button", { name: "Unread" }))
+    await user.click(screen.getByRole("radio", { name: "Unread" }))
     await user.click(
       screen.getByRole("button", { name: /Update the quickstart/ })
     )
@@ -158,20 +158,20 @@ describe("InboxScreen", () => {
       <InboxScreen section="comment" items={ITEMS} />
     )
 
-    const filterGroup = screen.getByRole("group", { name: "Inbox filter" })
+    const filterGroup = screen.getByRole("radiogroup", { name: "Inbox filter" })
     expect(
-      within(filterGroup).getByRole("button", { name: "All" })
-    ).toHaveAttribute("aria-pressed", "true")
+      within(filterGroup).getByRole("radio", { name: "All" })
+    ).toHaveAttribute("aria-checked", "true")
 
     rerender(<InboxScreen section="verification" items={ITEMS} />)
 
     expect(
-      within(filterGroup).getByRole("button", { name: "For me" })
-    ).toHaveAttribute("aria-pressed", "true")
+      within(filterGroup).getByRole("radio", { name: "For me" })
+    ).toHaveAttribute("aria-checked", "true")
     expect(
-      within(filterGroup).queryByRole("button", { name: "All" })
+      within(filterGroup).queryByRole("radio", { name: "All" })
     ).not.toBeInTheDocument()
-    await user.click(screen.getByRole("button", { name: "Needs verification" }))
+    await user.click(screen.getByRole("radio", { name: "Needs verification" }))
     expect(
       screen.getByRole("button", { name: /Page needs verification/ })
     ).toBeInTheDocument()
@@ -182,15 +182,15 @@ describe("InboxScreen", () => {
     const { getByRole } = render(<InboxScreen items={ITEMS} />)
 
     await user.click(getByRole("button", { name: "Verification" }))
-    expect(getByRole("button", { name: "For me" })).toHaveAttribute(
-      "aria-pressed",
+    expect(getByRole("radio", { name: "For me" })).toHaveAttribute(
+      "aria-checked",
       "true"
     )
-    await user.click(getByRole("button", { name: "Needs verification" }))
+    await user.click(getByRole("radio", { name: "Needs verification" }))
     expect(
       getByRole("button", { name: /Page needs verification/ })
     ).toBeInTheDocument()
-    await user.click(getByRole("button", { name: "Verified" }))
+    await user.click(getByRole("radio", { name: "Verified" }))
     expect(
       screen.getByText("No verification updates right now")
     ).toBeInTheDocument()
