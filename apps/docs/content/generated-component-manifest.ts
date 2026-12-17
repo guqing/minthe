@@ -7,6 +7,7 @@ export type GeneratedComponentManifestItem = {
 
 export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
   { slug: "accordion", title: "Accordion", group: "Navigation" },
+  { slug: "agent-panel", title: "AgentPanel", group: "Blocks" },
   { slug: "alert-dialog", title: "Alert dialog", group: "Overlays" },
   { slug: "alert", title: "Alert", group: "Content" },
   { slug: "api-field", title: "API field", group: "Navigation" },
@@ -20,13 +21,16 @@ export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
   { slug: "color-palette", title: "Color palette", group: "Content" },
   { slug: "color-picker", title: "Color picker", group: "Overlays" },
   { slug: "combobox", title: "Combobox", group: "Overlays" },
+  { slug: "command-palette", title: "CommandPalette", group: "Blocks" },
   { slug: "conditional-content", title: "Conditional content", group: "Content" },
   { slug: "context-menu", title: "Context menu", group: "Overlays" },
   { slug: "date-picker", title: "Date picker", group: "Overlays" },
   { slug: "date-range-picker", title: "Date range picker", group: "Overlays" },
   { slug: "docs-table", title: "Docs table", group: "Navigation" },
   { slug: "drawer", title: "Drawer", group: "Overlays" },
+  { slug: "editor-shell", title: "EditorShell", group: "Blocks" },
   { slug: "embed", title: "Embed", group: "Content" },
+  { slug: "file-tree", title: "FileTree", group: "Blocks" },
   { slug: "formula", title: "Formula", group: "Media" },
   { slug: "frame", title: "Frame", group: "Content" },
   { slug: "highlight", title: "Highlight", group: "Content" },
@@ -41,9 +45,13 @@ export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
   { slug: "pagination", title: "Pagination", group: "Navigation" },
   { slug: "prompt", title: "Prompt", group: "Content" },
   { slug: "quote", title: "Quote", group: "Content" },
+  { slug: "rail", title: "Rail", group: "Blocks" },
   { slug: "select", title: "Select", group: "Overlays" },
+  { slug: "settings-layout", title: "SettingsLayout", group: "Blocks" },
+  { slug: "shortcut-dialog", title: "ShortcutDialog", group: "Blocks" },
   { slug: "steps", title: "Steps", group: "Content" },
   { slug: "table", title: "Table", group: "Navigation" },
   { slug: "toast", title: "Toast", group: "Overlays" },
+  { slug: "trial-bar", title: "TrialBar", group: "Blocks" },
   { slug: "video", title: "Video", group: "Media" }
 ]
