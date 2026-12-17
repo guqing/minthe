@@ -1,699 +1,662 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
+import { Popover } from "@base-ui/react/popover";
+import { cn } from "@/lib/cn";
 import {
-  CalendarDate,
-  type DayOfWeek,
-  endOfMonth,
-  endOfWeek,
-  getLocalTimeZone,
-  isSameDay,
-  isSameMonth,
-  isToday,
-  startOfMonth,
-  startOfWeek,
-  today,
-} from "@internationalized/date"
-import { useDirection } from "@base-ui/react/direction-provider"
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
-import { cn } from "@/lib/cn"
-import { Button } from "@/components/ui/button"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-
-type PopoverRootProps = React.ComponentProps<typeof Popover>
-type PopoverContentProps = React.ComponentProps<typeof PopoverContent>
-type PopoverTriggerProps = React.ComponentProps<typeof PopoverTrigger>
-type PopoverActions = { close: () => void; unmount: () => void }
+  DATE_PRESET_BUTTON_CLASS,
+  DateCalendar,
+  DateDescription,
+  DateError,
+  DateFieldContext,
+  DateHeader,
+  DateLabel,
+  DateOptional,
+  DatePortal,
+  DatePopup,
+  DatePositioner,
+  DateTrigger,
+  DateValue,
+  type MonthParts,
+  addDays,
+  compareDays,
+  endOfWeekDay,
+  formatDayAriaLabel,
+  formatMonthTitle,
+  parseDay,
+  resolveLocale,
+  resolveWeekStartsOn,
+  startOfWeekDay,
+  todayInTimeZone,
+} from "./date-picker-core";
 
 export type DateRange = {
-  start: CalendarDate | null
-  end: CalendarDate | null
-}
+  start: string;
+  end: string;
+  preset?: string;
+};
 
-export type DateRangePreset = {
-  label: React.ReactNode
-  range: DateRange | (() => DateRange)
-}
+export type DateRangeValue = DateRange | { preset: string } | null;
 
-const EMPTY_RANGE: DateRange = { start: null, end: null }
+export type DateRangePresetRange =
+  | { last: number; offset?: number }
+  | { startOf: "week" | "month" | "year" }
+  | { start: string | "min"; end?: string };
 
-function toUtcDate(date: CalendarDate) {
-  return new Date(Date.UTC(date.year, date.month - 1, date.day))
-}
+export type DateRangePresetProps = {
+  value: string;
+  range: DateRangePresetRange;
+  children: React.ReactNode;
+  className?: string;
+};
 
-function formatMonthYear(date: CalendarDate, locale: string) {
-  return new Intl.DateTimeFormat(locale, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(toUtcDate(date))
-}
+type PopoverActions = { close: () => void; unmount: () => void };
 
-function formatFullDate(date: CalendarDate, locale: string) {
-  return new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(toUtcDate(date))
-}
-
-function formatTriggerDate(date: CalendarDate, locale: string) {
-  return new Intl.DateTimeFormat(locale, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(toUtcDate(date))
-}
-
-function clampDate(
-  date: CalendarDate,
-  minValue?: CalendarDate,
-  maxValue?: CalendarDate
-) {
-  if (minValue && date.compare(minValue) < 0) return minValue
-  if (maxValue && date.compare(maxValue) > 0) return maxValue
-  return date
-}
-
-function getWeekdayHeaders(locale: string, weekStartsOn: DayOfWeek) {
-  const shortFormatter = new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    timeZone: "UTC",
-  })
-  const longFormatter = new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    timeZone: "UTC",
-  })
-  const base = startOfWeek(new CalendarDate(2023, 1, 1), locale, weekStartsOn)
-  return Array.from({ length: 7 }, (_, index) => {
-    const day = base.add({ days: index })
-    return {
-      short: shortFormatter.format(toUtcDate(day)),
-      long: longFormatter.format(toUtcDate(day)),
-    }
-  })
-}
-
-function sameRange(a: DateRange, b: DateRange) {
-  const sameDate = (left: CalendarDate | null, right: CalendarDate | null) => {
-    if (!left && !right) return true
-    if (!left || !right) return false
-    return isSameDay(left, right)
-  }
-  return sameDate(a.start, b.start) && sameDate(a.end, b.end)
-}
-
-function resolvePresetRange(preset: DateRangePreset): DateRange {
-  return typeof preset.range === "function" ? preset.range() : preset.range
-}
+type ResolvedPreset = {
+  value: string;
+  range: DateRangePresetRange;
+  children: React.ReactNode;
+};
 
 type DateRangePickerContextValue = {
-  range: DateRange
-  setRange: (range: DateRange) => void
-  close: () => void
-  presets: DateRangePreset[]
-  minValue?: CalendarDate
-  maxValue?: CalendarDate
-  disabled: boolean
-  locale: string
-  weekStartsOn: DayOfWeek
-  calendarRef: React.RefObject<HTMLDivElement | null>
-}
+  effectiveStart: string | null;
+  effectiveEnd: string | null;
+  pendingStart: string | null;
+  activePreset: string | null;
+  selectDay: (day: string) => void;
+  selectPreset: (preset: ResolvedPreset) => void;
+  today: string;
+  min?: string;
+  max?: string;
+  weekStartsOn: number;
+  resolvePreset: (range: DateRangePresetRange) => DateRange | null;
+};
 
 const DateRangePickerContext =
-  React.createContext<DateRangePickerContextValue | null>(null)
+  React.createContext<DateRangePickerContextValue | null>(null);
 
 function useDateRangePickerContext() {
-  const context = React.useContext(DateRangePickerContext)
+  const context = React.useContext(DateRangePickerContext);
   if (!context) {
     throw new Error(
-      "DateRangePicker parts must be used within <DateRangePicker>."
-    )
+      "DateRangePicker parts must be used within <DateRangePicker>.",
+    );
   }
-  return context
+  return context;
+}
+
+function zonedMidnightUtc(day: string, timeZone: string) {
+  const parts = parseDay(day);
+  if (!parts) return new Date(NaN);
+  const target = Date.UTC(parts.year, parts.month - 1, parts.day);
+  const formatter = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    hourCycle: "h23",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
+  const offsetAt = (timestamp: number) => {
+    const formatted = formatter.formatToParts(new Date(timestamp));
+    const get = (type: string) =>
+      Number(formatted.find((part) => part.type === type)?.value ?? 0);
+    const asUtc = Date.UTC(
+      get("year"),
+      get("month") - 1,
+      get("day"),
+      get("hour"),
+      get("minute"),
+      get("second"),
+    );
+    return asUtc - timestamp;
+  };
+  let timestamp = target - offsetAt(target);
+  timestamp = target - offsetAt(timestamp);
+  return new Date(timestamp);
+}
+
+export function toInstantRange(
+  range: { start: string; end: string; preset?: string },
+  options: { timeZone: string },
+) {
+  const { timeZone } = options;
+  const from = zonedMidnightUtc(range.start, timeZone);
+  const to = zonedMidnightUtc(addDays(range.end, 1), timeZone);
+  return { from, to };
+}
+
+function resolvePresetRange(
+  range: DateRangePresetRange,
+  context: {
+    today: string;
+    min?: string;
+    max?: string;
+    weekStartsOn: number;
+  },
+): DateRange | null {
+  const { today, min, max, weekStartsOn } = context;
+  let start: string;
+  let end: string;
+  if ("last" in range) {
+    end = addDays(today, -(range.offset ?? 0));
+    start = addDays(end, -(range.last - 1));
+  } else if ("startOf" in range) {
+    end = today;
+    if (range.startOf === "week") start = startOfWeekDay(today, weekStartsOn);
+    else if (range.startOf === "month") start = `${today.slice(0, 8)}01`;
+    else start = `${today.slice(0, 4)}-01-01`;
+  } else {
+    if (range.start === "min") {
+      if (!min) return null;
+      start = min;
+    } else {
+      start = range.start;
+    }
+    end = range.end ?? today;
+  }
+  if (min && compareDays(start, min) < 0) start = min;
+  if (max && compareDays(end, max) > 0) end = max;
+  if (compareDays(start, end) > 0) return null;
+  return { start, end };
+}
+
+function collectPresets(children: React.ReactNode, acc: ResolvedPreset[]) {
+  React.Children.forEach(children, (child) => {
+    if (!React.isValidElement(child)) return;
+    if (child.type === DateRangePickerPreset) {
+      const props = child.props as DateRangePresetProps;
+      acc.push({
+        value: props.value,
+        range: props.range,
+        children: props.children,
+      });
+      return;
+    }
+    const nested = (child.props as { children?: React.ReactNode }).children;
+    if (nested) collectPresets(nested, acc);
+  });
+}
+
+export function formatDateRange(range: DateRange, locale: string) {
+  const startParts = parseDay(range.start);
+  const endParts = parseDay(range.end);
+  if (!startParts || !endParts) return "";
+  const fmt = (day: string, options: Intl.DateTimeFormatOptions) =>
+    new Intl.DateTimeFormat(locale, { ...options, timeZone: "UTC" }).format(
+      new Date(
+        Date.UTC(
+          parseDay(day)!.year,
+          parseDay(day)!.month - 1,
+          parseDay(day)!.day,
+        ),
+      ),
+    );
+  if (range.start === range.end) {
+    return fmt(range.start, {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    });
+  }
+  if (
+    startParts.year === endParts.year &&
+    startParts.month === endParts.month
+  ) {
+    return `${fmt(range.start, { month: "short", day: "numeric" })} – ${endParts.day}, ${endParts.year}`;
+  }
+  if (startParts.year === endParts.year) {
+    return `${fmt(range.start, { month: "short", day: "numeric" })} – ${fmt(range.end, { month: "short", day: "numeric" })}, ${endParts.year}`;
+  }
+  return `${fmt(range.start, { month: "short", day: "numeric", year: "numeric" })} – ${fmt(range.end, { month: "short", day: "numeric", year: "numeric" })}`;
 }
 
 export type DateRangePickerProps = {
-  value?: DateRange
-  defaultValue?: DateRange
-  onValueChange?: (range: DateRange) => void
-  minValue?: CalendarDate
-  maxValue?: CalendarDate
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: PopoverRootProps["onOpenChange"]
-  disabled?: boolean
-  locale?: string
-  weekStartsOn?: DayOfWeek
-  presets?: DateRangePreset[]
-  children?: React.ReactNode
-}
+  value?: DateRangeValue;
+  defaultValue?: DateRangeValue;
+  onValueChange?: (
+    value: DateRange,
+    details: { reason: "preset" | "calendar" },
+  ) => void;
+  min?: string;
+  max?: string;
+  locale?: string;
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  timeZone?: string;
+  today?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: React.ComponentProps<typeof Popover.Root>["onOpenChange"];
+  disabled?: boolean;
+  invalid?: boolean;
+  name?: string;
+  className?: string;
+  children?: React.ReactNode;
+};
 
-function DateRangePicker({
-  value,
-  defaultValue = EMPTY_RANGE,
-  onValueChange,
-  minValue,
-  maxValue,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  disabled = false,
-  locale = "en-US",
-  weekStartsOn = "sun",
-  presets = [],
-  children,
-}: DateRangePickerProps) {
-  const [internalRange, setInternalRange] = React.useState<DateRange>(
-    () => defaultValue
-  )
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
-  const actionsRef = React.useRef<PopoverActions | null>(null)
-  const calendarRef = React.useRef<HTMLDivElement | null>(null)
+const DateRangePicker = React.forwardRef<
+  HTMLFieldSetElement,
+  DateRangePickerProps
+>(function DateRangePicker(
+  {
+    value: valueProp,
+    defaultValue = null,
+    onValueChange,
+    min,
+    max = "today",
+    locale: localeProp = "en-US",
+    weekStartsOn: weekStartsOnProp,
+    timeZone,
+    today: todayProp,
+    open: openProp,
+    defaultOpen = false,
+    onOpenChange,
+    disabled = false,
+    invalid = false,
+    name,
+    className,
+    children,
+  },
+  ref,
+) {
+  const [internalValue, setInternalValue] = React.useState<DateRangeValue>(
+    () => defaultValue ?? null,
+  );
+  const value = valueProp !== undefined ? valueProp : internalValue;
+  const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
+  const open = openProp ?? internalOpen;
+  const actionsRef = React.useRef<PopoverActions | null>(null);
+  const [pendingStart, setPendingStart] = React.useState<string | null>(null);
 
-  const currentRange = value ?? internalRange
-  const isOpen = open ?? internalOpen
+  const locale = resolveLocale(localeProp);
+  const weekStartsOn = resolveWeekStartsOn(locale, weekStartsOnProp);
+  const today = todayProp ?? todayInTimeZone(timeZone);
+  const resolvedMin = parseDay(min) ? min : undefined;
+  const resolvedMax = max === "today" ? today : parseDay(max) ? max : undefined;
 
-  const setRange = React.useCallback(
-    (next: DateRange) => {
-      if (value === undefined) {
-        setInternalRange(next)
+  const presets = React.useMemo(() => {
+    const acc: ResolvedPreset[] = [];
+    collectPresets(children, acc);
+    return acc;
+  }, [children]);
+
+  const resolvePreset = React.useCallback(
+    (range: DateRangePresetRange) =>
+      resolvePresetRange(range, {
+        today,
+        min: resolvedMin,
+        max: resolvedMax,
+        weekStartsOn,
+      }),
+    [today, resolvedMin, resolvedMax, weekStartsOn],
+  );
+
+  const effectiveRange: DateRange | null = React.useMemo(() => {
+    if (!value) return null;
+    if ("start" in value && "end" in value && value.start && value.end) {
+      if (value.preset) {
+        const preset = presets.find((item) => item.value === value.preset);
+        if (preset) {
+          const resolved = resolvePreset(preset.range);
+          if (resolved) return resolved;
+        }
       }
-      onValueChange?.(next)
-    },
-    [value, onValueChange]
-  )
+      return { start: value.start, end: value.end, preset: value.preset };
+    }
+    if ("preset" in value && value.preset) {
+      const preset = presets.find((item) => item.value === value.preset);
+      if (preset) return resolvePreset(preset.range);
+    }
+    return null;
+  }, [value, presets, resolvePreset]);
 
-  const handleOpenChange = React.useCallback<
-    NonNullable<PopoverRootProps["onOpenChange"]>
-  >(
-    (nextOpen, eventDetails) => {
-      if (open === undefined) {
-        setInternalOpen(nextOpen)
+  const activePreset = React.useMemo(() => {
+    if (!effectiveRange) return null;
+    for (const preset of presets) {
+      const resolved = resolvePreset(preset.range);
+      if (
+        resolved &&
+        resolved.start === effectiveRange.start &&
+        resolved.end === effectiveRange.end
+      ) {
+        return preset.value;
       }
-      onOpenChange?.(nextOpen, eventDetails)
-    },
-    [open, onOpenChange]
-  )
+    }
+    return null;
+  }, [effectiveRange, presets, resolvePreset]);
+
+  const activePresetNode = React.useMemo(() => {
+    if (!activePreset) return null;
+    return (
+      presets.find((item) => item.value === activePreset)?.children ?? null
+    );
+  }, [activePreset, presets]);
+
+  const [display, setDisplay] = React.useState<MonthParts>(() => {
+    const day = effectiveRange?.start ?? today;
+    const parts = parseDay(day);
+    return parts
+      ? { year: parts.year, month: parts.month }
+      : { year: 1970, month: 1 };
+  });
+  const displayRef = React.useRef(display);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const day = effectiveRange?.start ?? today;
+    const parts = parseDay(day);
+    if (!parts) return;
+    if (
+      parts.year !== displayRef.current.year ||
+      parts.month !== displayRef.current.month
+    ) {
+      const next = { year: parts.year, month: parts.month };
+      displayRef.current = next;
+      setDisplay(next);
+    }
+  }, [open, effectiveRange?.start, today]);
+
+  React.useEffect(() => {
+    if (!open) setPendingStart(null);
+  }, [open]);
+
+  const labelId = React.useId();
+  const triggerId = React.useId();
+  const titleId = React.useId();
 
   const close = React.useCallback(() => {
-    actionsRef.current?.close()
-  }, [])
+    actionsRef.current?.close();
+  }, []);
+
+  const emit = React.useCallback(
+    (next: DateRange, reason: "preset" | "calendar") => {
+      if (valueProp === undefined) setInternalValue(next);
+      onValueChange?.(next, { reason });
+    },
+    [valueProp, onValueChange],
+  );
+
+  const selectDay = React.useCallback(
+    (day: string) => {
+      if (!pendingStart) {
+        setPendingStart(day);
+        return;
+      }
+      const start = compareDays(pendingStart, day) <= 0 ? pendingStart : day;
+      const end = compareDays(pendingStart, day) <= 0 ? day : pendingStart;
+      setPendingStart(null);
+      const matched = presets.find((preset) => {
+        const resolved = resolvePreset(preset.range);
+        return resolved && resolved.start === start && resolved.end === end;
+      });
+      emit(
+        matched ? { start, end, preset: matched.value } : { start, end },
+        "calendar",
+      );
+      close();
+    },
+    [pendingStart, presets, resolvePreset, emit, close],
+  );
+
+  const selectPreset = React.useCallback(
+    (preset: ResolvedPreset) => {
+      const resolved = resolvePreset(preset.range);
+      if (!resolved) return;
+      setPendingStart(null);
+      emit({ ...resolved, preset: preset.value }, "preset");
+      close();
+    },
+    [resolvePreset, emit, close],
+  );
+
+  const valueNode = activePresetNode
+    ? activePresetNode
+    : effectiveRange
+      ? formatDateRange(effectiveRange, locale)
+      : null;
+
+  const handleOpenChange = React.useCallback<
+    NonNullable<React.ComponentProps<typeof Popover.Root>["onOpenChange"]>
+  >(
+    (nextOpen, details) => {
+      if (openProp === undefined) setInternalOpen(nextOpen);
+      onOpenChange?.(nextOpen, details);
+    },
+    [openProp, onOpenChange],
+  );
 
   return (
     <DateRangePickerContext.Provider
       value={{
-        range: currentRange,
-        setRange,
-        close,
-        presets,
-        minValue,
-        maxValue,
-        disabled,
-        locale,
+        effectiveStart: effectiveRange?.start ?? null,
+        effectiveEnd: effectiveRange?.end ?? null,
+        pendingStart,
+        activePreset,
+        selectDay,
+        selectPreset,
+        today,
+        min: resolvedMin,
+        max: resolvedMax,
         weekStartsOn,
-        calendarRef,
+        resolvePreset,
       }}
     >
-      <Popover
-        open={isOpen}
-        onOpenChange={handleOpenChange}
-        actionsRef={actionsRef}
+      <DateFieldContext.Provider
+        value={{
+          prefix: "date-range-picker",
+          labelId,
+          triggerId,
+          titleId,
+          valueNode,
+          placeholder: "Select dates",
+          open,
+          setOpen: (next) => {
+            if (openProp === undefined) setInternalOpen(next);
+          },
+          disabled,
+          invalid,
+          locale,
+          weekStartsOn,
+          today,
+          min: resolvedMin,
+          max: resolvedMax,
+          display,
+          setDisplay: (next) => {
+            displayRef.current = next;
+            setDisplay(next);
+          },
+        }}
       >
-        {children}
-      </Popover>
-    </DateRangePickerContext.Provider>
-  )
-}
-
-function defaultRangeLabel(range: DateRange, locale: string) {
-  const start = range.start
-    ? formatTriggerDate(range.start, locale)
-    : null
-  const end = range.end ? formatTriggerDate(range.end, locale) : null
-  if (start && end) {
-    if (range.start && range.end && isSameDay(range.start, range.end)) {
-      return start
-    }
-    return `${start} – ${end}`
-  }
-  if (start) return `${start} – …`
-  if (end) return `… – ${end}`
-  return null
-}
-
-function DateRangePickerTrigger({
-  className,
-  children,
-  placeholder = "Pick a date range",
-  format,
-  disabled,
-  ...props
-}: PopoverTriggerProps & {
-  placeholder?: string
-  format?: (range: DateRange) => string
-}) {
-  const context = useDateRangePickerContext()
-  const isDisabled = disabled ?? context.disabled
-  const label =
-    (format ? format(context.range) : null) ??
-    defaultRangeLabel(context.range, context.locale) ??
-    placeholder
-  const hasValue = Boolean(context.range.start || context.range.end)
-
-  return (
-    <PopoverTrigger
-      data-component="date-range-picker-trigger"
-      data-placeholder={hasValue ? undefined : ""}
-      disabled={isDisabled}
-      className={cn(
-        "inline-flex h-8 w-full items-center gap-2 rounded-md border border-input bg-surface-raised px-2.5 text-body text-foreground shadow-weak transition-[color,box-shadow,border-color] outline-none",
-        "focus-visible:border-ring focus-visible:shadow-focus-ring",
-        "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
-        "data-popup-open:border-ring",
-        className
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          <CalendarIcon
-            className="size-4 shrink-0 text-icon"
-            aria-hidden="true"
-          />
-          <span
-            data-slot="date-range-picker-trigger-value"
+        <Popover.Root
+          open={open}
+          onOpenChange={handleOpenChange}
+          actionsRef={actionsRef}
+        >
+          <fieldset
+            ref={ref}
+            data-component-item="date-range-picker"
+            data-input-field=""
+            data-disabled={disabled ? "" : undefined}
+            data-invalid={invalid ? "" : undefined}
             className={cn(
-              "min-w-0 flex-1 truncate text-left",
-              !hasValue && "text-muted-foreground"
+              "group/field flex w-50 max-w-full min-w-0 flex-col gap-1.5 data-disabled:cursor-not-allowed data-disabled:opacity-50 print:break-inside-avoid",
+              className,
             )}
           >
-            {label}
-          </span>
-        </>
-      )}
-    </PopoverTrigger>
-  )
+            {name ? (
+              <input
+                type="hidden"
+                name={name}
+                value={
+                  effectiveRange
+                    ? `${effectiveRange.start}/${effectiveRange.end}`
+                    : ""
+                }
+                onChange={() => {}}
+              />
+            ) : null}
+            {children}
+          </fieldset>
+        </Popover.Root>
+      </DateFieldContext.Provider>
+    </DateRangePickerContext.Provider>
+  );
+});
+
+function DateRangePickerHeader(props: React.ComponentProps<typeof DateHeader>) {
+  return <DateHeader {...props} />;
+}
+
+function DateRangePickerLabel(props: React.ComponentProps<typeof DateLabel>) {
+  return <DateLabel {...props} />;
+}
+
+function DateRangePickerOptional(
+  props: React.ComponentProps<typeof DateOptional>,
+) {
+  return <DateOptional {...props} />;
+}
+
+function DateRangePickerDescription(
+  props: React.ComponentProps<typeof DateDescription>,
+) {
+  return <DateDescription {...props} />;
+}
+
+function DateRangePickerError(props: React.ComponentProps<typeof DateError>) {
+  return <DateError {...props} />;
+}
+
+function DateRangePickerTrigger(
+  props: React.ComponentProps<typeof DateTrigger>,
+) {
+  return <DateTrigger {...props} />;
+}
+
+function DateRangePickerValue(props: React.ComponentProps<typeof DateValue>) {
+  return <DateValue {...props} />;
+}
+
+function DateRangePickerPortal(props: React.ComponentProps<typeof DatePortal>) {
+  return <DatePortal {...props} />;
+}
+
+function DateRangePickerPositioner(
+  props: React.ComponentProps<typeof DatePositioner>,
+) {
+  return <DatePositioner {...props} />;
+}
+
+function DateRangePickerPopup(props: React.ComponentProps<typeof DatePopup>) {
+  return <DatePopup {...props} />;
+}
+
+function DateRangePickerCalendar(
+  props: Omit<
+    React.ComponentProps<typeof DateCalendar>,
+    "mode" | "start" | "end" | "onSelectDay"
+  >,
+) {
+  const context = useDateRangePickerContext();
+  return (
+    <DateCalendar
+      {...props}
+      mode="range"
+      start={context.pendingStart ?? context.effectiveStart}
+      end={context.pendingStart ? null : context.effectiveEnd}
+      onSelectDay={context.selectDay}
+    />
+  );
 }
 
 function DateRangePickerPresets({
   className,
+  children,
   ...props
 }: React.ComponentProps<"div">) {
-  const context = useDateRangePickerContext()
-  if (context.presets.length === 0) return null
-
   return (
     <div
-      data-slot="date-range-picker-presets"
-      role="group"
-      aria-label="Presets"
+      data-component-item="date-range-picker-presets"
       className={cn(
-        "flex min-w-32 flex-col gap-0.5 border-r border-border pr-3",
-        className
+        "relative flex shrink-0 flex-col gap-0.5 p-2.5 max-sm:grid max-sm:grid-cols-2",
+        className,
       )}
       {...props}
     >
-      {context.presets.map((preset, index) => {
-        const range = resolvePresetRange(preset)
-        const active = sameRange(range, context.range)
-        return (
-          <Button
-            key={index}
-            type="button"
-            variant={active ? "secondary" : "ghost"}
-            size="small"
-            data-component="date-range-picker-preset"
-            data-active={active ? "" : undefined}
-            aria-pressed={active}
-            disabled={context.disabled}
-            className="justify-start"
-            onClick={() => {
-              context.setRange(range)
-              context.close()
-            }}
-          >
-            {preset.label}
-          </Button>
-        )
-      })}
-    </div>
-  )
-}
-
-function DateRangePickerContent({
-  className,
-  children,
-  align = "start",
-  sideOffset = 4,
-  initialFocus,
-  ...props
-}: Omit<PopoverContentProps, "align" | "sideOffset"> &
-  Pick<PopoverContentProps, "align" | "sideOffset">) {
-  const context = useDateRangePickerContext()
-  return (
-    <PopoverContent
-      data-component="date-range-picker-content"
-      align={align}
-      sideOffset={sideOffset}
-      initialFocus={
-        initialFocus ??
-        (() =>
-          context.calendarRef.current?.querySelector<HTMLElement>(
-            '[data-slot="date-range-picker-day"][tabindex="0"]'
-          ) ?? null)
-      }
-      className={cn("w-auto p-3", className)}
-      {...props}
-    >
-      {children ?? (
-        <div className="flex items-start gap-3">
-          <DateRangePickerPresets />
-          <DateRangePickerCalendar />
-        </div>
-      )}
-    </PopoverContent>
-  )
-}
-
-function DateRangePickerCalendar({ className }: { className?: string }) {
-  const context = useDateRangePickerContext()
-  const {
-    range,
-    minValue,
-    maxValue,
-    disabled,
-    locale,
-    weekStartsOn,
-  } = context
-  const direction = useDirection()
-  const todayDate = React.useMemo(() => today(getLocalTimeZone()), [])
-  const [focusedDate, setFocusedDate] = React.useState<CalendarDate>(() =>
-    clampDate(range.start ?? range.end ?? todayDate, minValue, maxValue)
-  )
-  const [hoveredDate, setHoveredDate] = React.useState<CalendarDate | null>(
-    null
-  )
-  const pendingFocusRef = React.useRef(false)
-  const dayRefs = React.useRef(new Map<string, HTMLButtonElement>())
-
-  const weekdays = React.useMemo(
-    () => getWeekdayHeaders(locale, weekStartsOn),
-    [locale, weekStartsOn]
-  )
-
-  const weeks = React.useMemo(() => {
-    const monthStart = startOfMonth(focusedDate)
-    const monthEnd = endOfMonth(focusedDate)
-    const gridStart = startOfWeek(monthStart, locale, weekStartsOn)
-    const gridEnd = endOfWeek(monthEnd, locale, weekStartsOn)
-    const days: CalendarDate[] = []
-    let cursor = gridStart
-    while (cursor.compare(gridEnd) <= 0) {
-      days.push(cursor)
-      cursor = cursor.add({ days: 1 })
-    }
-    const rows: CalendarDate[][] = []
-    for (let index = 0; index < days.length; index += 7) {
-      rows.push(days.slice(index, index + 7))
-    }
-    return rows
-  }, [focusedDate, locale, weekStartsOn])
-
-  const effectiveRange = React.useMemo<DateRange>(() => {
-    if (range.start && !range.end && hoveredDate) {
-      const [start, end] =
-        range.start.compare(hoveredDate) <= 0
-          ? [range.start, hoveredDate]
-          : [hoveredDate, range.start]
-      return { start, end }
-    }
-    return range
-  }, [range, hoveredDate])
-
-  React.useEffect(() => {
-    if (!pendingFocusRef.current) return
-    pendingFocusRef.current = false
-    dayRefs.current.get(focusedDate.toString())?.focus()
-  }, [focusedDate])
-
-  const moveFocus = (next: CalendarDate) => {
-    pendingFocusRef.current = true
-    setFocusedDate(clampDate(next, minValue, maxValue))
-  }
-
-  const canGoPreviousMonth =
-    !disabled &&
-    (!minValue ||
-      startOfMonth(focusedDate).compare(startOfMonth(minValue)) > 0)
-  const canGoNextMonth =
-    !disabled &&
-    (!maxValue || startOfMonth(focusedDate).compare(startOfMonth(maxValue)) < 0)
-
-  const selectDay = (day: CalendarDate) => {
-    if (!range.start || range.end) {
-      context.setRange({ start: day, end: null })
-      setHoveredDate(day)
-      return
-    }
-    if (day.compare(range.start) < 0) {
-      context.setRange({ start: day, end: null })
-      setHoveredDate(day)
-      return
-    }
-    context.setRange({ start: range.start, end: day })
-    context.close()
-  }
-
-  const handleDayKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    day: CalendarDate
-  ) => {
-    switch (event.key) {
-      case "ArrowLeft":
-        event.preventDefault()
-        moveFocus(
-          direction === "rtl"
-            ? day.add({ days: 1 })
-            : day.subtract({ days: 1 })
-        )
-        break
-      case "ArrowRight":
-        event.preventDefault()
-        moveFocus(
-          direction === "rtl"
-            ? day.subtract({ days: 1 })
-            : day.add({ days: 1 })
-        )
-        break
-      case "ArrowUp":
-        event.preventDefault()
-        moveFocus(day.subtract({ days: 7 }))
-        break
-      case "ArrowDown":
-        event.preventDefault()
-        moveFocus(day.add({ days: 7 }))
-        break
-      case "Home":
-        event.preventDefault()
-        moveFocus(startOfWeek(day, locale, weekStartsOn))
-        break
-      case "End":
-        event.preventDefault()
-        moveFocus(endOfWeek(day, locale, weekStartsOn))
-        break
-      case "PageUp":
-        event.preventDefault()
-        moveFocus(
-          day.subtract({ months: 1, years: event.shiftKey ? 1 : 0 })
-        )
-        break
-      case "PageDown":
-        event.preventDefault()
-        moveFocus(day.add({ months: 1, years: event.shiftKey ? 1 : 0 }))
-        break
-      default:
-        break
-    }
-  }
-
-  const monthLabel = formatMonthYear(focusedDate, locale)
-
-  return (
-    <div
-      ref={context.calendarRef}
-      data-slot="date-range-picker-calendar"
-      className={cn("flex w-fit flex-col gap-2", className)}
-    >
+      {children}
       <div
-        data-slot="date-range-picker-header"
-        className="flex items-center justify-between gap-2"
+        className="pointer-events-none absolute inset-y-(--hairline) -inset-e-1 w-2 shrink-0 self-stretch text-stroke-main-base max-sm:hidden"
+        aria-orientation="vertical"
+        data-component-item="divider"
+        data-orientation="vertical"
+        role="separator"
       >
-        <Button
-          variant="ghost"
-          size="small"
-          shape="square"
-          type="button"
-          aria-label="Previous month"
-          disabled={!canGoPreviousMonth}
-          onClick={() => moveFocus(focusedDate.subtract({ months: 1 }))}
-        >
-          <ChevronLeftIcon />
-        </Button>
         <div
-          data-slot="date-range-picker-title"
-          aria-live="polite"
-          className="text-label text-foreground"
-        >
-          {monthLabel}
-        </div>
-        <Button
-          variant="ghost"
-          size="small"
-          shape="square"
-          type="button"
-          aria-label="Next month"
-          disabled={!canGoNextMonth}
-          onClick={() => moveFocus(focusedDate.add({ months: 1 }))}
-        >
-          <ChevronRightIcon />
-        </Button>
+          className="absolute inset-y-0 left-1/2 w-px origin-left scale-x-50 bg-current [print-color-adjust:exact] print:scale-x-100 forced-colors:bg-[CanvasText]"
+          data-component-item="divider-line"
+        />
       </div>
-
-      <table
-        role="grid"
-        data-slot="date-range-picker-grid"
-        aria-label={monthLabel}
-        className="border-collapse"
-        onMouseLeave={() => setHoveredDate(null)}
+      <div
+        className="pointer-events-none absolute inset-x-(--hairline) -bottom-1 py-1 text-stroke-main-base sm:hidden"
+        aria-orientation="horizontal"
+        data-component-item="divider"
+        data-orientation="horizontal"
+        role="separator"
       >
-        <thead>
-          <tr>
-            {weekdays.map((weekday) => (
-              <th
-                key={weekday.long}
-                scope="col"
-                className="px-0 pb-1 text-center text-meta-sm font-normal text-muted-foreground"
-              >
-                <abbr title={weekday.long} className="no-underline">
-                  {weekday.short}
-                </abbr>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {weeks.map((week, weekIndex) => (
-            <tr key={weekIndex}>
-              {week.map((day) => {
-                const key = day.toString()
-                const isRangeStart = Boolean(
-                  effectiveRange.start &&
-                    isSameDay(day, effectiveRange.start)
-                )
-                const isRangeEnd = Boolean(
-                  effectiveRange.end && isSameDay(day, effectiveRange.end)
-                )
-                const isInRange =
-                  Boolean(effectiveRange.start && effectiveRange.end) &&
-                  Boolean(
-                    effectiveRange.start &&
-                      effectiveRange.end &&
-                      day.compare(effectiveRange.start) >= 0 &&
-                      day.compare(effectiveRange.end) <= 0
-                  )
-                const isFocusedDay = isSameDay(day, focusedDate)
-                const isOutsideMonth = !isSameMonth(day, focusedDate)
-                const isDisabledDay =
-                  disabled ||
-                  Boolean(minValue && day.compare(minValue) < 0) ||
-                  Boolean(maxValue && day.compare(maxValue) > 0)
-                const isEdge = isRangeStart || isRangeEnd
-
-                return (
-                  <td
-                    key={key}
-                    role="gridcell"
-                    aria-selected={isInRange}
-                    className="p-0 text-center"
-                  >
-                    <button
-                      ref={(node) => {
-                        if (node) {
-                          dayRefs.current.set(key, node)
-                        } else {
-                          dayRefs.current.delete(key)
-                        }
-                      }}
-                      type="button"
-                      data-slot="date-range-picker-day"
-                      data-date={key}
-                      data-selected={isInRange ? "" : undefined}
-                      data-range-start={isRangeStart ? "" : undefined}
-                      data-range-end={isRangeEnd ? "" : undefined}
-                      data-in-range={isInRange ? "" : undefined}
-                      data-today={isToday(day, getLocalTimeZone()) ? "" : undefined}
-                      data-outside-month={isOutsideMonth ? "" : undefined}
-                      tabIndex={isFocusedDay ? 0 : -1}
-                      disabled={isDisabledDay}
-                      aria-label={formatFullDate(day, locale)}
-                      onClick={() => selectDay(day)}
-                      onMouseEnter={() => {
-                        if (range.start && !range.end) {
-                          setHoveredDate(day)
-                        }
-                      }}
-                      onFocus={() => {
-                        if (!isDisabledDay) {
-                          if (!isSameDay(day, focusedDate)) {
-                            setFocusedDate(day)
-                          }
-                          if (range.start && !range.end) {
-                            setHoveredDate(day)
-                          }
-                        }
-                      }}
-                      onKeyDown={(event) => handleDayKeyDown(event, day)}
-                      className={cn(
-                        "inline-flex size-8 items-center justify-center rounded-md text-body tabular-nums outline-none transition-colors focus-visible:shadow-focus-ring",
-                        "disabled:pointer-events-none disabled:opacity-50",
-                        isInRange && "bg-accent text-accent-foreground",
-                        isEdge &&
-                          "bg-primary text-primary-foreground",
-                        !isRangeStart && isInRange && "rounded-l-none",
-                        !isRangeEnd && isInRange && "rounded-r-none",
-                        isEdge
-                          ? "hover:bg-primary focus-visible:bg-primary"
-                          : "hover:bg-accent focus-visible:bg-accent",
-                        !isInRange && isOutsideMonth && "text-muted-foreground",
-                        !isInRange && !isOutsideMonth && "text-foreground",
-                        isToday(day, getLocalTimeZone()) && !isInRange && "text-label"
-                      )}
-                    >
-                      {day.day}
-                    </button>
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+        <div
+          className="h-px w-full origin-top scale-y-50 bg-current [print-color-adjust:exact] print:scale-y-100 forced-colors:bg-[CanvasText]"
+          data-component-item="divider-line"
+        />
+      </div>
     </div>
-  )
+  );
+}
+
+function DateRangePickerPreset({
+  value,
+  range,
+  children,
+  className,
+  ...props
+}: DateRangePresetProps & Omit<React.ComponentProps<"button">, "value">) {
+  const context = useDateRangePickerContext();
+  const resolved = context.resolvePreset(range);
+  if (!resolved) return null;
+  const active = context.activePreset === value;
+  return (
+    <button
+      type="button"
+      data-component-item="date-range-picker-preset"
+      data-variant="ghost"
+      data-active={active ? "" : undefined}
+      aria-current={active ? true : undefined}
+      data-date-range-preset=""
+      className={cn(DATE_PRESET_BUTTON_CLASS, className)}
+      onClick={() => context.selectPreset({ value, range, children })}
+      {...props}
+    >
+      <span className="px-1" data-component-item="button-label">
+        {children}
+      </span>
+    </button>
+  );
 }
 
 export {
   DateRangePicker,
   DateRangePickerCalendar,
-  DateRangePickerContent,
+  DateRangePickerDescription,
+  DateRangePickerError,
+  DateRangePickerHeader,
+  DateRangePickerLabel,
+  DateRangePickerOptional,
+  DateRangePickerPopup,
+  DateRangePickerPortal,
+  DateRangePickerPositioner,
+  DateRangePickerPreset,
   DateRangePickerPresets,
   DateRangePickerTrigger,
-}
+  DateRangePickerValue,
+};

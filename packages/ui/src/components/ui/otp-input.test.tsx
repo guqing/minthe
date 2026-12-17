@@ -4,166 +4,154 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import {
   OTPInput,
+  OTPInputDescription,
+  OTPInputError,
+  OTPInputGroup,
+  OTPInputHeader,
+  OTPInputLabel,
+  OTPInputOptional,
   OTPInputSeparator,
   OTPInputSlot,
 } from "./otp-input"
 
-type OTPInputProps = React.ComponentProps<typeof OTPInput>
+type DemoProps = Partial<React.ComponentProps<typeof OTPInput>>
 
-function getInputByLabel(label: string) {
-  const input = screen
-    .getAllByLabelText(label)
-    .find((element) => element.tagName === "INPUT")
-  if (!input) {
-    throw new Error(`No input found for label: ${label}`)
-  }
-  return input
-}
-
-function Demo(props: Partial<OTPInputProps>) {
+function Demo(props: DemoProps) {
   return (
-    <div>
-      <label htmlFor="verification-code">Verification code</label>
-      <OTPInput id="verification-code" length={6} {...props} />
-    </div>
+    <OTPInput length={6} name="code" {...props}>
+      <OTPInputHeader>
+        <OTPInputLabel>Verification code</OTPInputLabel>
+        <OTPInputOptional>(Optional)</OTPInputOptional>
+      </OTPInputHeader>
+      <OTPInputGroup size="base">
+        {Array.from({ length: 6 }, (_, index) => (
+          <OTPInputSlot key={index} />
+        ))}
+      </OTPInputGroup>
+      <OTPInputDescription>Enter the code we emailed you.</OTPInputDescription>
+      <OTPInputError>That code is incorrect.</OTPInputError>
+    </OTPInput>
   )
 }
 
 describe("OTPInput", () => {
-  it("renders one slot per character and advances while typing", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
+  it("renders one fieldset, one slot per character and an ordered group", () => {
+    const { container } = render(<Demo />)
 
-    const first = getInputByLabel("Verification code") as HTMLInputElement
-    expect(first).toHaveAttribute("data-slot", "otp-input-slot")
+    const root = container.querySelector('[data-component-item="otp-input"]')
+    expect(root?.tagName).toBe("FIELDSET")
     expect(screen.getAllByRole("textbox")).toHaveLength(6)
-    expect(screen.getByLabelText("Character 2 of 6")).toBeInTheDocument()
-
-    await user.click(first)
-    await user.keyboard("123")
-
-    await waitFor(() =>
-      expect(screen.getByLabelText("Character 3 of 6")).toHaveValue("3")
+    expect(screen.getByText("Verification code")).toHaveAttribute(
+      "data-component-item",
+      "otp-input-label"
     )
-    expect(first).toHaveValue("1")
-    expect(screen.getByLabelText("Character 2 of 6")).toHaveValue("2")
-    expect(onValueChange).toHaveBeenLastCalledWith(
-      "123",
-      expect.objectContaining({ reason: "input-change" })
-    )
-
-    await user.keyboard("{ArrowLeft}")
-    await waitFor(() =>
-      expect(screen.getByLabelText("Character 3 of 6")).toHaveFocus()
-    )
-    await user.keyboard("{Home}")
-    await waitFor(() =>
-      expect(getInputByLabel("Verification code")).toHaveFocus()
-    )
+    expect(container.querySelector('[data-component-item="otp-input-group"]'))
+      .toHaveAttribute("data-size", "base")
+    expect(
+      container.querySelector('[data-component-item="otp-input-description"]')
+    ).toHaveTextContent("Enter the code we emailed you.")
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
   })
 
-  it("fires onValueComplete when all slots are filled", async () => {
+  it("advances while typing and reports the complete value", async () => {
     const user = userEvent.setup()
+    const onValueChange = vi.fn()
     const onValueComplete = vi.fn()
-    render(<Demo onValueComplete={onValueComplete} />)
+    render(
+      <Demo onValueChange={onValueChange} onValueComplete={onValueComplete} />
+    )
 
-    await user.click(getInputByLabel("Verification code"))
+    await user.click(screen.getAllByRole("textbox")[0])
     await user.keyboard("123456")
 
-    await waitFor(() =>
-      expect(onValueComplete).toHaveBeenCalledWith(
-        "123456",
-        expect.objectContaining({ reason: "input-change" })
-      )
+    await waitFor(() => expect(onValueComplete).toHaveBeenCalledWith(
+      "123456",
+      expect.objectContaining({ reason: "input-change" })
+    ))
+    expect(onValueChange).toHaveBeenLastCalledWith(
+      "123456",
+      expect.objectContaining({ reason: "input-change" })
     )
+    expect(
+      screen
+        .getAllByRole("textbox")
+        .map((input) => (input as HTMLInputElement).value)
+    ).toEqual([
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+    ])
   })
 
-  it("supports controlled value", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    const { rerender } = render(
-      <div>
-        <label htmlFor="controlled-code">Code</label>
-        <OTPInput
-          id="controlled-code"
-          length={4}
-          value="12"
-          onValueChange={onValueChange}
-        />
-      </div>
-    )
-
-    const third = screen.getByLabelText("Character 3 of 4")
-    expect(getInputByLabel("Code")).toHaveValue("1")
-    expect(third).toHaveValue("")
-
-    await user.click(third)
-    await user.keyboard("3")
-
-    await waitFor(() =>
-      expect(onValueChange).toHaveBeenLastCalledWith(
-        "123",
-        expect.objectContaining({ reason: "input-change" })
-      )
-    )
-    expect(third).toHaveValue("")
-
-    rerender(
-      <div>
-        <label htmlFor="controlled-code">Code</label>
-        <OTPInput
-          id="controlled-code"
-          length={4}
-          value="123"
-          onValueChange={onValueChange}
-        />
-      </div>
-    )
-    expect(screen.getByLabelText("Character 3 of 4")).toHaveValue("3")
-  })
-
-  it("renders custom slots, separators and masks input", () => {
-    render(
-      <div>
-        <label htmlFor="custom-code">Custom code</label>
-        <OTPInput id="custom-code" length={3} mask>
-          <OTPInputSlot />
-          <OTPInputSeparator />
-          <OTPInputSlot aria-label="Character 2 of 3" />
-          <OTPInputSlot aria-label="Character 3 of 3" />
-        </OTPInput>
-      </div>
-    )
-
-    expect(screen.getByRole("separator")).toHaveAttribute(
-      "data-slot",
-      "otp-input-separator"
-    )
-    expect(getInputByLabel("Custom code")).toHaveAttribute(
-      "type",
-      "password"
-    )
-  })
-
-  it("exposes group role and disabled state", async () => {
-    const user = userEvent.setup()
-    const onValueInvalid = vi.fn()
-    render(
-      <Demo
-        disabled
-        validationType="numeric"
-        onValueInvalid={onValueInvalid}
-      />
+  it("supports custom separators, masking and accessible slot labels", () => {
+    const { container } = render(
+      <OTPInput length={4} mask>
+        <OTPInputSlot />
+        <OTPInputSlot />
+        <OTPInputSeparator />
+        <OTPInputSlot />
+        <OTPInputSlot />
+      </OTPInput>
     )
 
     expect(
-      screen.getByRole("group", { name: "Verification code" })
-    ).toBeInTheDocument()
-    expect(getInputByLabel("Verification code")).toBeDisabled()
-    expect(screen.getByLabelText("Character 2 of 6")).toBeDisabled()
+      container.querySelector('[data-component-item="otp-input-separator"]')
+    ).toHaveAttribute("aria-hidden", "true")
+    const slots = Array.from(
+      container.querySelectorAll<HTMLInputElement>(
+        '[data-component-item="otp-input-slot"]'
+      )
+    )
+    expect(slots[0]).toHaveAttribute("type", "password")
+    const labels = slots.map((input) => input.getAttribute("aria-label"))
+    expect(labels).toEqual([
+      null,
+      "Character 2 of 4",
+      "Character 3 of 4",
+      "Character 4 of 4",
+    ])
+    expect(container.querySelector('[data-component-item="otp-input"]'))
+      .toBeInTheDocument()
+  })
 
-    await user.click(getInputByLabel("Verification code"))
-    expect(onValueInvalid).not.toHaveBeenCalled()
+  it("shows its error and disables every slot", async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(<Demo />)
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+
+    rerender(<Demo invalid />)
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "That code is incorrect."
+    )
+
+    rerender(<Demo disabled />)
+    const inputs = screen.getAllByRole("textbox")
+    expect(inputs.every((input) => input.hasAttribute("disabled"))).toBe(true)
+    await user.click(inputs[0])
+    expect(inputs[0]).not.toHaveFocus()
+  })
+
+  it("supports a controlled value and typed input filtering", async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const { rerender } = render(
+      <Demo value="12" onValueChange={onValueChange} />
+    )
+    const inputs = screen.getAllByRole("textbox")
+    expect(inputs[0]).toHaveValue("1")
+    expect(inputs[2]).toHaveValue("")
+
+    await user.click(inputs[2])
+    await user.keyboard("x")
+    expect(onValueChange).not.toHaveBeenCalledWith(
+      "12x",
+      expect.anything()
+    )
+
+    rerender(<Demo value="123" onValueChange={onValueChange} />)
+    expect(screen.getAllByRole("textbox")[2]).toHaveValue("3")
   })
 })

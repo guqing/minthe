@@ -1,230 +1,220 @@
-import { DatePickerBasicDemo } from "@/components/examples/date-picker/basic"
-import { DatePickerConstraintsDemo } from "@/components/examples/date-picker/constraints"
-import { DatePickerFormattedTriggerDemo } from "@/components/examples/date-picker/formatted-trigger"
-import { DatePickerWeekStartDemo } from "@/components/examples/date-picker/week-start"
-import { DatePickerNonButtonTriggerDemo } from "@/components/examples/date-picker/non-button-trigger"
-import { DatePickerRenderTriggerDemo } from "@/components/examples/date-picker/render-trigger"
+import { DatePickerLabeledDemo } from "@/components/examples/date-picker/labeled"
+import { DatePickerFutureDemo } from "@/components/examples/date-picker/future"
+import { DatePickerPlayground } from "@/components/playgrounds/date-picker"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "date-picker",
   title: "Date picker",
-  description:
-    "基于 @internationalized/date 和 Popover 的单月日期选择器：自建语义表格网格，支持 roving tabindex、方向键和 PageUp/PageDown 键盘导航。",
+  description: "Select-style trigger that opens a one-month calendar for picking one day.",
   group: "Components",
+  playground: <DatePickerPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Controlled date",
-      description:
-        "value 和 onValueChange 使用 CalendarDate；不传值时打开日历会定位到今天。",
-      render: <DatePickerBasicDemo />,
-      code: exampleSources["date-picker/basic"],
+      id: "labeled",
+      title: "Label and description",
+      description: "A trigger styled like Select opens a one-month calendar. Days after today are disabled by default.",
+      render: <DatePickerLabeledDemo />,
+      code: exampleSources["date-picker/labeled"],
     },
     {
-      id: "constraints",
-      title: "Min and max",
-      description:
-        "minValue/maxValue 之外的日期会被禁用；当整月都超出范围时对应的月份切换按钮也会禁用。",
-      render: <DatePickerConstraintsDemo />,
-      code: exampleSources["date-picker/constraints"],
-    },
-    {
-      id: "render-trigger",
-      title: "Custom trigger",
-      description:
-        "用 render 替换触发器元素，例如组合 Button；渲染非 button 元素时传 nativeButton={false}。",
-      render: <DatePickerRenderTriggerDemo />,
-      code: exampleSources["date-picker/render-trigger"],
+      id: "future",
+      title: "Future dates",
+      description: "Pass a later `max` to allow future days, such as for an expiry date. The value is a `YYYY-MM-DD` string.",
+      render: <DatePickerFutureDemo />,
+      code: exampleSources["date-picker/future"],
     },
   ],
-  anatomy: `<DatePicker defaultValue={parseDate("2026-03-15")}>
-  <DatePickerTrigger />
-  <DatePickerContent>
-    <DatePickerCalendar />
-  </DatePickerContent>
-</DatePicker>`,
+  anatomy: "<DatePicker defaultValue=\"2026-10-01\" min=\"2020-01-01\">\n  <DatePickerHeader>\n    <DatePickerLabel>Since</DatePickerLabel>\n  </DatePickerHeader>\n  <DatePickerTrigger size=\"base\" />\n  <DatePickerPortal>\n    <DatePickerPositioner>\n      <DatePickerPopup>\n        <DatePickerCalendar />\n      </DatePickerPopup>\n    </DatePickerPositioner>\n  </DatePickerPortal>\n</DatePicker>",
   props: [
     {
-      part: "DatePicker",
+      part: "Root",
       props: [
         {
-          name: "value / defaultValue",
-          type: "CalendarDate | null",
-          description: "受控值或非受控初始值；null 表示未选择。",
+          name: "value, defaultValue",
+          type: "string | null",
+          default: "null",
+          required: false,
+          description: "A `YYYY-MM-DD` day, with no time and no zone.",
         },
         {
           name: "onValueChange",
-          type: "(value: CalendarDate | null) => void",
-          description: "选中日期或清除时触发。",
+          type: "(value: string) => void",
+          required: false,
+          description: "Fires once per pick.",
         },
         {
-          name: "minValue / maxValue",
-          type: "CalendarDate",
-          description: "可选日期边界。",
+          name: "min",
+          type: "string",
+          required: false,
+          description: "A `YYYY-MM-DD` day; earlier days are disabled.",
         },
         {
-          name: "open / defaultOpen / onOpenChange",
-          type: "boolean / boolean / (open, eventDetails) => void",
-          description: "Popover 展开状态；onOpenChange 保留 reason 和 eventDetails。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用触发器和日期按钮。",
+          name: "max",
+          type: "string",
+          default: "\"today\"",
+          required: false,
+          description: "A `YYYY-MM-DD` day or `\"today\"`. Pass a later `max` for future days (expiry dates, schedules).",
         },
         {
           name: "locale",
           type: "string",
-          default: '"en-US"',
-          description: "月份标题、星期和日期 aria-label 的 Intl locale。",
+          default: "\"en-US\"",
+          required: false,
+          description: "BCP 47 tag for month title, weekdays, day labels, trigger text, and week start.",
         },
         {
           name: "weekStartsOn",
-          type: 'DayOfWeek（"sun" | "mon" | ...）',
-          default: '"sun"',
-          description: "每周第一天。",
+          type: "0 | 1 | 2 | 3 | 4 | 5 | 6",
+          required: false,
+          description: "`0` is Sunday. Defaults to the locale's.",
         },
         {
-          name: "children",
-          type: "ReactNode",
-          description: "DatePickerTrigger、DatePickerContent 等 parts。",
-        },
-      ],
-    },
-    {
-      part: "DatePickerTrigger",
-      props: [
-        {
-          name: "placeholder",
+          name: "timeZone",
           type: "string",
-          default: '"Pick a date"',
-          description: "未选择日期时显示的文本。",
+          required: false,
+          description: "IANA zone; defaults to the browser's. Decides today and `max=\"today\"`.",
         },
         {
-          name: "format",
-          type: "(value: CalendarDate) => string",
-          description: "自定义触发器上的日期文本，默认按 locale 输出短日期。",
+          name: "today",
+          type: "string",
+          required: false,
+          description: "Today in `timeZone` as `YYYY-MM-DD`, from the server, so the server HTML drops the current year (\"Jul 26\").",
         },
         {
-          name: "render / nativeButton",
-          type: "ReactElement | function / boolean",
-          description: "替换触发元素；非 button 元素设置 nativeButton={false}。",
-        },
-        {
-          name: "disabled",
+          name: "open, defaultOpen, onOpenChange",
           type: "boolean",
-          description: "覆盖根节点的 disabled。",
-        },
-      ],
-    },
-    {
-      part: "DatePickerContent",
-      props: [
-        {
-          name: "align / sideOffset",
-          type: "Popover 定位属性",
-          default: '"start" / 4',
-          description: "透传 PopoverContent 的定位参数。",
+          required: false,
+          description: "",
         },
         {
-          name: "initialFocus",
-          type: "Popover 的 initialFocus",
-          description: "默认打开时聚焦当前 roving 焦点所在的日期单元格；可覆盖。",
+          name: "disabled, invalid",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "`invalid` sets `aria-invalid` on the trigger.",
         },
         {
-          name: "children",
-          type: "ReactNode",
-          description: "不传时默认渲染 DatePickerCalendar。",
-        },
-      ],
-    },
-    {
-      part: "DatePickerCalendar",
-      props: [
-        {
-          name: "className",
+          name: "name",
           type: "string",
-          description: "只接受布局类；表格、日期按钮和焦点环由组件控制。",
+          required: false,
+          description: "Hidden input with the `YYYY-MM-DD` value, empty when unset. A form reset restores `defaultValue`.",
+        },
+      ],
+    },
+    {
+      part: "Error",
+      props: [
+        {
+          name: "match",
+          type: "boolean",
+          default: "true",
+          required: false,
+          description: "Shows whenever rendered, so render it only while the value is invalid.",
+        },
+      ],
+    },
+    {
+      part: "Trigger",
+      props: [
+        {
+          name: "size",
+          type: "\"base\" | \"small\"",
+          required: true,
+          description: "32px or 28px.",
+        },
+        {
+          name: "surface",
+          type: "1 | 2",
+          default: "1",
+          required: false,
+          description: "",
+        },
+      ],
+    },
+    {
+      part: "Positioner",
+      props: [
+        {
+          name: "align",
+          type: "\"start\" | \"center\" | \"end\"",
+          default: "\"start\"",
+          required: false,
+          description: "Mentha default; Base UI's is `\"center\"`.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
+        {
+          name: "aria-label",
+          type: "string",
+          default: "PreviousMonth",
+          required: false,
+          description: "Defaults to `\"Previous month\"` and `\"Next month\"`. Pass it to translate.",
         },
       ],
     },
   ],
   keys: [
-    { keys: "ArrowLeft / ArrowRight", action: "焦点前后移动一天，可跨月" },
-    { keys: "ArrowUp / ArrowDown", action: "焦点前后移动一周" },
-    { keys: "Home / End", action: "跳到本周第一天或最后一天" },
-    { keys: "PageUp / PageDown", action: "切换到上个月或下个月" },
-    { keys: "Shift + PageUp / PageDown", action: "切换到上一年或下一年" },
-    { keys: "Enter / Space", action: "选择当前聚焦日期并关闭弹层" },
-    { keys: "Escape", action: "关闭弹层并把焦点还给触发器" },
-    { keys: "Tab / Shift+Tab", action: "在弹层内焦点可及元素间移动" },
+    { keys: "← / →", action: "Moves by day." },
+    { keys: "↑ / ↓", action: "Moves by week." },
+    { keys: "Page Up / Page Down", action: "Moves by month." },
+    { keys: "Shift + Page Up / Page Down", action: "Moves by year." },
+    { keys: "Home / End", action: "Jumps to the week’s start or end." },
+    { keys: "Esc", action: "Closes without changing the value." },
   ],
   stylingHooks: [
-    { name: 'data-slot="popover-trigger" / data-component="date-picker-trigger"', description: "触发按钮，保留 PopoverTrigger 的 data-slot 并带 data-placeholder。" },
-    { name: 'data-slot="popover-content" / data-component="date-picker-content"', description: "Popover 弹出层，保留 PopoverContent 的 data-slot。" },
-    { name: 'data-slot="date-picker-calendar"', description: "日历容器。" },
-    { name: 'data-slot="date-picker-title"', description: "月份和年份标题，带 aria-live=\"polite\"。" },
-    { name: 'data-slot="date-picker-day"', description: "日期按钮；带 data-date、data-selected、data-today、data-outside-month。" },
-    { name: "aria-selected", description: "位于日期单元格 role=\"gridcell\" 上。" },
+    { name: "data-component-item=\"date-picker\"", description: "Root `<fieldset>`." },
+    { name: "data-component-item=\"date-picker-trigger\"", description: "The Select-style trigger." },
+    { name: "data-component-item=\"date-picker-popup\"", description: "The portaled dialog." },
+    { name: "data-component-item=\"date-picker-calendar-day\"", description: "A day cell; `data-range`, `data-band`, `data-today`, `data-outside`, `data-disabled`." },
+    { name: "data-component-item=\"date-picker-calendar-day-label\"", description: "The day pill; `data-selected`." },
   ],
-  classNameContract: [
-    {
-      part: "DatePicker",
-      accepts: "无 DOM 输出；布局写在触发器或外层容器上",
-      guidance: "它是上下文和 Popover 根节点。",
-    },
-    {
-      part: "DatePickerTrigger",
-      accepts: "width, margin, layout",
-      guidance: "默认 w-full h-8；不要覆盖颜色、圆角、边框和焦点环。",
-    },
-    {
-      part: "DatePickerContent",
-      accepts: "layout, width, padding",
-      guidance: "默认 w-auto p-3。",
-    },
-    {
-      part: "DatePickerCalendar",
-      accepts: "margin, layout",
-      guidance: "宽度由 7 列 32px 日期按钮决定。",
-    },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+      {
+        part: "Header",
+        accepts: ["justify-between"],
+        lookWith: [],
+      },
+      {
+        part: "Label",
+        accepts: ["sr-only"],
+        lookWith: [],
+      },
+      {
+        part: "Positioner",
+        accepts: ["z-*"],
+        lookWith: ["align"],
+      },
+    ],
+  },
   accessibility: [
-    "日历使用 role=\"grid\" 和带 aria-label 的完整日期按钮；表格标题用 abbr 提供星期全称。",
-    "同月只有一个日期按钮 tabIndex=0，其余为 -1，方向键移动焦点并同步月份。",
-    "选中的日期单元格带 aria-selected=\"true\"；选中状态同时通过 data-selected 暴露。",
-    "弹层由 Popover 管理，打开时焦点直接进入当前 roving 焦点所在的日期单元格，关闭后回到触发器；按 Escape 关闭。",
-    "放在 DirectionProvider direction=\"rtl\" 中时，左右方向键按 RTL 布局交换。",
-    "触发器本身是可访问按钮，显示当前格式化日期或 placeholder；页面上的可见 label 可通过 aria-labelledby 关联。",
+    "The calendar is a `role=\"grid\"` of day buttons with full keyboard navigation.",
+    "Opening with the keyboard focuses the selected day; Esc closes without changing the value.",
+    "The trigger is a button with `aria-expanded` and `aria-haspopup=\"dialog\"`.",
+    "Days blocked by `min`/`max` are marked disabled.",
   ],
   gotchas: [
-    "value 必须是 @internationalized/date 的 CalendarDate，字符串请先用 parseDate 解析；它不包含时间信息。",
-    "DatePickerCalendar 在弹层打开时挂载，关闭后重新打开会回到已选日期或今天所在的月份。",
-    "minValue/maxValue 会约束键盘焦点；如果整月都在范围之外，上/下月按钮会禁用。",
-    "触发器文本按 UTC 字段格式化以避免时区跨日偏移，不要直接把 CalendarDate 转成本地 Date 再格式化。",
-    "className 只接受布局类；不要通过覆盖 Tailwind 类来改变日期选中色，使用 data-selected 等钩子在主题外扩展。",
+    "There are no presets. Picking a day commits and closes.",
+    "Send the day to an API with `toInstantRange`, never `new Date(day)`.",
+    "A `min` you compute yourself must use the picker’s `timeZone`.",
+    "A form reset restores `defaultValue`.",
   ],
   patterns: [
     {
-      title: "Formatted trigger",
-      description: "用 format 把日期显示成应用自己的格式。",
-      render: <DatePickerFormattedTriggerDemo />,
-      code: exampleSources["date-picker/formatted-trigger"],
-    },
-    {
-      title: "Non-button trigger",
-      description: "导航样式触发器等非 button 元素需要 nativeButton={false}。",
-      render: <DatePickerNonButtonTriggerDemo />,
-      code: exampleSources["date-picker/non-button-trigger"],
-    },
-    {
-      title: "Week start",
-      description: "用 weekStartsOn 把每周第一天改为周一，并配合自定义 placeholder 提示用途。",
-      render: <DatePickerWeekStartDemo />,
-      code: exampleSources["date-picker/week-start"],
+      title: "Controlled, sent to an API",
+      description: "Keep the day as a string and convert it with `toInstantRange`.",
+      code: "const [since, setSince] = useState<string | null>(lastRun);\n<DatePicker value={since} onValueChange={setSince}>…</DatePicker>;\nconst from = since ? toInstantRange({ start: since, end: since }, { timeZone }).from : undefined;",
     },
   ],
 })

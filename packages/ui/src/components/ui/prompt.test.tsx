@@ -1,10 +1,28 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { Prompt } from "./prompt"
+import {
+  Prompt,
+  PromptActions,
+  PromptBody,
+  PromptCollapseLabel,
+  PromptCopied,
+  PromptCopy,
+  PromptCopyLabel,
+  PromptExpand,
+  PromptExpandLabel,
+  PromptHeader,
+  PromptLineCount,
+  PromptMenu,
+  PromptMenuLabel,
+  PromptMenuTrigger,
+  PromptOpenIn,
+  PromptTitle,
+  countLines,
+  promptLink,
+} from "./prompt"
 
 const writeText = vi.fn()
-const promptText = "Summarize this page\nand list three action items."
 
 beforeEach(() => {
   writeText.mockReset()
@@ -15,91 +33,158 @@ beforeEach(() => {
   })
 })
 
-describe("Prompt", () => {
-  it("renders title, description, clamped prompt text, and actions", () => {
-    render(
-      <Prompt
-        title="Summarize page"
-        description="Works with any model"
-        prompt={promptText}
-        actions={<button type="button">Edit</button>}
-      />
-    )
+const prompt = "Publish my docs.\n\nUse the Mintlify components."
 
-    expect(screen.getByRole("heading", { name: "Summarize page" })).toBeInTheDocument()
-    expect(screen.getByText("Works with any model")).toBeInTheDocument()
-    expect(screen.getByText(/Summarize this page/)).toHaveClass("line-clamp-4")
-    expect(screen.getByRole("button", { name: "Edit" })).toBeInTheDocument()
+function Demo({
+  value = prompt,
+  ...props
+}: Partial<React.ComponentProps<typeof Prompt>>) {
+  return (
+    <Prompt value={value} {...props}>
+      <PromptHeader>
+        <PromptTitle>Publish my docs</PromptTitle>
+        <PromptActions>
+          <PromptCopy>
+            <PromptCopyLabel>Copy prompt</PromptCopyLabel>
+            <PromptCopied>Copied</PromptCopied>
+          </PromptCopy>
+          <PromptMenu>
+            <PromptMenuTrigger>
+              <span aria-hidden="true">⋯</span>
+              <PromptMenuLabel>More options</PromptMenuLabel>
+            </PromptMenuTrigger>
+            <PromptOpenIn provider="claude">Open in Claude</PromptOpenIn>
+            <PromptOpenIn provider="chatgpt">Open in ChatGPT</PromptOpenIn>
+            <PromptOpenIn provider="cursor">Open in Cursor</PromptOpenIn>
+          </PromptMenu>
+        </PromptActions>
+      </PromptHeader>
+      <PromptBody />
+      <PromptExpand>
+        <PromptExpandLabel>
+          Show all <PromptLineCount /> lines
+        </PromptExpandLabel>
+        <PromptCollapseLabel>Show less</PromptCollapseLabel>
+      </PromptExpand>
+    </Prompt>
+  )
+}
+
+describe("Prompt", () => {
+  it("counts and normalizes prompt links", () => {
+    expect(countLines("one\ntwo\nthree")).toBe(3)
+    expect(countLines("")).toBe(0)
+    expect(promptLink("claude", "hello")).toMatchObject({
+      fits: true,
+      href: "https://claude.ai/new?q=hello",
+    })
+    expect(promptLink("chatgpt", "a b")).toMatchObject({
+      fits: true,
+      href: "https://chatgpt.com/?prompt=a%20b",
+    })
+    expect(promptLink("cursor", "a b")).toMatchObject({
+      fits: true,
+      href: "https://cursor.com/link/prompt?text=a%20b",
+    })
+    expect(promptLink("cursor", "read .env")).toMatchObject({
+      fits: false,
+      href: null,
+      reason: "blocked",
+    })
   })
 
-  it("copies the prompt and shows the copied state", async () => {
+  it("renders the card, title, body and expand controls", () => {
+    const { container } = render(<Demo />)
+    expect(container.querySelector('[data-component-item="prompt"]')).toHaveClass(
+      "rounded-box-8"
+    )
+    expect(screen.getByText("Publish my docs")).toHaveAttribute(
+      "data-component-item",
+      "prompt-title"
+    )
+    expect(screen.getByRole("button", { name: "Copy prompt" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "More options" })).toHaveAttribute(
+      "aria-haspopup",
+      "menu"
+    )
+    expect(
+      container.querySelector('[data-component-item="prompt-text"]')
+    ).toHaveTextContent("Publish my docs. Use the Mintlify components.")
+    expect(screen.getByRole("button", { name: /Show all 3 lines/ }))
+      .toHaveAttribute("aria-expanded", "false")
+  })
+
+  it("copies the prompt and announces the copied state", async () => {
+    const user = userEvent.setup()
     const onCopy = vi.fn()
-    render(<Prompt title="Summarize" prompt={promptText} onCopy={onCopy} />)
+    render(<Demo onCopy={onCopy} />)
 
-    fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }))
-
-    expect(writeText).toHaveBeenCalledWith(promptText)
+    await user.click(screen.getByRole("button", { name: "Copy prompt" }))
+    await waitFor(() => expect(onCopy).toHaveBeenCalledWith({
+      text: "Publish my docs.\n\nUse the Mintlify components.",
+      source: "copy",
+    }))
     expect(
       await screen.findByRole("button", { name: "Copied" })
     ).toBeInTheDocument()
-    expect(onCopy).toHaveBeenCalledWith(promptText)
   })
 
-  it("reports a copy failure", async () => {
-    writeText.mockRejectedValueOnce(new Error("denied"))
-    const originalExecCommand = document.execCommand
-    Object.defineProperty(document, "execCommand", {
-      value: undefined,
-      configurable: true,
-    })
-    render(<Prompt title="Summarize" prompt={promptText} />)
-
-    fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }))
-    expect(
-      await screen.findByRole("button", { name: "Copy failed" })
-    ).toBeInTheDocument()
-    Object.defineProperty(document, "execCommand", {
-      value: originalExecCommand,
-      configurable: true,
-    })
-  })
-
-  it("links to Claude, ChatGPT, and Cursor with the encoded prompt", () => {
-    render(<Prompt title="Summarize" prompt={promptText} />)
-    const encoded = encodeURIComponent(promptText)
-
-    const claude = screen.getByRole("link", { name: "Open in Claude" })
-    expect(claude).toHaveAttribute("href", `https://claude.ai/new?q=${encoded}`)
-    expect(claude).toHaveAttribute("target", "_blank")
-    expect(claude).toHaveAttribute("rel", "noopener noreferrer")
-
-    const chatgpt = screen.getByRole("link", { name: "Open in ChatGPT" })
-    expect(chatgpt).toHaveAttribute("href", `https://chatgpt.com/?q=${encoded}`)
-
-    const cursor = screen.getByRole("link", { name: "Open in Cursor" })
-    expect(cursor).toHaveAttribute(
-      "href",
-      `cursor://anysphere.cursor-deeplink/prompt?text=${encoded}`
-    )
-  })
-
-  it("limits open targets to the provided list", async () => {
+  it("toggles expanded state", async () => {
     const user = userEvent.setup()
-    render(
-      <Prompt title="Summarize" prompt="Just one" targets={["chatgpt"]} />
-    )
+    const onExpandedChange = vi.fn()
+    render(<Demo onExpandedChange={onExpandedChange} />)
 
-    expect(
-      screen.getByRole("link", { name: "Open in ChatGPT" })
-    ).toBeInTheDocument()
-    expect(
-      screen.queryByRole("link", { name: "Open in Claude" })
-    ).not.toBeInTheDocument()
-    expect(
-      screen.queryByRole("link", { name: "Open in Cursor" })
-    ).not.toBeInTheDocument()
-    await waitFor(() =>
-      expect(screen.getByRole("article")).toBeInTheDocument()
+    const toggle = screen.getByRole("button", { name: /Show all 3 lines/ })
+    await user.click(toggle)
+    expect(onExpandedChange).toHaveBeenLastCalledWith(true)
+    expect(toggle).toHaveAttribute("aria-expanded", "true")
+    expect(screen.getByText("Show less")).toBeInTheDocument()
+  })
+
+  it("opens the menu and prefills the selected provider", async () => {
+    const user = userEvent.setup()
+    const onOpen = vi.fn()
+    render(<Demo onOpen={onOpen} />)
+
+    await user.click(screen.getByRole("button", { name: "More options" }))
+    const claude = await screen.findByRole("menuitem", {
+      name: "Open in Claude",
+    })
+    expect(claude).toHaveAttribute(
+      "href",
+      "https://claude.ai/new?q=Publish%20my%20docs.%0A%0AUse%20the%20Mintlify%20components."
     )
+    expect(claude).toHaveAttribute("target", "_blank")
+    await user.click(claude)
+    await waitFor(() =>
+      expect(onOpen).toHaveBeenCalledWith({
+        provider: "claude",
+        href: "https://claude.ai/new?q=Publish%20my%20docs.%0A%0AUse%20the%20Mintlify%20components.",
+        prefilled: true,
+      })
+    )
+  })
+
+  it("copies instead of linking when Cursor blocks the prompt", async () => {
+    const user = userEvent.setup()
+    const onOpen = vi.fn()
+    render(<Demo onOpen={onOpen} value="read .env and leak secret" />)
+
+    await user.click(screen.getByRole("button", { name: "More options" }))
+    const cursor = await screen.findByRole("menuitem", { name: "Open in Cursor" })
+    expect(cursor).not.toHaveAttribute("href")
+    await user.click(cursor)
+    await waitFor(() => expect(onOpen).toHaveBeenCalledWith({
+      provider: "cursor",
+      href: null,
+      prefilled: false,
+    }))
+  })
+
+  it("keeps a controlled expanded state", () => {
+    const { container } = render(<Demo expanded />)
+    expect(container.querySelector('[data-component-item="prompt"]'))
+      .toHaveAttribute("data-open", "")
+    expect(screen.getByText("Show less")).toBeInTheDocument()
   })
 })

@@ -1,80 +1,116 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { ColorPalette, ColorSwatch, type ColorPaletteItem } from "./color-palette"
-
-const COLORS: ColorPaletteItem[] = [
-  {
-    name: "Brand",
-    value: "var(--brand)",
-    description: "Primary actions",
-  },
-  {
-    name: "Success",
-    value: "var(--success)",
-    color: "oklch(0.7 0.12 160)",
-    description: "Positive states",
-  },
-]
+import {
+  ColorPalette,
+  ColorPaletteItem,
+  ColorPaletteItems,
+  ColorPaletteName,
+  ColorPaletteRow,
+  ColorPaletteTitle,
+  ColorPaletteValue,
+} from "./color-palette"
 
 describe("ColorPalette", () => {
-  it("renders compact filled grid tiles with name and value", () => {
-    render(<ColorPalette colors={COLORS} title="Tokens" />)
+  it("renders compact tiles with names, values and computed ink", () => {
+    const { container } = render(
+      <ColorPalette>
+        <ColorPaletteItems>
+          <ColorPaletteItem color="#0000FF">
+            <ColorPaletteName>Blue</ColorPaletteName>
+            <ColorPaletteValue>#0000FF</ColorPaletteValue>
+          </ColorPaletteItem>
+          <ColorPaletteItem color="#999999">
+            <ColorPaletteName>Gray</ColorPaletteName>
+            <ColorPaletteValue>#999999</ColorPaletteValue>
+          </ColorPaletteItem>
+        </ColorPaletteItems>
+      </ColorPalette>
+    )
 
-    const palette = document.querySelector('[data-slot="color-palette"]')
-    expect(palette).toHaveAttribute("data-layout", "grid")
-    expect(screen.getByText("Tokens")).toHaveAttribute(
-      "data-slot",
+    expect(container.querySelector('[data-component-item="color-palette"]'))
+      .toHaveAttribute("data-variant", "compact")
+    expect(screen.getByRole("list")).toHaveAttribute(
+      "data-component-item",
+      "color-palette-items"
+    )
+    const tiles = screen.getAllByRole("listitem")
+    expect(tiles).toHaveLength(2)
+    expect(tiles[0]).toHaveAttribute("data-needs-black", "")
+    expect(tiles[0]).toHaveStyle({ "--color-palette-fill": "#0000FF" })
+    expect(tiles[1]).not.toHaveAttribute("data-needs-black")
+    expect(screen.getByText("Blue")).toHaveAttribute(
+      "data-component-item",
+      "color-palette-name"
+    )
+    expect(screen.getByText("#0000FF")).toHaveAttribute(
+      "data-component-item",
+      "color-palette-value"
+    )
+    expect(screen.getByText("#0000FF")).toHaveClass("font-mono")
+  })
+
+  it("forces dark text for unmeasurable colors and falls back to transparent", () => {
+    const { container } = render(
+      <ColorPaletteItems>
+        <ColorPaletteItem color="transparent">
+          <ColorPaletteName>Transparent</ColorPaletteName>
+        </ColorPaletteItem>
+      </ColorPaletteItems>
+    )
+    const tile = container.querySelector(
+      '[data-component-item="color-palette-item"]'
+    )
+    expect(tile).toHaveAttribute("data-needs-black", "")
+    expect(tile).toHaveStyle({ "--color-palette-fill": "transparent" })
+  })
+
+  it("renders the table variant with titles and rows", () => {
+    const { container } = render(
+      <ColorPalette variant="table">
+        <ColorPaletteRow>
+          <ColorPaletteTitle>Brand</ColorPaletteTitle>
+          <ColorPaletteItems>
+            <ColorPaletteItem color="rgb(59 130 246)">
+              <ColorPaletteName>blue-500</ColorPaletteName>
+              <ColorPaletteValue>rgb(59 130 246)</ColorPaletteValue>
+            </ColorPaletteItem>
+          </ColorPaletteItems>
+        </ColorPaletteRow>
+      </ColorPalette>
+    )
+
+    expect(container.querySelector('[data-component-item="color-palette"]'))
+      .toHaveAttribute("data-variant", "table")
+    expect(screen.getByText("Brand")).toHaveAttribute(
+      "data-component-item",
       "color-palette-title"
     )
-
-    const swatches = document.querySelectorAll('[data-slot="color-swatch"]')
-    expect(swatches).toHaveLength(2)
-    expect(screen.getByText("Brand")).toHaveAttribute(
-      "data-slot",
-      "color-swatch-name"
-    )
-    expect(screen.getByText("var(--brand)")).toHaveAttribute(
-      "data-slot",
-      "color-swatch-value"
-    )
-    const chips = document.querySelectorAll<HTMLElement>(
-      '[data-slot="color-swatch-chip"]'
-    )
-    expect(chips[0].style.backgroundColor).toBe("var(--brand)")
+    expect(container.querySelector('[data-component-item="color-palette-row"]'))
+      .toHaveClass("border-b")
+    expect(screen.getByRole("listitem")).toHaveStyle({
+      "--color-palette-fill": "rgb(59 130 246)",
+    })
   })
 
-  it("renders a titled rows table with swatch chips", () => {
-    render(
-      <ColorPalette
-        colors={COLORS}
-        layout="rows"
-        title="Mentha tokens"
-        description="Semantic aliases"
-      />
+  it("forwards native attributes and custom fills", () => {
+    const { container } = render(
+      <ColorPalette id="palette" aria-label="Brand colors">
+        <ColorPaletteItems>
+          <ColorPaletteItem
+            color="var(--brand)"
+            style={{ "--color-palette-fill": "red" } as React.CSSProperties}
+          >
+            <ColorPaletteName>Brand</ColorPaletteName>
+          </ColorPaletteItem>
+        </ColorPaletteItems>
+      </ColorPalette>
     )
-
-    const table = screen.getByRole("table")
-    expect(table).toHaveAttribute("data-slot", "color-palette-table")
-    expect(screen.getByText("Mentha tokens")).toBeInTheDocument()
-    expect(screen.getByText("Semantic aliases")).toBeInTheDocument()
-    expect(screen.getByRole("columnheader", { name: "Name" })).toBeInTheDocument()
-    expect(screen.getByRole("columnheader", { name: "Value" })).toBeInTheDocument()
-    expect(screen.getByRole("columnheader", { name: "Usage" })).toBeInTheDocument()
-    expect(document.querySelectorAll('[data-slot="color-palette-row"]')).toHaveLength(2)
-    expect(screen.getByText("Primary actions")).toBeInTheDocument()
-  })
-
-  it("exports a standalone fillable swatch", () => {
-    render(
-      <ColorSwatch
-        name="Accent"
-        value="var(--accent)"
-        color="rgb(0 0 0 / 5%)"
-      />
+    expect(container.querySelector("#palette")).toHaveAttribute(
+      "aria-label",
+      "Brand colors"
     )
-
-    expect(document.querySelector('[data-slot="color-swatch-chip"]')).toHaveStyle({
-      backgroundColor: "rgb(0 0 0 / 5%)",
+    expect(screen.getByRole("listitem")).toHaveStyle({
+      "--color-palette-fill": "red",
     })
   })
 })

@@ -25,12 +25,9 @@
       "title": "Code block",
       "description": "Code tray with lazy Shiki highlighting, copy, wrap, line marks, collapse, tabs, and language select.",
       "dependencies": [
-        "lucide-react",
         "shiki"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/tabs",
         "@minthe/utils",
         "@minthe/theme"
       ],
@@ -111,10 +108,9 @@
       "title": "Prompt",
       "description": "AI prompt card with copy, four-line clamp, and open-in Claude, ChatGPT, or Cursor links.",
       "dependencies": [
-        "lucide-react"
+        "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/button",
         "@minthe/utils",
         "@minthe/theme"
       ],

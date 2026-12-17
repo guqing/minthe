@@ -1,0 +1,72 @@
+"use client";
+
+import { useState } from "react";
+import {
+  Highlight,
+  type HighlightBackground,
+  type HighlightColor,
+} from "@minthe/ui/highlight";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
+
+const COLORS: HighlightColor[] = [
+  "red",
+  "orange",
+  "green",
+  "blue",
+  "violet",
+  "plum",
+];
+const BACKGROUNDS: HighlightBackground[] = ["gray", ...COLORS];
+
+export function HighlightPlayground() {
+  const [color, setColor] = useState<HighlightColor>("red");
+  const [background, setBackground] = useState<HighlightBackground | "none">(
+    "none",
+  );
+
+  const code = [
+    'import { Highlight } from "@minthe/ui/highlight"',
+    "",
+    `<Highlight color="${color}"${background === "none" ? "" : ` background="${background}"`}>`,
+    "  Never commit secrets to the repository",
+    "</Highlight>",
+  ].join("\n");
+
+  return (
+    <PlaygroundPanel
+      code={code}
+      preview={
+        <div className="folium max-w-120">
+          <p>
+            <Highlight
+              color={color}
+              background={background === "none" ? undefined : background}
+            >
+              Never commit secrets to the repository
+            </Highlight>
+          </p>
+        </div>
+      }
+      controls={[
+        {
+          type: "select",
+          label: "color",
+          value: color,
+          options: COLORS.map((value) => ({ label: value, value })),
+          onChange: (value) => setColor(value as HighlightColor),
+        },
+        {
+          type: "select",
+          label: "background",
+          value: background,
+          options: [
+            { label: "none", value: "none" },
+            ...BACKGROUNDS.map((value) => ({ label: value, value })),
+          ],
+          onChange: (value) =>
+            setBackground(value as HighlightBackground | "none"),
+        },
+      ]}
+    />
+  );
+}

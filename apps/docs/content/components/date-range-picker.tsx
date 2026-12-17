@@ -1,250 +1,245 @@
-import { DateRangePickerBasicDemo } from "@/components/examples/date-range-picker/basic"
-import { DateRangePickerCustomFormatDemo } from "@/components/examples/date-range-picker/custom-format"
-import { DateRangePickerKeyboardDemo } from "@/components/examples/date-range-picker/keyboard"
-import { DateRangePickerRelativePresetsDemo } from "@/components/examples/date-range-picker/relative-presets"
-import { DateRangePickerStartOnlyDemo } from "@/components/examples/date-range-picker/start-only-default"
+import { DateRangePickerPresetsDemo } from "@/components/examples/date-range-picker/presets"
+import { DateRangePickerControlledDemo } from "@/components/examples/date-range-picker/controlled"
+import { DateRangePickerCalendarOnlyDemo } from "@/components/examples/date-range-picker/calendar-only"
+import { DateRangePickerPlayground } from "@/components/playgrounds/date-range-picker"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "date-range-picker",
   title: "Date range picker",
-  description:
-    "基于 @internationalized/date 和 Popover 的单月范围选择器：左侧预设列表与单月范围日历并排，支持两次点击选范围、悬停预览、roving tabindex 和键盘导航。",
+  description: "A Select-style trigger that opens preset buttons next to a one-month range calendar.",
   group: "Components",
+  playground: <DateRangePickerPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Range with presets",
-      description:
-        "presets 放在根节点上；点击预设会立即写入范围并关闭弹层，侧边栏与日历并排显示。",
-      render: <DateRangePickerBasicDemo />,
-      code: exampleSources["date-range-picker/basic"],
+      id: "presets",
+      title: "Presets",
+      description: "Presets sit next to the calendar. Store the preset key, not the dates, so Last 7 days keeps rolling.",
+      render: <DateRangePickerPresetsDemo />,
+      code: exampleSources["date-range-picker/presets"],
     },
     {
-      id: "custom-format",
-      title: "Custom format",
-      description:
-        "没有 presets 时内容区只渲染日历；用 format 自定义触发器上的范围文本。",
-      render: <DateRangePickerCustomFormatDemo />,
-      code: exampleSources["date-range-picker/custom-format"],
+      id: "controlled",
+      title: "Controlled",
+      description: "`onValueChange` fires once per commit. `toInstantRange` turns the days into `Date` objects for an API call.",
+      render: <DateRangePickerControlledDemo />,
+      code: exampleSources["date-range-picker/controlled"],
     },
     {
-      id: "keyboard",
-      title: "Keyboard selection",
-      description:
-        "焦点在日历时用方向键移动日期，Enter/Space 第一次设置起点、第二次设置终点并关闭。",
-      render: <DateRangePickerKeyboardDemo />,
-      code: exampleSources["date-range-picker/keyboard"],
+      id: "calendar-only",
+      title: "Calendar only",
+      description: "Without presets, the popup holds only the calendar.",
+      render: <DateRangePickerCalendarOnlyDemo />,
+      code: exampleSources["date-range-picker/calendar-only"],
     },
   ],
-  anatomy: `<DateRangePicker
-  value={range}
-  onValueChange={setRange}
-  presets={presets}
->
-  <DateRangePickerTrigger />
-  <DateRangePickerContent>
-    <DateRangePickerPresets />
-    <DateRangePickerCalendar />
-  </DateRangePickerContent>
-</DateRangePicker>`,
+  anatomy: "<DateRangePicker defaultValue={{ preset: \"last-7-days\" }} min=\"2020-01-01\">\n  <DateRangePickerHeader>\n    <DateRangePickerLabel>Period</DateRangePickerLabel>\n  </DateRangePickerHeader>\n  <DateRangePickerTrigger size=\"base\" />\n  <DateRangePickerPortal>\n    <DateRangePickerPositioner>\n      <DateRangePickerPopup>\n        <DateRangePickerPresets>\n          <DateRangePickerPreset range={{ last: 1 }} value=\"today\">\n            Today\n          </DateRangePickerPreset>\n          <DateRangePickerPreset range={{ last: 7 }} value=\"last-7-days\">\n            Last 7 days\n          </DateRangePickerPreset>\n        </DateRangePickerPresets>\n        <DateRangePickerCalendar />\n      </DateRangePickerPopup>\n    </DateRangePickerPositioner>\n  </DateRangePickerPortal>\n</DateRangePicker>",
   props: [
     {
-      part: "DateRangePicker",
+      part: "Root",
       props: [
         {
-          name: "value / defaultValue",
-          type: "DateRange（{ start, end }）",
-          description: "受控值或非受控初始值；两端都可以是 null。",
+          name: "value, defaultValue",
+          type: "{ start, end, preset? } | { preset } | null",
+          default: "null",
+          required: false,
+          description: "Days are `\"YYYY-MM-DD\"`. When `preset` names a rendered `Preset`, its range wins over stored dates.",
         },
         {
           name: "onValueChange",
-          type: "(range: DateRange) => void",
-          description: "选择起点、终点或预设时触发。",
+          type: "(value: DateRange, { reason: \"preset\" | \"calendar\" }) => void",
+          required: false,
+          description: "Fires once per commit: a preset click or the second day click. `value.preset` is set when the range equals a preset.",
         },
         {
-          name: "presets",
-          type: "DateRangePreset[]",
-          default: "[]",
-          description:
-            "预设列表，每项包含 label 和 range；range 可以是对象或点击时求值的函数。",
+          name: "min",
+          type: "string",
+          required: false,
+          description: "A `YYYY-MM-DD` day; earlier days are disabled. Presets are clamped to it, and one with nothing left (All time without `min` ) is not rendered.",
         },
         {
-          name: "minValue / maxValue",
-          type: "CalendarDate",
-          description: "可选日期边界。",
-        },
-        {
-          name: "open / defaultOpen / onOpenChange",
-          type: "boolean / boolean / (open, eventDetails) => void",
-          description: "Popover 展开状态；保留 Base UI 的事件详情。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用触发器、预设和日期按钮。",
+          name: "max",
+          type: "string",
+          default: "\"today\"",
+          required: false,
+          description: "A `YYYY-MM-DD` day or `\"today\"`; only `max` accepts `\"today\"`. Presets are clamped to it.",
         },
         {
           name: "locale",
           type: "string",
-          default: '"en-US"',
-          description: "月份、星期和日期 aria-label 使用的 locale。",
+          default: "\"en-US\"",
+          required: false,
+          description: "BCP 47 tag for the month title, weekdays, day labels, trigger text, and week start. Invalid tags fall back to `\"en-US\"`.",
         },
         {
           name: "weekStartsOn",
-          type: 'DayOfWeek（"sun" | "mon" | ...）',
-          default: '"sun"',
-          description: "每周第一天。",
+          type: "0 | 1 | 2 | 3 | 4 | 5 | 6",
+          required: false,
+          description: "`0` is Sunday. Defaults to the locale's. Pass it when browsers disagree (for `zh-CN`, Safari says Sunday).",
         },
         {
-          name: "children",
-          type: "ReactNode",
-          description: "DateRangePickerTrigger、DateRangePickerContent 等 parts。",
-        },
-      ],
-    },
-    {
-      part: "DateRangePickerTrigger",
-      props: [
-        {
-          name: "placeholder",
+          name: "timeZone",
           type: "string",
-          default: '"Pick a date range"',
-          description: "未选择范围时显示的文本。",
+          required: false,
+          description: "IANA zone; defaults to the browser's. Decides today and `max=\"today\"`.",
         },
         {
-          name: "format",
-          type: "(range: DateRange) => string",
-          description: "自定义触发器文本；默认显示短日期区间，单日合并为一天。",
+          name: "today",
+          type: "string",
+          required: false,
+          description: "Today in `timeZone` as `YYYY-MM-DD`, computed on the server. Seeds presets and the trigger text until the browser clock takes over.",
         },
         {
-          name: "render / nativeButton",
-          type: "ReactElement | function / boolean",
-          description: "替换触发元素；非 button 元素设置 nativeButton={false}。",
-        },
-        {
-          name: "disabled",
+          name: "open, defaultOpen, onOpenChange",
           type: "boolean",
-          description: "覆盖根节点的 disabled。",
-        },
-      ],
-    },
-    {
-      part: "DateRangePickerContent",
-      props: [
-        {
-          name: "align / sideOffset",
-          type: "Popover 定位属性",
-          default: '"start" / 4',
-          description: "透传 PopoverContent 的定位参数。",
+          required: false,
+          description: "",
         },
         {
-          name: "initialFocus",
-          type: "Popover 的 initialFocus",
-          description: "默认打开时聚焦当前 roving 焦点所在的日期单元格；可覆盖。",
+          name: "disabled, invalid",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "`invalid` sets `aria-invalid` on the trigger.",
         },
         {
-          name: "children",
-          type: "ReactNode",
-          description:
-            "不传时渲染左侧 DateRangePickerPresets（有预设时）和右侧 DateRangePickerCalendar。",
-        },
-      ],
-    },
-    {
-      part: "DateRangePickerPresets",
-      props: [
-        {
-          name: "className",
+          name: "name",
           type: "string",
-          description: "只接受布局和间距类；没有 presets 时返回 null。",
+          required: false,
+          description: "Hidden input with `start/end` (an ISO 8601 interval, empty when unset). A form reset restores `defaultValue`.",
         },
       ],
     },
     {
-      part: "DateRangePickerCalendar",
+      part: "Error",
       props: [
         {
-          name: "className",
+          name: "match",
+          type: "boolean",
+          default: "true",
+          required: false,
+          description: "Shows whenever rendered, so render it only while the value is invalid.",
+        },
+      ],
+    },
+    {
+      part: "Trigger",
+      props: [
+        {
+          name: "size",
+          type: "\"base\" | \"small\"",
+          required: true,
+          description: "32px or 28px.",
+        },
+        {
+          name: "surface",
+          type: "1 | 2",
+          default: "1",
+          required: false,
+          description: "",
+        },
+      ],
+    },
+    {
+      part: "Preset",
+      props: [
+        {
+          name: "value",
           type: "string",
-          description: "只接受布局类；单月网格和选中样式由组件控制。",
+          required: true,
+          description: "The key you store in a URL.",
+        },
+        {
+          name: "range",
+          type: "{ last, offset? } | { startOf: \"week\" | \"month\" | \"year\" } | { start: \"YYYY-MM-DD\" | \"min\", end? }",
+          required: true,
+          description: "`last: 7` is today and the six days before.",
+        },
+      ],
+    },
+    {
+      part: "Positioner",
+      props: [
+        {
+          name: "align",
+          type: "\"start\" | \"center\" | \"end\"",
+          default: "\"start\"",
+          required: false,
+          description: "Mentha default; Base UI's is `\"center\"`.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
+        {
+          name: "aria-label",
+          type: "string",
+          default: "PreviousMonth",
+          required: false,
+          description: "Defaults to `\"Previous month\"` and `\"Next month\"`. Pass it to translate.",
         },
       ],
     },
   ],
   keys: [
-    { keys: "ArrowLeft / ArrowRight", action: "焦点前后移动一天，可跨月" },
-    { keys: "ArrowUp / ArrowDown", action: "焦点前后移动一周" },
-    { keys: "Home / End", action: "跳到本周第一天或最后一天" },
-    { keys: "PageUp / PageDown", action: "切换到上个月或下个月" },
-    { keys: "Shift + PageUp / PageDown", action: "切换到上一年或下一年" },
-    { keys: "Enter / Space", action: "第一次设置起点，第二次设置终点并关闭" },
-    { keys: "Escape", action: "关闭弹层并恢复触发器焦点" },
+    { keys: "← / →", action: "Moves by day." },
+    { keys: "↑ / ↓", action: "Moves by week." },
+    { keys: "Page Up / Page Down", action: "Moves by month." },
+    { keys: "Shift + Page Up / Page Down", action: "Moves by year." },
+    { keys: "Home / End", action: "Jumps to the week’s start or end." },
+    { keys: "Esc", action: "Drops a half-picked range, then closes." },
   ],
   stylingHooks: [
-    { name: 'data-slot="popover-trigger" / data-component="date-range-picker-trigger"', description: "触发按钮，保留 PopoverTrigger 的 data-slot 并带 data-placeholder。" },
-    { name: 'data-slot="popover-content" / data-component="date-range-picker-content"', description: "Popover 弹出层，保留 PopoverContent 的 data-slot。" },
-    { name: 'data-slot="date-range-picker-presets"', description: "预设列表容器。" },
-    { name: 'data-slot="button" / data-component="date-range-picker-preset"', description: "预设按钮，保留 Button 的 data-slot，带 aria-pressed 和 data-active。" },
-    { name: 'data-slot="date-range-picker-day"', description: "日期按钮；带 data-date、data-in-range、data-range-start、data-range-end、data-selected、data-today、data-outside-month。" },
-    { name: "aria-selected", description: "范围内日期单元格为 true。" },
-    { name: 'data-slot="date-range-picker-title"', description: "月份标题，带 aria-live=\"polite\"。" },
+    { name: "data-component-item=\"date-range-picker\"", description: "Root `<fieldset>`." },
+    { name: "data-component-item=\"date-range-picker-trigger\"", description: "The Select-style trigger." },
+    { name: "data-component-item=\"date-range-picker-presets\" / -preset", description: "The preset column and buttons; `data-active`." },
+    { name: "data-component-item=\"date-range-picker-calendar-day\"", description: "A day cell; `data-range`, `data-band`, `data-today`, `data-outside`, `data-disabled`." },
+    { name: "data-component-item=\"date-range-picker-calendar-day-label\"", description: "The day pill; `data-selected`." },
   ],
-  classNameContract: [
-    {
-      part: "DateRangePicker",
-      accepts: "无 DOM 输出；布局写在触发器或外层容器上",
-      guidance: "它是上下文和 Popover 根节点。",
-    },
-    {
-      part: "DateRangePickerTrigger",
-      accepts: "width, margin, layout",
-      guidance: "默认 w-full h-8；不要覆盖颜色、圆角、边框和焦点环。",
-    },
-    {
-      part: "DateRangePickerContent",
-      accepts: "layout, width, padding",
-      guidance: "默认 w-auto p-3；预设和日历默认横向排列。",
-    },
-    {
-      part: "DateRangePickerPresets",
-      accepts: "width, min-width, gap, padding",
-      guidance: "默认 min-w-32 并带右侧分隔线。",
-    },
-    {
-      part: "DateRangePickerCalendar",
-      accepts: "margin, layout",
-      guidance: "宽度由 7 列 32px 日期按钮决定。",
-    },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+      {
+        part: "Header",
+        accepts: ["justify-between"],
+        lookWith: [],
+      },
+      {
+        part: "Label",
+        accepts: ["sr-only"],
+        lookWith: [],
+      },
+      {
+        part: "Positioner",
+        accepts: ["z-*"],
+        lookWith: ["align"],
+      },
+    ],
+  },
   accessibility: [
-    "预设列表是带 aria-label=\"Presets\" 的 group，每个预设按钮用 aria-pressed 表示当前选中范围。",
-    "日历使用 role=\"grid\"，范围开始、结束和范围内日期单元格 aria-selected=\"true\"。",
-    "同月只有一个日期按钮 tabIndex=0，方向键和 PageUp/PageDown 会移动焦点并切换月份。",
-    "触发按钮显示完整范围文本，可访问名称随选择更新；placeholder 用 muted 文本提示未选择。",
-    "打开弹层时焦点直接进入当前 roving 焦点所在的日期单元格；在 DirectionProvider direction=\"rtl\" 中左右方向键按 RTL 布局交换。",
+    "The calendar is a `role=\"grid\"` with arrow, Page Up/Down, Shift Page Up/Down, and Home/End navigation.",
+    "Opening with the keyboard focuses the active preset, then the first preset, then a day.",
+    "Esc first drops a half-picked range, then closes without changing the value.",
+    "The trigger exposes `data-placeholder` until a range is selected.",
   ],
   gotchas: [
-    "第一次点击后 onValueChange 收到 { start, end: null } 且弹层保持打开；第二次点击才补齐 end 并关闭。",
-    "受控模式下如果父组件没有回写第一次的 start，第二次点击会被当成新的起点；请同步更新 value。",
-    "第二次点击早于起点的日期会把该日期设为新起点并继续等待终点，而不是自动交换顺序。",
-    "presets 的 range 函数只在渲染和点击时求值；使用 today() 做相对日期时要注意 SSR 与客户端可能跨日不一致。",
-    "只有一个月的网格；预设区域没有提供 presets 时不渲染，也不占位。",
+    "Presets must be visible in the JSX passed to Root.",
+    "Store `value.preset` in the URL when set so rolling presets stay current.",
+    "Use one zone per page for Root, `toInstantRange`, and the server’s `today`.",
+    "The first day click starts a range and the second commits and closes.",
   ],
   patterns: [
     {
-      title: "Relative presets",
-      description: "用函数在点击时计算相对今天的范围，避免跨日缓存。",
-      render: <DateRangePickerRelativePresetsDemo />,
-      code: exampleSources["date-range-picker/relative-presets"],
-    },
-    {
-      title: "Start-only default",
-      description: "默认值允许只有 start，打开后会从该日期开始等待第二次点击。",
-      render: <DateRangePickerStartOnlyDemo />,
-      code: exampleSources["date-range-picker/start-only-default"],
+      title: "URL state",
+      description: "Store the preset key when set so the link keeps rolling.",
+      code: "<DateRangePicker.Root value={range} onValueChange={(next) => setRange(next.preset ? { preset: next.preset } : next)}>…</DateRangePicker.Root>",
     },
   ],
 })
