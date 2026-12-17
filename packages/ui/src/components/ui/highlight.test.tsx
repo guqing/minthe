@@ -3,49 +3,89 @@ import { describe, expect, it } from "vitest"
 import { Highlight } from "./highlight"
 
 describe("Highlight", () => {
-  it("renders a mark element with default styling", () => {
+  it("renders an inline span with Folium hooks", () => {
     render(<Highlight>made with Mentha</Highlight>)
 
     const mark = screen.getByText("made with Mentha")
-    expect(mark.tagName).toBe("MARK")
-    expect(mark).toHaveAttribute("data-slot", "highlight")
-    expect(mark).toHaveAttribute("data-color", "default")
-    expect(mark).toHaveAttribute("data-background", "default")
-    expect(mark).toHaveClass("bg-brand/15")
+    expect(mark.tagName).toBe("SPAN")
+    expect(mark).toHaveAttribute("data-component-item", "highlight")
+    expect(mark).toHaveAttribute("data-folium-inline", "")
+    expect(mark).not.toHaveAttribute("data-color")
+    expect(mark).not.toHaveAttribute("data-background")
   })
 
-  it("supports color and background variants together", () => {
+  it("maps color and background to Mintlify palette classes", () => {
     render(
       <div>
-        <Highlight color="destructive" background="destructive">
-          Breaking change
-        </Highlight>
-        <Highlight color="success" background="success">
-          Shipped
-        </Highlight>
-        <Highlight color="info" background="none">
-          Read more
+        <Highlight color="red">Never commit secrets</Highlight>
+        <Highlight background="orange">Preview branches</Highlight>
+        <Highlight color="violet" background="gray">
+          Search hit
         </Highlight>
       </div>
     )
 
-    expect(screen.getByText("Breaking change")).toHaveClass(
-      "text-destructive",
-      "bg-destructive-surface"
-    )
-    expect(screen.getByText("Shipped")).toHaveClass(
-      "text-success",
-      "bg-success-surface"
-    )
-    expect(screen.getByText("Read more")).toHaveClass(
-      "text-info",
+    expect(screen.getByText("Never commit secrets")).toHaveClass(
+      "text-red-11",
       "bg-transparent"
+    )
+    expect(screen.getByText("Preview branches")).toHaveClass(
+      "bg-orange-3",
+      "text-inherit"
+    )
+    expect(screen.getByText("Search hit")).toHaveClass(
+      "text-violet-11",
+      "bg-surface-special-gray"
+    )
+    expect(screen.getByText("Search hit")).toHaveAttribute(
+      "data-color",
+      "violet"
+    )
+    expect(screen.getByText("Search hit")).toHaveAttribute(
+      "data-background",
+      "gray"
     )
   })
 
-  it("forwards native mark attributes", () => {
-    render(<Highlight id="term" title="Definition">Term</Highlight>)
-    expect(screen.getByText("Term")).toHaveAttribute("id", "term")
-    expect(screen.getByText("Term")).toHaveAttribute("title", "Definition")
+  it("renders the requested element and merges classes", () => {
+    render(
+      <Highlight
+        className="custom"
+        id="term"
+        render={<mark data-testid="mark" />}
+        title="Definition"
+      >
+        Term
+      </Highlight>
+    )
+
+    const mark = screen.getByTestId("mark")
+    expect(mark.tagName).toBe("MARK")
+    expect(mark).toHaveClass("custom")
+    expect(mark).toHaveAttribute("data-component-item", "highlight")
+    expect(mark).toHaveAttribute("id", "term")
+    expect(mark).toHaveAttribute("title", "Definition")
+    expect(mark).toHaveTextContent("Term")
+  })
+
+  it("supports every documented color and background", () => {
+    const { container } = render(
+      <div>
+        {(["red", "orange", "green", "blue", "violet", "plum"] as const).map(
+          (color) => (
+            <Highlight background={color} color={color} key={color}>
+              {color}
+            </Highlight>
+          )
+        )}
+      </div>
+    )
+    expect(
+      container.querySelectorAll('[data-component-item="highlight"]')
+    ).toHaveLength(6)
+    for (const color of ["red", "orange", "green", "blue", "violet", "plum"]) {
+      expect(screen.getByText(color)).toHaveClass(`text-${color}-11`)
+      expect(screen.getByText(color)).toHaveClass(`bg-${color}-3`)
+    }
   })
 })

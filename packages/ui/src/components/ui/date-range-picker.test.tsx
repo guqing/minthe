@@ -1,273 +1,177 @@
 import * as React from "react"
-import { parseDate } from "@internationalized/date"
-import { DirectionProvider } from "@base-ui/react/direction-provider"
-import { render, screen, waitFor } from "@testing-library/react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import {
   DateRangePicker,
-  DateRangePickerContent,
+  DateRangePickerCalendar,
+  DateRangePickerDescription,
+  DateRangePickerError,
+  DateRangePickerHeader,
+  DateRangePickerLabel,
+  DateRangePickerOptional,
+  DateRangePickerPortal,
+  DateRangePickerPositioner,
+  DateRangePickerPreset,
+  DateRangePickerPresets,
+  DateRangePickerPopup,
   DateRangePickerTrigger,
-  type DateRangePickerProps,
-  type DateRangePreset,
 } from "./date-range-picker"
 
-const DEFAULT_RANGE = {
-  start: parseDate("2026-03-10"),
-  end: parseDate("2026-03-16"),
-}
+type DemoProps = Partial<React.ComponentProps<typeof DateRangePicker>>
 
-const presets: DateRangePreset[] = [
-  {
-    label: "Fixed week",
-    range: {
-      start: parseDate("2026-03-10"),
-      end: parseDate("2026-03-16"),
-    },
-  },
-  {
-    label: "Single day",
-    range: () => ({
-      start: parseDate("2026-03-20"),
-      end: parseDate("2026-03-20"),
-    }),
-  },
-]
-
-function Demo(props: Partial<DateRangePickerProps> = {}) {
+function Demo(props: DemoProps) {
   return (
-    <DateRangePicker defaultValue={DEFAULT_RANGE} presets={presets} {...props}>
-      <DateRangePickerTrigger />
-      <DateRangePickerContent />
+    <DateRangePicker
+      defaultValue={{ preset: "last-7-days" }}
+      name="period"
+      today="2026-10-17"
+      {...props}
+    >
+      <DateRangePickerHeader>
+        <DateRangePickerLabel>Period</DateRangePickerLabel>
+        <DateRangePickerOptional>(Optional)</DateRangePickerOptional>
+      </DateRangePickerHeader>
+      <DateRangePickerTrigger size="base" />
+      <DateRangePickerDescription>Choose a reporting period.</DateRangePickerDescription>
+      <DateRangePickerError>Pick a valid range.</DateRangePickerError>
+      <DateRangePickerPortal>
+        <DateRangePickerPositioner>
+          <DateRangePickerPopup>
+            <DateRangePickerPresets>
+              <DateRangePickerPreset range={{ last: 1 }} value="today">
+                Today
+              </DateRangePickerPreset>
+              <DateRangePickerPreset range={{ last: 7 }} value="last-7-days">
+                Last 7 days
+              </DateRangePickerPreset>
+              <DateRangePickerPreset range={{ last: 30 }} value="last-30-days">
+                Last 30 days
+              </DateRangePickerPreset>
+            </DateRangePickerPresets>
+            <DateRangePickerCalendar />
+          </DateRangePickerPopup>
+        </DateRangePickerPositioner>
+      </DateRangePickerPortal>
     </DateRangePicker>
   )
 }
 
 describe("DateRangePicker", () => {
-  it("opens from the trigger, renders presets beside one month grid and closes on Escape", async () => {
+  it("renders a fieldset, preset trigger and hidden input", () => {
+    const { container } = render(<Demo />)
+
+    const root = container.querySelector(
+      '[data-component-item="date-range-picker"]'
+    )
+    expect(root?.tagName).toBe("FIELDSET")
+    expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent(
+      "Last 7 days"
+    )
+    expect(container.querySelector('input[name="period"]')).toHaveValue(
+      "2026-10-11/2026-10-17"
+    )
+    expect(
+      container.querySelector('[data-component-item="date-range-picker-description"]')
+    ).toHaveTextContent("Choose a reporting period.")
+    expect(screen.getByRole("alert")).toHaveClass("hidden")
+  })
+
+  it("selects a preset and closes the popup", async () => {
     const user = userEvent.setup()
-    render(<Demo />)
+    const onValueChange = vi.fn()
+    const { container } = render(<Demo onValueChange={onValueChange} />)
 
-    const trigger = screen.getByRole("button", {
-      name: "Mar 10, 2026 – Mar 16, 2026",
-    })
-    expect(trigger).toHaveAttribute("data-slot", "popover-trigger")
-    expect(trigger).toHaveAttribute("data-component", "date-range-picker-trigger")
-    expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    const today = await screen.findByRole("button", { name: "Today" })
+    await user.click(today)
 
-    await user.click(trigger)
-    expect(
-      await screen.findByRole("grid", { name: "March 2026" })
-    ).toBeInTheDocument()
-    expect(screen.getAllByRole("grid")).toHaveLength(1)
-    expect(
-      screen.getByRole("group", { name: "Presets" })
-    ).toBeInTheDocument()
-    const activePreset = screen.getByRole("button", { name: "Fixed week" })
-    expect(activePreset).toHaveAttribute("aria-pressed", "true")
-    expect(activePreset).toHaveAttribute("data-slot", "button")
-    expect(activePreset).toHaveAttribute(
-      "data-component",
-      "date-range-picker-preset"
+    await waitFor(() =>
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        { start: "2026-10-17", end: "2026-10-17", preset: "today" },
+        { reason: "preset" }
+      )
     )
-    expect(
-      document.querySelector('[data-component="date-range-picker-content"]')
-    ).toHaveAttribute("data-slot", "popover-content")
-
-    const start = screen.getByRole("button", { name: /March 10, 2026/ })
-    const middle = screen.getByRole("button", { name: /March 12, 2026/ })
-    const end = screen.getByRole("button", { name: /March 16, 2026/ })
-    const outside = screen.getByRole("button", { name: /March 9, 2026/ })
-
-    expect(start.closest('[role="gridcell"]')).toHaveAttribute(
-      "aria-selected",
-      "true"
+    expect(container.querySelector('input[name="period"]')).toHaveValue(
+      "2026-10-17/2026-10-17"
     )
-    expect(middle.closest('[role="gridcell"]')).toHaveAttribute(
-      "aria-selected",
-      "true"
+    expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent(
+      "Today"
     )
-    expect(end.closest('[role="gridcell"]')).toHaveAttribute(
-      "aria-selected",
-      "true"
-    )
-    expect(outside.closest('[role="gridcell"]')).toHaveAttribute(
-      "aria-selected",
-      "false"
-    )
-    expect(start).toHaveAttribute("data-range-start")
-    expect(end).toHaveAttribute("data-range-end")
-    expect(middle).toHaveAttribute("data-in-range")
-
-    await user.keyboard("{Escape}")
     await waitFor(() =>
       expect(screen.queryByRole("grid")).not.toBeInTheDocument()
     )
   })
 
-  it("selects a range in two clicks and closes", async () => {
+  it("picks a range from the calendar", async () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
+    const { container } = render(
+      <Demo defaultValue={null} onValueChange={onValueChange} />
+    )
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
 
-    const trigger = screen.getByRole("button", {
-      name: /Mar 10, 2026/,
-    })
-    await user.click(trigger)
-    await screen.findByRole("grid", { name: "March 2026" })
-
-    await user.click(screen.getByRole("button", { name: /March 12, 2026/ }))
-    expect(onValueChange).toHaveBeenCalledTimes(1)
-    expect(onValueChange.mock.calls[0][0].start.toString()).toBe("2026-03-12")
-    expect(onValueChange.mock.calls[0][0].end).toBeNull()
-    expect(screen.getByRole("grid", { name: "March 2026" })).toBeInTheDocument()
-
-    await user.click(screen.getByRole("button", { name: /March 18, 2026/ }))
-    expect(onValueChange).toHaveBeenCalledTimes(2)
-    expect(onValueChange.mock.calls[1][0].start.toString()).toBe("2026-03-12")
-    expect(onValueChange.mock.calls[1][0].end.toString()).toBe("2026-03-18")
+    const start = container.ownerDocument.querySelector(
+      '[data-component-item="date-range-picker-calendar-day"][data-date="2026-10-05"]'
+    ) as HTMLElement
+    const end = container.ownerDocument.querySelector(
+      '[data-component-item="date-range-picker-calendar-day"][data-date="2026-10-09"]'
+    ) as HTMLElement
+    fireEvent.click(start)
+    expect(start).toHaveAttribute("data-range", "start")
+    fireEvent.click(end)
 
     await waitFor(() =>
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        { start: "2026-10-05", end: "2026-10-09" },
+        { reason: "calendar" }
+      )
     )
-    expect(trigger).toHaveTextContent("Mar 12, 2026 – Mar 18, 2026")
-  })
-
-  it("restarts selection when clicking before the range start", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    render(
-      <Demo
-        defaultValue={{ start: parseDate("2026-03-15"), end: null }}
-        onValueChange={onValueChange}
-      />
+    expect(container.querySelector('input[name="period"]')).toHaveValue(
+      "2026-10-05/2026-10-09"
     )
-
-    await user.click(screen.getByRole("button", { name: /Mar 15, 2026/ }))
-    await screen.findByRole("grid", { name: "March 2026" })
-
-    await user.click(screen.getByRole("button", { name: /March 12, 2026/ }))
-    expect(onValueChange.mock.calls[0][0].start.toString()).toBe("2026-03-12")
-    expect(onValueChange.mock.calls[0][0].end).toBeNull()
-    expect(screen.getByRole("grid", { name: "March 2026" })).toBeInTheDocument()
-
-    await user.click(screen.getByRole("button", { name: /March 14, 2026/ }))
-    expect(onValueChange.mock.calls[1][0].start.toString()).toBe("2026-03-12")
-    expect(onValueChange.mock.calls[1][0].end.toString()).toBe("2026-03-14")
-    await waitFor(() =>
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+    expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent(
+      "Oct 5 – 9, 2026"
     )
   })
 
-  it("applies presets and closes", async () => {
+  it("shows range bands and marks the selected endpoints", async () => {
     const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
+    const { container } = render(<Demo />)
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
 
-    const trigger = screen.getByRole("button", { name: /Mar 10, 2026/ })
-    await user.click(trigger)
-    await user.click(
-      await screen.findByRole("button", { name: "Single day" })
-    )
-
-    expect(onValueChange).toHaveBeenCalledOnce()
-    expect(onValueChange.mock.calls[0][0].start.toString()).toBe("2026-03-20")
-    expect(onValueChange.mock.calls[0][0].end.toString()).toBe("2026-03-20")
-    await waitFor(() =>
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument()
-    )
-    expect(trigger).toHaveTextContent("Mar 20, 2026")
+    const start = container.ownerDocument.querySelector(
+      '[data-date="2026-10-11"]'
+    ) as HTMLElement
+    const middle = container.ownerDocument.querySelector(
+      '[data-date="2026-10-14"]'
+    ) as HTMLElement
+    const end = container.ownerDocument.querySelector(
+      '[data-date="2026-10-17"]'
+    ) as HTMLElement
+    expect(start).toHaveAttribute("data-range", "start")
+    expect(middle).toHaveAttribute("data-range", "middle")
+    expect(end).toHaveAttribute("data-range", "end")
+    expect(start).toHaveAttribute("aria-selected", "true")
+    expect(middle).toHaveAttribute("aria-selected", "true")
+    expect(end).toHaveAttribute("aria-selected", "true")
   })
 
-  it("focuses the roving focused date cell when opened", async () => {
+  it("supports controlled values and disables every trigger", async () => {
     const user = userEvent.setup()
-    render(<Demo />)
-
-    await user.click(screen.getByRole("button", { name: /Mar 10, 2026/ }))
-    const day = await screen.findByRole("button", {
-      name: /March 10, 2026/,
-    })
-    await waitFor(() => expect(day).toHaveFocus())
-  })
-
-  it("swaps horizontal arrow keys in RTL", async () => {
-    const user = userEvent.setup()
-    render(
-      <DirectionProvider direction="rtl">
-        <Demo />
-      </DirectionProvider>
-    )
-
-    await user.click(screen.getByRole("button", { name: /Mar 10, 2026/ }))
-    const day = await screen.findByRole("button", {
-      name: /March 10, 2026/,
-    })
-    await waitFor(() => expect(day).toHaveFocus())
-
-    await user.keyboard("{ArrowLeft}")
-    expect(
-      screen.getByRole("button", { name: /March 11, 2026/ })
-    ).toHaveFocus()
-
-    await user.keyboard("{ArrowRight}")
-    expect(
-      screen.getByRole("button", { name: /March 10, 2026/ })
-    ).toHaveFocus()
-  })
-
-  it("supports keyboard roving and keyboard range selection", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
-
-    await user.click(screen.getByRole("button", { name: /Mar 10, 2026/ }))
-    const start = await screen.findByRole("button", {
-      name: /March 10, 2026/,
-    })
-    expect(start).toHaveAttribute("tabindex", "0")
-    start.focus()
-
-    await user.keyboard("{ArrowRight}")
-    expect(
-      screen.getByRole("button", { name: /March 11, 2026/ })
-    ).toHaveFocus()
-
-    await user.keyboard("{Enter}")
-    expect(onValueChange).toHaveBeenCalledTimes(1)
-    expect(onValueChange.mock.calls[0][0].start.toString()).toBe("2026-03-11")
-    expect(onValueChange.mock.calls[0][0].end).toBeNull()
-    expect(screen.getByRole("grid", { name: "March 2026" })).toBeInTheDocument()
-
-    await user.keyboard("{ArrowRight}{Enter}")
-    expect(onValueChange).toHaveBeenCalledTimes(2)
-    expect(onValueChange.mock.calls[1][0].start.toString()).toBe("2026-03-11")
-    expect(onValueChange.mock.calls[1][0].end.toString()).toBe("2026-03-12")
-    await waitFor(() =>
-      expect(screen.queryByRole("grid")).not.toBeInTheDocument()
-    )
-  })
-
-  it("supports controlled value and disabled triggers", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
     const { rerender } = render(
-      <Demo value={DEFAULT_RANGE} onValueChange={onValueChange} />
+      <Demo value={{ start: "2026-10-01", end: "2026-10-03" }} />
+    )
+    expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent(
+      "Oct 1 – 3, 2026"
     )
 
-    const trigger = screen.getByRole("button", { name: /Mar 10, 2026/ })
+    rerender(<Demo disabled />)
+    const trigger = screen.getByRole("button", { name: /Period/ })
+    expect(trigger).toBeDisabled()
     await user.click(trigger)
-    await screen.findByRole("grid", { name: "March 2026" })
-    await user.click(screen.getByRole("button", { name: /March 12, 2026/ }))
-
-    expect(onValueChange).toHaveBeenCalledTimes(1)
-    expect(onValueChange.mock.calls[0][0].start.toString()).toBe("2026-03-12")
-    expect(onValueChange.mock.calls[0][0].end).toBeNull()
-    expect(trigger).toHaveTextContent("Mar 10, 2026 – Mar 16, 2026")
-    expect(screen.getByRole("grid", { name: "March 2026" })).toBeInTheDocument()
-
-    rerender(
-      <Demo value={DEFAULT_RANGE} disabled onValueChange={onValueChange} />
-    )
-    expect(screen.getByRole("button", { name: /Mar 10, 2026/ })).toBeDisabled()
+    expect(screen.queryByRole("grid")).not.toBeInTheDocument()
   })
 })

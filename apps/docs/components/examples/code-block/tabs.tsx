@@ -1,49 +1,34 @@
-"use client"
+import { CodeBlock, CodeBlockActions, CodeBlockCode, CodeBlockContent, CodeBlockCopy, CodeBlockHeader, CodeBlockPanel, CodeBlockTab, CodeBlockTabs } from "@minthe/ui/code-block"
 
-import { CodeBlock, type CodeBlockTab } from "@minthe/ui/code-block"
+const CURL = "curl https://api.acme.dev/projects"
 
-const TABS: CodeBlockTab[] = [
-  {
-    id: "app",
-    label: "app.tsx",
-    language: "tsx",
-    code: `import { Button } from "@minthe/ui/button"
+const PYTHON = `import requests
 
-export function PublishButton() {
-  return (
-    <Button variant="primary" size="base">
-      Publish
-    </Button>
-  )
-}`,
-  },
-  {
-    id: "css",
-    label: "styles.css",
-    language: "css",
-    code: `.tray {
-  border-radius: var(--radius-lg);
-  background: var(--card);
-}`,
-  },
-  {
-    id: "install",
-    label: "install.sh",
-    language: "bash",
-    code: `pnpm add @minthe/ui
-pnpm dlx shadcn@latest add @minthe/code-block`,
-  },
-]
+url = "https://api.acme.dev/projects"
+print(requests.get(url).json())`
 
 export function CodeBlockTabsDemo() {
   return (
-    <div className="w-full max-w-2xl">
-      <CodeBlock
-        tabs={TABS}
-        lineMarks={[3, 4]}
-        showLanguageSelect
-        showWrapToggle
-      />
-    </div>
+    <CodeBlock className="w-full" defaultValue="curl">
+      <CodeBlockHeader>
+        <CodeBlockTabs aria-label="Language">
+          <CodeBlockTab value="curl">cURL</CodeBlockTab>
+          <CodeBlockTab value="python">Python</CodeBlockTab>
+        </CodeBlockTabs>
+        <CodeBlockActions>
+          <CodeBlockCopy />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockPanel value="curl">
+        <CodeBlockContent>
+          <CodeBlockCode code={CURL} language="bash" />
+        </CodeBlockContent>
+      </CodeBlockPanel>
+      <CodeBlockPanel value="python">
+        <CodeBlockContent>
+          <CodeBlockCode code={PYTHON} language="python" />
+        </CodeBlockContent>
+      </CodeBlockPanel>
+    </CodeBlock>
   )
 }

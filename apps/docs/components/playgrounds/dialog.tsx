@@ -1,7 +1,7 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button, type ButtonVariant } from "@minthe/ui/button"
+import { useState } from "react";
+import { Button, type ButtonVariant } from "@minthe/ui/button";
 import {
   Dialog,
   DialogClose,
@@ -11,19 +11,19 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@minthe/ui/dialog"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+} from "@minthe/ui/dialog";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const triggerVariants = [
   { label: "primary", value: "primary" },
   { label: "secondary", value: "secondary" },
   { label: "brand", value: "brand" },
-]
+];
 
 export function DialogPlayground() {
   const [triggerVariant, setTriggerVariant] =
-    useState<ButtonVariant>("primary")
-  const [showClose, setShowClose] = useState(true)
+    useState<ButtonVariant>("primary");
+  const [showClose, setShowClose] = useState(true);
 
   const code = [
     "<Dialog>",
@@ -43,7 +43,7 @@ export function DialogPlayground() {
     "    </DialogFooter>",
     "  </DialogContent>",
     "</Dialog>",
-  ].join("\n")
+  ].join("\n");
 
   return (
     <PlaygroundPanel
@@ -52,9 +52,7 @@ export function DialogPlayground() {
       preview={
         <Dialog>
           <DialogTrigger
-            render={
-              <Button variant={triggerVariant} size="base" />
-            }
+            render={<Button variant={triggerVariant} size="base" />}
           >
             Open dialog
           </DialogTrigger>
@@ -66,9 +64,7 @@ export function DialogPlayground() {
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
-              <DialogClose
-                render={<Button variant="secondary" size="base" />}
-              >
+              <DialogClose render={<Button variant="secondary" size="base" />}>
                 Cancel
               </DialogClose>
               <DialogClose render={<Button variant="primary" size="base" />}>
@@ -94,5 +90,5 @@ export function DialogPlayground() {
         },
       ]}
     />
-  )
+  );
 }

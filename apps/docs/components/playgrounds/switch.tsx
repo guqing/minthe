@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Switch } from "@minthe/ui/switch"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+import { useState } from "react";
+import { Switch } from "@minthe/ui/switch";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function SwitchPlayground() {
-  const [checked, setChecked] = useState(true)
-  const [size, setSize] = useState<"default" | "sm">("default")
-  const [disabled, setDisabled] = useState(false)
+  const [checked, setChecked] = useState(true);
+  const [size, setSize] = useState<"default" | "sm">("default");
+  const [disabled, setDisabled] = useState(false);
 
   const code = [
     "const [checked, setChecked] = useState(true)",
@@ -24,7 +24,7 @@ export function SwitchPlayground() {
     "</label>",
   ]
     .filter((line): line is string => line !== null)
-    .join("\n")
+    .join("\n");
 
   return (
     <PlaygroundPanel
@@ -67,5 +67,5 @@ export function SwitchPlayground() {
         },
       ]}
     />
-  )
+  );
 }

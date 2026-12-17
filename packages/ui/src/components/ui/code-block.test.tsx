@@ -1,7 +1,26 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { CodeBlock } from "./code-block"
+import {
+  CodeBlock,
+  CodeBlockAction,
+  CodeBlockActions,
+  CodeBlockCode,
+  CodeBlockCollapseLabel,
+  CodeBlockContent,
+  CodeBlockCopy,
+  CodeBlockExpand,
+  CodeBlockExpandLabel,
+  CodeBlockHeader,
+  CodeBlockLanguageSelect,
+  CodeBlockLineCount,
+  CodeBlockPanel,
+  CodeBlockScript,
+  CodeBlockTab,
+  CodeBlockTabs,
+  CodeBlockTitle,
+  CodeBlockWrap,
+} from "./code-block"
 
 const writeText = vi.fn()
 
@@ -14,263 +33,238 @@ beforeEach(() => {
   })
 })
 
+function TabbedDemo() {
+  return (
+    <CodeBlock defaultValue="app">
+      <CodeBlockHeader>
+        <CodeBlockTitle>publish.tsx</CodeBlockTitle>
+        <CodeBlockTabs aria-label="Language">
+          <CodeBlockTab value="app">app.tsx</CodeBlockTab>
+          <CodeBlockTab value="css">styles.css</CodeBlockTab>
+        </CodeBlockTabs>
+        <CodeBlockActions>
+          <CodeBlockWrap />
+          <CodeBlockCopy />
+        </CodeBlockActions>
+      </CodeBlockHeader>
+      <CodeBlockContent>
+        <CodeBlockPanel value="app">
+          <CodeBlockCode code="export default 1" language="tsx" />
+        </CodeBlockPanel>
+        <CodeBlockPanel value="css">
+          <CodeBlockCode code="body { color: red }" language="css" />
+        </CodeBlockPanel>
+      </CodeBlockContent>
+    </CodeBlock>
+  )
+}
+
 describe("CodeBlock", () => {
-  it("renders a plain pre fallback with title and language label", () => {
-    render(
-      <CodeBlock
-        code={"const answer = 42\nconsole.log(answer)"}
-        language="tsx"
-        title="example.tsx"
-        highlight={false}
-      />
+  it("renders the tray, header, active panel and actions", () => {
+    const { container } = render(<TabbedDemo />)
+
+    expect(container.querySelector('[data-component-item="code-block"]'))
+      .toHaveAttribute("data-layout", "default")
+    expect(screen.getByText("publish.tsx")).toHaveAttribute(
+      "data-component-item",
+      "code-block-title"
     )
-
-    expect(screen.getByText("example.tsx")).toBeInTheDocument()
-    const pre = screen.getByText("const answer = 42", { exact: false })
-    expect(pre.closest("pre")).toHaveAttribute("data-slot", "code-block-pre")
-    expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument()
-    expect(screen.getByRole("button", { name: "Wrap lines" })).toBeInTheDocument()
-  })
-
-  it("copies the code and announces the copied state", async () => {
-    const onCopy = vi.fn()
-    render(
-      <CodeBlock
-        code="echo hello"
-        language="bash"
-        highlight={false}
-        onCopy={onCopy}
-      />
+    expect(screen.getByRole("tablist", { name: "Language" })).toBeInTheDocument()
+    expect(screen.getByRole("tab", { name: "app.tsx" })).toHaveAttribute(
+      "aria-selected",
+      "true"
     )
-
-    fireEvent.click(screen.getByRole("button", { name: "Copy code" }))
-
-    expect(writeText).toHaveBeenCalledWith("echo hello")
-    expect(
-      await screen.findByRole("button", { name: "Copied" })
-    ).toBeInTheDocument()
-    expect(onCopy).toHaveBeenCalledWith("echo hello")
-  })
-
-  it("keeps the plain pre and reports failure when copying fails", async () => {
-    writeText.mockRejectedValueOnce(new Error("denied"))
-    const originalExecCommand = document.execCommand
-    Object.defineProperty(document, "execCommand", {
-      value: undefined,
-      configurable: true,
-    })
-    render(<CodeBlock code="echo nope" highlight={false} />)
-
-    fireEvent.click(screen.getByRole("button", { name: "Copy code" }))
-
-    expect(
-      await screen.findByRole("button", { name: "Copy failed" })
-    ).toBeInTheDocument()
-    expect(screen.getByText("echo nope")).toBeInTheDocument()
-    Object.defineProperty(document, "execCommand", {
-      value: originalExecCommand,
-      configurable: true,
-    })
-  })
-
-  it("toggles wrapping", async () => {
-    const user = userEvent.setup()
-    const onWrapChange = vi.fn()
-    const { container } = render(
-      <CodeBlock
-        code="const a = 1"
-        language="ts"
-        highlight={false}
-        onWrapChange={onWrapChange}
-      />
+    expect(screen.getByRole("tab", { name: "styles.css" })).toHaveAttribute(
+      "aria-selected",
+      "false"
     )
-
-    const wrap = screen.getByRole("button", { name: "Wrap lines" })
-    expect(wrap).toHaveAttribute("aria-pressed", "false")
-    await user.click(wrap)
-    expect(wrap).toHaveAttribute("aria-pressed", "true")
-    expect(onWrapChange).toHaveBeenCalledWith(true)
-    expect(
-      container.querySelector('[data-slot="code-block-scroll"]')
-    ).toHaveAttribute("data-wrap", "")
-  })
-
-  it("marks requested lines in the fallback", () => {
-    const { container } = render(
-      <CodeBlock
-        code={"line one\nline two\nline three"}
-        language="text"
-        lineMarks={[2]}
-        highlight={false}
-      />
-    )
-
-    const marked = container.querySelector(
-      '[data-slot="code-block-line"][data-marked]'
-    )
-    expect(marked).toHaveAttribute("data-line", "2")
-    expect(marked).toHaveTextContent("line two")
-  })
-
-  it("collapses long code and expands on demand", async () => {
-    const user = userEvent.setup()
-    const code = Array.from({ length: 12 }, (_, index) => `line ${index + 1}`).join(
-      "\n"
-    )
-    const { container } = render(
-      <CodeBlock
-        code={code}
-        language="text"
-        collapsible
-        defaultCollapsed
-        maxLines={4}
-        highlight={false}
-      />
-    )
-
-    expect(
-      container.querySelector('[data-slot="code-block-body"]')
-    ).toHaveAttribute("data-collapsed", "")
-    const toggle = screen.getByRole("button", { name: "Show all 12 lines" })
-    expect(toggle).toHaveAttribute("aria-expanded", "false")
-
-    await user.click(toggle)
-    expect(
-      container.querySelector('[data-slot="code-block-body"]')
-    ).not.toHaveAttribute("data-collapsed")
-    expect(
-      screen.getByRole("button", { name: "Collapse" })
-    ).toHaveAttribute("aria-expanded", "true")
-  })
-
-  it("switches tabs and copies the active tab code", async () => {
-    const onValueChange = vi.fn()
-    render(
-      <CodeBlock
-        highlight={false}
-        onValueChange={onValueChange}
-        tabs={[
-          { id: "app", label: "app.tsx", code: "export default 1", language: "tsx" },
-          { id: "css", label: "styles.css", code: "body { color: red }", language: "css" },
-        ]}
-      />
-    )
-
     expect(screen.getByText("export default 1")).toBeInTheDocument()
-    fireEvent.click(screen.getByRole("tab", { name: "styles.css" }))
-
-    expect(onValueChange).toHaveBeenCalledWith("css")
-    expect(await screen.findByText("body { color: red }")).toBeInTheDocument()
-    expect(
-      screen.queryByText("export default 1")
-    ).not.toBeInTheDocument()
-
-    fireEvent.click(screen.getByRole("button", { name: "Copy code" }))
-    expect(writeText).toHaveBeenCalledWith("body { color: red }")
+    expect(screen.queryByText("body { color: red }")).not.toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument()
+    expect(screen.getByRole("button", { name: "Wrap lines" })).toHaveAttribute(
+      "aria-pressed",
+      "false"
+    )
   })
 
-  it("changes language through the language select", async () => {
+  it("switches tabs and copies only the active code", async () => {
     const user = userEvent.setup()
-    const onLanguageChange = vi.fn()
-    render(
+    const onValueChange = vi.fn()
+    const onCopy = vi.fn()
+    const { container } = render(
       <CodeBlock
-        code="const a = 1"
-        language="tsx"
-        languages={["tsx", "bash"]}
-        highlight={false}
-        onLanguageChange={onLanguageChange}
-      />
+        defaultValue="app"
+        onValueChange={onValueChange}
+      >
+        <CodeBlockHeader>
+          <CodeBlockTabs>
+            <CodeBlockTab value="app">app.tsx</CodeBlockTab>
+            <CodeBlockTab value="css">styles.css</CodeBlockTab>
+          </CodeBlockTabs>
+          <CodeBlockCopy onCopy={onCopy} />
+        </CodeBlockHeader>
+        <CodeBlockContent>
+          <CodeBlockPanel value="app">
+            <CodeBlockCode code="export default 1" language="tsx" />
+          </CodeBlockPanel>
+          <CodeBlockPanel value="css">
+            <CodeBlockCode code="body { color: red }" language="css" />
+          </CodeBlockPanel>
+        </CodeBlockContent>
+      </CodeBlock>
+    )
+
+    await user.click(screen.getByRole("tab", { name: "styles.css" }))
+    expect(onValueChange).toHaveBeenLastCalledWith("css")
+    expect(container.textContent).toContain("body { color: red }")
+    expect(container.textContent).not.toContain("export default 1")
+
+    await user.click(screen.getByRole("button", { name: "Copy code" }))
+    await waitFor(() => expect(onCopy).toHaveBeenCalledWith({
+      text: "body { color: red }",
+    }))
+    expect(await screen.findByRole("button", { name: "Copied" }))
+      .toBeInTheDocument()
+  })
+
+  it("uses the panel matching defaultValue even when it is not first", () => {
+    render(
+      <CodeBlock defaultValue="second">
+        <CodeBlockContent>
+          <CodeBlockPanel value="first">
+            <CodeBlockCode code="first code" />
+          </CodeBlockPanel>
+          <CodeBlockPanel value="second">
+            <CodeBlockCode code="second code" />
+          </CodeBlockPanel>
+        </CodeBlockContent>
+      </CodeBlock>
+    )
+    expect(screen.queryByText("first code")).not.toBeInTheDocument()
+    expect(screen.getByText("second code")).toBeInTheDocument()
+  })
+
+  it("toggles wrapping and expansion", async () => {
+    const user = userEvent.setup()
+    const onWrappedChange = vi.fn()
+    const onExpandedChange = vi.fn()
+    const { container } = render(
+      <CodeBlock
+        collapsedLines={2}
+        defaultExpanded={false}
+        expandable
+        onExpandedChange={onExpandedChange}
+        onWrappedChange={onWrappedChange}
+      >
+        <CodeBlockContent>
+          <CodeBlockCode
+            code={"one\ntwo\nthree\nfour\nfive"}
+            language="text"
+          />
+        </CodeBlockContent>
+        <CodeBlockExpand>
+          <CodeBlockExpandLabel>
+            Show all <CodeBlockLineCount /> lines
+          </CodeBlockExpandLabel>
+          <CodeBlockCollapseLabel>Show less</CodeBlockCollapseLabel>
+        </CodeBlockExpand>
+        <CodeBlockActions>
+          <CodeBlockWrap />
+        </CodeBlockActions>
+      </CodeBlock>
+    )
+    const root = container.querySelector('[data-component-item="code-block"]')
+    const wrap = screen.getByRole("button", { name: "Wrap lines" })
+    await user.click(wrap)
+    expect(onWrappedChange).toHaveBeenLastCalledWith(true)
+    expect(wrap).toHaveAttribute("aria-pressed", "true")
+    expect(root).toHaveAttribute("data-wrapped", "")
+
+    const expand = screen.getByRole("button", { name: "Show all 5 lines" })
+    expect(expand).toHaveAttribute("aria-expanded", "false")
+    await user.click(expand)
+    expect(onExpandedChange).toHaveBeenLastCalledWith(true)
+    expect(expand).toHaveAttribute("aria-expanded", "true")
+    expect(root).toHaveAttribute("data-open", "")
+    expect(screen.getByText("Show less")).toBeInTheDocument()
+  })
+
+  it("marks added, removed, highlighted and focused lines", () => {
+    const { container } = render(
+      <CodeBlock>
+        <CodeBlockContent>
+          <CodeBlockCode
+            code={"added\nremoved\nhighlighted\nfocused"}
+            language="text"
+            lines={{ add: [1], remove: [2], highlight: [3], focus: [4] }}
+          />
+        </CodeBlockContent>
+      </CodeBlock>
+    )
+    const lines = container.querySelectorAll(".cb-l")
+    expect(lines[0]).toHaveClass("add")
+    expect(lines[1]).toHaveClass("rm")
+    expect(lines[2]).toHaveClass("hl")
+    expect(lines[0]).toHaveTextContent("added")
+    expect(lines[1]).toHaveTextContent("removed")
+    const gutter = container.querySelector('[data-component-item="code-block-gutter"]')
+    expect(gutter).toHaveTextContent("+")
+    expect(gutter).toHaveTextContent("-")
+  })
+
+  it("applies notation markers and supports the language select", async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const { container } = render(
+      <CodeBlock defaultValue="tsx" onValueChange={onValueChange}>
+        <CodeBlockHeader>
+          <CodeBlockLanguageSelect
+            items={[
+              { value: "tsx", label: "TSX" },
+              { value: "bash", label: "Bash" },
+            ]}
+          />
+        </CodeBlockHeader>
+        <CodeBlockContent>
+          <CodeBlockPanel value="tsx">
+            <CodeBlockCode
+              code={"const a = 1 // [!code ++]\nconst b = 2"}
+              language="tsx"
+              notation
+            />
+          </CodeBlockPanel>
+          <CodeBlockPanel value="bash">
+            <CodeBlockCode code="echo hello" language="bash" />
+          </CodeBlockPanel>
+        </CodeBlockContent>
+      </CodeBlock>
+    )
+    expect(container.querySelector(".cb-l.add")).toHaveTextContent(
+      "const a = 1"
+    )
+    expect(container.querySelector(".cb-l.add")).not.toHaveTextContent(
+      "[!code ++]"
     )
 
     const select = screen.getByRole("combobox", { name: "Language" })
-    expect(select).toHaveValue("tsx")
     await user.selectOptions(select, "bash")
-    expect(select).toHaveValue("bash")
-    expect(onLanguageChange).toHaveBeenCalledWith("bash")
+    expect(onValueChange).toHaveBeenLastCalledWith("bash")
+    expect(container.textContent).toContain("echo hello")
   })
 
-  it("falls back to plain pre for unsupported languages", async () => {
+  it("renders action buttons and the script placeholder", () => {
+    const onClick = vi.fn()
     render(
-      <CodeBlock code="plain text" language="not-a-language" />
+      <CodeBlock>
+        <CodeBlockActions>
+          <CodeBlockAction label="Open in new tab" onClick={onClick}>
+            open
+          </CodeBlockAction>
+        </CodeBlockActions>
+        <CodeBlockScript />
+      </CodeBlock>
     )
-    expect(
-      screen
-        .getByText("plain text")
-        .closest('[data-slot="code-block-pre"]')
-    ).toBeInTheDocument()
-    await waitFor(() =>
-      expect(
-        document.querySelector('[data-slot="code-block-highlighted"]')
-      ).not.toBeInTheDocument()
-    )
-  })
-
-  it("returns to the plain pre when highlight switches off", async () => {
-    const { container, rerender } = render(
-      <CodeBlock code={"const a = 1"} language="tsx" />
-    )
-
-    await waitFor(
-      () =>
-        expect(
-          container.querySelector('[data-slot="code-block-highlighted"]')
-        ).toBeInTheDocument(),
-      { timeout: 10000 }
-    )
-
-    rerender(
-      <CodeBlock code={"const a = 1"} language="tsx" highlight={false} />
-    )
-    expect(
-      container.querySelector('[data-slot="code-block-highlighted"]')
-    ).not.toBeInTheDocument()
-    expect(
-      container.querySelector('[data-slot="code-block-pre"]')
-    ).toBeInTheDocument()
-  })
-
-  it("preserves Tabs data-slot attributes in tabbed layouts", async () => {
-    const { container } = render(
-      <CodeBlock
-        highlight={false}
-        tabs={[
-          { id: "a", label: "A", code: "one" },
-          { id: "b", label: "B", code: "two" },
-        ]}
-      />
-    )
-    expect(
-      container.querySelector('[data-component="code-block-tabs"]')
-    ).toHaveAttribute("data-slot", "tabs-list")
-    expect(
-      container.querySelector('[data-component="code-block-tab"]')
-    ).toHaveAttribute("data-slot", "tabs-trigger")
-    expect(
-      container.querySelector('[data-component="code-block-panel"]')
-    ).toHaveAttribute("data-slot", "tabs-content")
-  })
-
-  it("highlights code with shiki and keeps line marks", async () => {
-    const { container } = render(
-      <CodeBlock
-        code={"const answer = 42\nexport default answer"}
-        language="tsx"
-        lineMarks={[2]}
-      />
-    )
-
-    await waitFor(
-      () =>
-        expect(
-          container.querySelector('[data-slot="code-block-highlighted"]')
-        ).toBeInTheDocument(),
-      { timeout: 10000 }
-    )
-    expect(
-      container.querySelector(".minthe-code-line-marked")
-    ).toHaveTextContent("export default answer")
-    expect(
-      container.querySelector(".shiki")
-    ).toBeInTheDocument()
+    fireEvent.click(screen.getByRole("button", { name: "Open in new tab" }))
+    expect(onClick).toHaveBeenCalled()
   })
 })

@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Plus } from "lucide-react"
-import { Button, type ButtonSize, type ButtonVariant } from "@minthe/ui/button"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+import { useState } from "react";
+import { Plus } from "lucide-react";
+import { Button, type ButtonSize, type ButtonVariant } from "@minthe/ui/button";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const variantOptions = [
   { label: "primary", value: "primary" },
@@ -12,17 +12,17 @@ const variantOptions = [
   { label: "tertiary", value: "tertiary" },
   { label: "ghost", value: "ghost" },
   { label: "destructive", value: "destructive" },
-]
+];
 
 export function ButtonPlayground() {
-  const [variant, setVariant] = useState<ButtonVariant>("primary")
-  const [size, setSize] = useState<ButtonSize>("base")
-  const [shape, setShape] = useState<"default" | "square">("default")
-  const [icon, setIcon] = useState(false)
-  const [loading, setLoading] = useState(false)
-  const [disabled, setDisabled] = useState(false)
+  const [variant, setVariant] = useState<ButtonVariant>("primary");
+  const [size, setSize] = useState<ButtonSize>("base");
+  const [shape, setShape] = useState<"default" | "square">("default");
+  const [icon, setIcon] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [disabled, setDisabled] = useState(false);
 
-  const square = shape === "square"
+  const square = shape === "square";
   const code = [
     "<Button",
     `  variant="${variant}"`,
@@ -31,15 +31,11 @@ export function ButtonPlayground() {
     loading ? "  loading" : null,
     disabled ? "  disabled" : null,
     ">",
-    square
-      ? "  <Plus />"
-      : icon
-        ? "  <Plus />\n  Publish"
-        : "  Publish",
+    square ? "  <Plus />" : icon ? "  <Plus />\n  Publish" : "  Publish",
     "</Button>",
   ]
     .filter((line): line is string => line !== null)
-    .join("\n")
+    .join("\n");
 
   return (
     <PlaygroundPanel
@@ -107,5 +103,5 @@ export function ButtonPlayground() {
         },
       ]}
     />
-  )
+  );
 }

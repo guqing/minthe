@@ -1,143 +1,129 @@
-import { PromptDefaultDemo } from "@/components/examples/prompt/default"
-import { PromptTargetsDemo } from "@/components/examples/prompt/targets"
-import { PromptNoTargetsDemo } from "@/components/examples/prompt/no-targets"
-import { PromptCustomActionDemo } from "@/components/examples/prompt/custom-action"
-import { PromptSingleTargetDemo } from "@/components/examples/prompt/single-target"
+import { PromptCopyOnlyDemo } from "@/components/examples/prompt/copy-only"
+import { PromptOpenInDemo } from "@/components/examples/prompt/open-in"
+import { PromptBodyDemo } from "@/components/examples/prompt/body"
+import { PromptPlayground } from "@/components/playgrounds/prompt"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "prompt",
   title: "Prompt",
-  description:
-    "AI prompt 卡片：标题、四行截断的正文、复制按钮，以及一键打开 Claude、ChatGPT 或 Cursor 的链接。",
+  description: "A card that holds an AI prompt: a title, a Copy button, an optional Open in menu for Claude, ChatGPT, and Cursor, and the prompt text clamped to four lines with a Show all button.",
   group: "Components",
+  playground: <PromptPlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default",
-      description:
-        "正文视觉上截断到四行，但完整 prompt 仍在 DOM 中，复制和跳转都使用完整文本。",
-      render: <PromptDefaultDemo />,
-      code: exampleSources["prompt/default"],
-    },
-    {
-      id: "targets",
-      title: "Target subset",
-      description:
-        "用 targets 控制打开的入口；只传需要的助手或编辑器，顺序即渲染顺序。",
-      render: <PromptTargetsDemo />,
-      code: exampleSources["prompt/targets"],
-    },
-    {
-      id: "no-targets",
+      id: "copy-only",
       title: "Copy only",
-      description:
-        "targets 传空数组时不渲染 Open in 区域，只保留复制按钮。",
-      render: <PromptNoTargetsDemo />,
-      code: exampleSources["prompt/no-targets"],
+      description: "A title and one Copy button. After a copy, the label reads Copied for two seconds.",
+      render: <PromptCopyOnlyDemo />,
+      code: exampleSources["prompt/copy-only"],
     },
     {
-      id: "custom-action",
-      title: "Custom action",
-      description:
-        "actions 追加到标题栏右侧、复制按钮之前；演示用一个轻量按钮在两个 prompt 之间切换。",
-      render: <PromptCustomActionDemo />,
-      code: exampleSources["prompt/custom-action"],
+      id: "open-in",
+      title: "Open in Claude, ChatGPT, or Cursor",
+      description: "Copy plus a menu of Open in links. Each item opens the tool with the prompt filled in.",
+      render: <PromptOpenInDemo />,
+      code: exampleSources["prompt/open-in"],
+    },
+    {
+      id: "body",
+      title: "With the prompt text",
+      description: "Add `Prompt.Body` to show the prompt text, clamped to four lines, and `Prompt.Expand` for the Show all row.",
+      render: <PromptBodyDemo />,
+      code: exampleSources["prompt/body"],
     },
   ],
-  anatomy: `<Prompt
-  title="Rewrite the intro paragraph"
-  description="Short helper text"
-  prompt={promptText}
-  targets={["claude", "chatgpt", "cursor"]}
-/>`,
+  anatomy: "<Prompt value={promptText}>\n  <PromptHeader>\n    <PromptTitle>Publish my docs</PromptTitle>\n    <PromptActions>\n      <PromptCopy>\n        <PromptCopyIcon><ClipboardIcon /></PromptCopyIcon>\n        <PromptCopiedIcon><CheckIcon /></PromptCopiedIcon>\n        <PromptCopyLabel>Copy prompt</PromptCopyLabel>\n        <PromptCopied>Copied</PromptCopied>\n      </PromptCopy>\n      <PromptMenu>\n        <PromptMenuTrigger>\n          <ChevronIcon />\n          <PromptMenuLabel>More options</PromptMenuLabel>\n        </PromptMenuTrigger>\n        <PromptOpenIn provider=\"claude\">Open in Claude</PromptOpenIn>\n        <PromptOpenIn provider=\"chatgpt\">Open in ChatGPT</PromptOpenIn>\n        <PromptOpenIn provider=\"cursor\">Open in Cursor</PromptOpenIn>\n      </PromptMenu>\n    </PromptActions>\n  </PromptHeader>\n  <PromptBody />\n  <PromptExpand>\n    <PromptExpandLabel>\n      Show all <PromptExpandDetail><PromptLineCount /> lines</PromptExpandDetail>\n    </PromptExpandLabel>\n    <PromptCollapseLabel>Show less</PromptCollapseLabel>\n  </PromptExpand>\n</Prompt>",
   props: [
     {
-      part: "Prompt",
+      part: "Root",
       props: [
         {
-          name: "title",
+          name: "value",
           type: "string",
-          description: "必填。卡片标题，渲染为 h3。",
+          required: true,
+          description: "The raw prompt, not rendered Markdown. Copy and Open in send it as shown, except that CRLF becomes LF and blank edge lines and invisible bidi and tag characters are removed.",
         },
         {
-          name: "prompt",
-          type: "string",
-          description: "必填。完整 prompt 文本；复制和打开链接都基于它。",
+          name: "collapsedLines",
+          type: "number",
+          default: "4",
+          required: false,
+          description: "Lines shown while collapsed. The body collapses only when the text is longer than `collapsedLines + 1` lines.",
         },
         {
-          name: "description",
-          type: "string",
-          description: "标题下方的说明文字。",
-        },
-        {
-          name: "targets",
-          type: '("claude" | "chatgpt" | "cursor")[]',
-          default: '["claude", "chatgpt", "cursor"]',
-          description: "底部显示的打开入口及顺序。",
-        },
-        {
-          name: "actions",
-          type: "ReactNode",
-          description: "追加到标题栏右侧操作区、复制按钮之前的内容。",
+          name: "expanded, defaultExpanded, onExpandedChange",
+          type: "boolean",
+          required: false,
+          description: "Controlled and uncontrolled Show all state. `onExpandedChange` is `(expanded: boolean) => void`.",
         },
         {
           name: "onCopy",
-          type: "(prompt: string) => void",
-          description: "复制成功后的回调。",
+          type: "({ text, source }) => void",
+          required: false,
+          description: "Runs after a successful copy. `source` is `\"copy\"`, or the provider whose link copied an over-long prompt.",
         },
         {
-          name: "className",
-          type: "string",
-          description: "只用于外层布局。",
+          name: "onOpen",
+          type: "({ provider, href, prefilled }) => void",
+          required: false,
+          description: "Runs when a user chooses an Open in item.",
+        },
+      ],
+    },
+    {
+      part: "OpenIn",
+      props: [
+        {
+          name: "provider",
+          type: "\"claude\" | \"chatgpt\" | \"cursor\"",
+          required: true,
+          description: "Picks the URL; the icon is your child.",
         },
       ],
     },
   ],
   keys: [
-    { keys: "Tab", action: "在复制按钮和打开目标链接之间移动" },
-    { keys: "Enter / Space", action: "触发复制或打开对应助手链接" },
+    { keys: "Tab", action: "Moves between Copy, the Open in menu, and Show all." },
+    { keys: "Enter / Space", action: "Copies the prompt or opens the menu." },
+    { keys: "Esc", action: "Closes the menu." },
   ],
   stylingHooks: [
-    { name: 'data-slot="prompt"', description: "根 article 卡片。" },
-    { name: 'data-slot="prompt-header"', description: "标题和操作区。" },
-    { name: 'data-slot="prompt-title"', description: "h3 标题。" },
-    { name: 'data-slot="prompt-description"', description: "可选说明。" },
-    { name: 'data-slot="prompt-actions"', description: "标题栏右侧操作区。" },
-    { name: 'data-slot="prompt-copy"', description: "复制按钮包装；内部 button 带 data-copy-state。" },
-    { name: 'data-slot="prompt-body"', description: "正文容器。" },
-    { name: 'data-slot="prompt-text"', description: "四行截断的 prompt 文本。" },
-    { name: 'data-slot="prompt-footer"', description: "Open in 链接区。" },
-    { name: 'data-slot="prompt-open"', description: "单个打开链接，带 data-target。" },
-    { name: 'data-component="prompt"', description: "组件级选择器。" },
+    { name: "data-component-item=\"prompt\"", description: "Root card; `data-open`, `data-clamped`, `data-overflowing`." },
+    { name: "data-component-item=\"prompt-header\" / -title / -actions", description: "The header line." },
+    { name: "data-component-item=\"prompt-copy\" / -copy-label / -copied", description: "The Copy button and its labels." },
+    { name: "data-component-item=\"prompt-menu-trigger\" / -popup / -open-in", description: "The Open in menu." },
+    { name: "data-component-item=\"prompt-body\" / -text", description: "The clamped prompt text." },
+    { name: "data-component-item=\"prompt-expand-row\" / -expand / -expand-label", description: "The Show all row." },
   ],
-  classNameContract: [
-    {
-      part: "Prompt",
-      accepts: "width, max-w-*, margin, position, grid placement",
-      guidance:
-        "只控制卡片占位。卡片内边距、背景、圆角、截断行数和链接样式由组件和 token 固定。",
-    },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["*"],
+        lookWith: [],
+      },
+    ],
+  },
   accessibility: [
-    "卡片使用 <article>，标题是 h3，复制按钮的可访问名称在 Copy prompt / Copied / Copy failed 之间切换。",
-    "line-clamp-4 只是视觉截断，完整 prompt 文本仍在 DOM 中，读屏可以读取全部内容。",
-    "打开链接使用真实 <a href>，带 aria-label=\"Open in Claude\" 等稳定名称、target=\"_blank\" 和 rel=\"noopener noreferrer\"。",
-    "prompt 在链接里经过 encodeURIComponent 编码，换行和特殊字符不会破坏 URL。",
+    "Every label is a required child; missing text leaves an unnamed button.",
+    "`Copied` replaces the Copy label for two seconds and is announced through a live region.",
+    "Open in items are real links that only prefill.",
+    "Show all expands a collapsed prompt and Show less keeps the button in place.",
   ],
   gotchas: [
-    "Cursor 使用 cursor:// deeplink；未安装 Cursor 或浏览器拦截自定义协议时可能无法打开，不要把它作为唯一入口。",
-    "line-clamp-4 不改变复制内容；如果需要在 UI 里展示全部文本，请自行在卡片外展开，而不是拉长卡片。",
-    "targets 传空数组时不渲染 Open in 区域，只保留复制按钮。",
-    "actions 只适合放少量轻量操作；不要在里面再放第二个 Copy 按钮。",
+    "Every label is a required child.",
+    "Open in items only prefill; ChatGPT uses `?prompt=`, never `?q=`.",
+    "Cursor refuses deeplinks that mention `.env`, match its safety filter, or contain invisible format characters.",
+    "`onCopy`, `onOpen`, and `onExpandedChange` are functions, so pass them from a client file.",
   ],
   patterns: [
     {
-      title: "Single target with long prompt",
-      description: "只保留一个目标入口时传单元素数组；长 prompt 仍保留全文供复制和跳转，视觉上截断到四行。",
-      render: <PromptSingleTargetDemo />,
-      code: exampleSources["prompt/single-target"],
+      title: "Copy only",
+      description: "Put a single Copy in Actions when the prompt does not need an Open in menu.",
+      code: "<Prompt value={text}>\n  <PromptHeader>\n    <PromptTitle>{title}</PromptTitle>\n    <PromptActions>\n      <PromptCopy>\n        <PromptCopyIcon><ClipboardIcon /></PromptCopyIcon>\n        <PromptCopyLabel>Copy prompt</PromptCopyLabel>\n        <PromptCopied>Copied</PromptCopied>\n      </PromptCopy>\n    </PromptActions>\n  </PromptHeader>\n</Prompt>",
     },
   ],
 })

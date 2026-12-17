@@ -1,13 +1,8 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@minthe/ui/tabs"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+import { useState } from "react";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@minthe/ui/tabs";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const panels = [
   {
@@ -25,17 +20,17 @@ const panels = [
     label: "Settings",
     content: "Project details, domains, and access.",
   },
-]
+];
 
 export function TabsPlayground() {
-  const [variant, setVariant] = useState<"default" | "line">("default")
+  const [variant, setVariant] = useState<"default" | "line">("default");
 
   const code = [
     '<Tabs defaultValue="overview" className="w-full max-w-md">',
     `  <TabsList${variant === "line" ? ' variant="line"' : ""}>`,
     ...panels.map(
       (panel) =>
-        `    <TabsTrigger value="${panel.value}">${panel.label}</TabsTrigger>`
+        `    <TabsTrigger value="${panel.value}">${panel.label}</TabsTrigger>`,
     ),
     "  </TabsList>",
     ...panels.flatMap((panel) => [
@@ -44,7 +39,7 @@ export function TabsPlayground() {
       "  </TabsContent>",
     ]),
     "</Tabs>",
-  ].join("\n")
+  ].join("\n");
 
   return (
     <PlaygroundPanel
@@ -83,5 +78,5 @@ export function TabsPlayground() {
         },
       ]}
     />
-  )
+  );
 }

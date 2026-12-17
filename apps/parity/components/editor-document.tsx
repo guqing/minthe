@@ -2,7 +2,7 @@ import { Lightbulb } from "lucide-react"
 import { Alert, AlertTitle } from "@minthe/ui/alert"
 import { Card, CardDescription, CardHeader, CardTitle } from "@minthe/ui/card"
 import { List, ListItem } from "@minthe/ui/list"
-import { Quote } from "@minthe/ui/quote"
+import { Quote, QuoteText } from "@minthe/ui/quote"
 import {
   Steps,
   StepsContent,
@@ -100,16 +100,18 @@ function BlockView({ block }: { block: Block }) {
     case "quote":
       return (
         <Quote variant="rule">
-          {block.blocks ? (
-            <div className="flex flex-col gap-2">
-              <p>{block.text}</p>
-              {block.blocks.map((child, index) => (
-                <BlockView key={index} block={child} />
-              ))}
-            </div>
-          ) : (
-            block.text
-          )}
+          <QuoteText>
+            {block.blocks ? (
+              <div className="flex flex-col gap-2">
+                <p>{block.text}</p>
+                {block.blocks.map((child, index) => (
+                  <BlockView key={index} block={child} />
+                ))}
+              </div>
+            ) : (
+              block.text
+            )}
+          </QuoteText>
         </Quote>
       )
     case "list":

@@ -1,20 +1,15 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  CircleAlert,
-  CircleCheck,
-  Info,
-  TriangleAlert,
-} from "lucide-react"
+import { useState } from "react";
+import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import {
   Alert,
   AlertAction,
   AlertDescription,
   AlertTitle,
   type AlertVariant,
-} from "@minthe/ui/alert"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+} from "@minthe/ui/alert";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const variantOptions = [
   { label: "default", value: "default" },
@@ -22,26 +17,26 @@ const variantOptions = [
   { label: "success", value: "success" },
   { label: "warning", value: "warning" },
   { label: "info", value: "info" },
-]
+];
 
 function alertIconName(variant: AlertVariant) {
-  if (variant === "destructive") return "CircleAlert"
-  if (variant === "success") return "CircleCheck"
-  if (variant === "warning") return "TriangleAlert"
-  return "Info"
+  if (variant === "destructive") return "CircleAlert";
+  if (variant === "success") return "CircleCheck";
+  if (variant === "warning") return "TriangleAlert";
+  return "Info";
 }
 
 function AlertIcon({ variant }: { variant: AlertVariant }) {
-  if (variant === "destructive") return <CircleAlert />
-  if (variant === "success") return <CircleCheck />
-  if (variant === "warning") return <TriangleAlert />
-  return <Info />
+  if (variant === "destructive") return <CircleAlert />;
+  if (variant === "success") return <CircleCheck />;
+  if (variant === "warning") return <TriangleAlert />;
+  return <Info />;
 }
 
 export function AlertPlayground() {
-  const [variant, setVariant] = useState<AlertVariant>("info")
-  const [banner, setBanner] = useState(false)
-  const [action, setAction] = useState(true)
+  const [variant, setVariant] = useState<AlertVariant>("info");
+  const [banner, setBanner] = useState(false);
+  const [action, setAction] = useState(true);
 
   const code = [
     `<Alert variant="${variant}"${banner ? " banner" : ""}>`,
@@ -52,7 +47,7 @@ export function AlertPlayground() {
     "</Alert>",
   ]
     .filter((line): line is string => line !== null)
-    .join("\n")
+    .join("\n");
 
   return (
     <PlaygroundPanel
@@ -92,5 +87,5 @@ export function AlertPlayground() {
         },
       ]}
     />
-  )
+  );
 }

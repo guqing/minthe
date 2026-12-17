@@ -1,534 +1,290 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
+import { Popover } from "@base-ui/react/popover";
+import { cn } from "@/lib/cn";
 import {
-  CalendarDate,
-  type DayOfWeek,
-  endOfMonth,
-  endOfWeek,
-  getLocalTimeZone,
-  isSameDay,
-  isSameMonth,
-  isToday,
-  startOfMonth,
-  startOfWeek,
-  today,
-} from "@internationalized/date"
-import { useDirection } from "@base-ui/react/direction-provider"
-import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
-import { cn } from "@/lib/cn"
-import { Button } from "@/components/ui/button"
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover"
+  DateCalendar,
+  DateDescription,
+  DateError,
+  DateFieldContext,
+  DateHeader,
+  DateLabel,
+  DateOptional,
+  DatePortal,
+  DatePopup,
+  DatePositioner,
+  DateTrigger,
+  DateValue,
+  type MonthParts,
+  formatTriggerDay,
+  monthOfDay,
+  parseDay,
+  resolveLocale,
+  resolveWeekStartsOn,
+  todayInTimeZone,
+} from "./date-picker-core";
 
-type PopoverRootProps = React.ComponentProps<typeof Popover>
-type PopoverContentProps = React.ComponentProps<typeof PopoverContent>
-type PopoverTriggerProps = React.ComponentProps<typeof PopoverTrigger>
-type PopoverActions = { close: () => void; unmount: () => void }
-
-function toUtcDate(date: CalendarDate) {
-  return new Date(Date.UTC(date.year, date.month - 1, date.day))
-}
-
-function formatMonthYear(date: CalendarDate, locale: string) {
-  return new Intl.DateTimeFormat(locale, {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(toUtcDate(date))
-}
-
-function formatFullDate(date: CalendarDate, locale: string) {
-  return new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(toUtcDate(date))
-}
-
-function formatTriggerDate(date: CalendarDate, locale: string) {
-  return new Intl.DateTimeFormat(locale, {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(toUtcDate(date))
-}
-
-function clampDate(
-  date: CalendarDate,
-  minValue?: CalendarDate,
-  maxValue?: CalendarDate
-) {
-  if (minValue && date.compare(minValue) < 0) return minValue
-  if (maxValue && date.compare(maxValue) > 0) return maxValue
-  return date
-}
-
-function getWeekdayHeaders(locale: string, weekStartsOn: DayOfWeek) {
-  const shortFormatter = new Intl.DateTimeFormat(locale, {
-    weekday: "short",
-    timeZone: "UTC",
-  })
-  const longFormatter = new Intl.DateTimeFormat(locale, {
-    weekday: "long",
-    timeZone: "UTC",
-  })
-  const base = startOfWeek(new CalendarDate(2023, 1, 1), locale, weekStartsOn)
-  return Array.from({ length: 7 }, (_, index) => {
-    const day = base.add({ days: index })
-    return {
-      short: shortFormatter.format(toUtcDate(day)),
-      long: longFormatter.format(toUtcDate(day)),
-    }
-  })
-}
+type PopoverActions = { close: () => void; unmount: () => void };
 
 type DatePickerContextValue = {
-  value: CalendarDate | null
-  setValue: (value: CalendarDate | null) => void
-  close: () => void
-  minValue?: CalendarDate
-  maxValue?: CalendarDate
-  disabled: boolean
-  locale: string
-  weekStartsOn: DayOfWeek
-  calendarRef: React.RefObject<HTMLDivElement | null>
-}
+  value: string | null;
+  selectDay: (day: string) => void;
+};
 
 const DatePickerContext = React.createContext<DatePickerContextValue | null>(
-  null
-)
+  null,
+);
 
 function useDatePickerContext() {
-  const context = React.useContext(DatePickerContext)
+  const context = React.useContext(DatePickerContext);
   if (!context) {
-    throw new Error("DatePicker parts must be used within <DatePicker>.")
+    throw new Error("DatePicker parts must be used within <DatePicker>.");
   }
-  return context
+  return context;
 }
 
 export type DatePickerProps = {
-  value?: CalendarDate | null
-  defaultValue?: CalendarDate | null
-  onValueChange?: (value: CalendarDate | null) => void
-  minValue?: CalendarDate
-  maxValue?: CalendarDate
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: PopoverRootProps["onOpenChange"]
-  disabled?: boolean
-  locale?: string
-  weekStartsOn?: DayOfWeek
-  children?: React.ReactNode
-}
+  value?: string | null;
+  defaultValue?: string | null;
+  onValueChange?: (value: string | null) => void;
+  min?: string;
+  max?: string;
+  locale?: string;
+  weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
+  timeZone?: string;
+  today?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: React.ComponentProps<typeof Popover.Root>["onOpenChange"];
+  disabled?: boolean;
+  invalid?: boolean;
+  name?: string;
+  className?: string;
+  children?: React.ReactNode;
+};
 
-function DatePicker({
-  value,
-  defaultValue = null,
-  onValueChange,
-  minValue,
-  maxValue,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-  disabled = false,
-  locale = "en-US",
-  weekStartsOn = "sun",
-  children,
-}: DatePickerProps) {
-  const [internalValue, setInternalValue] = React.useState<CalendarDate | null>(
-    defaultValue
-  )
-  const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
-  const actionsRef = React.useRef<PopoverActions | null>(null)
-  const calendarRef = React.useRef<HTMLDivElement | null>(null)
-
-  const selected = value !== undefined ? value : internalValue
-  const isOpen = open ?? internalOpen
-
-  const setValue = React.useCallback(
-    (next: CalendarDate | null) => {
-      if (value === undefined) {
-        setInternalValue(next)
-      }
-      onValueChange?.(next)
+const DatePicker = React.forwardRef<HTMLFieldSetElement, DatePickerProps>(
+  function DatePicker(
+    {
+      value: valueProp,
+      defaultValue = null,
+      onValueChange,
+      min,
+      max = "today",
+      locale: localeProp = "en-US",
+      weekStartsOn: weekStartsOnProp,
+      timeZone,
+      today: todayProp,
+      open: openProp,
+      defaultOpen = false,
+      onOpenChange,
+      disabled = false,
+      invalid = false,
+      name,
+      className,
+      children,
     },
-    [value, onValueChange]
-  )
+    ref,
+  ) {
+    const [internalValue, setInternalValue] = React.useState<string | null>(
+      () => (parseDay(defaultValue) ? defaultValue : null),
+    );
+    const value =
+      valueProp !== undefined
+        ? parseDay(valueProp)
+          ? valueProp
+          : null
+        : internalValue;
+    const [internalOpen, setInternalOpen] = React.useState(defaultOpen);
+    const open = openProp ?? internalOpen;
+    const actionsRef = React.useRef<PopoverActions | null>(null);
 
-  const handleOpenChange = React.useCallback<
-    NonNullable<PopoverRootProps["onOpenChange"]>
-  >(
-    (nextOpen, eventDetails) => {
-      if (open === undefined) {
-        setInternalOpen(nextOpen)
+    const locale = resolveLocale(localeProp);
+    const weekStartsOn = resolveWeekStartsOn(locale, weekStartsOnProp);
+    const today = todayProp ?? todayInTimeZone(timeZone);
+    const resolvedMin = parseDay(min) ? min : undefined;
+    const resolvedMax =
+      max === "today" ? today : parseDay(max) ? max : undefined;
+
+    const [display, setDisplay] = React.useState<MonthParts>(() =>
+      monthOfDay(value ?? today),
+    );
+    const displayRef = React.useRef(display);
+
+    React.useEffect(() => {
+      if (!open) return;
+      const next = monthOfDay(value ?? today);
+      if (
+        next.year !== displayRef.current.year ||
+        next.month !== displayRef.current.month
+      ) {
+        displayRef.current = next;
+        setDisplay(next);
       }
-      onOpenChange?.(nextOpen, eventDetails)
-    },
-    [open, onOpenChange]
-  )
+    }, [open, value, today]);
 
-  const close = React.useCallback(() => {
-    actionsRef.current?.close()
-  }, [])
+    const labelId = React.useId();
+    const triggerId = React.useId();
+    const titleId = React.useId();
 
-  return (
-    <DatePickerContext.Provider
-      value={{
-        value: selected,
-        setValue,
-        close,
-        minValue,
-        maxValue,
-        disabled,
-        locale,
-        weekStartsOn,
-        calendarRef,
-      }}
-    >
-      <Popover
-        open={isOpen}
-        onOpenChange={handleOpenChange}
-        actionsRef={actionsRef}
-      >
-        {children}
-      </Popover>
-    </DatePickerContext.Provider>
-  )
-}
+    const close = React.useCallback(() => {
+      actionsRef.current?.close();
+    }, []);
 
-function DatePickerTrigger({
-  className,
-  children,
-  placeholder = "Pick a date",
-  format,
-  disabled,
-  ...props
-}: PopoverTriggerProps & {
-  placeholder?: string
-  format?: (value: CalendarDate) => string
-}) {
-  const context = useDatePickerContext()
-  const isDisabled = disabled ?? context.disabled
-  const label = context.value
-    ? (format?.(context.value) ??
-      formatTriggerDate(context.value, context.locale))
-    : placeholder
+    const selectDay = React.useCallback(
+      (day: string) => {
+        if (valueProp === undefined) setInternalValue(day);
+        onValueChange?.(day);
+        close();
+      },
+      [valueProp, onValueChange, close],
+    );
 
-  return (
-    <PopoverTrigger
-      data-component="date-picker-trigger"
-      data-placeholder={context.value ? undefined : ""}
-      disabled={isDisabled}
-      className={cn(
-        "inline-flex h-8 w-full items-center gap-2 rounded-md border border-input bg-surface-raised px-2.5 text-body text-foreground shadow-weak transition-[color,box-shadow,border-color] outline-none",
-        "focus-visible:border-ring focus-visible:shadow-focus-ring",
-        "disabled:pointer-events-none disabled:opacity-50 data-disabled:pointer-events-none data-disabled:opacity-50",
-        "data-popup-open:border-ring",
-        className
-      )}
-      {...props}
-    >
-      {children ?? (
-        <>
-          <CalendarIcon
-            className="size-4 shrink-0 text-icon"
-            aria-hidden="true"
-          />
-          <span
-            data-slot="date-picker-trigger-value"
-            className={cn(
-              "min-w-0 flex-1 truncate text-left",
-              !context.value && "text-muted-foreground"
-            )}
+    const handleOpenChange = React.useCallback<
+      NonNullable<React.ComponentProps<typeof Popover.Root>["onOpenChange"]>
+    >(
+      (nextOpen, details) => {
+        if (openProp === undefined) setInternalOpen(nextOpen);
+        onOpenChange?.(nextOpen, details);
+      },
+      [openProp, onOpenChange],
+    );
+
+    return (
+      <DatePickerContext.Provider value={{ value, selectDay }}>
+        <DateFieldContext.Provider
+          value={{
+            prefix: "date-picker",
+            labelId,
+            triggerId,
+            titleId,
+            valueNode: value ? formatTriggerDay(value, locale) : null,
+            placeholder: "Select date",
+            open,
+            setOpen: (next) => {
+              if (openProp === undefined) setInternalOpen(next);
+            },
+            disabled,
+            invalid,
+            locale,
+            weekStartsOn,
+            today,
+            min: resolvedMin,
+            max: resolvedMax,
+            display,
+            setDisplay: (next) => {
+              displayRef.current = next;
+              setDisplay(next);
+            },
+          }}
+        >
+          <Popover.Root
+            open={open}
+            onOpenChange={handleOpenChange}
+            actionsRef={actionsRef}
           >
-            {label}
-          </span>
-        </>
-      )}
-    </PopoverTrigger>
-  )
+            <fieldset
+              ref={ref}
+              data-component-item="date-picker"
+              data-input-field=""
+              data-disabled={disabled ? "" : undefined}
+              data-invalid={invalid ? "" : undefined}
+              className={cn(
+                "group/field flex min-w-0 flex-col gap-1.5 data-disabled:cursor-not-allowed data-disabled:opacity-50 print:break-inside-avoid",
+                className,
+              )}
+            >
+              {name ? (
+                <input
+                  type="hidden"
+                  name={name}
+                  value={value ?? ""}
+                  onChange={() => {}}
+                />
+              ) : null}
+              {children}
+            </fieldset>
+          </Popover.Root>
+        </DateFieldContext.Provider>
+      </DatePickerContext.Provider>
+    );
+  },
+);
+
+function DatePickerHeader(props: React.ComponentProps<typeof DateHeader>) {
+  return <DateHeader {...props} />;
 }
 
-function DatePickerContent({
-  className,
-  children,
-  align = "start",
-  sideOffset = 4,
-  initialFocus,
-  ...props
-}: Omit<PopoverContentProps, "align" | "sideOffset"> &
-  Pick<PopoverContentProps, "align" | "sideOffset">) {
-  const context = useDatePickerContext()
+function DatePickerLabel(props: React.ComponentProps<typeof DateLabel>) {
+  return <DateLabel {...props} />;
+}
+
+function DatePickerOptional(props: React.ComponentProps<typeof DateOptional>) {
+  return <DateOptional {...props} />;
+}
+
+function DatePickerDescription(
+  props: React.ComponentProps<typeof DateDescription>,
+) {
+  return <DateDescription {...props} />;
+}
+
+function DatePickerError(props: React.ComponentProps<typeof DateError>) {
+  return <DateError {...props} />;
+}
+
+function DatePickerTrigger(props: React.ComponentProps<typeof DateTrigger>) {
+  return <DateTrigger {...props} />;
+}
+
+function DatePickerValue(props: React.ComponentProps<typeof DateValue>) {
+  return <DateValue {...props} />;
+}
+
+function DatePickerPortal(props: React.ComponentProps<typeof DatePortal>) {
+  return <DatePortal {...props} />;
+}
+
+function DatePickerPositioner(
+  props: React.ComponentProps<typeof DatePositioner>,
+) {
+  return <DatePositioner {...props} />;
+}
+
+function DatePickerPopup(props: React.ComponentProps<typeof DatePopup>) {
+  return <DatePopup {...props} />;
+}
+
+function DatePickerCalendar(
+  props: Omit<
+    React.ComponentProps<typeof DateCalendar>,
+    "mode" | "start" | "end" | "onSelectDay"
+  >,
+) {
+  const context = useDatePickerContext();
   return (
-    <PopoverContent
-      data-component="date-picker-content"
-      align={align}
-      sideOffset={sideOffset}
-      initialFocus={
-        initialFocus ??
-        (() =>
-          context.calendarRef.current?.querySelector<HTMLElement>(
-            '[data-slot="date-picker-day"][tabindex="0"]'
-          ) ?? null)
-      }
-      className={cn("w-auto p-3", className)}
+    <DateCalendar
       {...props}
-    >
-      {children ?? <DatePickerCalendar />}
-    </PopoverContent>
-  )
-}
-
-function DatePickerCalendar({ className }: { className?: string }) {
-  const context = useDatePickerContext()
-  const { value, minValue, maxValue, disabled, locale, weekStartsOn } = context
-  const direction = useDirection()
-  const todayDate = React.useMemo(() => today(getLocalTimeZone()), [])
-  const [focusedDate, setFocusedDate] = React.useState<CalendarDate>(() =>
-    clampDate(value ?? todayDate, minValue, maxValue)
-  )
-  const pendingFocusRef = React.useRef(false)
-  const dayRefs = React.useRef(new Map<string, HTMLButtonElement>())
-
-  const weekdays = React.useMemo(
-    () => getWeekdayHeaders(locale, weekStartsOn),
-    [locale, weekStartsOn]
-  )
-
-  const weeks = React.useMemo(() => {
-    const monthStart = startOfMonth(focusedDate)
-    const monthEnd = endOfMonth(focusedDate)
-    const gridStart = startOfWeek(monthStart, locale, weekStartsOn)
-    const gridEnd = endOfWeek(monthEnd, locale, weekStartsOn)
-    const days: CalendarDate[] = []
-    let cursor = gridStart
-    while (cursor.compare(gridEnd) <= 0) {
-      days.push(cursor)
-      cursor = cursor.add({ days: 1 })
-    }
-    const rows: CalendarDate[][] = []
-    for (let index = 0; index < days.length; index += 7) {
-      rows.push(days.slice(index, index + 7))
-    }
-    return rows
-  }, [focusedDate, locale, weekStartsOn])
-
-  React.useEffect(() => {
-    if (!pendingFocusRef.current) return
-    pendingFocusRef.current = false
-    dayRefs.current.get(focusedDate.toString())?.focus()
-  }, [focusedDate])
-
-  const moveFocus = (next: CalendarDate) => {
-    pendingFocusRef.current = true
-    setFocusedDate(clampDate(next, minValue, maxValue))
-  }
-
-  const canGoPreviousMonth =
-    !disabled &&
-    (!minValue ||
-      startOfMonth(focusedDate).compare(startOfMonth(minValue)) > 0)
-  const canGoNextMonth =
-    !disabled &&
-    (!maxValue || startOfMonth(focusedDate).compare(startOfMonth(maxValue)) < 0)
-
-  const selectDay = (day: CalendarDate) => {
-    context.setValue(day)
-    context.close()
-  }
-
-  const handleDayKeyDown = (
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    day: CalendarDate
-  ) => {
-    switch (event.key) {
-      case "ArrowLeft":
-        event.preventDefault()
-        moveFocus(
-          direction === "rtl"
-            ? day.add({ days: 1 })
-            : day.subtract({ days: 1 })
-        )
-        break
-      case "ArrowRight":
-        event.preventDefault()
-        moveFocus(
-          direction === "rtl"
-            ? day.subtract({ days: 1 })
-            : day.add({ days: 1 })
-        )
-        break
-      case "ArrowUp":
-        event.preventDefault()
-        moveFocus(day.subtract({ days: 7 }))
-        break
-      case "ArrowDown":
-        event.preventDefault()
-        moveFocus(day.add({ days: 7 }))
-        break
-      case "Home":
-        event.preventDefault()
-        moveFocus(startOfWeek(day, locale, weekStartsOn))
-        break
-      case "End":
-        event.preventDefault()
-        moveFocus(endOfWeek(day, locale, weekStartsOn))
-        break
-      case "PageUp":
-        event.preventDefault()
-        moveFocus(
-          day.subtract({ months: 1, years: event.shiftKey ? 1 : 0 })
-        )
-        break
-      case "PageDown":
-        event.preventDefault()
-        moveFocus(day.add({ months: 1, years: event.shiftKey ? 1 : 0 }))
-        break
-      default:
-        break
-    }
-  }
-
-  const monthLabel = formatMonthYear(focusedDate, locale)
-
-  return (
-    <div
-      ref={context.calendarRef}
-      data-slot="date-picker-calendar"
-      className={cn("flex w-fit flex-col gap-2", className)}
-    >
-      <div
-        data-slot="date-picker-header"
-        className="flex items-center justify-between gap-2"
-      >
-        <Button
-          variant="ghost"
-          size="small"
-          shape="square"
-          type="button"
-          aria-label="Previous month"
-          disabled={!canGoPreviousMonth}
-          onClick={() => moveFocus(focusedDate.subtract({ months: 1 }))}
-        >
-          <ChevronLeftIcon />
-        </Button>
-        <div
-          data-slot="date-picker-title"
-          aria-live="polite"
-          className="text-label text-foreground"
-        >
-          {monthLabel}
-        </div>
-        <Button
-          variant="ghost"
-          size="small"
-          shape="square"
-          type="button"
-          aria-label="Next month"
-          disabled={!canGoNextMonth}
-          onClick={() => moveFocus(focusedDate.add({ months: 1 }))}
-        >
-          <ChevronRightIcon />
-        </Button>
-      </div>
-
-      <table
-        role="grid"
-        data-slot="date-picker-grid"
-        aria-label={monthLabel}
-        className="border-collapse"
-      >
-        <thead>
-          <tr>
-            {weekdays.map((weekday) => (
-              <th
-                key={weekday.long}
-                scope="col"
-                className="px-0 pb-1 text-center text-meta-sm font-normal text-muted-foreground"
-              >
-                <abbr title={weekday.long} className="no-underline">
-                  {weekday.short}
-                </abbr>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {weeks.map((week, weekIndex) => (
-            <tr key={weekIndex}>
-              {week.map((day) => {
-                const key = day.toString()
-                const isSelected = Boolean(value && isSameDay(day, value))
-                const isFocusedDay = isSameDay(day, focusedDate)
-                const isOutsideMonth = !isSameMonth(day, focusedDate)
-                const isDisabledDay =
-                  disabled ||
-                  Boolean(minValue && day.compare(minValue) < 0) ||
-                  Boolean(maxValue && day.compare(maxValue) > 0)
-
-                return (
-                  <td
-                    key={key}
-                    role="gridcell"
-                    aria-selected={isSelected}
-                    className="p-0.5 text-center"
-                  >
-                    <button
-                      ref={(node) => {
-                        if (node) {
-                          dayRefs.current.set(key, node)
-                        } else {
-                          dayRefs.current.delete(key)
-                        }
-                      }}
-                      type="button"
-                      data-slot="date-picker-day"
-                      data-date={key}
-                      data-selected={isSelected ? "" : undefined}
-                      data-today={isToday(day, getLocalTimeZone()) ? "" : undefined}
-                      data-outside-month={isOutsideMonth ? "" : undefined}
-                      tabIndex={isFocusedDay ? 0 : -1}
-                      disabled={isDisabledDay}
-                      aria-label={formatFullDate(day, locale)}
-                      onClick={() => selectDay(day)}
-                      onFocus={() => {
-                        if (!isDisabledDay && !isSameDay(day, focusedDate)) {
-                          setFocusedDate(day)
-                        }
-                      }}
-                      onKeyDown={(event) => handleDayKeyDown(event, day)}
-                      className={cn(
-                        "inline-flex size-8 items-center justify-center rounded-md text-body tabular-nums text-foreground outline-none transition-colors",
-                        "hover:bg-accent focus-visible:bg-accent focus-visible:shadow-focus-ring",
-                        "disabled:pointer-events-none disabled:opacity-50",
-                        "data-[outside-month]:text-muted-foreground",
-                        "data-[today]:text-label",
-                        "data-[selected]:bg-primary data-[selected]:text-primary-foreground data-[selected]:hover:bg-primary"
-                      )}
-                    >
-                      {day.day}
-                    </button>
-                  </td>
-                )
-              })}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  )
+      mode="single"
+      start={context.value}
+      end={context.value}
+      onSelectDay={context.selectDay}
+    />
+  );
 }
 
 export {
   DatePicker,
   DatePickerCalendar,
-  DatePickerContent,
+  DatePickerDescription,
+  DatePickerError,
+  DatePickerHeader,
+  DatePickerLabel,
+  DatePickerOptional,
+  DatePickerPopup,
+  DatePickerPortal,
+  DatePickerPositioner,
   DatePickerTrigger,
-}
+  DatePickerValue,
+};

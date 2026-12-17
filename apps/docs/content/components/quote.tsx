@@ -1,104 +1,114 @@
-import { QuoteDefaultDemo } from "@/components/examples/quote/default"
-import { QuoteVariantsDemo } from "@/components/examples/quote/variants"
-import { QuoteCiteDemo } from "@/components/examples/quote/cite"
-import { QuoteCitedTestimonialDemo } from "@/components/examples/quote/cited-testimonial"
+import { QuoteRuleDemo } from "@/components/examples/quote/rule"
+import { QuoteCardWithAvatarDemo } from "@/components/examples/quote/card-with-avatar"
+import { QuotePlainWithMarkDemo } from "@/components/examples/quote/plain-with-mark"
+import { QuoteParagraphsDemo } from "@/components/examples/quote/paragraphs"
+import { QuotePlayground } from "@/components/playgrounds/quote"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "quote",
   title: "Quote",
-  description:
-    "带可选署名的引用块，提供竖线 rule、卡片 card 和花饰 ornament 三种变体，使用语义 figure / blockquote / figcaption 结构。",
+  description: "A quotation with an optional attribution, drawn as a rule, a card, or a plain block with a quote mark.",
   group: "Components",
+  playground: <QuotePlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default quote",
-      description:
-        "默认 rule 变体适合文档正文；attribution 自动加破折号并渲染在 figcaption 中。",
-      render: <QuoteDefaultDemo />,
-      code: exampleSources["quote/default"],
+      id: "rule",
+      title: "Rule",
+      description: "The default look: a line on the start side and a plain text attribution.",
+      render: <QuoteRuleDemo />,
+      code: exampleSources["quote/rule"],
     },
     {
-      id: "variants",
-      title: "Variants",
-      description:
-        "rule 适合文档正文，card 适合作为独立证言，ornament 适合长引文并带装饰引号。",
-      render: <QuoteVariantsDemo />,
-      code: exampleSources["quote/variants"],
+      id: "card-with-avatar",
+      title: "Card with an avatar",
+      description: "A testimonial on a sunken card. A 24px avatar sits in the attribution line.",
+      render: <QuoteCardWithAvatarDemo />,
+      code: exampleSources["quote/card-with-avatar"],
     },
     {
-      id: "cite",
-      title: "Source URL",
-      description:
-        "cite 会写到 blockquote 的 cite 属性，供机器识别来源；可见署名仍放在 attribution。",
-      render: <QuoteCiteDemo />,
-      code: exampleSources["quote/cite"],
+      id: "plain-with-mark",
+      title: "Plain with a quote mark",
+      description: "No box, and a quote mark icon above the text. The card and plain looks add quotation marks in the page language.",
+      render: <QuotePlainWithMarkDemo />,
+      code: exampleSources["quote/plain-with-mark"],
+    },
+    {
+      id: "paragraphs",
+      title: "Several paragraphs",
+      description: "Pass paragraphs as children for a longer passage, and the source URL in `cite`.",
+      render: <QuoteParagraphsDemo />,
+      code: exampleSources["quote/paragraphs"],
     },
   ],
-  anatomy: `<Quote variant="rule" attribution="Ada Lovelace">
-  Documentation is part of the product.
-</Quote>`,
+  anatomy: "<Quote variant=\"card\">\n  <QuoteText>Our docs went from an afterthought to the thing customers bring up on sales calls.</QuoteText>\n  <QuoteAttribution>Maya Chen</QuoteAttribution>\n</Quote>",
   props: [
     {
-      part: "Quote",
+      part: "Root",
       props: [
         {
           name: "variant",
-          type: '"rule" | "card" | "ornament"',
-          default: '"rule"',
-          description: "引用块样式：左侧竖线、卡片或花饰引号。",
+          type: "\"rule\" | \"card\" | \"plain\"",
+          default: "\"rule\"",
+          required: false,
+          description: "`\"rule\"` draws a 2px line on the start side, `\"card\"` a sunken surface, and `\"plain\"` padding only.",
         },
         {
-          name: "attribution",
-          type: "ReactNode",
-          description: "可选署名，渲染在 figcaption 中并带破折号。",
+          name: "lang",
+          type: "string",
+          required: false,
+          description: "A BCP 47 tag. Picks the quotation marks that `\"card\"` and `\"plain\"` add.",
         },
+      ],
+    },
+    {
+      part: "Text",
+      props: [
         {
           name: "cite",
           type: "string",
-          description: "引用来源 URL，写到 blockquote 的 cite 属性。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "引用正文。",
+          required: false,
+          description: "URL of the quotation source, set on the ` `.",
         },
       ],
     },
   ],
-  keys: [{ keys: "—", action: "无键盘交互，按文档顺序阅读" }],
+  keys: [
+  ],
   stylingHooks: [
-    { name: 'data-slot="quote"', description: "figure 根元素。" },
-    { name: 'data-variant="..."', description: "当前变体。" },
-    { name: 'data-slot="quote-content"', description: "blockquote 正文。" },
-    { name: 'data-slot="quote-attribution"', description: "figcaption 署名。" },
-    { name: 'data-slot="quote-mark"', description: "ornament 变体的装饰引号，aria-hidden。" },
+    { name: "data-component-item=\"quote\"", description: "Root `<figure>`; `data-variant`." },
+    { name: "data-component-item=\"quote-text\"", description: "The `<blockquote>`." },
+    { name: "data-component-item=\"quote-attribution\"", description: "The `<figcaption>`." },
+    { name: "data-component-item=\"quote-mark\"", description: "The decorative quote mark, `aria-hidden`." },
   ],
-  classNameContract: [
-    {
-      part: "Quote",
-      accepts: "width, max-width, margin, placement",
-      guidance: "只改布局。边框、背景、圆角和内边距由 variant 决定。",
-    },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["*"],
+        lookWith: ["variant"],
+      },
+    ],
+  },
   accessibility: [
-    "使用原生 figure > blockquote + figcaption，读屏器能识别引用和署名关系。",
-    "cite 属性只在提供来源 URL 时传入；它不是可见文字。",
-    "ornament 的引号标记带 aria-hidden，避免读屏器朗读装饰字符。",
+    "Mark is `aria-hidden`; screen readers announce the quote from `Text`, a `<blockquote>`.",
+    "Attribution renders in a `<figcaption>` so the source is announced.",
+    "Card and plain variants add quotation marks from the page language.",
+    "Long URLs and words wrap anywhere instead of overflowing.",
   ],
   gotchas: [
-    "attribution 会自动加 “— ” 前缀，不要再手动拼接破折号。",
-    "ornament 变体通过绝对定位放置引号，正文要足够长或加 width，避免和引号重叠。",
-    "Quote 只负责引文展示，不包含作者头像或交互；需要复杂卡片请用 Card 组合。",
+    "Card and plain add quotation marks in CSS from the page language, so don’t type them into the text.",
+    "Keep `Text` a direct child of Root.",
+    "Attribution is inline text; a 24px avatar matches the line height.",
+    "Quote does not reset prose styles itself; pass `not-prose` inside Tailwind Typography prose.",
   ],
   patterns: [
     {
-      title: "Cited testimonial",
-      description: "卡片变体适合在落地页展示用户证言，并保留来源 URL。",
-      render: <QuoteCitedTestimonialDemo />,
-      code: exampleSources["quote/cited-testimonial"],
+      title: "Several paragraphs",
+      description: "Pass paragraphs as children for a longer passage and put the source URL in `cite`.",
+      code: "<Quote variant=\"card\">\n  <QuoteText cite=\"https://mintlify.com/blog/docs-as-product\">\n    <p>Treat your docs as a product.</p>\n    <p>Measure who reads them and where they stop.</p>\n  </QuoteText>\n  <QuoteAttribution>Docs as a product, Mintlify blog</QuoteAttribution>\n</Quote>",
     },
   ],
 })

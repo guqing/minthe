@@ -1,163 +1,154 @@
-import { render, screen, waitFor } from "@testing-library/react"
+import * as React from "react"
+import { fireEvent, render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import {
   ColorPicker,
-  ColorPickerContent,
-  ColorPickerHexInput,
-  ColorPickerInput,
-  ColorPickerPresets,
-  ColorPickerTrigger,
-  normalizeHexColor,
-  type ColorPickerProps,
+  ColorPickerControl,
+  ColorPickerDescription,
+  ColorPickerError,
+  ColorPickerGroup,
+  ColorPickerHeader,
+  ColorPickerLabel,
+  ColorPickerOptional,
+  ColorPickerPortal,
+  ColorPickerPositioner,
+  ColorPickerPopup,
+  ColorPickerSwatch,
+  parseColor,
+  toHex,
 } from "./color-picker"
 
-function Demo(props: Partial<ColorPickerProps> = {}) {
+type DemoProps = Partial<React.ComponentProps<typeof ColorPicker>>
+
+function Demo(props: DemoProps) {
   return (
-    <ColorPicker defaultValue="#336699" {...props}>
-      <ColorPickerTrigger />
-      <ColorPickerContent>
-        <ColorPickerInput />
-        <ColorPickerHexInput />
-        <ColorPickerPresets colors={["#336699", "#ff0000", "#00ff00"]} />
-      </ColorPickerContent>
+    <ColorPicker defaultValue="#16A34A" name="brand" {...props}>
+      <ColorPickerHeader>
+        <ColorPickerLabel>Brand color</ColorPickerLabel>
+        <ColorPickerOptional>(Optional)</ColorPickerOptional>
+      </ColorPickerHeader>
+      <ColorPickerGroup size="base">
+        <ColorPickerSwatch />
+        <ColorPickerControl aria-label="Hex color" />
+      </ColorPickerGroup>
+      <ColorPickerDescription>Hex, rgb(), hsl(), or a named color</ColorPickerDescription>
+      <ColorPickerError>Enter a valid color.</ColorPickerError>
+      <ColorPickerPortal>
+        <ColorPickerPositioner>
+          <ColorPickerPopup />
+        </ColorPickerPositioner>
+      </ColorPickerPortal>
     </ColorPicker>
   )
 }
 
 describe("ColorPicker", () => {
-  it("normalizes hex values", () => {
-    expect(normalizeHexColor("#ABC")).toBe("#aabbcc")
-    expect(normalizeHexColor(" 336699 ")).toBe("#336699")
-    expect(normalizeHexColor("#GGGGGG")).toBeNull()
-    expect(normalizeHexColor("")).toBeNull()
+  it("parses and normalizes CSS colors", () => {
+    expect(parseColor("#16A34A")).toEqual({ r: 22, g: 163, b: 74, a: 1 })
+    expect(parseColor("rgb(22 163 74 / 50%)")).toEqual({
+      r: 22,
+      g: 163,
+      b: 74,
+      a: 0.5,
+    })
+    expect(parseColor("hsl(145 76% 36%)")).toMatchObject({
+      r: 22,
+      g: 162,
+      b: 80,
+      a: 1,
+    })
+    expect(parseColor("not-a-color")).toBeNull()
+    expect(toHex({ r: 22, g: 163, b: 74, a: 1 })).toBe("#16A34A")
+    expect(toHex({ r: 22, g: 163, b: 74, a: 0.5 })).toBe("#16A34A80")
   })
 
-  it("opens from the trigger, exposes controls and closes on Escape", async () => {
+  it("renders a fieldset, hidden input, swatch and hex control", () => {
+    const { container } = render(<Demo />)
+
+    const root = container.querySelector(
+      '[data-component-item="color-picker"]'
+    )
+    expect(root?.tagName).toBe("FIELDSET")
+    expect(container.querySelector('input[name="brand"]')).toHaveValue(
+      "16A34A"
+    )
+    expect(screen.getByRole("button", { name: "Open color picker" }))
+      .toHaveAttribute("data-component-item", "color-picker-swatch")
+    expect(screen.getByRole("textbox", { name: "Hex color" })).toHaveValue(
+      "16A34A"
+    )
+    expect(container.querySelector('[data-component-item="color-picker-group"]'))
+      .toHaveAttribute("data-size", "base")
+    expect(
+      container.querySelector('[data-component-item="color-picker-description"]')
+    ).toHaveTextContent("Hex, rgb(), hsl(), or a named color")
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument()
+  })
+
+  it("opens the dialog from the swatch and closes it again", async () => {
     const user = userEvent.setup()
     render(<Demo />)
 
-    const trigger = screen.getByRole("button", { name: /#336699/ })
-    expect(trigger).toHaveAttribute("data-slot", "popover-trigger")
-    expect(trigger).toHaveAttribute("data-component", "color-picker-trigger")
-    expect(screen.queryByLabelText("Hex color")).not.toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Open color picker" }))
+    const dialog = await screen.findByRole("dialog", { name: "Color picker" })
+    expect(dialog).toHaveAttribute("data-component-item", "color-picker-popup")
+    expect(screen.getByRole("button", { name: "Close" })).toBeInTheDocument()
 
-    await user.click(trigger)
-    const native = await screen.findByLabelText("Pick color")
-    expect(native).toHaveAttribute("type", "color")
-    expect(native).toHaveValue("#336699")
-    expect(screen.getByLabelText("Hex color")).toHaveValue("#336699")
-
-    await user.keyboard("{Escape}")
+    await user.click(screen.getByRole("button", { name: "Close" }))
     await waitFor(() =>
-      expect(screen.queryByLabelText("Hex color")).not.toBeInTheDocument()
+      expect(
+        screen.queryByRole("dialog", { name: "Color picker" })
+      ).not.toBeInTheDocument()
     )
   })
 
-  it("normalizes typed hex values and commits on blur", async () => {
+  it("commits typed hex values on blur", async () => {
     const user = userEvent.setup()
     const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
+    const { container } = render(<Demo onValueChange={onValueChange} />)
+    const input = screen.getByRole("textbox", { name: "Hex color" })
 
-    await user.click(screen.getByRole("button", { name: /#336699/ }))
-    const hex = await screen.findByLabelText("Hex color")
-
-    await user.clear(hex)
-    await user.type(hex, "abc")
-    await waitFor(() =>
-      expect(onValueChange).toHaveBeenLastCalledWith("#aabbcc")
-    )
-
-    await user.tab()
-    expect(hex).toHaveValue("#aabbcc")
-    expect(screen.getByRole("button", { name: /#aabbcc/ })).toBeInTheDocument()
-  })
-
-  it("marks invalid hex input and does not emit invalid values", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
-
-    await user.click(screen.getByRole("button", { name: /#336699/ }))
-    const hex = await screen.findByLabelText("Hex color")
-
-    await user.clear(hex)
-    await user.type(hex, "zzz")
-    await user.tab()
-
-    expect(hex).toHaveAttribute("aria-invalid", "true")
-    expect(onValueChange).not.toHaveBeenCalled()
-  })
-
-  it("updates from the native color input", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
-
-    await user.click(screen.getByRole("button", { name: /#336699/ }))
-    const native = await screen.findByLabelText("Pick color")
-
-    const { fireEvent } = await import("@testing-library/react")
-    fireEvent.change(native, { target: { value: "#123456" } })
+    await user.clear(input)
+    await user.type(input, "FF0000")
+    fireEvent.blur(input)
 
     await waitFor(() =>
-      expect(onValueChange).toHaveBeenLastCalledWith("#123456")
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        "#FF0000",
+        expect.objectContaining({ reason: "input" })
+      )
     )
-    await waitFor(() =>
-      expect(screen.getByLabelText("Hex color")).toHaveValue("#123456")
+    expect(container.querySelector('input[name="brand"]')).toHaveValue(
+      "FF0000"
     )
+    expect(input).toHaveValue("FF0000")
   })
 
-  it("supports presets with roving tabindex and arrow keys", async () => {
+  it("ignores invalid text and restores the current value", async () => {
     const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    render(<Demo onValueChange={onValueChange} />)
+    render(<Demo />)
+    const input = screen.getByRole("textbox", { name: "Hex color" })
 
-    await user.click(screen.getByRole("button", { name: /#336699/ }))
-    const selectedPreset = await screen.findByRole("button", {
-      name: "Use color #336699",
-    })
-    const red = screen.getByRole("button", { name: "Use color #ff0000" })
-    const green = screen.getByRole("button", { name: "Use color #00ff00" })
+    await user.clear(input)
+    await user.type(input, "zzz")
+    fireEvent.blur(input)
+    expect(input).toHaveValue("16A34A")
+  })
 
-    expect(selectedPreset).toHaveAttribute("aria-pressed", "true")
-    expect(selectedPreset).toHaveAttribute("tabindex", "0")
-    expect(red).toHaveAttribute("tabindex", "-1")
-    expect(green).toHaveAttribute("tabindex", "-1")
+  it("keeps the field disabled and shows its error", async () => {
+    const user = userEvent.setup()
+    const { rerender } = render(<Demo invalid />)
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Enter a valid color."
+    )
 
-    selectedPreset.focus()
-    await user.keyboard("{ArrowRight}")
-    expect(red).toHaveFocus()
-    expect(red).toHaveAttribute("tabindex", "0")
-    expect(selectedPreset).toHaveAttribute("tabindex", "-1")
-
-    await user.keyboard("{Enter}")
-    await waitFor(() => expect(onValueChange).toHaveBeenLastCalledWith("#ff0000"))
+    rerender(<Demo disabled />)
+    expect(screen.getByRole("textbox", { name: "Hex color" })).toBeDisabled()
     expect(
-      document.querySelector('[data-component="color-picker-trigger"]')
-    ).toHaveTextContent("#ff0000")
-  })
-
-  it("supports controlled value and disabled state", async () => {
-    const user = userEvent.setup()
-    const onValueChange = vi.fn()
-    const { rerender } = render(
-      <Demo value="#112233" onValueChange={onValueChange} />
-    )
-
-    const trigger = document.querySelector(
-      '[data-component="color-picker-trigger"]'
-    ) as HTMLElement
-    expect(trigger).toHaveTextContent("#112233")
-    await user.click(trigger)
-    await user.click(
-      await screen.findByRole("button", { name: "Use color #ff0000" })
-    )
-    expect(onValueChange).toHaveBeenLastCalledWith("#ff0000")
-    expect(trigger).toHaveTextContent("#112233")
-
-    rerender(<Demo value="#445566" disabled onValueChange={onValueChange} />)
-    const disabledTrigger = screen.getByRole("button", { name: /#445566/ })
-    expect(disabledTrigger).toBeDisabled()
+      screen.getByRole("button", { name: "Open color picker" })
+    ).toBeDisabled()
+    await user.click(screen.getByRole("textbox", { name: "Hex color" }))
+    expect(screen.getByRole("textbox", { name: "Hex color" })).not.toHaveFocus()
   })
 })

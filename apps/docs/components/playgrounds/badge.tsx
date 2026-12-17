@@ -1,11 +1,11 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Badge, type BadgeVariants } from "@minthe/ui/badge"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+import { useState } from "react";
+import { Badge, type BadgeVariants } from "@minthe/ui/badge";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
-type BadgeVariant = NonNullable<BadgeVariants["variant"]>
-type BadgeSize = NonNullable<BadgeVariants["size"]>
+type BadgeVariant = NonNullable<BadgeVariants["variant"]>;
+type BadgeSize = NonNullable<BadgeVariants["size"]>;
 
 const variantOptions = [
   { label: "default", value: "default" },
@@ -16,19 +16,23 @@ const variantOptions = [
   { label: "success", value: "success" },
   { label: "warning", value: "warning" },
   { label: "info", value: "info" },
-]
+];
 
 export function BadgePlayground() {
-  const [variant, setVariant] = useState<BadgeVariant>("default")
-  const [size, setSize] = useState<BadgeSize>("base")
+  const [variant, setVariant] = useState<BadgeVariant>("default");
+  const [size, setSize] = useState<BadgeSize>("base");
 
-  const code = `<Badge variant="${variant}" size="${size}">\n  Published\n</Badge>`
+  const code = `<Badge variant="${variant}" size="${size}">\n  Published\n</Badge>`;
 
   return (
     <PlaygroundPanel
       language="tsx"
       code={code}
-      preview={<Badge variant={variant} size={size}>Published</Badge>}
+      preview={
+        <Badge variant={variant} size={size}>
+          Published
+        </Badge>
+      }
       controls={[
         {
           type: "select",
@@ -49,5 +53,5 @@ export function BadgePlayground() {
         },
       ]}
     />
-  )
+  );
 }

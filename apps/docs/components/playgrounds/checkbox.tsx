@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Checkbox } from "@minthe/ui/checkbox"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+import { useState } from "react";
+import { Checkbox } from "@minthe/ui/checkbox";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function CheckboxPlayground() {
-  const [checked, setChecked] = useState(true)
-  const [disabled, setDisabled] = useState(false)
-  const [label, setLabel] = useState(true)
+  const [checked, setChecked] = useState(true);
+  const [disabled, setDisabled] = useState(false);
+  const [label, setLabel] = useState(true);
 
   const checkboxLines = [
     "<Checkbox",
@@ -16,7 +16,7 @@ export function CheckboxPlayground() {
     disabled ? "  disabled" : null,
     label ? null : '  aria-label="Accept terms"',
     "/>",
-  ].filter((line): line is string => line !== null)
+  ].filter((line): line is string => line !== null);
 
   const code = label
     ? [
@@ -31,7 +31,7 @@ export function CheckboxPlayground() {
         "const [checked, setChecked] = useState(true)",
         "",
         ...checkboxLines,
-      ].join("\n")
+      ].join("\n");
 
   return (
     <PlaygroundPanel
@@ -69,5 +69,5 @@ export function CheckboxPlayground() {
         },
       ]}
     />
-  )
+  );
 }

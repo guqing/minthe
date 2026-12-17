@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState } from "react";
 import {
   Select,
   SelectContent,
@@ -10,23 +10,23 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@minthe/ui/select"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+} from "@minthe/ui/select";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const frameworks = [
   { label: "Next.js", value: "next" },
   { label: "Remix", value: "remix" },
   { label: "Astro", value: "astro" },
-]
+];
 
 const itemLines = frameworks.map(
   (framework) =>
-    `      <SelectItem value="${framework.value}">${framework.label}</SelectItem>`
-)
+    `      <SelectItem value="${framework.value}">${framework.label}</SelectItem>`,
+);
 
 export function SelectPlayground() {
-  const [disabled, setDisabled] = useState(false)
-  const [grouped, setGrouped] = useState(false)
+  const [disabled, setDisabled] = useState(false);
+  const [grouped, setGrouped] = useState(false);
 
   const code = [
     '<Select items={frameworks} defaultValue="next"' +
@@ -48,18 +48,14 @@ export function SelectPlayground() {
       : itemLines.map((line) => line.slice(2))),
     "  </SelectContent>",
     "</Select>",
-  ].join("\n")
+  ].join("\n");
 
   return (
     <PlaygroundPanel
       language="tsx"
       code={code}
       preview={
-        <Select
-          items={frameworks}
-          defaultValue="next"
-          disabled={disabled}
-        >
+        <Select items={frameworks} defaultValue="next" disabled={disabled}>
           <SelectTrigger aria-label="Framework" className="w-56">
             <SelectValue placeholder="Choose framework" />
           </SelectTrigger>
@@ -102,5 +98,5 @@ export function SelectPlayground() {
         },
       ]}
     />
-  )
+  );
 }

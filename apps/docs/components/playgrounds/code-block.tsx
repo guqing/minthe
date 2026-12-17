@@ -1,141 +1,93 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
-import { CodeBlock } from "@/components/code-block"
+import { useState } from "react";
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockCode,
+  CodeBlockContent,
+  CodeBlockCopy,
+  CodeBlockHeader,
+  CodeBlockTitle,
+} from "@minthe/ui/code-block";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
-const samples: Record<string, { title: string; code: string }> = {
-  tsx: {
-    title: "publish-button.tsx",
-    code: `import { Button } from "@minthe/ui/button"
-
-export function PublishButton() {
-  return (
-    <Button variant="primary" size="base">
-      Publish
-    </Button>
-  )
-}`,
-  },
-  ts: {
-    title: "theme.ts",
-    code: `export const theme = {
-  radius: "6px",
-  colors: ["background", "foreground", "border"],
-  fonts: ["Inter", "Paper Mono"],
-}`,
-  },
-  bash: {
-    title: "install.sh",
-    code: `pnpm dlx shadcn@latest add @minthe/button
-pnpm dlx shadcn@latest add @minthe/dialog
-pnpm dlx shadcn@latest add @minthe/code-block
-pnpm dlx shadcn@latest add @minthe/select`,
-  },
-  json: {
-    title: "components.json",
-    code: `{
-  "style": "minthe",
-  "rsc": true,
-  "tsx": true,
-  "aliases": {
-    "components": "@/components",
-    "ui": "@/components/ui"
-  }
-}`,
-  },
-  css: {
-    title: "globals.css",
-    code: `@import "tailwindcss";
-@import "@minthe/theme/index.css";
-
-:root {
-  --radius: 6px;
-}`,
-  },
-}
-
-const languageOptions = [
-  { label: "tsx", value: "tsx" },
-  { label: "ts", value: "ts" },
-  { label: "bash", value: "bash" },
-  { label: "json", value: "json" },
-  { label: "css", value: "css" },
-]
-
-function escapeTemplateLiteral(value: string) {
-  return value
-    .replace(/\\/g, "\\\\")
-    .replace(/`/g, "\\`")
-    .replace(/\$\{/g, "\\${")
-}
+const SAMPLE = `const res = await fetch(url);
+const page = await res.json();
+console.log(page.title);`;
 
 export function CodeBlockPlayground() {
-  const [language, setLanguage] = useState("tsx")
-  const [showTitle, setShowTitle] = useState(true)
-  const [marks, setMarks] = useState(false)
-  const [collapsible, setCollapsible] = useState(false)
+  const [layout, setLayout] = useState<"default" | "inline">("default");
+  const [scheme, setScheme] = useState<"auto" | "dark">("auto");
 
-  const sample = samples[language]
-  const title = showTitle ? sample.title : undefined
   const code = [
-    `const source = \`${escapeTemplateLiteral(sample.code)}\``,
+    'import { CodeBlock } from "@minthe/ui/code-block"',
     "",
-    "<CodeBlock",
-    `  language="${language}"`,
-    title ? `  title="${title}"` : null,
-    marks ? "  lineMarks={[2, 3]}" : null,
-    collapsible ? "  collapsible" : null,
-    collapsible ? "  defaultCollapsed" : null,
-    "  code={source}",
-    "/>",
+    `<CodeBlock layout="${layout}" scheme="${scheme}" className="w-full">`,
+    layout === "default" ? "  <CodeBlockHeader>" : null,
+    layout === "default"
+      ? "    <CodeBlockTitle>fetch.ts</CodeBlockTitle>"
+      : null,
+    layout === "default" ? "    <CodeBlockActions>" : null,
+    layout === "default" ? "      <CodeBlockCopy />" : null,
+    layout === "default" ? "    </CodeBlockActions>" : null,
+    layout === "default" ? "  </CodeBlockHeader>" : null,
+    "  <CodeBlockContent>",
+    '    <CodeBlockCode code={source} language="ts" />',
+    "  </CodeBlockContent>",
+    layout === "inline" ? "  <CodeBlockActions>" : null,
+    layout === "inline" ? "    <CodeBlockCopy />" : null,
+    layout === "inline" ? "  </CodeBlockActions>" : null,
+    "</CodeBlock>",
   ]
     .filter((line): line is string => line !== null)
-    .join("\n")
+    .join("\n");
 
   return (
     <PlaygroundPanel
-      language="tsx"
       code={code}
-      previewClassName="items-stretch p-4 sm:p-6"
       preview={
-        <CodeBlock
-          key={`${language}-${showTitle}-${marks}-${collapsible}`}
-          code={sample.code}
-          language={language}
-          title={title}
-          lineMarks={marks ? [2, 3] : undefined}
-          collapsible={collapsible}
-          defaultCollapsed={collapsible}
-        />
+        <CodeBlock className="w-full" layout={layout} scheme={scheme}>
+          {layout === "default" ? (
+            <CodeBlockHeader>
+              <CodeBlockTitle>fetch.ts</CodeBlockTitle>
+              <CodeBlockActions>
+                <CodeBlockCopy />
+              </CodeBlockActions>
+            </CodeBlockHeader>
+          ) : null}
+          <CodeBlockContent>
+            <CodeBlockCode code={SAMPLE} language="ts" />
+          </CodeBlockContent>
+          {layout === "inline" ? (
+            <CodeBlockActions>
+              <CodeBlockCopy />
+            </CodeBlockActions>
+          ) : null}
+        </CodeBlock>
       }
       controls={[
         {
-          type: "select",
-          label: "language",
-          value: language,
-          options: languageOptions,
-          onChange: setLanguage,
+          type: "segmented",
+          label: "layout",
+          value: layout,
+          options: [
+            { label: "default", value: "default" },
+            { label: "inline", value: "inline" },
+          ],
+          onChange: (value) => setLayout(value as "default" | "inline"),
         },
         {
-          type: "switch",
-          label: "title",
-          checked: showTitle,
-          onChange: setShowTitle,
-        },
-        {
-          type: "switch",
-          label: "lineMarks",
-          checked: marks,
-          onChange: setMarks,
-        },
-        {
-          type: "switch",
-          label: "collapsible",
-          checked: collapsible,
-          onChange: setCollapsible,
+          type: "segmented",
+          label: "scheme",
+          value: scheme,
+          options: [
+            { label: "auto", value: "auto" },
+            { label: "dark", value: "dark" },
+          ],
+          onChange: (value) => setScheme(value as "auto" | "dark"),
         },
       ]}
     />
-  )
+  );
 }

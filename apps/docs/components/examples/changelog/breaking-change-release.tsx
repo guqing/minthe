@@ -26,7 +26,7 @@ export function ChangelogBreakingChangeReleaseDemo() {
           <ChangelogContent>
             <p>
               Legacy props were removed.{" "}
-              <Highlight color="destructive" background="destructive">
+              <Highlight color="red" background="red">
                 Migrate before v2
               </Highlight>{" "}
               by following the upgrade guide.

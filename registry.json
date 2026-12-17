@@ -980,12 +980,9 @@
       "title": "Code block",
       "description": "Code tray with lazy Shiki highlighting, copy, wrap, line marks, collapse, tabs, and language select.",
       "dependencies": [
-        "lucide-react",
         "shiki"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/tabs",
         "@minthe/utils",
         "@minthe/theme"
       ],
@@ -1066,10 +1063,9 @@
       "title": "Prompt",
       "description": "AI prompt card with copy, four-line clamp, and open-in Claude, ChatGPT, or Cursor links.",
       "dependencies": [
-        "lucide-react"
+        "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/button",
         "@minthe/utils",
         "@minthe/theme"
       ],
@@ -1146,9 +1142,7 @@
       "type": "registry:ui",
       "title": "Highlight",
       "description": "Inline mark with semantic color and background variants.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@minthe/utils",
         "@minthe/theme"
@@ -1166,9 +1160,7 @@
       "type": "registry:ui",
       "title": "Quote",
       "description": "Blockquote with optional attribution in rule, card and ornament variants.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@minthe/utils",
         "@minthe/theme"
@@ -1559,8 +1551,7 @@
       "title": "Number input",
       "description": "Numeric field on Base UI Number Field with stepper buttons and scrub area.",
       "dependencies": [
-        "@base-ui/react@1.9.0",
-        "lucide-react"
+        "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
         "@minthe/utils",
@@ -1598,11 +1589,11 @@
       "name": "color-picker",
       "type": "registry:ui",
       "title": "Color picker",
-      "description": "Native color input in a Popover with hex normalization and preset swatches.",
-      "dependencies": [],
+      "description": "Color swatch and hex control in a Popover with area, hue and alpha sliders.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
       "registryDependencies": [
-        "@minthe/input",
-        "@minthe/popover",
         "@minthe/utils",
         "@minthe/theme"
       ],
@@ -1620,16 +1611,18 @@
       "title": "Date picker",
       "description": "Single-month calendar grid in a Popover with roving tabindex and keyboard navigation.",
       "dependencies": [
-        "@internationalized/date@3.12.4",
-        "lucide-react"
+        "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/popover",
         "@minthe/utils",
         "@minthe/theme"
       ],
       "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-picker-core.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker-core.tsx"
+        },
         {
           "path": "packages/ui/src/components/ui/date-picker.tsx",
           "type": "registry:ui",
@@ -1643,16 +1636,18 @@
       "title": "Date range picker",
       "description": "One-month range calendar in a Popover with presets beside the grid.",
       "dependencies": [
-        "@internationalized/date@3.12.4",
-        "lucide-react"
+        "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/popover",
         "@minthe/utils",
         "@minthe/theme"
       ],
       "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-picker-core.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker-core.tsx"
+        },
         {
           "path": "packages/ui/src/components/ui/date-range-picker.tsx",
           "type": "registry:ui",

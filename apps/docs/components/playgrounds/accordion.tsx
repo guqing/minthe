@@ -1,14 +1,14 @@
-"use client"
+"use client";
 
-import { useState } from "react"
+import { useState } from "react";
 import {
   Accordion,
   AccordionContent,
   AccordionHeader,
   AccordionItem,
   AccordionTrigger,
-} from "@minthe/ui/accordion"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+} from "@minthe/ui/accordion";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const items = [
   {
@@ -29,12 +29,12 @@ const items = [
     content:
       "Override the semantic tokens in your theme stylesheet instead of restyling individual parts.",
   },
-]
+];
 
 export function AccordionPlayground() {
-  const [multiple, setMultiple] = useState(false)
-  const [disabled, setDisabled] = useState(false)
-  const [openFirst, setOpenFirst] = useState(true)
+  const [multiple, setMultiple] = useState(false);
+  const [disabled, setDisabled] = useState(false);
+  const [openFirst, setOpenFirst] = useState(true);
 
   const code = [
     "<Accordion",
@@ -54,7 +54,7 @@ export function AccordionPlayground() {
     "</Accordion>",
   ]
     .filter((line): line is string => line !== null)
-    .join("\n")
+    .join("\n");
 
   return (
     <PlaygroundPanel
@@ -99,5 +99,5 @@ export function AccordionPlayground() {
         },
       ]}
     />
-  )
+  );
 }

@@ -1,24 +1,24 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { useState } from "react";
+import { Button } from "@minthe/ui/button";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@minthe/ui/tooltip"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+} from "@minthe/ui/tooltip";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const sideOptions = [
   { label: "top", value: "top" },
   { label: "right", value: "right" },
   { label: "bottom", value: "bottom" },
   { label: "left", value: "left" },
-]
+];
 
 export function TooltipPlayground() {
-  const [side, setSide] = useState<"top" | "right" | "bottom" | "left">("top")
+  const [side, setSide] = useState<"top" | "right" | "bottom" | "left">("top");
 
   const code = [
     "<TooltipProvider>",
@@ -31,7 +31,7 @@ export function TooltipPlayground() {
     "    </TooltipContent>",
     "  </Tooltip>",
     "</TooltipProvider>",
-  ].join("\n")
+  ].join("\n");
 
   return (
     <PlaygroundPanel
@@ -40,9 +40,7 @@ export function TooltipPlayground() {
       preview={
         <TooltipProvider delay={0}>
           <Tooltip>
-            <TooltipTrigger
-              render={<Button variant="secondary" size="base" />}
-            >
+            <TooltipTrigger render={<Button variant="secondary" size="base" />}>
               Hover me
             </TooltipTrigger>
             <TooltipContent side={side}>
@@ -62,5 +60,5 @@ export function TooltipPlayground() {
         },
       ]}
     />
-  )
+  );
 }

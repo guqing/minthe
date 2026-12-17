@@ -66,9 +66,7 @@
       "type": "registry:ui",
       "title": "Highlight",
       "description": "Inline mark with semantic color and background variants.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@minthe/utils",
         "@minthe/theme"
@@ -86,9 +84,7 @@
       "type": "registry:ui",
       "title": "Quote",
       "description": "Blockquote with optional attribution in rule, card and ornament variants.",
-      "dependencies": [
-        "class-variance-authority"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "@minthe/utils",
         "@minthe/theme"

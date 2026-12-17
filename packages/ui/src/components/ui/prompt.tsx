@@ -1,209 +1,672 @@
-"use client"
+"use client";
 
-import * as React from "react"
-import {
-  Bot,
-  Check,
-  Code2,
-  Copy,
-  ExternalLink,
-  Sparkles,
-} from "lucide-react"
-import { Button, buttonVariants } from "@/components/ui/button"
-import { cn } from "@/lib/cn"
+import * as React from "react";
+import { Menu as MenuPrimitive } from "@base-ui/react/menu";
+import { cn } from "@/lib/cn";
 
-export type PromptTarget = "claude" | "chatgpt" | "cursor"
+export type PromptProvider = "claude" | "chatgpt" | "cursor";
 
-const DEFAULT_TARGETS: PromptTarget[] = ["claude", "chatgpt", "cursor"]
+type PromptContextValue = {
+  value: string;
+  collapsedLines: number;
+  expanded: boolean;
+  toggleExpanded: () => void;
+  bodyId: string;
+  clamped: boolean;
+  overflowing: boolean;
+  setOverflowing: (value: boolean) => void;
+  copy: (source: string) => Promise<boolean>;
+  onOpen?: (details: {
+    provider: PromptProvider;
+    href: string | null;
+    prefilled: boolean;
+  }) => void;
+  copied: boolean;
+};
 
-const targetConfig: Record<
-  PromptTarget,
-  {
-    label: string
-    href: (prompt: string) => string
-    icon: React.ComponentType<{ className?: string }>
+const PromptContext = React.createContext<PromptContextValue | null>(null);
+
+function usePromptContext() {
+  const context = React.useContext(PromptContext);
+  if (!context) {
+    throw new Error("Prompt parts must be used within <Prompt>.");
   }
-> = {
-  claude: {
-    label: "Claude",
-    href: (prompt) => `https://claude.ai/new?q=${encodeURIComponent(prompt)}`,
-    icon: Sparkles,
-  },
-  chatgpt: {
-    label: "ChatGPT",
-    href: (prompt) => `https://chatgpt.com/?q=${encodeURIComponent(prompt)}`,
-    icon: Bot,
-  },
-  cursor: {
-    label: "Cursor",
-    href: (prompt) =>
-      `cursor://anysphere.cursor-deeplink/prompt?text=${encodeURIComponent(prompt)}`,
-    icon: Code2,
-  },
+  return context;
 }
 
-export type PromptProps = {
-  title: string
-  prompt: string
-  description?: string
-  targets?: PromptTarget[]
-  actions?: React.ReactNode
-  onCopy?: (prompt: string) => void
-  className?: string
+const INVISIBLE_PROMPT_CHARS =
+  /[\u200b-\u200f\u202a-\u202e\u2060-\u206f\ufeff\u{e0000}-\u{e007f}]/gu;
+
+export function countLines(text: string) {
+  const normalized = text.replace(/\r\n?/g, "\n");
+  if (!normalized) return 0;
+  return normalized.split("\n").length;
+}
+
+function normalizePromptText(text: string) {
+  const lines = text
+    .replace(/\r\n?/g, "\n")
+    .replace(INVISIBLE_PROMPT_CHARS, "")
+    .split("\n");
+  while (lines.length > 0 && lines[0].trim() === "") lines.shift();
+  while (lines.length > 0 && lines[lines.length - 1].trim() === "") lines.pop();
+  return lines.join("\n");
+}
+
+export function promptLink(provider: PromptProvider, text: string) {
+  const clean = normalizePromptText(text);
+  const encoded = encodeURIComponent(clean);
+  if (provider === "cursor") {
+    const blocked =
+      /(^|[^\w])\.env\b/i.test(clean) ||
+      /dump[^\n]{0,80}token/i.test(clean) ||
+      /leak[^\n]{0,80}secret/i.test(clean) ||
+      INVISIBLE_PROMPT_CHARS.test(text);
+    INVISIBLE_PROMPT_CHARS.lastIndex = 0;
+    if (blocked) {
+      return { fits: false as const, href: null, reason: "blocked" as const };
+    }
+    if (encoded.length > 10000) {
+      return { fits: false as const, href: null, reason: "length" as const };
+    }
+    return {
+      fits: true as const,
+      href: `https://cursor.com/link/prompt?text=${encoded}`,
+    };
+  }
+  if (provider === "claude") {
+    if (encoded.length > 16000) {
+      return {
+        fits: false as const,
+        href: "https://claude.ai/new",
+        reason: "length" as const,
+      };
+    }
+    return {
+      fits: true as const,
+      href: `https://claude.ai/new?q=${encoded}`,
+    };
+  }
+  if (encoded.length > 32000) {
+    return {
+      fits: false as const,
+      href: "https://chatgpt.com/",
+      reason: "length" as const,
+    };
+  }
+  return {
+    fits: true as const,
+    href: `https://chatgpt.com/?prompt=${encoded}`,
+  };
 }
 
 async function copyText(text: string) {
   if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
-    await navigator.clipboard.writeText(text)
-    return
+    await navigator.clipboard.writeText(text);
+    return;
   }
-  if (typeof document === "undefined") {
-    throw new Error("Clipboard is unavailable")
-  }
-  const textarea = document.createElement("textarea")
-  textarea.value = text
-  textarea.setAttribute("readonly", "")
-  textarea.style.position = "fixed"
-  textarea.style.opacity = "0"
-  document.body.appendChild(textarea)
-  textarea.select()
-  const copied =
-    typeof document.execCommand === "function" && document.execCommand("copy")
-  document.body.removeChild(textarea)
-  if (!copied) throw new Error("Clipboard is unavailable")
+  if (typeof document === "undefined") throw new Error("Clipboard unavailable");
+  const textarea = document.createElement("textarea");
+  textarea.value = text;
+  textarea.setAttribute("readonly", "");
+  textarea.style.position = "fixed";
+  textarea.style.opacity = "0";
+  document.body.appendChild(textarea);
+  textarea.select();
+  const ok =
+    typeof document.execCommand === "function" && document.execCommand("copy");
+  document.body.removeChild(textarea);
+  if (!ok) throw new Error("Clipboard unavailable");
+}
+
+export interface PromptRootProps extends Omit<
+  React.ComponentProps<"div">,
+  "onCopy"
+> {
+  value: string;
+  collapsedLines?: number;
+  expanded?: boolean;
+  defaultExpanded?: boolean;
+  onExpandedChange?: (expanded: boolean) => void;
+  onCopy?: (details: { text: string; source: string }) => void;
+  onOpen?: (details: {
+    provider: PromptProvider;
+    href: string | null;
+    prefilled: boolean;
+  }) => void;
 }
 
 function Prompt({
-  title,
-  prompt,
-  description,
-  targets = DEFAULT_TARGETS,
-  actions,
+  value,
+  collapsedLines = 4,
+  expanded: expandedProp,
+  defaultExpanded = false,
+  onExpandedChange,
   onCopy,
+  onOpen,
   className,
-}: PromptProps) {
-  const [copyState, setCopyState] = React.useState<
-    "idle" | "copied" | "error"
-  >("idle")
-  const copyTimer = React.useRef<number | null>(null)
+  style,
+  children,
+  ...props
+}: PromptRootProps) {
+  const [internalExpanded, setInternalExpanded] =
+    React.useState(defaultExpanded);
+  const expanded = expandedProp ?? internalExpanded;
+  const [overflowing, setOverflowing] = React.useState(false);
+  const [copied, setCopied] = React.useState(false);
+  const copiedTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bodyId = React.useId();
+
   React.useEffect(() => {
     return () => {
-      if (copyTimer.current !== null) {
-        window.clearTimeout(copyTimer.current)
-      }
-    }
-  }, [])
+      if (copiedTimer.current) clearTimeout(copiedTimer.current);
+    };
+  }, []);
 
-  async function handleCopy() {
-    try {
-      await copyText(prompt)
-      setCopyState("copied")
-      onCopy?.(prompt)
-    } catch {
-      setCopyState("error")
-    }
-    if (copyTimer.current !== null) window.clearTimeout(copyTimer.current)
-    copyTimer.current = window.setTimeout(() => setCopyState("idle"), 1800)
-  }
+  const lineCount = countLines(value);
+  const clamped = lineCount > collapsedLines + 1;
+
+  const toggleExpanded = React.useCallback(() => {
+    const next = !expanded;
+    if (expandedProp === undefined) setInternalExpanded(next);
+    onExpandedChange?.(next);
+  }, [expanded, expandedProp, onExpandedChange]);
+
+  const copy = React.useCallback(
+    async (source: string) => {
+      try {
+        await copyText(normalizePromptText(value));
+        setCopied(true);
+        if (copiedTimer.current) clearTimeout(copiedTimer.current);
+        copiedTimer.current = setTimeout(() => setCopied(false), 2000);
+        onCopy?.({ text: value, source });
+        return true;
+      } catch {
+        return false;
+      }
+    },
+    [value, onCopy],
+  );
 
   return (
-    <article
-      data-slot="prompt"
-      data-component="prompt"
-      className={cn(
-        "flex w-full flex-col gap-3 rounded-lg border border-border bg-card p-4 text-foreground shadow-weak",
-        className
-      )}
+    <PromptContext.Provider
+      value={{
+        value,
+        collapsedLines,
+        expanded,
+        toggleExpanded,
+        bodyId,
+        clamped,
+        overflowing,
+        setOverflowing,
+        copy,
+        onOpen,
+        copied,
+      }}
     >
-      <header
-        data-slot="prompt-header"
-        className="flex items-start justify-between gap-3"
-      >
-        <div data-slot="prompt-heading" className="flex min-w-0 flex-col gap-1">
-          <h3 data-slot="prompt-title" className="text-heading-sm">
-            {title}
-          </h3>
-          {description ? (
-            <p
-              data-slot="prompt-description"
-              className="text-meta-sm text-muted-foreground"
-            >
-              {description}
-            </p>
-          ) : null}
-        </div>
-        <div
-          data-slot="prompt-actions"
-          className="flex shrink-0 items-center gap-1"
-        >
-          {actions}
-          <span data-slot="prompt-copy" className="contents">
-            <Button
-              variant="secondary"
-              size="small"
-              data-copy-state={copyState}
-              aria-label={
-                copyState === "copied"
-                  ? "Copied"
-                  : copyState === "error"
-                    ? "Copy failed"
-                    : "Copy prompt"
-              }
-              onClick={handleCopy}
-            >
-              {copyState === "copied" ? <Check /> : <Copy />}
-              <span>{copyState === "copied" ? "Copied" : "Copy"}</span>
-            </Button>
-          </span>
-        </div>
-      </header>
       <div
-        data-slot="prompt-body"
-        className="rounded-md border border-border bg-muted px-3 py-2"
+        data-component-item="prompt"
+        data-open={expanded ? "" : undefined}
+        data-clamped={clamped ? "" : undefined}
+        data-overflowing={overflowing ? "" : undefined}
+        className={cn(
+          "group/prompt flex min-w-0 flex-col gap-1 rounded-box-8 bg-surface-main-surface-sunken-1 p-1 [print-color-adjust:exact] forced-colors:border [[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-sunken-2 dark:[[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-0",
+          className,
+        )}
+        style={
+          {
+            "--prompt-collapsed-lines": collapsedLines,
+            ...style,
+          } as React.CSSProperties
+        }
+        {...props}
       >
-        <p
-          data-slot="prompt-text"
-          className="line-clamp-4 text-body whitespace-pre-wrap break-words text-foreground"
-        >
-          {prompt}
-        </p>
+        {children}
+        <span className="sr-only select-none" aria-live="polite">
+          {copied ? "Copied" : ""}
+        </span>
       </div>
-      {targets.length > 0 ? (
-        <footer
-          data-slot="prompt-footer"
-          className="flex flex-wrap items-center gap-1.5"
-        >
-          <span
-            data-slot="prompt-open-label"
-            className="mr-0.5 text-meta-sm text-muted-foreground"
-          >
-            Open in
-          </span>
-          {targets.map((target) => {
-            const config = targetConfig[target]
-            if (!config) return null
-            const Icon = config.icon
-            return (
-              <a
-                key={target}
-                data-slot="prompt-open"
-                data-target={target}
-                aria-label={`Open in ${config.label}`}
-                href={config.href(prompt)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonVariants({ variant: "tertiary", size: "small" })}
-              >
-                <Icon />
-                <span>{config.label}</span>
-                <ExternalLink className="size-3 text-icon" />
-              </a>
-            )
-          })}
-        </footer>
-      ) : null}
-    </article>
-  )
+    </PromptContext.Provider>
+  );
 }
 
-export { Prompt }
+function PromptHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-component-item="prompt-header"
+      className={cn(
+        "flex min-w-0 flex-wrap items-start gap-1 print:break-after-avoid",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function PromptTitle({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-component-item="prompt-title"
+      dir="auto"
+      className={cn(
+        "min-w-[min(100%,10rem)] flex-1 py-1.5 text-text-main-base not-in-[.folium]:text-15-regular in-[.not-folium]:text-15-regular ltr:pl-2.5 ltr:text-left rtl:pr-2.5 rtl:text-right [:where([class~='group/prompt']):has([data-component-item=prompt-body])_&]:text-text-main-weak",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function PromptActions({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-component-item="prompt-actions"
+      className={cn("ms-auto flex shrink-0 p-1 print:hidden", className)}
+      {...props}
+    />
+  );
+}
+
+const promptButtonBase =
+  "relative inline-flex cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border forced-colors:[&_:where(svg)]:text-current focus-visible:shadow-weak-focus focus-visible:outline-hidden [a]:cursor-pointer data-disabled:cursor-not-allowed not-aria-busy:data-disabled:opacity-50 forced-colors:data-active:outline-2 forced-colors:data-active:-outline-offset-2 forced-colors:data-active:outline-[Highlight] forced-colors:data-active:outline-solid forced-colors:data-active:focus-visible:outline-offset-2 forced-colors:data-active:focus-visible:outline-[ButtonText] aria-busy:cursor-not-allowed [&_svg]:size-4 [&_svg]:shrink-0 h-7 py-1 text-text-main-base [&_:where(svg)]:text-icon-main-base";
+
+function PromptGroup({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-component-item="button-group"
+      className={cn(
+        "relative isolate inline-flex w-fit items-stretch rounded-6 align-middle [print-color-adjust:exact] [&>:not(:first-child)]:rounded-s-none [&>:not(:last-child)]:rounded-e-none [&>:not(:first-child)]:before:pointer-events-none [&>:not(:first-child)]:before:absolute [&>:not(:first-child)]:before:inset-y-(--hairline) [&>:not(:first-child)]:before:inset-s-0 [&>:not(:first-child)]:before:w-(--hairline) [&>:not(:first-child)]:before:bg-stroke-main-base",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+function PromptCopyLabel({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-component-item="prompt-copy-label"
+      className={className}
+      {...props}
+    />
+  );
+}
+
+function PromptCopied({ className, ...props }: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-component-item="prompt-copied"
+      className={className}
+      {...props}
+    />
+  );
+}
+
+function PromptCopyIcon({ children }: React.ComponentProps<"span">) {
+  return <>{children}</>;
+}
+
+function PromptCopiedIcon({ children }: React.ComponentProps<"span">) {
+  return <>{children}</>;
+}
+
+function isElementOfType(
+  child: React.ReactNode,
+  type: React.ComponentType<any>,
+): child is React.ReactElement {
+  return React.isValidElement(child) && child.type === type;
+}
+
+function PromptCopy({
+  className,
+  children,
+  text,
+  onCopy,
+  ...props
+}: React.ComponentProps<"button"> & {
+  text?: string;
+  onCopy?: (details: { text: string }) => void;
+}) {
+  const context = usePromptContext();
+  const childArray = React.Children.toArray(children);
+  const copyIcon = childArray.find((c) => isElementOfType(c, PromptCopyIcon));
+  const copiedIcon = childArray.find((c) =>
+    isElementOfType(c, PromptCopiedIcon),
+  );
+  const copyLabel = childArray.find((c) => isElementOfType(c, PromptCopyLabel));
+  const copiedLabel = childArray.find((c) => isElementOfType(c, PromptCopied));
+
+  return (
+    <>
+      <button
+        type="button"
+        data-component-item="prompt-copy"
+        data-variant="tertiary"
+        className={cn(
+          promptButtonBase,
+          "px-2 bg-surface-special-gray text-text-main-strong [&_:where(svg)]:text-icon-main-base not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-special-gray data-active:bg-hover-base-surface-special-gray data-popup-open:bg-hover-base-surface-special-gray",
+          className,
+        )}
+        onClick={() => {
+          void context.copy("copy").then((ok) => {
+            if (ok) onCopy?.({ text: text ?? context.value });
+          });
+        }}
+        {...props}
+      >
+        {context.copied ? (copiedIcon ?? copyIcon) : copyIcon}
+        <span className="px-1" data-component-item="button-label">
+          {context.copied ? (copiedLabel ?? copyLabel) : copyLabel}
+        </span>
+      </button>
+    </>
+  );
+}
+
+function PromptMenuLabel({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-component-item="prompt-menu-label"
+      className={cn("sr-only select-none", className)}
+      {...props}
+    />
+  );
+}
+
+function PromptMenuTrigger({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.Trigger>) {
+  return (
+    <MenuPrimitive.Trigger
+      data-component-item="prompt-menu-trigger"
+      data-variant="tertiary"
+      className={cn(
+        promptButtonBase,
+        "w-7 px-0 bg-surface-special-gray text-text-main-strong [&_:where(svg)]:text-icon-main-base not-data-disabled:not-aria-busy:not-data-active:hover:bg-surface-hover-base data-popup-open:bg-hover-base-surface-special-gray data-active:bg-hover-base-surface-special-gray data-popup-open:bg-hover-base-surface-special-gray",
+        className,
+      )}
+      {...props}
+    >
+      <span className="px-1" data-component-item="button-label">
+        {children}
+      </span>
+    </MenuPrimitive.Trigger>
+  );
+}
+
+function PromptMenu({
+  children,
+  side = "bottom",
+  align = "end",
+  sideOffset = 4,
+  ...props
+}: React.ComponentProps<typeof MenuPrimitive.Root> & {
+  side?: "top" | "bottom" | "left" | "right";
+  align?: "start" | "center" | "end";
+  sideOffset?: number;
+}) {
+  const childArray = React.Children.toArray(children as React.ReactNode);
+  const trigger = childArray.find((child) =>
+    isElementOfType(child, PromptMenuTrigger),
+  );
+  const items = childArray.filter(
+    (child) => !isElementOfType(child, PromptMenuTrigger),
+  );
+  return (
+    <MenuPrimitive.Root {...props}>
+      {trigger}
+      <MenuPrimitive.Portal>
+        <MenuPrimitive.Positioner
+          side={side}
+          align={align}
+          sideOffset={sideOffset}
+          className="isolate z-50 outline-hidden"
+        >
+          <MenuPrimitive.Popup
+            data-component-item="prompt-popup"
+            className="flex max-h-[max(3.25rem,calc(round(down,var(--available-height)-1.25rem,2rem)+1.25rem))] scrollbar-none min-w-46 flex-col overflow-y-auto overscroll-contain rounded-box-6 bg-surface-main-surface-2 p-0.5 shadow-base outline-hidden [&::-webkit-scrollbar]:hidden forced-colors:border"
+          >
+            {items}
+          </MenuPrimitive.Popup>
+        </MenuPrimitive.Positioner>
+      </MenuPrimitive.Portal>
+    </MenuPrimitive.Root>
+  );
+}
+
+const promptMenuItemClass =
+  "group/item flex cursor-pointer touch-manipulation gap-2 rounded-[calc(var(--corner-box-6)-2px)] p-1.5 text-14-regular wrap-anywhere outline-hidden select-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 items-start [&>svg]:my-[calc((1lh-1rem)/2)] [&>svg]:size-4 [&>svg]:shrink-0 text-text-main-base not-data-disabled:data-highlighted:bg-surface-hover-base not-data-disabled:data-highlighted:text-text-main-strong [&>svg]:text-icon-main-base not-data-disabled:data-highlighted:[&>svg]:text-text-main-strong data-disabled:cursor-not-allowed data-disabled:opacity-50";
+
+function PromptOpenIn({
+  provider,
+  className,
+  children,
+  onClick,
+  ...props
+}: Omit<React.ComponentProps<"a">, "href"> & {
+  provider: PromptProvider;
+}) {
+  const context = usePromptContext();
+  const link = promptLink(provider, context.value);
+  const href = link.href ?? undefined;
+
+  const handleClick = async (event: React.MouseEvent<HTMLAnchorElement>) => {
+    onClick?.(event);
+    if (!link.fits) {
+      event.preventDefault();
+      await context.copy(provider);
+    }
+    context.onOpen?.({
+      provider,
+      href: link.href,
+      prefilled: link.fits,
+    });
+  };
+
+  return (
+    <MenuPrimitive.LinkItem
+      data-component-item="prompt-open-in"
+      data-provider={provider}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(promptMenuItemClass, className)}
+      onClick={handleClick}
+      {...props}
+    >
+      {children}
+      <span
+        aria-hidden="true"
+        className="-ms-2 w-6.5 min-w-0 shrink-1000 max-sm:hidden"
+      />
+    </MenuPrimitive.LinkItem>
+  );
+}
+
+function PromptMenuLabelSpan(
+  props: React.ComponentProps<typeof PromptMenuLabel>,
+) {
+  return <PromptMenuLabel {...props} />;
+}
+void PromptMenuLabelSpan;
+
+function PromptBody({ className, ...props }: React.ComponentProps<"div">) {
+  const context = usePromptContext();
+  const textRef = React.useRef<HTMLDivElement | null>(null);
+
+  React.useLayoutEffect(() => {
+    const node = textRef.current;
+    if (!node) return;
+    const update = () => {
+      if (!context.clamped && context.expanded) {
+        context.setOverflowing(false);
+        return;
+      }
+      const overflowing = node.scrollHeight > node.clientHeight + 1;
+      context.setOverflowing(overflowing);
+    };
+    update();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(update);
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [
+    context.value,
+    context.clamped,
+    context.expanded,
+    context.collapsedLines,
+    context,
+  ]);
+
+  return (
+    <div
+      data-component-item="prompt-body"
+      id={context.bodyId}
+      className={cn(
+        "min-w-0 rounded-box-6 bg-surface-main-surface-0 p-2.5 shadow-weak [print-color-adjust:exact] forced-colors:border",
+        className,
+      )}
+      {...props}
+    >
+      <div
+        ref={textRef}
+        data-component-item="prompt-text"
+        dir="auto"
+        className="wrap-anywhere whitespace-pre-wrap text-text-main-base [unicode-bidi:plaintext] not-in-[.folium]:text-15-regular in-[.not-folium]:text-15-regular group-data-clamped/prompt:not-group-data-open/prompt:line-clamp-(--prompt-collapsed-lines) group-data-overflowing/prompt:not-group-data-open/prompt:line-clamp-(--prompt-collapsed-lines) print:line-clamp-none!"
+      >
+        {context.value}
+      </div>
+    </div>
+  );
+}
+
+function PromptExpandIcon({ children }: React.ComponentProps<"span">) {
+  return <>{children}</>;
+}
+
+function PromptCollapseIcon({ children }: React.ComponentProps<"span">) {
+  return <>{children}</>;
+}
+
+function PromptExpandLabel({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-component-item="prompt-expand-label"
+      className={cn("px-1", className)}
+      {...props}
+    />
+  );
+}
+
+function PromptExpandDetail({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"span">) {
+  const context = usePromptContext();
+  if (!context.clamped) return null;
+  return (
+    <span
+      className={cn(
+        "text-text-main-weak group-hover/expand:text-text-main-base",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </span>
+  );
+}
+
+function PromptLineCount() {
+  const context = usePromptContext();
+  return <>{countLines(context.value)}</>;
+}
+
+function PromptCollapseLabel({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return <span className={cn("px-1", className)} {...props} />;
+}
+
+function PromptExpand({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"button">) {
+  const context = usePromptContext();
+  const childArray = React.Children.toArray(children);
+  const expandIcon = childArray.find((c) =>
+    isElementOfType(c, PromptExpandIcon),
+  );
+  const collapseIcon = childArray.find((c) =>
+    isElementOfType(c, PromptCollapseIcon),
+  );
+  const expandLabel = childArray.find((c) =>
+    isElementOfType(c, PromptExpandLabel),
+  );
+  const collapseLabel = childArray.find((c) =>
+    isElementOfType(c, PromptCollapseLabel),
+  );
+
+  return (
+    <div
+      data-component-item="prompt-expand-row"
+      className="relative flex not-group-data-clamped/prompt:not-group-data-overflowing/prompt:hidden print:hidden"
+    >
+      <button
+        type="button"
+        data-component-item="prompt-expand"
+        aria-expanded={context.expanded}
+        aria-controls={context.bodyId}
+        className={cn(
+          "group/expand flex h-7 w-full cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold text-text-main-base outline-hidden select-none after:absolute after:-inset-1 focus-visible:shadow-focus-ring forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-text-main-weak not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-text-main-strong not-data-disabled:hover:[&>svg]:text-text-main-base",
+          className,
+        )}
+        onClick={context.toggleExpanded}
+        {...props}
+      >
+        {context.expanded ? (collapseIcon ?? expandIcon) : expandIcon}
+        {context.expanded ? collapseLabel : expandLabel}
+      </button>
+    </div>
+  );
+}
+
+export {
+  Prompt,
+  PromptActions,
+  PromptBody,
+  PromptCollapseIcon,
+  PromptCollapseLabel,
+  PromptCopied,
+  PromptCopiedIcon,
+  PromptCopy,
+  PromptCopyIcon,
+  PromptCopyLabel,
+  PromptExpand,
+  PromptExpandDetail,
+  PromptExpandIcon,
+  PromptExpandLabel,
+  PromptGroup,
+  PromptHeader,
+  PromptLineCount,
+  PromptMenu,
+  PromptMenuLabel,
+  PromptMenuTrigger,
+  PromptOpenIn,
+  PromptTitle,
+};

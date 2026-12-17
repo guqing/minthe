@@ -1,245 +1,286 @@
-import { NumberInputControlledDemo } from "@/components/examples/number-input/controlled"
-import { NumberInputDisabledDemo } from "@/components/examples/number-input/disabled"
-import { NumberInputFieldDemo } from "@/components/examples/number-input/field"
-import { NumberInputFormatDemo } from "@/components/examples/number-input/format"
-import { NumberInputScrubAreaDemo } from "@/components/examples/number-input/scrub-area"
+import { NumberInputSteppersDemo } from "@/components/examples/number-input/steppers"
+import { NumberInputScrubDemo } from "@/components/examples/number-input/scrub"
+import { NumberInputInvalidDemo } from "@/components/examples/number-input/invalid"
+import { NumberInputSmallDemo } from "@/components/examples/number-input/small"
+import { NumberInputPlayground } from "@/components/playgrounds/number-input"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "number-input",
   title: "Number input",
-  description:
-    "基于 Base UI Number Field 的数值输入：支持加减按钮、键盘步进、格式化和可选的拖拽 scrub 区域。",
+  description: "A Base UI NumberField styled like `Input`. With steppers, the value sits centered between hairline dividers; without them, it looks like an `Input` and can take `Addon`, `Suffix`, `Shortcut`, `Action`, or a `ScrubArea` (drag left or right to change the value).",
   group: "Components",
+  playground: <NumberInputPlayground />,
   examples: [
     {
-      id: "controlled",
-      title: "Controlled number input",
-      description:
-        "受控值通过 value 和 onValueChange 同步；下方显示当前数值，清空输入时为 null。",
-      render: <NumberInputControlledDemo />,
-      code: exampleSources["number-input/controlled"],
+      id: "steppers",
+      title: "Steppers",
+      description: "Steppers on both sides center the value. The description shows a live total.",
+      render: <NumberInputSteppersDemo />,
+      code: exampleSources["number-input/steppers"],
     },
     {
-      id: "disabled",
-      title: "Disabled",
-      description: "disabled 同时作用于输入框和加减按钮，并保留 50% 不透明度。",
-      render: <NumberInputDisabledDemo />,
-      code: exampleSources["number-input/disabled"],
+      id: "scrub",
+      title: "Scrub area",
+      description: "Without steppers, the value is start-aligned, as in an Input. Drag the unit sideways to change the value.",
+      render: <NumberInputScrubDemo />,
+      code: exampleSources["number-input/scrub"],
     },
     {
-      id: "format",
-      title: "Formatting and steps",
-      description:
-        "用 format 传 Intl.NumberFormatOptions；smallStep 和 largeStep 控制 Alt/Shift 加方向键的步长。",
-      render: <NumberInputFormatDemo />,
-      code: exampleSources["number-input/format"],
+      id: "invalid",
+      title: "Invalid",
+      description: "`invalid` shows the destructive ring and the error. The value is below `min`, so the decrement button is disabled.",
+      render: <NumberInputInvalidDemo />,
+      code: exampleSources["number-input/invalid"],
+    },
+    {
+      id: "small",
+      title: "Sizes",
+      description: "`size` on `NumberInput.Group` has no default. Use `base` in forms and `small` in dense rows.",
+      render: <NumberInputSmallDemo />,
+      code: exampleSources["number-input/small"],
     },
   ],
-  anatomy: `<NumberInput defaultValue={100} min={0} max={999}>
-  <NumberInputGroup>
-    <NumberInputDecrement />
-    <NumberInputInput aria-label="Quantity" />
-    <NumberInputIncrement />
-  </NumberInputGroup>
-</NumberInput>`,
+  anatomy: "<NumberInput defaultValue={0} max={10} min={0} name=\"quantity\">\n  <NumberInputHeader>\n    <NumberInputLabel>\n      Quantity\n      <NumberInputOptional>(Optional)</NumberInputOptional>\n    </NumberInputLabel>\n  </NumberInputHeader>\n  <NumberInputGroup size=\"base\">\n    <NumberInputIncrement />\n    <NumberInputControl />\n    <NumberInputDecrement />\n  </NumberInputGroup>\n  <NumberInputDescription>Helper text</NumberInputDescription>\n  <NumberInputError match>Enter a quantity to continue.</NumberInputError>\n</NumberInput>",
   props: [
     {
-      part: "NumberInput",
+      part: "Root",
       props: [
         {
-          name: "value",
-          type: "number | null",
-          description: "受控数值；null 表示空值。",
+          name: "name",
+          type: "string",
+          required: false,
+          description: "Lands on the hidden form input.",
         },
         {
-          name: "defaultValue",
-          type: "number",
-          description: "非受控初始值。",
+          name: "value, defaultValue",
+          type: "number | null",
+          required: false,
+          description: "`null` means cleared. Never a string.",
         },
         {
           name: "onValueChange",
-          type: "(value, eventDetails) => void",
-          description: "数值变化时触发；eventDetails.reason 区分输入、按钮、键盘、scrub 等来源。",
+          type: "(value: number | null, eventDetails) => void",
+          required: false,
+          description: "`eventDetails.reason` includes `\"increment-press\"`, `\"decrement-press\"`, `\"keyboard\"`, `\"input-change\"`, `\"input-clear\"`, `\"input-blur\"`.",
         },
         {
           name: "onValueCommitted",
-          type: "(value, eventDetails) => void",
-          description: "失焦、松开 scrub 或松开加减按钮后提交数值。",
+          type: "(value: number | null, eventDetails) => void",
+          required: false,
+          description: "Fires on blur, Enter, and stepper release.",
         },
         {
-          name: "min / max",
+          name: "min, max",
           type: "number",
-          description: "数值边界；Home/End 在定义了边界时分别跳到 min/max。",
+          required: false,
+          description: "Steppers disable at the bounds.",
         },
         {
           name: "step",
-          type: "number | 'any'",
+          type: "number | \"any\"",
           default: "1",
-          description: "方向键和按钮的步长；传 any 关闭步进校验。",
+          required: false,
+          description: "",
         },
         {
-          name: "smallStep / largeStep",
+          name: "smallStep",
           type: "number",
-          default: "0.1 / 10",
-          description: "Alt 和 Shift 组合方向键时的步长；默认 0.1 和 10。",
+          default: "0.1",
+          required: false,
+          description: "⌥ Alt with an arrow key.",
         },
         {
-          name: "format / locale",
-          type: "Intl.NumberFormatOptions / Intl.LocalesArgument",
-          description: "展示格式和 locale。",
+          name: "largeStep",
+          type: "number",
+          default: "10",
+          required: false,
+          description: "⇧ Shift with an arrow key.",
         },
         {
-          name: "disabled / readOnly / required / name",
-          type: "对应原生属性",
-          description: "禁用、只读、必填和表单字段名。",
-        },
-        {
-          name: "allowWheelScrub / snapOnStep / allowOutOfRange",
+          name: "allowOutOfRange",
           type: "boolean",
           default: "false",
-          description: "滚轮改值、步进吸附，以及输入时不立即钳制越界值。",
+          required: false,
+          description: "Typed values are clamped unless `true`.",
+        },
+        {
+          name: "allowWheelScrub, snapOnStep",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "",
+        },
+        {
+          name: "format, locale",
+          type: "Intl.NumberFormatOptions, Intl.LocalesArgument",
+          required: false,
+          description: "Display formatting only.",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "Renders ` `, so the control, steppers, ScrubArea, and `Tooltip.Info` disable.",
+        },
+        {
+          name: "readOnly, required",
+          type: "boolean",
+          default: "false",
+          required: false,
+          description: "",
         },
         {
           name: "invalid",
           type: "boolean",
-          default: "false",
-          description: "错误状态；在 NumberInputGroup 上同步设置 data-invalid 和 aria-invalid，并使用 destructive 边框。",
+          required: false,
+          description: "Forces the destructive ring and shows `Error`.",
         },
         {
-          name: "render",
-          type: "ReactElement | function",
-          description: "替换根元素；非按钮语义时按 Base UI 约定处理 nativeButton。",
-        },
-      ],
-    },
-    {
-      part: "NumberInputGroup",
-      props: [
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局和宽度类；边框、圆角和焦点环由组件控制。",
-        },
-      ],
-    },
-    {
-      part: "NumberInputInput",
-      props: [
-        {
-          name: "aria-label",
-          type: "string",
-          description: "没有外部 label 时必须提供。",
+          name: "validate",
+          type: "(value, formValues) => string | string[] | Promise | null",
+          required: false,
+          description: "",
         },
         {
-          name: "id",
-          type: "string",
-          description: "与外部 Label 的 htmlFor 关联。",
+          name: "validationMode",
+          type: "\"onSubmit\" | \"onBlur\" | \"onChange\"",
+          default: "\"onSubmit\"",
+          required: false,
+          description: "",
         },
         {
-          name: "className",
-          type: "string",
-          description: "布局类；数值使用 tabular-nums 对齐。",
+          name: "actionsRef",
+          type: "RefObject<Field.Root.Actions>",
+          required: false,
+          description: "Field actions only; NumberField's `actionsRef` is not exposed.",
         },
       ],
     },
     {
-      part: "NumberInputIncrement / NumberInputDecrement",
+      part: "Group",
       props: [
         {
-          name: "aria-label",
-          type: "string",
-          default: '"Increase" / "Decrease"',
-          description: "按钮的可访问名称。",
+          name: "size",
+          type: "\"base\" | \"small\"",
+          required: true,
+          description: "No default. Match neighboring `Input.Group`s.",
         },
         {
-          name: "children",
+          name: "surface",
+          type: "1 | 2",
+          default: "1",
+          required: false,
+          description: "",
+        },
+      ],
+    },
+    {
+      part: "Control",
+      props: [
+        {
+          name: "placeholder, aria-label",
+          type: "native",
+          required: false,
+          description: "",
+        },
+      ],
+    },
+    {
+      part: "ScrubArea",
+      props: [
+        {
+          name: "variant",
+          type: "\"suffix\" | \"addon\"",
+          default: "\"suffix\"",
+          required: false,
+          description: "`\"addon\"` sets `data-input-addon=\"end\"`.",
+        },
+      ],
+    },
+    {
+      part: "Error",
+      props: [
+        {
+          name: "match",
+          type: "boolean | keyof ValidityState",
+          required: false,
+          description: "Renders nothing unless it applies; pair a bare `match` with `invalid`.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
+        {
+          name: "icon",
           type: "ReactNode",
-          description: "默认使用 Plus/Minus 图标；可替换图标或文字。",
-        },
-        {
-          name: "render / nativeButton",
-          type: "ReactElement | function / boolean",
-          description: "换元素时非 button 元素设置 nativeButton={false}。",
-        },
-      ],
-    },
-    {
-      part: "NumberInputScrubArea / NumberInputScrubAreaCursor",
-      props: [
-        {
-          name: "direction",
-          type: '"horizontal" | "vertical"',
-          default: '"horizontal"',
-          description: "拖拽改值的方向。",
-        },
-        {
-          name: "pixelSensitivity",
-          type: "number",
-          default: "2",
-          description: "指针移动多少像素改变一个步长。",
+          default: "<SquareInfo />",
+          required: false,
+          description: "",
         },
       ],
     },
   ],
   keys: [
-    { keys: "ArrowUp / ArrowDown", action: "按 step 增减数值" },
-    { keys: "Shift + ArrowUp / ArrowDown", action: "按 largeStep 增减" },
-    { keys: "Alt + ArrowUp / ArrowDown", action: "按 smallStep 增减" },
-    { keys: "Home / End", action: "在定义了 min/max 时跳到边界" },
-    { keys: "Tab", action: "在输入框和加减按钮之间移动" },
+    { keys: "Tab", action: "Focuses the textbox; steppers stay out of the tab order." },
+    { keys: "Arrow Up / Arrow Down", action: "Steps by `step`." },
+    { keys: "Alt + Arrow", action: "Steps by `smallStep`." },
+    { keys: "Shift + Arrow", action: "Steps by `largeStep`." },
+    { keys: "Home / End", action: "Jumps to `min` / `max` when defined." },
   ],
   stylingHooks: [
-    { name: 'data-slot="number-input"', description: "根容器，带 data-component=\"number-input\"。" },
-    { name: 'data-slot="number-input-group"', description: "输入框和按钮的组合容器。" },
-    { name: 'data-slot="number-input-input"', description: "原生输入元素。" },
-    { name: 'data-slot="number-input-increment" / "number-input-decrement"', description: "加减按钮。" },
-    { name: "data-disabled", description: "禁用状态。" },
-    { name: "data-invalid", description: "NumberInputGroup 组合容器上的错误状态；同步 aria-invalid，并使用 destructive 边框和阴影（根节点不输出 data-invalid）。" },
-    { name: "focus-within:shadow-focus-ring", description: "组合容器上的 1px 内环 + 2px 外环。" },
+    { name: "data-component-item=\"number-input\"", description: "Root `<fieldset>` and field state." },
+    { name: "data-component-item=\"number-input-group\"", description: "The bordered group; `data-size` and `data-surface`." },
+    { name: "data-component-item=\"number-input-control\"", description: "The textbox." },
+    { name: "data-component-item=\"number-input-increment\" / -decrement", description: "Steppers; `data-number-stepper`." },
+    { name: "data-component-item=\"number-input-scrub-area\"", description: "Scrub area; `data-input-addon=\"end\"` for the addon variant." },
+    { name: "data-disabled / data-readonly / data-invalid / data-focused / data-filled", description: "Field state on Root, Control, and steppers." },
   ],
-  classNameContract: [
-    {
-      part: "NumberInput",
-      accepts: "layout, width, flex/grid placement, margin",
-      guidance: "不要在这里改视觉样式；它只负责外层布局。",
-    },
-    {
-      part: "NumberInputGroup",
-      accepts: "width, height, layout",
-      guidance: "默认 h-8、w-full；宽度通过 className 或外层容器控制。",
-    },
-    {
-      part: "NumberInputInput",
-      accepts: "text-align, padding, width",
-      guidance: "不要覆盖颜色、圆角和焦点环。",
-    },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: ["validationMode"],
+      },
+      {
+        part: "Header",
+        accepts: ["justify-between"],
+        lookWith: [],
+      },
+      {
+        part: "Label",
+        accepts: ["sr-only"],
+        lookWith: [],
+      },
+      {
+        part: "Suffix",
+        accepts: ["gap-*"],
+        lookWith: [],
+      },
+    ],
+  },
   accessibility: [
-    "始终用 Label 的 htmlFor 关联 NumberInput 的 id，或给 NumberInputInput 提供 aria-label。",
-    "加减按钮默认带 Increase/Decrease 的 aria-label；替换为自定义内容时保留可访问名称。",
-    "错误状态通过 invalid prop 或外层 Field 的 invalid 传入；组合容器输出 data-invalid 和 aria-invalid，并显示 destructive 边框和阴影。",
-    "只读和禁用状态由 Base UI 同步到原生输入与按钮。",
+    "The textbox is the only tab stop; steppers are pointer targets outside the tab order.",
+    "Arrow keys, Alt/Shift arrows, Home/End, and press-and-hold repeat are built in.",
+    "Root renders a fieldset so disabled state reaches the control, steppers, ScrubArea, and Tooltip.Info.",
+    "Error is announced with `role=\"alert\"` and hides the description while shown.",
   ],
   gotchas: [
-    "NumberInput 的 value 是 number | null；清空输入时得到 null，不要假定一定是 0。",
-    "传入 min 和 step 才能启用原生步进校验；需要任意小数时把 step 设为 \"any\"。",
-    "受控模式必须更新 value；只监听 onValueChange 而不回写会让输入值停留在旧状态。",
-    "不要把加减按钮放到 NumberInputGroup 之外，否则边框和焦点样式不会合并。",
+    "The visible control is a text box, not `<input type=\"number\">`; a hidden input carries `name`.",
+    "Root already uses `render` for its `<fieldset>`; do not pass your own.",
+    "ScrubArea uses pointer lock; Safari and touch show the native cursor.",
+    "Steppers and `ScrubArea variant=\"addon\"` both need the last slot.",
   ],
   patterns: [
     {
-      title: "With field",
-      description: "需要说明和错误提示时，把 NumberInput 放进 Field 并让 FieldLabel 指向根 id。",
-      render: <NumberInputFieldDemo />,
-      code: exampleSources["number-input/field"],
-    },
-    {
-      title: "Scrub area label",
-      description: "拖拽标签需要放在 ScrubArea 内，并通过 htmlFor 关联输入框；标签默认带 ew-resize 光标。",
-      render: <NumberInputScrubAreaDemo />,
-      code: exampleSources["number-input/scrub-area"],
+      title: "Controlled with a live total",
+      description: "Store the value in state and show a live total in the description.",
+      code: "const [seats, setSeats] = useState<number | null>(1);\n\n<NumberInput max={50} min={1} name=\"seats\" onValueChange={setSeats} value={seats}>\n  <NumberInputHeader>\n    <NumberInputLabel>Seats</NumberInputLabel>\n  </NumberInputHeader>\n  <NumberInputGroup size=\"base\">\n    <NumberInputIncrement />\n    <NumberInputControl />\n    <NumberInputDecrement />\n  </NumberInputGroup>\n  <NumberInputDescription>{seats ?? 0} × $12/mo</NumberInputDescription>\n</NumberInput>",
     },
   ],
 })

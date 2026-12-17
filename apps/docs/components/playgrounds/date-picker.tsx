@@ -1,0 +1,73 @@
+"use client";
+
+import { useState } from "react";
+import {
+  DatePicker,
+  DatePickerCalendar,
+  DatePickerHeader,
+  DatePickerLabel,
+  DatePickerPortal,
+  DatePickerPositioner,
+  DatePickerPopup,
+  DatePickerTrigger,
+} from "@minthe/ui/date-picker";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
+
+export function DatePickerPlayground() {
+  const [size, setSize] = useState<"base" | "small">("base");
+
+  const code = [
+    'import { DatePicker } from "@minthe/ui/date-picker"',
+    "",
+    '<DatePicker defaultValue="2026-10-01" name="since">',
+    "  <DatePickerHeader>",
+    "    <DatePickerLabel>Since</DatePickerLabel>",
+    "  </DatePickerHeader>",
+    `  <DatePickerTrigger size="${size}" />`,
+    "  <DatePickerPortal>",
+    "    <DatePickerPositioner>",
+    "      <DatePickerPopup>",
+    "        <DatePickerCalendar />",
+    "      </DatePickerPopup>",
+    "    </DatePickerPositioner>",
+    "  </DatePickerPortal>",
+    "</DatePicker>",
+  ].join("\n");
+
+  return (
+    <PlaygroundPanel
+      code={code}
+      preview={
+        <DatePicker
+          className="w-full max-w-60"
+          defaultValue="2026-10-01"
+          name="since"
+        >
+          <DatePickerHeader>
+            <DatePickerLabel>Since</DatePickerLabel>
+          </DatePickerHeader>
+          <DatePickerTrigger size={size} />
+          <DatePickerPortal>
+            <DatePickerPositioner>
+              <DatePickerPopup>
+                <DatePickerCalendar />
+              </DatePickerPopup>
+            </DatePickerPositioner>
+          </DatePickerPortal>
+        </DatePicker>
+      }
+      controls={[
+        {
+          type: "segmented",
+          label: "size",
+          value: size,
+          options: [
+            { label: "base", value: "base" },
+            { label: "small", value: "small" },
+          ],
+          onChange: (value) => setSize(value as "base" | "small"),
+        },
+      ]}
+    />
+  );
+}

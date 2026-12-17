@@ -1,14 +1,14 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Input, type InputAlign, type InputFont } from "@minthe/ui/input"
-import { PlaygroundPanel } from "@/components/playground/playground-panel"
+import { useState } from "react";
+import { Input, type InputAlign, type InputFont } from "@minthe/ui/input";
+import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function InputPlayground() {
-  const [align, setAlign] = useState<InputAlign>("start")
-  const [font, setFont] = useState<InputFont>("body")
-  const [invalid, setInvalid] = useState(false)
-  const [disabled, setDisabled] = useState(false)
+  const [align, setAlign] = useState<InputAlign>("start");
+  const [font, setFont] = useState<InputFont>("body");
+  const [invalid, setInvalid] = useState(false);
+  const [disabled, setDisabled] = useState(false);
 
   const code = [
     "<Input",
@@ -20,7 +20,7 @@ export function InputPlayground() {
     "/>",
   ]
     .filter((line): line is string => line !== null)
-    .join("\n")
+    .join("\n");
 
   return (
     <PlaygroundPanel
@@ -72,5 +72,5 @@ export function InputPlayground() {
         },
       ]}
     />
-  )
+  );
 }
