@@ -1,8 +1,10 @@
-import {
-  CollapsibleDefaultOpenDemo,
-  CollapsibleDemo,
-  CollapsibleIconDemo,
-} from "@/components/examples/collapsible-demos"
+import { CollapsibleDefaultDemo } from "@/components/examples/collapsible/default"
+import { CollapsibleDefaultOpenDemo } from "@/components/examples/collapsible/default-open"
+import { CollapsibleIconDemo } from "@/components/examples/collapsible/icon"
+import { CollapsibleControlledDemo } from "@/components/examples/collapsible/controlled"
+import { CollapsibleProgressiveDisclosureDemo } from "@/components/examples/collapsible/progressive-disclosure"
+import { CollapsibleRotatingChevronDemo } from "@/components/examples/collapsible/rotating-chevron"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -17,33 +19,15 @@ export default defineComponentDoc({
       title: "Default",
       description:
         "把 CollapsibleTrigger 的 render 指向 Button，展开状态和焦点环都由 Button 接管。",
-      render: <CollapsibleDemo />,
-      code: `<Collapsible>
-  <CollapsibleTrigger render={<Button variant="secondary" size="base" />}>
-    Advanced settings
-  </CollapsibleTrigger>
-  <CollapsibleContent>
-    <div className="pt-2 text-body text-muted-foreground">
-      Search indexing is enabled for this site.
-    </div>
-  </CollapsibleContent>
-</Collapsible>`,
+      render: <CollapsibleDefaultDemo />,
+      code: exampleSources["collapsible/default"],
     },
     {
       id: "default-open",
       title: "Default open",
       description: "defaultOpen 让面板初始展开；受控时改用 open 和 onOpenChange。",
       render: <CollapsibleDefaultOpenDemo />,
-      code: `<Collapsible defaultOpen>
-  <CollapsibleTrigger render={<Button variant="ghost" size="small" />}>
-    Release notes
-  </CollapsibleTrigger>
-  <CollapsibleContent>
-    <div className="rounded-lg border border-border bg-card p-3">
-      Version 1.4 adds docs tables and API field cards.
-    </div>
-  </CollapsibleContent>
-</Collapsible>`,
+      code: exampleSources["collapsible/default-open"],
     },
     {
       id: "icon",
@@ -51,20 +35,15 @@ export default defineComponentDoc({
       description:
         "给触发按钮加 group，配合 data-panel-open 旋转箭头图标，不需要额外状态。",
       render: <CollapsibleIconDemo />,
-      code: `<Collapsible>
-  <CollapsibleTrigger
-    render={<Button variant="ghost" size="small" className="group" />}
-    className="w-full justify-between"
-  >
-    Show changelog
-    <ChevronDown className="transition-transform group-data-[panel-open]:rotate-180" />
-  </CollapsibleTrigger>
-  <CollapsibleContent>
-    <div className="pt-2 text-body text-muted-foreground">
-      Two fixes and one new component in this release.
-    </div>
-  </CollapsibleContent>
-</Collapsible>`,
+      code: exampleSources["collapsible/icon"],
+    },
+    {
+      id: "controlled",
+      title: "Controlled",
+      description:
+        "传 open 和 onOpenChange 接管展开状态，并在下方读出当前状态。",
+      render: <CollapsibleControlledDemo />,
+      code: exampleSources["collapsible/controlled"],
     },
   ],
   anatomy: `<Collapsible open={open} onOpenChange={setOpen}>
@@ -193,30 +172,17 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Progressive disclosure",
-      description: "把低频设置收进 Collapsible，主流程保持简短；触发器用 secondary Button。",
-      render: <CollapsibleDemo />,
-      code: `<Collapsible>
-  <CollapsibleTrigger render={<Button variant="secondary" size="base" />}>
-    Advanced settings
-  </CollapsibleTrigger>
-  <CollapsibleContent>
-    <div className="pt-2 text-body text-muted-foreground">
-      Search indexing is enabled for this site.
-    </div>
-  </CollapsibleContent>
-</Collapsible>`,
+      description:
+        "把低频设置收进 Collapsible，主流程保持简短；触发器用 secondary Button。",
+      render: <CollapsibleProgressiveDisclosureDemo />,
+      code: exampleSources["collapsible/progressive-disclosure"],
     },
     {
       title: "Rotating chevron",
-      description: "用 group + data-panel-open 控制图标旋转，避免受控状态只为了动画。",
-      render: <CollapsibleIconDemo />,
-      code: `<CollapsibleTrigger
-  render={<Button variant="ghost" size="small" className="group" />}
-  className="w-full justify-between"
->
-  Show changelog
-  <ChevronDown className="transition-transform group-data-[panel-open]:rotate-180" />
-</CollapsibleTrigger>`,
+      description:
+        "用 group + data-panel-open 控制图标旋转，避免受控状态只为了动画。",
+      render: <CollapsibleRotatingChevronDemo />,
+      code: exampleSources["collapsible/rotating-chevron"],
     },
   ],
 })

@@ -1,7 +1,9 @@
-import {
-  ListDemo,
-  ListLinksDemo,
-} from "@/components/examples/list-demos"
+import { ListVariantsDemo } from "@/components/examples/list/variants"
+import { ListLinksDemo } from "@/components/examples/list/links"
+import { ListStartDemo } from "@/components/examples/list/start"
+import { ListChecklistDemo } from "@/components/examples/list/checklist"
+import { ListRelatedDocsDemo } from "@/components/examples/list/related-docs"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,35 +18,24 @@ export default defineComponentDoc({
       title: "Variants",
       description:
         "bullet 和 numbered 使用原生 ::marker 着色；checked 用 CSS ::before/::after 画出 brand 色勾选框。",
-      render: <ListDemo />,
-      code: `<List variant="bullet">
-  <ListItem>Local preview</ListItem>
-  <ListItem>Custom domain</ListItem>
-</List>
-<List variant="numbered">
-  <ListItem>Install the CLI</ListItem>
-  <ListItem>Publish the docs</ListItem>
-</List>
-<List variant="checked">
-  <ListItem>Published site</ListItem>
-  <ListItem>Verified domain</ListItem>
-</List>`,
+      render: <ListVariantsDemo />,
+      code: exampleSources["list/variants"],
     },
     {
       id: "links",
       title: "Links inside lists",
-      description: "列表项里可以放 Link；链接自身的下划线和 15px 字号与列表正文一致。",
+      description:
+        "列表项里可以放 Link；链接自身的下划线和 15px 字号与列表正文一致。",
       render: <ListLinksDemo />,
-      code: `<List variant="bullet">
-  <ListItem>
-    <Link href="/docs/components/accordion">Accordion</Link> for stacked
-    disclosure sections.
-  </ListItem>
-  <ListItem>
-    <Link href="/docs/components/pagination">Pagination</Link> for long result
-    sets.
-  </ListItem>
-</List>`,
+      code: exampleSources["list/links"],
+    },
+    {
+      id: "start",
+      title: "Numbered start",
+      description:
+        "numbered 变体支持 start 和 reversed，对应原生 <ol> 属性，用于从已有步骤继续编号。",
+      render: <ListStartDemo />,
+      code: exampleSources["list/start"],
     },
   ],
   anatomy: `<List variant="numbered" start={1}>
@@ -133,23 +124,14 @@ export default defineComponentDoc({
     {
       title: "Checklist",
       description: "发布前检查项用 checked 变体；每项保持短语化。",
-      render: <ListDemo />,
-      code: `<List variant="checked">
-  <ListItem>Published site</ListItem>
-  <ListItem>Verified domain</ListItem>
-  <ListItem>Invited the team</ListItem>
-</List>`,
+      render: <ListChecklistDemo />,
+      code: exampleSources["list/checklist"],
     },
     {
       title: "Related docs",
       description: "相关阅读列表用 bullet，链接直接作为列表项内容。",
-      render: <ListLinksDemo />,
-      code: `<List variant="bullet">
-  <ListItem>
-    <Link href="/docs/components/accordion">Accordion</Link> for stacked
-    disclosure sections.
-  </ListItem>
-</List>`,
+      render: <ListRelatedDocsDemo />,
+      code: exampleSources["list/related-docs"],
     },
   ],
 })

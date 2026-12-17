@@ -1,7 +1,9 @@
-import {
-  ApiFieldDemo,
-  ApiFieldResponseDemo,
-} from "@/components/examples/api-field-demos"
+import { ApiFieldParameterDemo } from "@/components/examples/api-field/parameter"
+import { ApiFieldResponseDemo } from "@/components/examples/api-field/response"
+import { ApiFieldOptionalDemo } from "@/components/examples/api-field/optional"
+import { ApiFieldNestedParameterDemo } from "@/components/examples/api-field/nested-object-parameter"
+import { ApiFieldResponseConstraintsDemo } from "@/components/examples/api-field/response-constraints"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,31 +18,8 @@ export default defineComponentDoc({
       title: "Request parameter",
       description:
         "字段名用 mono code，类型放旁边，Badge 通过 ApiFieldBadges 排列；Footer 可重复多条；子字段放进 Collapsible 触发器。",
-      render: <ApiFieldDemo />,
-      code: `<ApiField>
-  <ApiFieldHeader>
-    <ApiFieldName>cursor</ApiFieldName>
-    <ApiFieldType>string</ApiFieldType>
-    <ApiFieldBadges className="ml-auto">
-      <Badge variant="outline" size="small">Optional</Badge>
-    </ApiFieldBadges>
-  </ApiFieldHeader>
-  <ApiFieldDescription>
-    Opaque pagination cursor returned by the previous response.
-  </ApiFieldDescription>
-  <ApiFieldFooter>
-    <ApiFieldMeta label="Default">null</ApiFieldMeta>
-    <ApiFieldMeta label="Query">?cursor=</ApiFieldMeta>
-  </ApiFieldFooter>
-  <ApiFieldDisclosure>
-    <ApiFieldDisclosureTrigger>Show 1 child field</ApiFieldDisclosureTrigger>
-    <ApiFieldDisclosureContent>
-      <ApiFieldChildren>
-        <ApiField>...</ApiField>
-      </ApiFieldChildren>
-    </ApiFieldDisclosureContent>
-  </ApiFieldDisclosure>
-</ApiField>`,
+      render: <ApiFieldParameterDemo />,
+      code: exampleSources["api-field/parameter"],
     },
     {
       id: "response",
@@ -48,24 +27,15 @@ export default defineComponentDoc({
       description:
         "响应字段用多个 ApiFieldFooter strip 分别展示枚举值和只读约束；每条 strip 自带顶部分隔线与 muted 底色。",
       render: <ApiFieldResponseDemo />,
-      code: `<ApiField>
-  <ApiFieldHeader>
-    <ApiFieldName>status</ApiFieldName>
-    <ApiFieldType>enum</ApiFieldType>
-    <ApiFieldBadges className="ml-auto">
-      <Badge variant="success" size="small">Required</Badge>
-    </ApiFieldBadges>
-  </ApiFieldHeader>
-  <ApiFieldDescription>
-    Current lifecycle state of the deployment.
-  </ApiFieldDescription>
-  <ApiFieldFooter>
-    <ApiFieldMeta label="Enum">active | paused | archived</ApiFieldMeta>
-  </ApiFieldFooter>
-  <ApiFieldFooter>
-    <ApiFieldMeta label="Read only">true</ApiFieldMeta>
-  </ApiFieldFooter>
-</ApiField>`,
+      code: exampleSources["api-field/response"],
+    },
+    {
+      id: "optional",
+      title: "Optional field",
+      description:
+        "没有子字段和折叠面板时，只保留 Header、Description 和一条 Footer 即可。",
+      render: <ApiFieldOptionalDemo />,
+      code: exampleSources["api-field/optional"],
     },
   ],
   anatomy: `<ApiField>
@@ -304,31 +274,14 @@ export default defineComponentDoc({
     {
       title: "Nested object parameter",
       description: "有子字段的参数把子 ApiField 放进 ApiFieldChildren，用触发器描述数量。",
-      render: <ApiFieldDemo />,
-      code: `<ApiFieldDisclosure>
-  <ApiFieldDisclosureTrigger>Show 1 child field</ApiFieldDisclosureTrigger>
-  <ApiFieldDisclosureContent>
-    <ApiFieldChildren>
-      <ApiField>
-        <ApiFieldHeader>
-          <ApiFieldName>id</ApiFieldName>
-          <ApiFieldType>string</ApiFieldType>
-        </ApiFieldHeader>
-      </ApiField>
-    </ApiFieldChildren>
-  </ApiFieldDisclosureContent>
-</ApiFieldDisclosure>`,
+      render: <ApiFieldNestedParameterDemo />,
+      code: exampleSources["api-field/nested-object-parameter"],
     },
     {
       title: "Response constraints",
-      description: "响应字段用多条 Footer strip 拆开枚举、只读等约束，保持每行一件事。",
-      render: <ApiFieldResponseDemo />,
-      code: `<ApiFieldFooter>
-  <ApiFieldMeta label="Enum">active | paused | archived</ApiFieldMeta>
-</ApiFieldFooter>
-<ApiFieldFooter>
-  <ApiFieldMeta label="Read only">true</ApiFieldMeta>
-</ApiFieldFooter>`,
+      description: "响应字段用多条 Footer strip 拆开格式、只读等约束，保持每行一件事。",
+      render: <ApiFieldResponseConstraintsDemo />,
+      code: exampleSources["api-field/response-constraints"],
     },
   ],
 })

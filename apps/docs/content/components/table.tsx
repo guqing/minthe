@@ -1,4 +1,9 @@
-import { TableDemo } from "@/components/examples/table-demos"
+import { TableDefaultDemo } from "@/components/examples/table/default"
+import { TableRowHeadersDemo } from "@/components/examples/table/row-headers"
+import { TableEmptyStateDemo } from "@/components/examples/table/empty-state"
+import { TableSummaryDemo } from "@/components/examples/table/summary-table"
+import { TableSelectedRowDemo } from "@/components/examples/table/selected-row"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -13,36 +18,24 @@ export default defineComponentDoc({
       title: "Default",
       description:
         "Table 外层包一层带边框和圆角的横向滚动容器；表头使用 13px meta 样式，正文 14px，表尾使用 muted 底色。",
-      render: <TableDemo />,
-      code: `<Table>
-  <TableCaption>Monthly API usage by plan</TableCaption>
-  <TableHeader>
-    <TableRow>
-      <TableHead>Plan</TableHead>
-      <TableHead>Requests</TableHead>
-      <TableHead>Status</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableCell>Starter</TableCell>
-      <TableCell>10,000</TableCell>
-      <TableCell><Badge variant="success" size="small">Active</Badge></TableCell>
-    </TableRow>
-    <TableRow data-state="selected">
-      <TableCell>Growth</TableCell>
-      <TableCell>100,000</TableCell>
-      <TableCell><Badge variant="info" size="small">Current</Badge></TableCell>
-    </TableRow>
-  </TableBody>
-  <TableFooter>
-    <TableRow>
-      <TableCell>Total</TableCell>
-      <TableCell>110,000</TableCell>
-      <TableCell />
-    </TableRow>
-  </TableFooter>
-</Table>`,
+      render: <TableDefaultDemo />,
+      code: exampleSources["table/default"],
+    },
+    {
+      id: "row-headers",
+      title: "Row headers",
+      description:
+        "第一列用 TableHead 的 variant=\"row\" 和 scope=\"row\"，让每行有可读的行标题。",
+      render: <TableRowHeadersDemo />,
+      code: exampleSources["table/row-headers"],
+    },
+    {
+      id: "empty-state",
+      title: "Empty state",
+      description:
+        "没有数据时保留表头，并在跨列单元格里给出简短说明。",
+      render: <TableEmptyStateDemo />,
+      code: exampleSources["table/empty-state"],
     },
   ],
   anatomy: `<Table>
@@ -212,32 +205,15 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Summary table",
-      description: "表尾放合计行；状态列使用 Badge，主行动作仍放在表格外的按钮区。",
-      render: <TableDemo />,
-      code: `<Table>
-  <TableCaption>Monthly API usage by plan</TableCaption>
-  <TableHeader>
-    <TableRow>
-      <TableHead>Plan</TableHead>
-      <TableHead>Requests</TableHead>
-    </TableRow>
-  </TableHeader>
-  <TableBody>
-    <TableRow>
-      <TableCell>Starter</TableCell>
-      <TableCell>10,000</TableCell>
-    </TableRow>
-  </TableBody>
-</Table>`,
+      description: "表尾放合计行；数字列保持右对齐，主行动作仍放在表格外的按钮区。",
+      render: <TableSummaryDemo />,
+      code: exampleSources["table/summary-table"],
     },
     {
       title: "Selected row",
-      description: "用 data-state=\"selected\" 表示当前选中行，配合 aria-selected 或附近文本说明选择状态。",
-      render: <TableDemo />,
-      code: `<TableRow data-state="selected">
-  <TableCell>Growth</TableCell>
-  <TableCell>100,000</TableCell>
-</TableRow>`,
+      description: "用 data-state=\"selected\" 表示当前选中行，业务状态同时写在单元格文本或 Badge 中。",
+      render: <TableSelectedRowDemo />,
+      code: exampleSources["table/selected-row"],
     },
   ],
 })

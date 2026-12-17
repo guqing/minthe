@@ -6,17 +6,16 @@ import {
   TableBody,
   TableCaption,
   TableCell,
-  TableFooter,
   TableHead,
   TableHeader,
   TableRow,
 } from "@minthe/ui/table"
 
-export function TableDemo() {
+export function TableSelectedRowDemo() {
   return (
     <div className="w-full max-w-2xl">
       <Table>
-        <TableCaption>Monthly API usage by plan</TableCaption>
+        <TableCaption>Plans available for renewal</TableCaption>
         <TableHeader>
           <TableRow>
             <TableHead>Plan</TableHead>
@@ -53,13 +52,6 @@ export function TableDemo() {
             </TableCell>
           </TableRow>
         </TableBody>
-        <TableFooter>
-          <TableRow>
-            <TableCell>Total</TableCell>
-            <TableCell>110,000</TableCell>
-            <TableCell />
-          </TableRow>
-        </TableFooter>
       </Table>
     </div>
   )

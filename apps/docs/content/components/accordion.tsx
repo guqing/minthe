@@ -1,8 +1,11 @@
 import { AccordionPlayground } from "@/components/playgrounds/accordion"
-import {
-  AccordionDemo,
-  AccordionMultipleDemo,
-} from "@/components/examples/accordion-demos"
+import { AccordionDefaultDemo } from "@/components/examples/accordion/default"
+import { AccordionMultipleDemo } from "@/components/examples/accordion/multiple"
+import { AccordionControlledDemo } from "@/components/examples/accordion/controlled"
+import { AccordionDisabledDemo } from "@/components/examples/accordion/disabled"
+import { AccordionFaqSectionDemo } from "@/components/examples/accordion/faq-section"
+import { AccordionSettingsGroupsDemo } from "@/components/examples/accordion/settings-groups"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -18,17 +21,8 @@ export default defineComponentDoc({
       title: "Default",
       description:
         "默认一次只展开一项；点击已展开项会关闭它。组件会为触发器补上旋转箭头。",
-      render: <AccordionDemo />,
-      code: `<Accordion defaultValue={["getting-started"]}>
-  <AccordionItem value="getting-started">
-    <AccordionHeader>
-      <AccordionTrigger>What is Minthe?</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionContent>
-      Minthe is the shadcn component library for the Mentha design system.
-    </AccordionContent>
-  </AccordionItem>
-</Accordion>`,
+      render: <AccordionDefaultDemo />,
+      code: exampleSources["accordion/default"],
     },
     {
       id: "multiple",
@@ -36,20 +30,23 @@ export default defineComponentDoc({
       description:
         "传入 multiple 后可以同时展开多项；单个 AccordionItem 也可以单独 disabled。",
       render: <AccordionMultipleDemo />,
-      code: `<Accordion multiple defaultValue={["requests", "webhooks"]}>
-  <AccordionItem value="requests">
-    <AccordionHeader>
-      <AccordionTrigger>Request limits</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionContent>Growth plans include 100,000 requests.</AccordionContent>
-  </AccordionItem>
-  <AccordionItem value="disabled" disabled>
-    <AccordionHeader>
-      <AccordionTrigger>Disabled section</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionContent>This section cannot be opened.</AccordionContent>
-  </AccordionItem>
-</Accordion>`,
+      code: exampleSources["accordion/multiple"],
+    },
+    {
+      id: "controlled",
+      title: "Controlled",
+      description:
+        "传 value 和 onValueChange 接管展开状态，并在下方显示当前展开的分组便于核对。",
+      render: <AccordionControlledDemo />,
+      code: exampleSources["accordion/controlled"],
+    },
+    {
+      id: "disabled",
+      title: "Disabled",
+      description:
+        "根级 disabled 会禁用全部触发器，并保持 aria 状态与视觉禁用态一致。",
+      render: <AccordionDisabledDemo />,
+      code: exampleSources["accordion/disabled"],
     },
   ],
   anatomy: `<Accordion defaultValue={["item"]} multiple={false}>
@@ -239,7 +236,7 @@ export default defineComponentDoc({
   ],
   gotchas: [
     "默认 single 模式：打开第二项会自动关闭第一项；需要同时展开时传 multiple。",
-    "内容默认在关闭后卸载，需要保留表单状态时给 Accordion、AccordionItem 或 AccordionContent 传 keepMounted。",
+    "内容默认在关闭后卸载，需要保留表单状态时给 Accordion 根元素或 AccordionContent 传 keepMounted。",
     "AccordionTrigger 已内置旋转箭头，不要再自己塞一个 ChevronDown。",
     "用 render 替换成链接或自定义元素时，如果目标不是原生按钮，必须传 nativeButton={false}。",
   ],
@@ -248,29 +245,15 @@ export default defineComponentDoc({
       title: "FAQ section",
       description:
         "长答案放在 AccordionContent 中，保持标题短语化并默认展开第一项。",
-      render: <AccordionDemo />,
-      code: `<Accordion defaultValue={["getting-started"]}>
-  <AccordionItem value="getting-started">
-    <AccordionHeader>
-      <AccordionTrigger>What is Minthe?</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionContent>Minthe is the shadcn component library.</AccordionContent>
-  </AccordionItem>
-</Accordion>`,
+      render: <AccordionFaqSectionDemo />,
+      code: exampleSources["accordion/faq-section"],
     },
     {
       title: "Settings groups",
       description:
         "设置或 API 文档的多组说明可以传 multiple，让用户同时比对几组内容。",
-      render: <AccordionMultipleDemo />,
-      code: `<Accordion multiple defaultValue={["requests", "webhooks"]}>
-  <AccordionItem value="requests">
-    <AccordionHeader>
-      <AccordionTrigger>Request limits</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionContent>Growth plans include 100,000 requests.</AccordionContent>
-  </AccordionItem>
-</Accordion>`,
+      render: <AccordionSettingsGroupsDemo />,
+      code: exampleSources["accordion/settings-groups"],
     },
   ],
 })

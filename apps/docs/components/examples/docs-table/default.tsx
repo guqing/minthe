@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   DocsTable,
   type DocsTableColumn,
@@ -57,40 +58,21 @@ const rows: DocsTableRow[] = [
   },
 ]
 
-export function DocsTableDemo() {
+export function DocsTableDefaultDemo() {
+  const [copied, setCopied] = React.useState("None")
+
   return (
-    <DocsTable
-      columns={columns}
-      rows={rows}
-      rowHeader
-      caption="Request fields"
-    />
-  )
-}
-
-const pagerColumns: DocsTableColumn[] = [
-  { key: "key", header: "Key" },
-  { key: "value", header: "Value" },
-  { key: "type", header: "Type" },
-]
-
-const pagerRows: DocsTableRow[] = Array.from({ length: 5 }, (_, index) => ({
-  id: `row-${index + 1}`,
-  cells: {
-    key: `key_${index + 1}`,
-    value: `value_${index + 1}`,
-    type: { badge: { label: index % 2 === 0 ? "string" : "number", variant: "secondary" } },
-  },
-}))
-
-export function DocsTablePagerDemo() {
-  return (
-    <DocsTable
-      columns={pagerColumns}
-      rows={pagerRows}
-      rowHeader
-      pageSize={2}
-      caption="Environment variables"
-    />
+    <div className="flex w-full flex-col gap-2">
+      <DocsTable
+        columns={columns}
+        rows={rows}
+        rowHeader
+        caption="Request fields"
+        onCopy={setCopied}
+      />
+      <p className="text-meta-sm text-muted-foreground">
+        Last copied: {copied}
+      </p>
+    </div>
   )
 }

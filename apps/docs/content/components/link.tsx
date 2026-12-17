@@ -1,8 +1,9 @@
-import {
-  LinkDemo,
-  LinkExternalDemo,
-  LinkInlineDemo,
-} from "@/components/examples/link-demos"
+import { LinkDefaultDemo } from "@/components/examples/link/default"
+import { LinkExternalDemo } from "@/components/examples/link/external"
+import { LinkInlineDemo } from "@/components/examples/link/inline"
+import { LinkInlineDocumentationDemo } from "@/components/examples/link/inline-documentation-link"
+import { LinkExternalReferenceDemo } from "@/components/examples/link/external-reference"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -17,13 +18,8 @@ export default defineComponentDoc({
       title: "Default",
       description:
         "默认渲染原生 <a>；iconLeft 和 iconRight 分别放在文字两侧，图标统一 16px 并继承 icon 色。",
-      render: <LinkDemo />,
-      code: `<Link href="/docs/getting-started">Read the quickstart</Link>
-<Link href="/docs/api" iconLeft={<BookOpen />}>API reference</Link>
-<Link href="https://example.com" external iconRight={<ArrowUpRight />}>
-  External guide
-</Link>
-<Link href="mailto:hello@example.com" iconLeft={<Mail />}>Email support</Link>`,
+      render: <LinkDefaultDemo />,
+      code: exampleSources["link/default"],
     },
     {
       id: "external",
@@ -31,9 +27,7 @@ export default defineComponentDoc({
       description:
         "external 会设置 target=\"_blank\" 和 rel=\"noopener noreferrer\"；没有显式 iconRight 时自动补外链图标。",
       render: <LinkExternalDemo />,
-      code: `<Link href="https://example.com" external>
-  opens in a new tab
-</Link>`,
+      code: exampleSources["link/external"],
     },
     {
       id: "inline",
@@ -41,11 +35,7 @@ export default defineComponentDoc({
       description:
         "放在段落里时保持 15px 字号和基线对齐；下划线颜色默认取 border token，悬停切到 foreground。",
       render: <LinkInlineDemo />,
-      code: `<p className="max-w-md text-body-lg text-muted-foreground">
-  Learn more in the{" "}
-  <Link href="/docs/components/button">Button documentation</Link> or read the
-  release notes.
-</p>`,
+      code: exampleSources["link/inline"],
     },
   ],
   anatomy: `<Link href="/docs" iconLeft={<BookOpen />} iconRight={<ArrowRight />}>
@@ -121,17 +111,17 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Inline documentation link",
-      description: "正文内引用其他组件文档时保持一句完整描述，链接文字就是目标名称。",
-      render: <LinkInlineDemo />,
-      code: `<Link href="/docs/components/button">Button documentation</Link>`,
+      description:
+        "正文内引用其他组件文档时保持一句完整描述，链接文字就是目标名称。",
+      render: <LinkInlineDocumentationDemo />,
+      code: exampleSources["link/inline-documentation-link"],
     },
     {
       title: "External reference",
-      description: "外链默认补外链图标；若要指定其他图标，传 iconRight 覆盖。",
-      render: <LinkDemo />,
-      code: `<Link href="https://example.com" external>
-  opens in a new tab
-</Link>`,
+      description:
+        "外链默认补外链图标，并在附近文字里提示会在新窗口打开。",
+      render: <LinkExternalReferenceDemo />,
+      code: exampleSources["link/external-reference"],
     },
   ],
 })
