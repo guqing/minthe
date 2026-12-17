@@ -12,3 +12,6 @@ test-results
 .env.local
 .env.*.local
 apps/docs/public/r
+
+# Agent worktrees
+.claude/
