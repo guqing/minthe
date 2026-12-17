@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import type { ComponentDoc as UnifiedComponentDoc } from "./component-doc-types"
 import {
   BadgeDemo,
   ButtonDemo,
@@ -24,7 +25,7 @@ export type PropRow = {
   description: string
 }
 
-export type ComponentDoc = {
+export type LegacyComponentDoc = {
   slug: string
   title: string
   description: string
@@ -33,7 +34,7 @@ export type ComponentDoc = {
   classNameContract: string
 }
 
-export const componentDocs: ComponentDoc[] = [
+export const componentDocs: LegacyComponentDoc[] = [
   {
     slug: "button",
     title: "Button",
@@ -314,3 +315,28 @@ export const componentDocs: ComponentDoc[] = [
     classNameContract: "只接受尺寸和布局类；滚动条颜色走 border。",
   },
 ]
+
+export { componentDocs as legacyComponentDocs }
+
+export function toUnifiedDoc(doc: LegacyComponentDoc): UnifiedComponentDoc {
+  return {
+    slug: doc.slug,
+    title: doc.title,
+    description: doc.description,
+    group: "Form controls",
+    examples: [
+      {
+        id: "preview",
+        title: "Preview",
+        render: doc.demo,
+      },
+    ],
+    props: [{ part: doc.title, props: doc.props }],
+    classNameContract: [
+      {
+        part: doc.title,
+        accepts: doc.classNameContract,
+      },
+    ],
+  }
+}

@@ -1,9 +1,12 @@
+"use client"
+
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import { Loader2 } from "lucide-react"
 import { cn } from "@/lib/cn"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent bg-clip-padding text-label outline-none select-none transition-[background-color,box-shadow,color] focus-visible:ring-0 focus-visible:shadow-focus-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-transparent bg-clip-padding text-label outline-none select-none transition-[background-color,box-shadow,color] focus-visible:ring-0 focus-visible:shadow-focus-ring disabled:pointer-events-none disabled:opacity-50 data-disabled:opacity-50 data-loading:cursor-wait [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
@@ -43,6 +46,7 @@ export interface ButtonProps extends ButtonPrimitive.Props {
   variant: ButtonVariant
   size: ButtonSize
   shape?: ButtonShape
+  loading?: boolean
 }
 
 function Button({
@@ -50,15 +54,36 @@ function Button({
   variant,
   size,
   shape = "default",
+  loading = false,
+  disabled,
+  onClick,
+  focusableWhenDisabled,
+  children,
   ...props
 }: ButtonProps) {
   return (
     <ButtonPrimitive
       data-slot="button"
       data-component="button"
+      data-loading={loading ? "" : undefined}
+      aria-busy={loading || undefined}
+      disabled={loading ? false : disabled}
+      focusableWhenDisabled={loading ? true : focusableWhenDisabled}
+      onClick={(event) => {
+        if (loading) {
+          event.preventDefault()
+          return
+        }
+        onClick?.(event)
+      }}
       className={cn(buttonVariants({ variant, size, shape }), className)}
       {...props}
-    />
+    >
+      {loading ? (
+        <Loader2 className="animate-spin" aria-hidden="true" />
+      ) : null}
+      {children}
+    </ButtonPrimitive>
   )
 }
 

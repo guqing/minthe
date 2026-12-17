@@ -13,7 +13,7 @@
     "lint": "node scripts/lint.mjs",
     "type-check": "pnpm -r --if-present type-check",
     "test": "pnpm -r --if-present test",
-    "build:registry": "shadcn build --output apps/docs/public/r",
+    "build:registry": "node scripts/build-registry.mjs && shadcn build --output apps/docs/public/r",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test --grep @a11y"
   },

@@ -55,4 +55,22 @@ describe("Button", () => {
       "aspect-square"
     )
   })
+
+  it("keeps focus and blocks presses while loading", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+
+    render(
+      <Button variant="primary" size="base" loading onClick={onClick}>
+        Save
+      </Button>
+    )
+
+    const button = screen.getByRole("button", { name: /Save/ })
+    expect(button).toHaveAttribute("aria-busy", "true")
+    expect(button).not.toBeDisabled()
+
+    await user.click(button)
+    expect(onClick).not.toHaveBeenCalled()
+  })
 })
