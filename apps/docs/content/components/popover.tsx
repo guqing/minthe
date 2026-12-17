@@ -1,7 +1,7 @@
-import { PopoverBasicDemo } from "@/components/examples/popover/basic"
-import { PopoverControlledDemo } from "@/components/examples/popover/controlled"
-import { PopoverInlineConfirmationDemo } from "@/components/examples/popover/inline-confirmation"
-import { PopoverWithFormDemo } from "@/components/examples/popover/with-form"
+import { PopoverPlayground } from "@/components/playgrounds/popover"
+import PopoverRenameExample from "@/components/examples/popover/rename"
+import PopoverSettingsExample from "@/components/examples/popover/settings"
+import PopoverStatusExample from "@/components/examples/popover/status"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -9,183 +9,204 @@ export default defineComponentDoc({
   slug: "popover",
   title: "Popover",
   description:
-    "锚定在触发器上的非模态浮层，基于 Base UI Popover，支持标题与描述、受控展开、表单内容和任意交互。",
+    "Anchored, non-modal panel for mixed content (fields, switches, buttons) that points at the control that opened it.",
   group: "Components",
+  playground: <PopoverPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
+      id: "rename",
+      title: "Form",
       description:
-        "Trigger 组合一个 Button，Content 通过 Portal 渲染并跟随触发器定位；下方显示当前展开状态。",
-      render: <PopoverBasicDemo />,
-      code: exampleSources["popover/basic"],
+        "A small form anchored to its trigger. Fields take `surface={2}` inside the popup.",
+      render: <PopoverRenameExample />,
+      code: exampleSources["popover/rename"],
     },
     {
-      id: "controlled",
-      title: "Controlled",
+      id: "settings",
+      title: "Settings",
       description:
-        "传 open 与 onOpenChange 控制展开状态；内容区里的按钮可以主动关闭浮层。",
-      render: <PopoverControlledDemo />,
-      code: exampleSources["popover/controlled"],
+        "A popup of switches that apply right away, so it needs no footer.",
+      render: <PopoverSettingsExample />,
+      code: exampleSources["popover/settings"],
     },
     {
-      id: "with-form",
-      title: "With form",
+      id: "status",
+      title: "Without a title",
       description:
-        "浮层里可以放输入控件；用 Label 关联输入框，保存后关闭并反馈结果。",
-      render: <PopoverWithFormDemo />,
-      code: exampleSources["popover/with-form"],
+        "A popup without a `Popover.Title` needs an `aria-label` . This one opens toward the inline end of an icon button.",
+      render: <PopoverStatusExample />,
+      code: exampleSources["popover/status"],
     },
   ],
-  anatomy: `<Popover>
-  <PopoverTrigger render={<Button variant="secondary" size="base" />}>
-    Open popover
-  </PopoverTrigger>
-  <PopoverContent>
-    <PopoverHeader>
-      <PopoverTitle>Project details</PopoverTitle>
-      <PopoverDescription>Last updated today.</PopoverDescription>
-    </PopoverHeader>
-  </PopoverContent>
-</Popover>`,
+  anatomy: "import { Popover, PopoverClose, PopoverDescription, PopoverFooter, PopoverHeader, PopoverPopup, PopoverPortal, PopoverPositioner, PopoverTitle, PopoverTrigger } from \"@minthe/ui/popover\";\n<Popover>\n  <PopoverTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Rename page\n      </Button>\n    }\n  />\n  <PopoverPortal>\n    <PopoverPositioner align=\"start\">\n      <PopoverPopup className=\"w-80\">\n        <PopoverHeader>\n          <PopoverTitle>Rename page</PopoverTitle>\n          <PopoverDescription>\n            The slug updates with the title.\n          </PopoverDescription>\n        </PopoverHeader>\n        <Input.Root name=\"title\">\n          <Input.Header>\n            <Input.Label>Title</Input.Label>\n          </Input.Header>\n          <Input.Group size=\"base\" surface={2}>\n            <Input.Control defaultValue=\"Getting started\" />\n          </Input.Group>\n        </Input.Root>\n        <PopoverFooter>\n          <PopoverClose\n            render={\n              <Button size=\"small\" variant=\"secondary\">\n                Cancel\n              </Button>\n            }\n          />\n          <PopoverClose\n            render={\n              <Button size=\"small\" variant=\"primary\">\n                Save\n              </Button>\n            }\n          />\n        </PopoverFooter>\n      </PopoverPopup>\n    </PopoverPositioner>\n  </PopoverPortal>\n</Popover>",
   props: [
     {
-      part: "Popover",
+      part: "Root",
       props: [
         {
-          name: "open / defaultOpen",
+          name: "open, defaultOpen",
           type: "boolean",
-          description: "受控或非受控的展开状态。",
+          default: "Default false",
+          description: "",
         },
         {
           name: "onOpenChange",
           type: "(open, eventDetails) => void",
-          description: "展开状态变化回调，保留 Base UI 的 reason 和 event。",
+          description: "",
         },
         {
           name: "modal",
-          type: "boolean | 'trap-focus'",
-          default: "false",
-          description: "是否锁定外部交互或陷阱焦点；一般浮层保持非模态。",
+          type: "boolean | \"trap-focus\"",
+          default: "Default false",
+          description: "`true` blocks outside interaction; add ` ` first inside `Portal` . `\"trap-focus\"` traps focus without blocking outside pointer events.",
         },
       ],
     },
     {
-      part: "PopoverTrigger",
+      part: "Trigger",
+      props: [
+        {
+          name: "nativeButton",
+          type: "boolean",
+          default: "Default true",
+          description: "Set `false` only when `render` is not a ` ` .",
+        },
+        {
+          name: "openOnHover",
+          type: "boolean",
+          default: "Default false",
+          description: "Adds hover to click and tap. Only for a read-only preview such as a profile card; a popover with fields or actions opens on click only, and plain text belongs in a Tooltip.",
+        },
+        {
+          name: "delay, closeDelay",
+          type: "number",
+          default: "Default 300",
+          description: "In milliseconds, with `openOnHover` only. `closeDelay` defaults to `0` .",
+        },
+      ],
+    },
+    {
+      part: "Positioner",
+      props: [
+        {
+          name: "side",
+          type: "\"top\" | \"bottom\" | \"left\" | \"right\" | \"inline-start\" | \"inline-end\"",
+          default: "Default \"bottom\"",
+          description: "Prefer `inline-*` for RTL.",
+        },
+        {
+          name: "align",
+          type: "\"start\" | \"center\" | \"end\"",
+          default: "Default \"center\"",
+          description: "",
+        },
+        {
+          name: "sideOffset",
+          type: "number",
+          default: "Default 6",
+          description: "Base UI: `0` .",
+        },
+        {
+          name: "anchor",
+          type: "Element | VirtualElement | RefObject<Element | null> | function | null",
+          description: "Anchors the popup somewhere other than the trigger.",
+        },
+      ],
+    },
+    {
+      part: "Popup",
+      props: [
+        {
+          name: "aria-label",
+          type: "string",
+          description: "Required when there is no `Title` .",
+        },
+        {
+          name: "initialFocus, finalFocus",
+          type: "boolean | RefObject<HTMLElement | null> | function",
+          description: "Defaults: the first tabbable element (the popup itself on touch), then the trigger on close. Override `finalFocus` only when the trigger is gone.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
       props: [
         {
           name: "render",
           type: "ReactElement | function",
-          description:
-            "替换触发元素；通常组合 Button，不是原生 button 时加 nativeButton={false}。",
-        },
-        {
-          name: "id",
-          type: "string",
-          description: "配合外部 Label 的 htmlFor 使用。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用触发器。",
-        },
-      ],
-    },
-    {
-      part: "PopoverContent",
-      props: [
-        {
-          name: "side",
-          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end"',
-          default: '"bottom"',
-          description: "相对触发器的弹出方向。",
-        },
-        {
-          name: "align",
-          type: '"start" | "center" | "end"',
-          default: '"center"',
-          description: "对齐方式。",
-        },
-        {
-          name: "sideOffset / alignOffset",
-          type: "number",
-          default: "4 / 0",
-          description: "弹层偏移量。",
-        },
-        {
-          name: "initialFocus",
-          type: "boolean | RefObject | function",
-          description: "打开时的初始焦点；默认按 Base UI 行为决定。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受宽度、max-width 等布局类；背景和阴影由组件决定。",
-        },
-      ],
-    },
-    {
-      part: "PopoverHeader / PopoverTitle / PopoverDescription",
-      props: [
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；字号、颜色和间距由组件决定。",
+          default: "Trigger",
+          required: true,
+          description: "Required in practice, not by type: a ` ` .",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Enter / Space / ArrowDown", action: "在触发器上打开浮层" },
-    { keys: "Tab / Shift+Tab", action: "在触发器和浮层内可交互元素间移动焦点" },
-    { keys: "Escape", action: "关闭浮层并把焦点还给触发器" },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Backdrop",
+        accepts: ["z-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Description",
+        accepts: ["text-pretty", "text-balance"],
+        lookWith: [""],
+      },
+      {
+        part: "Footer",
+        accepts: ["items-*", "justify-*", "flex-row", "flex-col", "flex-wrap", "gap-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Header",
+        accepts: ["items-*", "justify-*", "flex-row", "gap-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Popup",
+        accepts: ["w-*", "min-w-*", "max-w-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Positioner",
+        accepts: ["z-*"],
+        lookWith: ["side", "align"],
+      },
+      {
+        part: "Title",
+        accepts: ["sr-only", "text-pretty", "text-balance"],
+        lookWith: [""],
+      },
+      {
+        part: "Trigger",
+        accepts: ["m-*", "order-*", "self-*", "col-*"],
+        lookWith: [""],
+      },
+    ],
+  },
   stylingHooks: [
-    { name: 'data-slot="popover"', description: "根节点标记（Root 不直接渲染 DOM）。" },
-    { name: 'data-slot="popover-trigger"', description: "触发元素。" },
-    { name: 'data-slot="popover-content"', description: "浮层容器。" },
-    { name: 'data-slot="popover-header" / "popover-title" / "popover-description"', description: "标题和说明区域。" },
-    { name: "data-popup-open", description: "触发器处于打开态。" },
-    { name: "data-open / data-closed", description: "弹层开关动画状态。" },
-    { name: "data-side", description: "当前弹出方向。" },
-    { name: "focus-visible:shadow-focus-ring", description: "焦点环。" },
-  ],
-  classNameContract: [
     {
-      part: "PopoverTrigger",
-      accepts: "width, margin, grid placement",
-      guidance: "通常 render 成 Button；不要在触发器上覆盖颜色和圆角。",
+      name: "Styling hooks",
+      description: "Hooks follow `popover-<part-kebab>`. Trigger and Close keep `button` when you pass `render`; target the trigger through `data-popup-open`. The viewport gets `data-activation-direction` and `data-transitioning`. These parts portal into `document.body`, so select them globally, not under the trigger.",
     },
-    {
-      part: "PopoverContent",
-      accepts: "width, max-width, padding, margin, position, z-index",
-      guidance: "默认 w-72；宽度可按内容调整，背景、阴影和圆角由组件决定。",
-    },
-    {
-      part: "PopoverHeader / PopoverTitle / PopoverDescription",
-      accepts: "margin, gap, grid, scroll-mt-*",
-      guidance: "不要改字号、字重或颜色。",
-    },
-  ],
-  accessibility: [
-    "PopoverTrigger 保留原生按钮语义；用 Button render 时继承按钮文字作为可访问名称。",
-    "PopoverTitle 会关联弹层的 aria-labelledby，PopoverDescription 关联 aria-describedby；有标题时优先使用这两个 part。",
-    "默认非模态：点击外部或按 Escape 关闭并把焦点还给触发器；需要锁定页面时传 modal。",
-    "Popover 非模态且可通过外部点击或 Escape 关闭；破坏性、不可撤销的操作应使用 AlertDialog，可撤销的轻量确认才放进 Popover。",
   ],
   gotchas: [
-    "Popover 没有导出 Close part；需要内容内按钮关闭时用受控 open 和 onOpenChange，或调用 actionsRef.close。",
-    "PopoverContent 默认固定宽度 w-72；表单或自定义面板用 className 调整宽度布局，不要覆盖视觉样式。",
-    "render 换成非 <button> 元素时记得 nativeButton={false}。",
-    "浮层渲染在 Portal 中；祖先元素的 transform 会影响定位坐标系，注意层级和滚动容器。",
+    "Children add no inset of their own: the popup pads once (12px) and spaces blocks 12px apart (`gap-3`).",
+    "Long content scrolls inside the popup (capped by `--available-height` and `--available-width`); do not set `overflow` or `max-h`.",
+    "No mobile fallback: the popup stays anchored on every viewport, unlike Menu and Drawer.",
+    "Inside a Dialog or Drawer, the popover opens above the overlay with no Backdrop, `z-*`, or `container`.",
+    "Multiple or detached triggers use Base UI's `createHandle()` and `handle` props. Mentha's `Popover` does not re-export it: import it from `@base-ui/react/popover` and add that dependency yourself.",
   ],
   patterns: [
     {
-      title: "Inline confirmation",
-      description: "用非模态浮层确认轻量可撤销操作，避免打断当前页面流程；破坏性不可撤销操作仍用 AlertDialog。",
-      render: <PopoverInlineConfirmationDemo />,
-      code: exampleSources["popover/inline-confirmation"],
+      title: "Modal with backdrop",
+      code: "import { Popover, PopoverBackdrop, PopoverPopup, PopoverPortal, PopoverPositioner, PopoverTrigger } from \"@minthe/ui/popover\";\n<Popover modal>\n  <PopoverTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Confirm domain\n      </Button>\n    }\n  />\n  <PopoverPortal>\n    <PopoverBackdrop />\n    <PopoverPositioner align=\"start\">\n      <PopoverPopup className=\"w-72\">…</PopoverPopup>\n    </PopoverPositioner>\n  </PopoverPortal>\n</Popover>",
+    },
+    {
+      title: "Placement without a Title",
+      code: "import { PopoverDescription, PopoverPopup, PopoverPositioner } from \"@minthe/ui/popover\";\n<PopoverPositioner side=\"inline-end\">\n  <PopoverPopup aria-label=\"Site status\">\n    <PopoverDescription>Serving from docs.acme.com.</PopoverDescription>\n  </PopoverPopup>\n</PopoverPositioner>",
     },
   ],
 })

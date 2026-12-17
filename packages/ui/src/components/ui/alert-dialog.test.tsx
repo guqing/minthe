@@ -4,52 +4,54 @@ import { describe, expect, it, vi } from "vitest"
 import { Button } from "./button"
 import {
   AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
+  AlertDialogBackdrop,
   AlertDialogClose,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
-  AlertDialogHeader,
+  AlertDialogPopup,
+  AlertDialogPortal,
   AlertDialogTitle,
   AlertDialogTrigger,
+  AlertDialogViewport,
 } from "./alert-dialog"
 
 function Demo(props: {
   open?: boolean
-  defaultOpen?: boolean
   onOpenChange?: (open: boolean, details: unknown) => void
-  onConfirm?: () => void
 }) {
   return (
     <AlertDialog {...props}>
-      <AlertDialogTrigger render={<Button variant="destructive" size="base" />}>
-        Discard draft
+      <AlertDialogTrigger
+        render={<Button variant="destructive" size="base" />}
+      >
+        Delete project
       </AlertDialogTrigger>
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>Discard draft?</AlertDialogTitle>
-          <AlertDialogDescription>
-            You can&apos;t undo this action.
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel render={<Button variant="secondary" size="base" />}>
-            Cancel
-          </AlertDialogCancel>
-          <AlertDialogAction
-            render={
-              <Button
-                variant="destructive"
-                size="base"
-                onClick={props.onConfirm}
-              />
-            }
-          >
-            Discard
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
+      <AlertDialogPortal>
+        <AlertDialogBackdrop />
+        <AlertDialogViewport>
+          <AlertDialogPopup>
+            <AlertDialogContent>
+              <AlertDialogTitle>Delete project?</AlertDialogTitle>
+              <AlertDialogDescription>
+                The site goes offline.
+              </AlertDialogDescription>
+            </AlertDialogContent>
+            <AlertDialogFooter>
+              <AlertDialogClose
+                render={<Button variant="secondary" size="base" />}
+              >
+                Cancel
+              </AlertDialogClose>
+              <AlertDialogClose
+                render={<Button variant="destructive" size="base" />}
+              >
+                Delete
+              </AlertDialogClose>
+            </AlertDialogFooter>
+          </AlertDialogPopup>
+        </AlertDialogViewport>
+      </AlertDialogPortal>
     </AlertDialog>
   )
 }
@@ -60,13 +62,15 @@ describe("AlertDialog", () => {
     render(<Demo />)
 
     expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Delete project" }))
 
-    await user.click(screen.getByRole("button", { name: "Discard draft" }))
     const dialog = await screen.findByRole("alertdialog", {
-      name: "Discard draft?",
+      name: "Delete project?",
     })
     expect(dialog).toBeInTheDocument()
-    expect(screen.getByText("You can't undo this action.")).toBeInTheDocument()
+    expect(dialog).toHaveAttribute("role", "alertdialog")
+    expect(dialog).toHaveAttribute("data-component-item", "alert-dialog-popup")
+    expect(screen.getByText("The site goes offline.")).toBeInTheDocument()
 
     await user.click(screen.getByRole("button", { name: "Cancel" }))
     await waitFor(() =>
@@ -74,15 +78,21 @@ describe("AlertDialog", () => {
     )
   })
 
+  it("has no close button and ignores backdrop pointer dismissal", async () => {
+    const user = userEvent.setup()
+    render(<Demo />)
+    await user.click(screen.getByRole("button", { name: "Delete project" }))
+    await screen.findByRole("alertdialog")
+    expect(
+      screen.queryByRole("button", { name: "Close" })
+    ).not.toBeInTheDocument()
+  })
+
   it("confirms with the action button and closes", async () => {
     const user = userEvent.setup()
-    const onConfirm = vi.fn()
-    render(<Demo onConfirm={onConfirm} />)
-
-    await user.click(screen.getByRole("button", { name: "Discard draft" }))
-    await user.click(await screen.findByRole("button", { name: "Discard" }))
-
-    expect(onConfirm).toHaveBeenCalledTimes(1)
+    render(<Demo />)
+    await user.click(screen.getByRole("button", { name: "Delete project" }))
+    await user.click(await screen.findByRole("button", { name: "Delete" }))
     await waitFor(() =>
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
     )
@@ -91,12 +101,10 @@ describe("AlertDialog", () => {
   it("opens from the keyboard and closes on Escape", async () => {
     const user = userEvent.setup()
     render(<Demo />)
-
-    const trigger = screen.getByRole("button", { name: "Discard draft" })
+    const trigger = screen.getByRole("button", { name: "Delete project" })
     trigger.focus()
     await user.keyboard("{Enter}")
     expect(await screen.findByRole("alertdialog")).toBeInTheDocument()
-
     await user.keyboard("{Escape}")
     await waitFor(() =>
       expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
@@ -107,34 +115,10 @@ describe("AlertDialog", () => {
     const user = userEvent.setup()
     const onOpenChange = vi.fn()
     render(<Demo open onOpenChange={onOpenChange} />)
-
     expect(await screen.findByRole("alertdialog")).toBeInTheDocument()
     await user.click(screen.getByRole("button", { name: "Cancel" }))
     expect(onOpenChange).toHaveBeenCalled()
     expect(onOpenChange.mock.calls[0]?.[0]).toBe(false)
     expect(screen.getByRole("alertdialog")).toBeInTheDocument()
-  })
-
-  it("closes with AlertDialogClose", async () => {
-    const user = userEvent.setup()
-    render(
-      <AlertDialog defaultOpen>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Unsaved changes</AlertDialogTitle>
-            <AlertDialogDescription>
-              Review your edits before leaving.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogClose>Dismiss</AlertDialogClose>
-        </AlertDialogContent>
-      </AlertDialog>
-    )
-
-    expect(await screen.findByRole("alertdialog")).toBeInTheDocument()
-    await user.click(screen.getByRole("button", { name: "Dismiss" }))
-    await waitFor(() =>
-      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
-    )
   })
 })

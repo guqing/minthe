@@ -1,7 +1,8 @@
-import { MenuBasicDemo } from "@/components/examples/menu/basic"
-import { MenuCheckableDemo } from "@/components/examples/menu/checkable"
-import { MenuInlineActionsDemo } from "@/components/examples/menu/inline-actions"
-import { MenuLinksDemo } from "@/components/examples/menu/links"
+import { MenuPlayground } from "@/components/playgrounds/menu"
+import MenuPageActionsExample from "@/components/examples/menu/page-actions"
+import MenuViewOptionsExample from "@/components/examples/menu/view-options"
+import MenuSortExample from "@/components/examples/menu/sort"
+import MenuSubmenuExample from "@/components/examples/menu/submenu"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -9,248 +10,291 @@ export default defineComponentDoc({
   slug: "menu",
   title: "Menu",
   description:
-    "下拉动作菜单，基于 Base UI Menu，支持分组、分隔线、复选/单选菜单项、链接项和子菜单。",
+    "Dropdown of actions (plus checkbox and radio settings) opened from a trigger button; below 640px it becomes a bottom sheet.",
   group: "Components",
+  playground: <MenuPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Actions",
+      id: "page-actions",
+      title: "Icons and shortcuts",
       description:
-        "MenuTrigger 用 render 换成 Button，菜单内容通过 MenuContent 渲染到 Portal；点击后显示最后执行的动作。",
-      render: <MenuBasicDemo />,
-      code: exampleSources["menu/basic"],
+        "Items take a leading icon and a `Menu.ItemShortcut` at the end.",
+      render: <MenuPageActionsExample />,
+      code: exampleSources["menu/page-actions"],
     },
     {
-      id: "checkable",
-      title: "Checkbox and radio items",
+      id: "view-options",
+      title: "Checkbox items",
       description:
-        "复选项用 MenuCheckboxItem，互斥选项放进 MenuRadioGroup + MenuRadioItem。",
-      render: <MenuCheckableDemo />,
-      code: exampleSources["menu/checkable"],
+        "Checkbox items stay open on toggle. Draw them as a switch or as a check mark at the end.",
+      render: <MenuViewOptionsExample />,
+      code: exampleSources["menu/view-options"],
     },
     {
-      id: "links",
-      title: "Links and submenu",
+      id: "sort",
+      title: "Radio items with descriptions",
       description:
-        "导航项用 MenuLinkItem，嵌套操作放进 MenuSubmenu；子菜单沿用 MenuContent 渲染。",
-      render: <MenuLinksDemo />,
-      code: exampleSources["menu/links"],
+        "A radio group picks one value. Each option can carry a second line.",
+      render: <MenuSortExample />,
+      code: exampleSources["menu/sort"],
+    },
+    {
+      id: "submenu",
+      title: "Submenu",
+      description:
+        "A submenu repeats `Menu.Portal` , `Menu.Positioner` , and `Menu.Popup` , and its trigger gets a chevron by default.",
+      render: <MenuSubmenuExample />,
+      code: exampleSources["menu/submenu"],
     },
   ],
-  anatomy: `<Menu>
-  <MenuTrigger render={<Button variant="secondary" size="base" />}>
-    Actions
-  </MenuTrigger>
-  <MenuContent>
-    <MenuGroup>
-      <MenuLabel>Page</MenuLabel>
-      <MenuItem>Duplicate</MenuItem>
-      <MenuLinkItem href="/settings">Settings</MenuLinkItem>
-    </MenuGroup>
-    <MenuSeparator />
-    <MenuCheckboxItem defaultChecked>Show grid</MenuCheckboxItem>
-    <MenuRadioGroup defaultValue="comfortable">
-      <MenuRadioItem value="comfortable">Comfortable</MenuRadioItem>
-      <MenuRadioItem value="compact">Compact</MenuRadioItem>
-    </MenuRadioGroup>
-    <MenuSubmenu>
-      <MenuSubmenuTrigger>More</MenuSubmenuTrigger>
-      <MenuContent>
-        <MenuItem>Archive</MenuItem>
-      </MenuContent>
-    </MenuSubmenu>
-  </MenuContent>
-</Menu>`,
+  anatomy: "import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from \"@minthe/ui/menu\";\n<Menu>\n  <MenuTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Actions\n      </Button>\n    }\n  />\n  <MenuPortal>\n    <MenuPositioner align=\"start\">\n      <MenuPopup>\n        <MenuItem>\n          <CircleHalfFill />\n          Add to library\n        </MenuItem>\n        <MenuItem disabled>Export</MenuItem>\n        <MenuSeparator />\n        <MenuItem variant=\"destructive\">Delete</MenuItem>\n      </MenuPopup>\n    </MenuPositioner>\n  </MenuPortal>\n</Menu>",
   props: [
     {
-      part: "Menu",
+      part: "Root",
       props: [
         {
-          name: "open / defaultOpen",
-          type: "boolean",
-          description: "受控或非受控的菜单开关。",
-        },
-        {
-          name: "onOpenChange",
-          type: "(open, eventDetails) => void",
-          description: "菜单开关回调，保留 reason 和 event。",
-        },
-        {
-          name: "modal",
-          type: "boolean",
-          default: "true",
-          description: "打开时是否锁定页面滚动和外部交互。",
-        },
-        {
-          name: "orientation",
-          type: '"vertical" | "horizontal"',
-          default: '"vertical"',
-          description: "决定方向键导航方向。",
+          name: "open, defaultOpen, onOpenChange",
+          type: "Base UI",
+          description: "`open` defaults to `false` and `modal` to `true` .",
         },
       ],
     },
     {
-      part: "MenuTrigger",
+      part: "Trigger",
       props: [
         {
           name: "render",
           type: "ReactElement | function",
-          description:
-            "替换触发元素；不是 <button> 时加 nativeButton={false}。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用触发器。",
-        },
-        {
-          name: "openOnHover",
-          type: "boolean",
-          default: "false",
-          description: "悬停时打开，可配合 delay / closeDelay。",
+          required: true,
+          description: "Required in practice, not by type: a ` ` .",
         },
       ],
     },
     {
-      part: "MenuContent",
+      part: "Positioner",
       props: [
         {
-          name: "side / align",
-          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
-          default: '"bottom" / "start"',
-          description: "弹层定位。",
+          name: "side, align",
+          type: "Base UI",
+          description: "Defaults: `\"bottom\"` , `\"center\"` ; submenus `\"inline-end\"` , `\"start\"` . Ignored below 640px.",
         },
         {
-          name: "sideOffset / alignOffset",
+          name: "sideOffset",
           type: "number",
-          default: "4 / 0",
-          description: "弹层偏移量。",
-        },
-        {
-          name: "finalFocus",
-          type: "boolean | RefObject | function",
-          description: "关闭菜单后的焦点落点。",
+          default: "Default 6",
+          description: "Base UI: `0` .",
         },
       ],
     },
     {
-      part: "MenuItem / MenuLinkItem",
+      part: "Item",
       props: [
         {
-          name: "onClick",
-          type: "(event) => void",
-          description: "点击菜单项的回调；MenuItem 默认点击后关闭菜单。",
+          name: "variant",
+          type: "\"default\" | \"destructive\"",
+          default: "Default \"default\"",
+          description: "Added by Mentha.",
         },
         {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用该菜单项。",
+          name: "disabled, onClick, closeOnClick",
+          type: "boolean, function, boolean",
+          description: "`closeOnClick` defaults to `true` . Disabled items stay focusable.",
+        },
+      ],
+    },
+    {
+      part: "LinkItem",
+      props: [
+        {
+          name: "href",
+          type: "string",
+          description: "Renders a real ` ` . Use `render={ }` for client routing.",
+        },
+        {
+          name: "variant",
+          type: "\"default\" | \"destructive\"",
+          default: "Default \"default\"",
+          description: "Added by Mentha. LinkItem has no `disabled` prop.",
         },
         {
           name: "closeOnClick",
           type: "boolean",
-          default: "true（MenuItem）/ false（MenuLinkItem）",
-          description: "点击后是否关闭菜单。",
-        },
-        {
-          name: "href",
-          type: "string",
-          description: "仅 MenuLinkItem：导航地址。",
+          default: "Default true",
+          description: "Base UI: `false` . Closes after a client-side navigation too, so a router link needs no extra prop.",
         },
       ],
     },
     {
-      part: "MenuCheckboxItem / MenuRadioGroup / MenuRadioItem",
+      part: "RadioGroup",
       props: [
         {
-          name: "checked / defaultChecked",
+          name: "value, defaultValue, onValueChange, disabled",
+          type: "Base UI",
+          description: "`disabled` dims every item.",
+        },
+      ],
+    },
+    {
+      part: "RadioItem",
+      props: [
+        {
+          name: "value",
+          type: "string",
+          required: true,
+          description: "`closeOnClick` defaults to `false` .",
+        },
+      ],
+    },
+    {
+      part: "CheckboxItem",
+      props: [
+        {
+          name: "checked, defaultChecked, onCheckedChange, disabled",
           type: "boolean",
-          description: "MenuCheckboxItem 的勾选状态。",
-        },
-        {
-          name: "onCheckedChange",
-          type: "(checked, eventDetails) => void",
-          description: "复选项变化回调。",
-        },
-        {
-          name: "value / defaultValue",
-          type: "any",
-          description: "MenuRadioGroup 的受控或非受控值。",
-        },
-        {
-          name: "onValueChange",
-          type: "(value, eventDetails) => void",
-          description: "单选组变化回调。",
+          default: "Default false",
+          description: "`closeOnClick` defaults to `false` .",
         },
       ],
     },
     {
-      part: "MenuGroup / MenuLabel / MenuSeparator / MenuSubmenu / MenuSubmenuTrigger",
+      part: "CheckboxItemIndicator",
       props: [
         {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；排版、颜色和图标由组件决定。",
+          name: "side",
+          type: "\"start\" | \"end\"",
+          default: "Default \"start\"",
+          description: "Added by Mentha. `keepMounted` defaults to `true` .",
+        },
+      ],
+    },
+    {
+      part: "CheckboxItemSwitch",
+      props: [
+        {
+          name: "keepMounted",
+          type: "boolean",
+          default: "Default true",
+          description: "Base UI: `false` . A switch track at the end of the row; no children.",
+        },
+      ],
+    },
+    {
+      part: "SubmenuTrigger",
+      props: [
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "Default false",
+          description: "Mentha appends the chevron.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
+        {
+          name: "aria-current",
+          type: "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+          default: "Item",
+          description: "`\"page\"` on the current page's `LinkItem` , `\"true\"` on the `SubmenuTrigger` that holds it. The row takes the highlighted look while no other row is highlighted. Do not repaint it with CSS; a selectable option is a `RadioItem` .",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Enter / Space / ArrowDown", action: "打开菜单" },
-    { keys: "ArrowDown / ArrowUp", action: "在菜单项间移动" },
-    { keys: "Home / End", action: "跳到首项 / 末项" },
-    { keys: "ArrowRight", action: "打开子菜单" },
-    { keys: "ArrowLeft", action: "关闭子菜单" },
-    { keys: "Enter / Space", action: "激活菜单项" },
-    { keys: "Escape", action: "关闭菜单并把焦点还给触发器" },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "CheckboxItem",
+        accepts: ["hidden", "order-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Group",
+        accepts: ["hidden"],
+        lookWith: [""],
+      },
+      {
+        part: "GroupLabel",
+        accepts: ["hidden", "tabular-nums"],
+        lookWith: [""],
+      },
+      {
+        part: "Item",
+        accepts: ["hidden", "order-*"],
+        lookWith: ["variant"],
+      },
+      {
+        part: "ItemLabel",
+        accepts: ["truncate", "line-clamp-*", "flex", "flex-col", "items-*", "gap-*"],
+        lookWith: [""],
+      },
+      {
+        part: "LinkItem",
+        accepts: ["hidden", "order-*"],
+        lookWith: ["variant"],
+      },
+      {
+        part: "Popup",
+        accepts: ["w-*", "min-w-*", "max-w-*"],
+        lookWith: [""],
+      },
+      {
+        part: "RadioGroup",
+        accepts: ["hidden"],
+        lookWith: [""],
+      },
+      {
+        part: "RadioItem",
+        accepts: ["hidden", "order-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Separator",
+        accepts: ["hidden", "py-*"],
+        lookWith: [""],
+      },
+      {
+        part: "SubmenuTrigger",
+        accepts: ["hidden", "order-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Positioner",
+        accepts: ["z-*"],
+        lookWith: [""],
+      },
+    ],
+  },
   stylingHooks: [
-    { name: 'data-slot="menu-trigger"', description: "触发元素。" },
-    { name: 'data-slot="menu-content"', description: "菜单弹层。" },
-    { name: 'data-slot="menu-item"', description: "普通菜单项。" },
-    { name: 'data-slot="menu-checkbox-item"', description: "复选菜单项。" },
-    { name: 'data-slot="menu-radio-item"', description: "单选菜单项。" },
-    { name: "data-highlighted", description: "键盘或指针高亮的菜单项。" },
-    { name: "data-disabled", description: "禁用态。" },
-    { name: "data-open / data-closed", description: "弹层开关动画状态。" },
-  ],
-  classNameContract: [
     {
-      part: "MenuTrigger",
-      accepts: "width, margin, grid placement",
-      guidance: "通常 render 成 Button；不要在触发器上写颜色和圆角。",
+      name: "Styling hooks",
+      description: "Hooks follow `menu-<part-kebab>`, plus `menu-submenu-trigger-indicator` (the chevron), `menu-checkbox-item-indicator-box`, `menu-checkbox-item-switch-track` and `-thumb`, and `menu-separator-line`. Trigger, the items, and SubmenuTrigger drop their value when you pass `render`. LinkItem gets `data-highlighted` but never `data-disabled`. The current-page look keys on your own `aria-current` and on `data-item-highlighted`, which Popup carries while any of its rows is highlighted. Use that attribute instead of `:has([data-highlighted])`: in Chrome, a `:has` on a state that changes on every hover can restyle the whole page each time. Pair a hover look with a state: `[data-component-item=\"menu-item\"][data-highlighted]:not([data-disabled])`.",
     },
-    {
-      part: "MenuContent",
-      accepts: "min-width, max-height, margin, position, z-index",
-      guidance: "宽度和最大高度可按内容调整；背景、阴影和圆角由组件决定。",
-    },
-    {
-      part: "MenuItem / MenuCheckboxItem / MenuRadioItem / MenuLabel / MenuSeparator",
-      accepts: "margin, grid, scroll-mt-*",
-      guidance: "不要改颜色、圆角、字号或字重。",
-    },
-  ],
-  accessibility: [
-    "MenuTrigger 需要可访问名称；用 render 组合 Button 时会继承按钮文本。",
-    "菜单容器 role=\"menu\"，普通项 role=\"menuitem\"，复选项和单选项分别暴露 menuitemcheckbox / menuitemradio。",
-    "打开时焦点移入菜单，方向键导航由 Base UI 维护；Escape 关闭并归还焦点。",
-    "MenuLabel 必须放在 MenuGroup 或 MenuRadioGroup 内，Base UI 会生成对应的 aria-labelledby。",
   ],
   gotchas: [
-    "MenuLabel 不能直接放在 MenuContent 下，必须包在 MenuGroup 或 MenuRadioGroup 里，否则会抛出 MenuGroupContext is missing。",
-    "MenuLinkItem 默认 closeOnClick=false；需要点击后关闭时显式传 closeOnClick。",
-    "菜单项点击默认关闭菜单；需要保持打开时传 closeOnClick={false}。",
-    "render 换成非 <button> 时加 nativeButton={false}。",
+    "Items reserve 32px at the end through a collapsing spacer Mentha appends, which the label takes first in a narrow popup and which shrinks to 8px on mobile. Do not override it with padding.",
+    "A direct `<svg>` child of an item gets `size-4` and the token color, and every direct child sits 8px from the next. Do not wrap an icon in a `<span>` or add margins.",
+    "Checkbox and radio items stay open on toggle: the row is the control, and the indicators are decorative with no handlers.",
+    "Below 640px the menu is a bottom sheet with a backdrop and scroll lock, and submenus stack as further sheets. Do not build a separate mobile variant.",
+    "A `Separator` right after an `<input>` (an inline `Combobox.Input` in the Popup) drops its vertical padding and beats any `py-*` you pass.",
+    "Long lists scroll inside the Popup with the scrollbar hidden by design. Do not add `overflow` or `max-h`. When one long section crowds the menu, let the whole Popup scroll or move that section into a submenu, with an inline `Combobox` if it needs search; do not cap the section alone.",
+    "Show a selected state with `CheckboxItemIndicator side=\"end\"` or a `RadioItem`, not a hand-colored check `<svg>` in `ItemEnd`.",
+    "RadioItem with a description: order the children as `RadioItemIndicator`, up to two leading elements, the label (plain text or `ItemLabel`), then `ItemDescription`. `ItemDescription` is not designed for Item or CheckboxItem.",
+    "A confirmation after a destructive item is a separate `AlertDialog`.",
   ],
   patterns: [
     {
-      title: "Inline action menu",
-      description: "复制、重命名等操作放在菜单里，破坏性操作单独分组并配分隔线。",
-      render: <MenuInlineActionsDemo />,
-      code: exampleSources["menu/inline-actions"],
+      title: "Shortcut with Kbd",
+      code: "import { MenuItem, MenuItemShortcut } from \"@minthe/ui/menu\";\n<MenuItem aria-keyshortcuts=\"Meta+Shift+S\" onClick={save}>\n  <Globe />\n  Save to cloud\n  <MenuItemShortcut>\n    <Kbd meta shift>\n      S\n    </Kbd>\n  </MenuItemShortcut>\n</MenuItem>",
+    },
+    {
+      title: "Settings group (switch and end check mark)",
+      code: "import { MenuCheckboxItem, MenuCheckboxItemIndicator, MenuCheckboxItemSwitch, MenuGroup, MenuGroupLabel } from \"@minthe/ui/menu\";\n<MenuGroup>\n  <MenuGroupLabel>Appearance</MenuGroupLabel>\n  <MenuCheckboxItem checked={dark} onCheckedChange={setDark}>\n    Dark mode\n    <MenuCheckboxItemSwitch />\n  </MenuCheckboxItem>\n  <MenuCheckboxItem defaultChecked>\n    Line numbers\n    <MenuCheckboxItemIndicator side=\"end\" />\n  </MenuCheckboxItem>\n</MenuGroup>",
+    },
+    {
+      title: "Controlled single select with descriptions",
+      code: "import { MenuItemDescription, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuRadioItemIndicator } from \"@minthe/ui/menu\";\n<MenuPopup className=\"max-w-75\">\n  <MenuRadioGroup value={sort} onValueChange={setSort}>\n    <MenuRadioItem value=\"relevance\">\n      <MenuRadioItemIndicator />\n      Relevance\n      <MenuItemDescription>Best matches first</MenuItemDescription>\n    </MenuRadioItem>\n    <MenuRadioItem value=\"recent\">\n      <MenuRadioItemIndicator />\n      Most recent\n    </MenuRadioItem>\n  </MenuRadioGroup>\n</MenuPopup>",
     },
   ],
 })

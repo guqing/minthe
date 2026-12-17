@@ -1,6 +1,7 @@
-import { DrawerBottomDemo } from "@/components/examples/drawer/bottom"
-import { DrawerEditFormDemo } from "@/components/examples/drawer/edit-form"
-import { DrawerSideDemo } from "@/components/examples/drawer/side"
+import { DrawerPlayground } from "@/components/playgrounds/drawer"
+import DrawerEditProfileExample from "@/components/examples/drawer/edit-profile"
+import DrawerDeploymentLogExample from "@/components/examples/drawer/deployment-log"
+import DrawerStackedExample from "@/components/examples/drawer/stacked"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -8,201 +9,183 @@ export default defineComponentDoc({
   slug: "drawer",
   title: "Drawer",
   description:
-    "从屏幕边缘滑出的面板，基于 Base UI Drawer，支持多种边缘、滑动关闭、标题说明和可选关闭按钮。",
+    "Modal side panel on Base UI `Drawer` : a 550px panel from the inline-end edge at 640px and wider, and a full-width bottom sheet with swipe-to-dismiss below that. Header and Footer stay pinned; only Content scrolls.",
   group: "Components",
+  playground: <DrawerPlayground />,
   examples: [
     {
-      id: "side",
-      title: "Side sheet",
+      id: "edit-profile",
+      title: "Form",
       description:
-        "默认从右侧滑出并向右滑动关闭；DrawerContent 内置遮罩、视口和可选关闭按钮，保存或取消后显示结果。",
-      render: <DrawerSideDemo />,
-      code: exampleSources["drawer/side"],
+        "A side panel for an edit form. Fields inside take `surface={2}` because the drawer popup is surface 1.",
+      render: <DrawerEditProfileExample />,
+      code: exampleSources["drawer/edit-profile"],
     },
     {
-      id: "bottom",
-      title: "Bottom sheet",
+      id: "deployment-log",
+      title: "Long content",
       description:
-        "side=\"bottom\" 配合 swipeDirection=\"down\" 做底部抽屉。",
-      render: <DrawerBottomDemo />,
-      code: exampleSources["drawer/bottom"],
+        "Only `Drawer.Content` scrolls. The header and the footer stay pinned.",
+      render: <DrawerDeploymentLogExample />,
+      code: exampleSources["drawer/deployment-log"],
+    },
+    {
+      id: "stacked",
+      title: "Stacked",
+      description:
+        "A drawer opened from inside another. The parent recedes and dims until the child closes.",
+      render: <DrawerStackedExample />,
+      code: exampleSources["drawer/stacked"],
     },
   ],
-  anatomy: `<Drawer swipeDirection="right">
-  <DrawerTrigger render={<Button variant="secondary" size="base" />}>
-    Open drawer
-  </DrawerTrigger>
-  <DrawerContent side="right">
-    <DrawerHeader>
-      <DrawerTitle>Project settings</DrawerTitle>
-      <DrawerDescription>Update the project details.</DrawerDescription>
-    </DrawerHeader>
-    <DrawerFooter>
-      <DrawerClose render={<Button variant="secondary" size="base" />}>
-        Close
-      </DrawerClose>
-    </DrawerFooter>
-  </DrawerContent>
-</Drawer>`,
+  anatomy: "import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerPopup, DrawerPortal, DrawerTitle, DrawerTrigger, DrawerViewport } from \"@minthe/ui/drawer\";\n<Drawer>\n  <DrawerTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Open drawer\n      </Button>\n    }\n  />\n  <DrawerPortal>\n    <DrawerBackdrop />\n    <DrawerViewport>\n      <DrawerPopup>\n        <DrawerHeader>\n          <DrawerTitle>Edit profile</DrawerTitle>\n          <DrawerDescription>\n            Changes are saved to your account as soon as you confirm.\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerContent>\n          <p className=\"text-15-regular text-text-main-base\">Body copy.</p>\n        </DrawerContent>\n        <DrawerFooter>\n          <DrawerClose\n            render={\n              <Button size=\"base\" variant=\"secondary\">\n                Cancel\n              </Button>\n            }\n          />\n          <Button size=\"base\" variant=\"primary\">\n            Confirm\n          </Button>\n        </DrawerFooter>\n      </DrawerPopup>\n    </DrawerViewport>\n  </DrawerPortal>\n</Drawer>",
   props: [
     {
-      part: "Drawer",
+      part: "Root",
       props: [
         {
-          name: "open / defaultOpen",
+          name: "swipeDirection",
+          type: "\"up\" | \"down\" | \"left\" | \"right\"",
+          description: "Mentha default: `\"down\"` below 640px, the inline-end side (`\"right\"` , or `\"left\"` in RTL) from 640px up. Leave it: Popup transforms assume those edges. The server render assumes desktop, so do not read it before mount.",
+        },
+        {
+          name: "open, defaultOpen",
           type: "boolean",
-          description: "受控或非受控的开关状态。",
+          default: "Default false",
+          description: "",
         },
         {
           name: "onOpenChange",
           type: "(open, eventDetails) => void",
-          description: "开关回调，保留 reason 和 event。",
+          description: "`eventDetails.reason` includes `\"close-press\"` , `\"escape-key\"` , `\"outside-press\"` , and `\"swipe\"` ; `eventDetails.cancel()` keeps the drawer open.",
         },
         {
-          name: "swipeDirection",
-          type: '"up" | "down" | "left" | "right"',
-          default: '"right"',
-          description: "滑动手势关闭抽屉的方向，默认与 DrawerContent 的 side=\"right\" 一致。",
+          name: "onOpenChangeComplete",
+          type: "(open) => void",
+          description: "Fires after the slide animation.",
         },
         {
           name: "modal",
-          type: "boolean | 'trap-focus'",
-          default: "true",
-          description: "是否锁定页面滚动和外部交互。",
+          type: "true | false | \"trap-focus\"",
+          default: "Default true",
+          description: "Mentha does not style the non-modal mode.",
         },
         {
-          name: "snapPoints",
-          type: "Array<number | string>",
-          description: "可选吸附点，用于多段展开的底部抽屉。",
+          name: "disablePointerDismissal",
+          type: "boolean",
+          default: "Default false",
+          description: "Ignores backdrop presses.",
+        },
+        {
+          name: "triggerId",
+          type: "string | null",
+          description: "The `id` of the Trigger the drawer belongs to, for a controlled drawer opened from several Triggers.",
         },
       ],
     },
     {
-      part: "DrawerTrigger",
+      part: "Viewport",
+      props: [
+        {
+          name: "insetTop",
+          type: "string",
+          description: "A CSS length (`\"var(--header-height)\"` , `\"56px\"` ). From 640px up it moves the side panel down by this much and shortens it, keeping its 16px gaps below a sticky header. The mobile sheet ignores it. Use it instead of padding or `top-*` .",
+        },
+      ],
+    },
+    {
+      part: "Popup",
+      props: [
+        {
+          name: "data-no-stack",
+          type: "boolean",
+          description: "A presence attribute (`data-no-stack={false}` still applies it). The parent keeps its position and skips the dim while a child Drawer is open.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
       props: [
         {
           name: "render",
           type: "ReactElement | function",
-          description:
-            "替换触发元素；不是 <button> 时加 nativeButton={false}。",
-        },
-      ],
-    },
-    {
-      part: "DrawerContent",
-      props: [
-        {
-          name: "side",
-          type: '"right" | "left" | "top" | "bottom"',
-          default: '"right"',
-          description: "抽屉滑入的方向；同时决定尺寸和圆角。",
-        },
-        {
-          name: "showCloseButton",
-          type: "boolean",
-          default: "true",
-          description: "在右上角显示带 aria-label 的关闭按钮。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类，例如宽度或 max-width。",
-        },
-      ],
-    },
-    {
-      part: "DrawerHeader / DrawerFooter / DrawerTitle / DrawerDescription",
-      props: [
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；字号、颜色和间距由组件决定。",
-        },
-      ],
-    },
-    {
-      part: "DrawerClose",
-      props: [
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "通常 render 成 Button；点击后关闭抽屉。",
-        },
-        {
-          name: "onClick",
-          type: "(event) => void",
-          description: "关闭前执行的回调。",
-        },
-      ],
-    },
-    {
-      part: "DrawerSwipeArea",
-      props: [
-        {
-          name: "swipeDirection",
-          type: '"up" | "down" | "left" | "right"',
-          description: "覆盖打开抽屉的滑动方向，默认取 Root 的反方向。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用滑动手势区域。",
+          default: "Trigger",
+          required: true,
+          description: "Required in practice, not by type: a ` ` .",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Enter / Space", action: "触发打开按钮" },
-    { keys: "Tab / Shift+Tab", action: "在抽屉内移动焦点（焦点陷阱）" },
-    { keys: "Escape", action: "关闭抽屉并归还焦点" },
-    { keys: "方向滑动", action: "在触摸设备上按 swipeDirection 关闭" },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Backdrop",
+        accepts: ["z-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Content",
+        accepts: ["gap-*", "grid", "grid-cols-*", "items-*", "justify-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Description",
+        accepts: ["text-pretty", "text-balance", "tabular-nums"],
+        lookWith: [""],
+      },
+      {
+        part: "Footer",
+        accepts: ["items-*", "justify-*", "gap-*", "flex-col", "flex-wrap"],
+        lookWith: [""],
+      },
+      {
+        part: "Header",
+        accepts: ["items-*", "justify-*", "gap-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Title",
+        accepts: ["text-pretty", "text-balance", "truncate"],
+        lookWith: [""],
+      },
+      {
+        part: "Viewport",
+        accepts: ["z-*", "print:hidden"],
+        lookWith: [""],
+      },
+    ],
+  },
   stylingHooks: [
-    { name: 'data-slot="drawer-content"', description: "抽屉弹层（Popup）。" },
-    { name: 'data-slot="drawer-overlay"', description: "背景遮罩。" },
-    { name: 'data-slot="drawer-viewport"', description: "定位视口容器。" },
-    { name: 'data-slot="drawer-content-body"', description: "可滚动内容区。" },
-    { name: "data-side", description: "当前抽屉方向：right / left / top / bottom。" },
-    { name: "data-starting-style / data-ending-style", description: "滑入/滑出动画起点终点。" },
-    { name: "data-swiping", description: "手势拖动中。" },
-  ],
-  classNameContract: [
     {
-      part: "DrawerContent",
-      accepts: "width, max-width, max-height, margin, grid placement",
-      guidance:
-        "只改尺寸和布局；圆角、边框、背景、阴影和内边距由 side 和组件决定。",
+      name: "Styling hooks",
+      description: "Hooks follow `drawer-<part-kebab>`, plus `drawer-scroll-area` (Content's scroll root) and the built-ins `drawer-grabber` (mobile drag bar), `drawer-corner-close` (the desktop X), and `drawer-corner-close-icon`. Trigger and Close keep `button` when you pass `render`. Inside Content, ScrollArea keeps its `scroll-area-*` values; scope them with `[data-component-item=\"drawer-scroll-area\"]`. Popup gets `data-swiping` while dragged and `data-nested-drawer-open` while a child drawer is open. `data-swipe-direction` exists, but layout follows the 640px breakpoint, so use that media query instead. Backdrop, Viewport, and Popup render in `<body>`, so start selectors from a `drawer-*` value.",
     },
-    {
-      part: "DrawerHeader / DrawerFooter",
-      accepts: "gap, margin, flex-direction, align-items",
-      guidance: "Header 默认预留右上角关闭按钮的右侧空间。",
-    },
-    {
-      part: "DrawerTitle / DrawerDescription",
-      accepts: "margin, scroll-mt-*",
-      guidance: "不要改字号或颜色。",
-    },
-  ],
-  accessibility: [
-    "DrawerContent 暴露 role=\"dialog\"，由 DrawerTitle 提供可访问名称、DrawerDescription 提供描述。",
-    "打开时焦点被限制在抽屉内；Escape 关闭并归还焦点到触发器。",
-    "showCloseButton 的关闭按钮带有 aria-label=\"Close\"；自定义关闭按钮请保留可访问名称。",
-    "滑动关闭是附加手势，键盘和按钮关闭路径必须始终可用。",
   ],
   gotchas: [
-    "Drawer 的视觉方向由 DrawerContent 的 side 决定，关闭手势由 Drawer 的 swipeDirection 决定；底部抽屉请传 side=\"bottom\" 且 swipeDirection=\"down\"。",
-    "抽屉内容过长时由内部 content body 滚动；不要把滚动容器再套在 DrawerContent 外层。",
-    "DrawerFooter 使用 mt-auto 把操作推到内容底部，适合内容较短的表单。",
-    "render 换成非 <button> 时加 nativeButton={false}。",
+    "`Root` is already a Client Component, so the rest of the tree can sit in a Server Component.",
+    "The built-in X is hidden below 640px. Give every drawer a Footer `Close`, or swipe, backdrop, and <kbd>Esc</kbd> are the only mobile exits.",
+    "Put scrolling content inside `Drawer.Content` only. Do not wrap it in another overflow container; Header and Footer never scroll.",
+    "A parent Drawer recedes only for a child Drawer, so `data-no-stack` matters only there. A child Dialog or AlertDialog under a `modal={false}` drawer covers the whole viewport.",
+    "On desktop, Header, Content, and Footer carry `data-base-ui-swipe-ignore`, so selecting text never starts a dismiss swipe. Below 640px only Content keeps it, so the sheet swipes from the handle, Header, and Footer. Add the attribute to your own element only when it must never start a swipe.",
+    "RTL needs a Base UI `DirectionProvider` around the app (see [setup.md](https://www.mintlify.design/agents/setup.md)).",
   ],
   patterns: [
     {
-      title: "Edit form drawer",
-      description: "标题和说明放 Header，字段放内容区，主次操作放 Footer，取消和保存用 DrawerClose。",
-      render: <DrawerEditFormDemo />,
-      code: exampleSources["drawer/edit-form"],
+      title: "Controlled, with a dirty-form guard",
+      code: "import { Drawer } from \"@minthe/ui/drawer\";\n\"use client\";\nconst [open, setOpen] = useState(false);\n<Drawer\n  open={open}\n  onOpenChange={(next, details) => {\n    if (!next && dirty && details.reason !== \"close-press\") {\n      details.cancel();\n      return;\n    }\n    setOpen(next);\n  }}\n>",
+    },
+    {
+      title: "Parent that stays put under a child drawer",
+      code: "import { DrawerPopup } from \"@minthe/ui/drawer\";\n<DrawerPopup data-no-stack={keepVisible ? \"\" : undefined}>",
+    },
+    {
+      title: "Side panel below a sticky header (the Backdrop, when rendered, still covers the whole window)",
+      code: "import { DrawerBackdrop, DrawerPopup, DrawerPortal, DrawerViewport } from \"@minthe/ui/drawer\";\n<DrawerPortal>\n  <DrawerBackdrop />\n  <DrawerViewport insetTop=\"var(--header-height)\">\n    <DrawerPopup>…</DrawerPopup>\n  </DrawerViewport>\n</DrawerPortal>",
+    },
+    {
+      title: "Form with a submit button in the Footer",
+      code: "import { DrawerClose, DrawerContent, DrawerFooter } from \"@minthe/ui/drawer\";\n<DrawerContent>\n  <form action={save} className=\"flex flex-col gap-3\" id=\"profile\">\n    <Input.Group surface={2}>…</Input.Group>\n  </form>\n</DrawerContent>\n<DrawerFooter>\n  <DrawerClose render={<Button size=\"base\" variant=\"secondary\">Cancel</Button>} />\n  <Button form=\"profile\" size=\"base\" type=\"submit\" variant=\"primary\">Save</Button>\n</DrawerFooter>",
     },
   ],
 })

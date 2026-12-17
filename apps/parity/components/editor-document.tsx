@@ -1,5 +1,5 @@
 import { Lightbulb } from "lucide-react"
-import { Alert, AlertTitle } from "@minthe/ui/alert"
+import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 import { Card, CardDescription, CardHeader, CardTitle } from "@minthe/ui/card"
 import { List, ListItem } from "@minthe/ui/list"
 import { Quote } from "@minthe/ui/quote"
@@ -131,8 +131,12 @@ function BlockView({ block }: { block: Block }) {
     case "callout":
       return (
         <Alert variant="success">
-          <Lightbulb aria-hidden="true" />
-          <AlertTitle className="flex flex-col gap-1">
+          <AlertContent>
+          <AlertTitle
+            className="flex flex-col gap-1"
+            icon={<Lightbulb aria-hidden="true" />}
+            variant="success"
+          >
             <span>{block.text}</span>
             {block.code ? <CodeChip>{block.code}</CodeChip> : null}
             {block.links?.length ? (
@@ -161,6 +165,7 @@ function BlockView({ block }: { block: Block }) {
               </span>
             ) : null}
           </AlertTitle>
+        </AlertContent>
         </Alert>
       )
     case "cards":

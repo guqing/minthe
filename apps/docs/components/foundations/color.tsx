@@ -2,12 +2,9 @@
 
 import { useState } from "react"
 import {
-  CircleAlert,
-  CircleCheck,
   Info,
-  TriangleAlert,
 } from "lucide-react"
-import { Alert, AlertTitle } from "@minthe/ui/alert"
+import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 import { Button } from "@minthe/ui/button"
 import { Checkbox } from "@minthe/ui/checkbox"
 import { cn } from "@minthe/ui/cn"
@@ -439,20 +436,30 @@ export function ColorFoundation() {
         <PreviewStage label="Alert colors" className="min-h-[260px]">
           <div className="flex w-full max-w-xl flex-col gap-2">
             <Alert variant="destructive">
-              <CircleAlert />
-              <AlertTitle>The domain could not be verified.</AlertTitle>
+              <AlertContent>
+                <AlertTitle variant="destructive">
+                  The domain could not be verified.
+                </AlertTitle>
+              </AlertContent>
             </Alert>
             <Alert variant="success">
-              <CircleCheck />
-              <AlertTitle>Your domain is verified.</AlertTitle>
+              <AlertContent>
+                <AlertTitle variant="success">Your domain is verified.</AlertTitle>
+              </AlertContent>
             </Alert>
             <Alert variant="warning">
-              <TriangleAlert />
-              <AlertTitle>Your plan renews in 3 days.</AlertTitle>
+              <AlertContent>
+                <AlertTitle variant="warning">
+                  Your plan renews in 3 days.
+                </AlertTitle>
+              </AlertContent>
             </Alert>
             <Alert variant="info">
-              <Info />
-              <AlertTitle>Preview deployments are enabled.</AlertTitle>
+              <AlertContent>
+                <AlertTitle variant="info">
+                  Preview deployments are enabled.
+                </AlertTitle>
+              </AlertContent>
             </Alert>
           </div>
         </PreviewStage>

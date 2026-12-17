@@ -9,7 +9,7 @@ import {
   Settings,
   Trash2,
 } from "lucide-react"
-import { Alert, AlertTitle } from "@minthe/ui/alert"
+import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 import { Badge } from "@minthe/ui/badge"
 import { Button } from "@minthe/ui/button"
 import { Input } from "@minthe/ui/input"
@@ -103,8 +103,9 @@ export function IconsFoundation() {
             <div className="flex flex-wrap items-center justify-center gap-4">
               <Input aria-label="Search field" placeholder="Search" className="w-48" />
               <Alert className="w-auto py-2">
-                <CircleCheck />
-                <AlertTitle>Draft saved</AlertTitle>
+                <AlertContent>
+                  <AlertTitle icon={<CircleCheck />}>Draft saved</AlertTitle>
+                </AlertContent>
               </Alert>
             </div>
           </div>

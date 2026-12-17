@@ -1,5 +1,7 @@
-import { AlertDialogConfirmDemo } from "@/components/examples/alert-dialog/confirm"
-import { AlertDialogStackedDemo } from "@/components/examples/alert-dialog/stacked"
+import { AlertDialogPlayground } from "@/components/playgrounds/alert-dialog"
+import AlertDialogDeleteProjectExample from "@/components/examples/alert-dialog/delete-project"
+import AlertDialogAsyncConfirmExample from "@/components/examples/alert-dialog/async-confirm"
+import AlertDialogPublishExample from "@/components/examples/alert-dialog/publish"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -7,160 +9,151 @@ export default defineComponentDoc({
   slug: "alert-dialog",
   title: "Alert dialog",
   description:
-    "要求用户明确确认或取消的模态对话框，基于 Base UI Alert Dialog，用于破坏性操作和不可撤销决定。",
+    "Modal confirmation card ( `role=\"alertdialog\"` ) that blocks until the user picks an action. It has no close X, and a backdrop click does not dismiss it.",
   group: "Components",
+  playground: <AlertDialogPlayground />,
   examples: [
     {
-      id: "confirm",
-      title: "Destructive confirmation",
+      id: "delete-project",
+      title: "Destructive confirm",
       description:
-        "确认和取消都用 Button 组合 AlertDialogAction / AlertDialogCancel，两者都会关闭对话框，下方显示操作结果。",
-      render: <AlertDialogConfirmDemo />,
-      code: exampleSources["alert-dialog/confirm"],
+        "An irreversible action. Cancel comes first and gets focus; the destructive confirm comes last.",
+      render: <AlertDialogDeleteProjectExample />,
+      code: exampleSources["alert-dialog/delete-project"],
     },
     {
-      id: "stacked",
-      title: "Stacked footer",
-      description: "窄屏可以把按钮纵向排列，主操作放在前面。",
-      render: <AlertDialogStackedDemo />,
-      code: exampleSources["alert-dialog/stacked"],
+      id: "async-confirm",
+      title: "Async confirm",
+      description:
+        "The confirm is a plain Button with `loading` , and the dialog closes once the request finishes.",
+      render: <AlertDialogAsyncConfirmExample />,
+      code: exampleSources["alert-dialog/async-confirm"],
+    },
+    {
+      id: "publish",
+      title: "Primary confirm",
+      description:
+        "A reversible action that still deserves a pause gets a primary confirm.",
+      render: <AlertDialogPublishExample />,
+      code: exampleSources["alert-dialog/publish"],
     },
   ],
-  anatomy: `<AlertDialog>
-  <AlertDialogTrigger render={<Button variant="destructive" size="base" />}>
-    Discard draft
-  </AlertDialogTrigger>
-  <AlertDialogContent>
-    <AlertDialogHeader>
-      <AlertDialogTitle>Discard draft?</AlertDialogTitle>
-      <AlertDialogDescription>You can't undo this action.</AlertDialogDescription>
-    </AlertDialogHeader>
-    <AlertDialogFooter>
-      <AlertDialogCancel render={<Button variant="secondary" size="base" />}>
-        Cancel
-      </AlertDialogCancel>
-      <AlertDialogAction render={<Button variant="destructive" size="base" />}>
-        Discard
-      </AlertDialogAction>
-    </AlertDialogFooter>
-  </AlertDialogContent>
-</AlertDialog>`,
+  anatomy: "import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogPopup, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger, AlertDialogViewport } from \"@minthe/ui/alert-dialog\";\n<AlertDialog>\n  <AlertDialogTrigger\n    render={\n      <Button size=\"base\" variant=\"destructive\">\n        Delete file\n      </Button>\n    }\n  />\n  <AlertDialogPortal>\n    <AlertDialogBackdrop />\n    <AlertDialogViewport>\n      <AlertDialogPopup>\n        <AlertDialogContent>\n          <AlertDialogTitle>Delete file?</AlertDialogTitle>\n          <AlertDialogDescription>\n            The file will be permanently deleted. This action cannot be undone.\n          </AlertDialogDescription>\n        </AlertDialogContent>\n        <AlertDialogFooter>\n          <AlertDialogClose\n            render={\n              <Button size=\"base\" variant=\"secondary\">\n                Cancel\n              </Button>\n            }\n          />\n          <AlertDialogClose\n            render={\n              <Button size=\"base\" variant=\"destructive\">\n                Delete\n              </Button>\n            }\n          />\n        </AlertDialogFooter>\n      </AlertDialogPopup>\n    </AlertDialogViewport>\n  </AlertDialogPortal>\n</AlertDialog>",
   props: [
     {
-      part: "AlertDialog",
+      part: "Root",
       props: [
         {
-          name: "open / defaultOpen",
+          name: "open, defaultOpen",
           type: "boolean",
-          description: "受控或非受控的开关状态。",
+          default: "Default false",
+          description: "",
         },
         {
           name: "onOpenChange",
           type: "(open, eventDetails) => void",
-          description: "开关回调，保留 Base UI 的 reason 和 event。",
+          description: "",
+        },
+        {
+          name: "onOpenChangeComplete",
+          type: "(open) => void",
+          description: "Fires after the transition (about 150ms after closing). Run post-close work here, not in a `setTimeout` .",
         },
       ],
     },
     {
-      part: "AlertDialogTrigger",
+      part: "Backdrop",
       props: [
         {
-          name: "render",
-          type: "ReactElement | function",
-          description:
-            "替换触发元素；不是 <button> 时加 nativeButton={false}。",
-        },
-      ],
-    },
-    {
-      part: "AlertDialogContent",
-      props: [
-        {
-          name: "className",
-          type: "string",
-          description: "只接受宽度、margin 等布局类；对话框样式由组件决定。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "包含 Header、Footer、Title、Description。",
-        },
-      ],
-    },
-    {
-      part: "AlertDialogHeader / AlertDialogFooter / AlertDialogTitle / AlertDialogDescription",
-      props: [
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；字号、颜色和间距由组件决定。",
-        },
-      ],
-    },
-    {
-      part: "AlertDialogAction / AlertDialogCancel / AlertDialogClose",
-      props: [
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "通常 render 成 Button；点击后关闭对话框。",
-        },
-        {
-          name: "disabled",
+          name: "forceRender",
           type: "boolean",
-          default: "false",
-          description: "禁用关闭动作。",
+          description: "Leave unset: Mentha renders the Backdrop under a Drawer and skips it inside a Dialog.",
+        },
+      ],
+    },
+    {
+      part: "Popup",
+      props: [
+        {
+          name: "initialFocus, finalFocus",
+          type: "boolean | RefObject | (type) => …",
+          description: "Default to the first tabbable element on open and the trigger on close. Keep the defaults so Cancel gets focus, not the destructive button.",
         },
         {
-          name: "onClick",
-          type: "(event) => void",
-          description: "关闭前执行的回调；可用来记录确认结果。",
+          name: "data-no-stack",
+          type: "boolean",
+          description: "A presence attribute. On a parent Popup, keeps it in place and undimmed while a nested dialog is open.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
+        {
+          name: "render",
+          type: "ReactElement | function",
+          default: "Trigger",
+          required: true,
+          description: "Required in practice, not by type: a ` ` .",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Enter / Space", action: "触发打开按钮" },
-    { keys: "Tab / Shift+Tab", action: "在对话框内移动焦点（焦点陷阱）" },
-    { keys: "Escape", action: "关闭对话框并把焦点还给触发器" },
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Backdrop",
+        accepts: ["z-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Content",
+        accepts: ["gap-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Description",
+        accepts: ["text-pretty", "text-balance", "tabular-nums"],
+        lookWith: [""],
+      },
+      {
+        part: "Footer",
+        accepts: ["justify-*", "flex-col", "flex-row"],
+        lookWith: [""],
+      },
+      {
+        part: "Popup",
+        accepts: ["w-*", "max-w-*"],
+        lookWith: [""],
+      },
+      {
+        part: "Title",
+        accepts: ["text-pretty", "text-balance", "truncate"],
+        lookWith: [""],
+      },
+      {
+        part: "Viewport",
+        accepts: ["z-*"],
+        lookWith: [""],
+      },
+    ],
+  },
   stylingHooks: [
-    { name: 'data-slot="alert-dialog-content"', description: "对话框弹层。" },
-    { name: 'data-slot="alert-dialog-overlay"', description: "背景遮罩。" },
-    { name: 'data-slot="alert-dialog-title"', description: "标题，自动关联 aria-labelledby。" },
-    { name: 'data-slot="alert-dialog-description"', description: "说明，自动关联 aria-describedby。" },
-    { name: "data-open / data-closed", description: "打开/关闭动画状态。" },
-    { name: 'role="alertdialog"', description: "Base UI 提供的对话框语义。" },
-  ],
-  classNameContract: [
     {
-      part: "AlertDialogContent",
-      accepts: "width, max-width, margin, grid placement",
-      guidance: "只改尺寸和布局；圆角、背景、阴影和内边距由组件决定。",
+      name: "Styling hooks",
+      description: "Hooks follow `alert-dialog-<part-kebab>`. Trigger and Close keep `button` when you pass `render`; target them with `[data-component-item=\"alert-dialog-footer\"] [data-component-item=\"button\"]`. Everything except the trigger portals to `document.body`, so do not scope selectors to a page wrapper.",
     },
-    {
-      part: "AlertDialogHeader / AlertDialogFooter",
-      accepts: "gap, margin, flex-direction, align-items",
-      guidance: "Footer 默认在窄屏纵向堆叠，宽屏右对齐。",
-    },
-    {
-      part: "AlertDialogTitle / AlertDialogDescription",
-      accepts: "margin, scroll-mt-*",
-      guidance: "不要改字号或颜色。",
-    },
-  ],
-  accessibility: [
-    "AlertDialogContent 暴露 role=\"alertdialog\"，由 AlertDialogTitle 提供可访问名称，Description 提供描述。",
-    "AlertDialog 固定为模态，点击外部不会关闭；Escape 或关闭动作按钮会关闭并把焦点还给触发器。",
-    "触发器和动作按钮用 Button render 组合，保留原生按钮语义和焦点样式。",
-    "破坏性操作优先用 destructive Button，并在标题或说明里明确后果。",
   ],
   gotchas: [
-    "AlertDialogAction 和 AlertDialogCancel 都是 Base UI 的 Close 包装，不会自动阻止默认行为；需要异步确认时在 onClick 里处理并受控 open。",
-    "不要省略 AlertDialogTitle，否则读屏器拿不到对话框名称。",
-    "不要在对话框内放 Menu 等会改变 z-index 的弹层，除非确认层级关系。",
-    "render 换成非 <button> 时加 nativeButton={false}。",
+    "There is no close X and a backdrop click does nothing: it closes through `Close`, <kbd>Esc</kbd>, or `open={false}`.",
+    "Cancel (`variant=\"secondary\"`) goes on the start side and the confirm on the end side: `variant=\"destructive\"` for irreversible actions, `variant=\"primary\"` otherwise. Under a `modal={false}` Drawer, a nested confirm still covers the whole viewport.",
+    "Mobile: the same centered card, not a bottom sheet. No part has `size`, `variant`, or `surface` props.",
   ],
   patterns: [
+    {
+      title: "**Controlled, no Trigger (opened from your app's logic), async confirm.** `handleDiscard` awaits the request with `pending` state, then calls `setOpen(false)`.",
+      code: "import { AlertDialog, AlertDialogBackdrop, AlertDialogClose, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogPopup, AlertDialogPortal, AlertDialogTitle, AlertDialogViewport } from \"@minthe/ui/alert-dialog\";\n\"use client\";\nconst [open, setOpen] = useState(false);\n<AlertDialog onOpenChange={setOpen} open={open}>\n  <AlertDialogPortal>\n    <AlertDialogBackdrop />\n    <AlertDialogViewport>\n      <AlertDialogPopup>\n        <AlertDialogContent>\n          <AlertDialogTitle>Discard note?</AlertDialogTitle>\n          <AlertDialogDescription>\n            Your note will be lost.\n          </AlertDialogDescription>\n        </AlertDialogContent>\n        <AlertDialogFooter>\n          <AlertDialogClose\n            render={\n              <Button size=\"base\" variant=\"secondary\">\n                Go back\n              </Button>\n            }\n          />\n          <Button\n            loading={pending}\n            onClick={handleDiscard}\n            size=\"base\"\n            variant=\"destructive\"\n          >\n            Discard\n          </Button>\n        </AlertDialogFooter>\n      </AlertDialogPopup>\n    </AlertDialogViewport>\n  </AlertDialogPortal>\n</AlertDialog>;",
+    },
   ],
 })

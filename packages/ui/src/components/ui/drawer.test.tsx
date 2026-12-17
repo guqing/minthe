@@ -4,58 +4,67 @@ import { describe, expect, it, vi } from "vitest"
 import { Button } from "./button"
 import {
   Drawer,
+  DrawerBackdrop,
   DrawerClose,
   DrawerContent,
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
-  DrawerSwipeArea,
+  DrawerPopup,
+  DrawerPortal,
   DrawerTitle,
   DrawerTrigger,
+  DrawerViewport,
 } from "./drawer"
 
 function Demo(props: {
   open?: boolean
-  defaultOpen?: boolean
   onOpenChange?: (open: boolean, details: unknown) => void
-  onSave?: () => void
 }) {
   return (
     <Drawer {...props}>
       <DrawerTrigger render={<Button variant="secondary" size="base" />}>
         Open drawer
       </DrawerTrigger>
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle>Project settings</DrawerTitle>
-          <DrawerDescription>Update the project name and domain.</DrawerDescription>
-        </DrawerHeader>
-        <DrawerFooter>
-          <DrawerClose render={<Button variant="secondary" size="base" />}>
-            Cancel
-          </DrawerClose>
-          <Button variant="primary" size="base" onClick={props.onSave}>
-            Save
-          </Button>
-        </DrawerFooter>
-      </DrawerContent>
+      <DrawerPortal>
+        <DrawerBackdrop />
+        <DrawerViewport>
+          <DrawerPopup>
+            <DrawerHeader>
+              <DrawerTitle>Project settings</DrawerTitle>
+              <DrawerDescription>Update the project name.</DrawerDescription>
+            </DrawerHeader>
+            <DrawerContent>Body content</DrawerContent>
+            <DrawerFooter>
+              <DrawerClose render={<Button variant="secondary" size="base" />}>
+                Cancel
+              </DrawerClose>
+            </DrawerFooter>
+          </DrawerPopup>
+        </DrawerViewport>
+      </DrawerPortal>
     </Drawer>
   )
 }
 
 describe("Drawer", () => {
-  it("opens on trigger click with a labelled dialog and closes from the footer", async () => {
+  it("opens on trigger click and closes from the footer", async () => {
     const user = userEvent.setup()
     render(<Demo />)
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
-
     await user.click(screen.getByRole("button", { name: "Open drawer" }))
+
     const dialog = await screen.findByRole("dialog", {
       name: "Project settings",
     })
-    expect(dialog).toBeInTheDocument()
-    expect(dialog).toHaveAttribute("data-slot", "drawer-content")
+    expect(dialog).toHaveAttribute("data-component-item", "drawer-popup")
+    expect(
+      document.querySelector('[data-component-item="drawer-grabber"]')
+    ).toBeInTheDocument()
+    expect(
+      document.querySelector('[data-component-item="drawer-content"]')
+    ).toHaveTextContent("Body content")
 
     await user.click(screen.getByRole("button", { name: "Cancel" }))
     await waitFor(() =>
@@ -63,12 +72,12 @@ describe("Drawer", () => {
     )
   })
 
-  it("closes from the header close button and exposes the close label", async () => {
+  it("renders a corner close button", async () => {
     const user = userEvent.setup()
-    render(<Demo defaultOpen />)
-
-    expect(await screen.findByRole("dialog")).toBeInTheDocument()
-    const close = screen.getByRole("button", { name: "Close" })
+    render(<Demo />)
+    await user.click(screen.getByRole("button", { name: "Open drawer" }))
+    const close = await screen.findByRole("button", { name: "Close" })
+    expect(close).toHaveAttribute("data-component-item", "drawer-corner-close")
     await user.click(close)
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
@@ -78,11 +87,9 @@ describe("Drawer", () => {
   it("closes on Escape and returns focus to the trigger", async () => {
     const user = userEvent.setup()
     render(<Demo />)
-
     const trigger = screen.getByRole("button", { name: "Open drawer" })
     await user.click(trigger)
     expect(await screen.findByRole("dialog")).toBeInTheDocument()
-
     await user.keyboard("{Escape}")
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
@@ -94,7 +101,6 @@ describe("Drawer", () => {
     const user = userEvent.setup()
     const onOpenChange = vi.fn()
     render(<Demo open onOpenChange={onOpenChange} />)
-
     expect(await screen.findByRole("dialog")).toBeInTheDocument()
     await user.keyboard("{Escape}")
     expect(onOpenChange).toHaveBeenCalled()
@@ -102,22 +108,24 @@ describe("Drawer", () => {
     expect(screen.getByRole("dialog")).toBeInTheDocument()
   })
 
-  it("exposes the default right swipe direction and renders DrawerSwipeArea", async () => {
+  it("passes insetTop to the viewport style", async () => {
     render(
       <Drawer defaultOpen>
-        <DrawerSwipeArea data-testid="swipe-area" className="w-4" />
-        <DrawerContent>
-          <DrawerHeader>
-            <DrawerTitle>Edge panel</DrawerTitle>
-            <DrawerDescription>Default direction.</DrawerDescription>
-          </DrawerHeader>
-        </DrawerContent>
+        <DrawerPortal>
+          <DrawerBackdrop />
+          <DrawerViewport insetTop="56px">
+            <DrawerPopup>
+              <DrawerHeader>
+                <DrawerTitle>Panel</DrawerTitle>
+              </DrawerHeader>
+            </DrawerPopup>
+          </DrawerViewport>
+        </DrawerPortal>
       </Drawer>
     )
-
-    const dialog = await screen.findByRole("dialog")
-    expect(dialog).toHaveAttribute("data-swipe-direction", "right")
-    const swipeArea = screen.getByTestId("swipe-area")
-    expect(swipeArea).toHaveAttribute("data-slot", "drawer-swipe-area")
+    const viewport = await screen.findByRole("dialog").then(
+      (dialog) => dialog.closest('[data-component-item="drawer-viewport"]') as HTMLElement
+    )
+    expect(viewport.style.getPropertyValue("--drawer-inset-top")).toBe("56px")
   })
 })

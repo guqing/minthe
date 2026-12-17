@@ -2,16 +2,14 @@
 
 import { useState } from "react"
 import {
-  CircleAlert,
-  CircleCheck,
-  Info,
-  TriangleAlert,
-} from "lucide-react"
-import {
   Alert,
   AlertAction,
+  AlertActions,
+  AlertClose,
+  AlertContent,
   AlertDescription,
   AlertTitle,
+  type AlertLayout,
   type AlertVariant,
 } from "@minthe/ui/alert"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
@@ -24,49 +22,82 @@ const variantOptions = [
   { label: "info", value: "info" },
 ]
 
-function alertIconName(variant: AlertVariant) {
-  if (variant === "destructive") return "CircleAlert"
-  if (variant === "success") return "CircleCheck"
-  if (variant === "warning") return "TriangleAlert"
-  return "Info"
-}
+const layoutOptions = [
+  { label: "default", value: "default" },
+  { label: "banner", value: "banner" },
+]
 
-function AlertIcon({ variant }: { variant: AlertVariant }) {
-  if (variant === "destructive") return <CircleAlert />
-  if (variant === "success") return <CircleCheck />
-  if (variant === "warning") return <TriangleAlert />
-  return <Info />
-}
-
-export function AlertPlayground() {
-  const [variant, setVariant] = useState<AlertVariant>("info")
-  const [banner, setBanner] = useState(false)
-  const [action, setAction] = useState(true)
-
-  const code = [
-    `<Alert variant="${variant}"${banner ? " banner" : ""}>`,
-    `  <${alertIconName(variant)} />`,
-    "  <AlertTitle>Deployment complete</AlertTitle>",
-    "  <AlertDescription>Readers can see the new version now.</AlertDescription>",
-    action ? "  <AlertAction>Dismiss</AlertAction>" : null,
+function buildCode(
+  variant: AlertVariant,
+  layout: AlertLayout,
+  description: boolean,
+  showActions: boolean
+) {
+  const layoutAttr = layout === "banner" ? ' layout="banner"' : ""
+  const actions =
+    layout === "banner"
+      ? [
+          "    <AlertAction>Publish</AlertAction>",
+          "    <AlertClose>Dismiss</AlertClose>",
+        ]
+      : [
+          "    <AlertClose>Dismiss</AlertClose>",
+          "    <AlertAction>Publish</AlertAction>",
+        ]
+  return [
+    'import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertDescription, AlertTitle } from "@minthe/ui/alert";',
+    "",
+    `<Alert${layoutAttr} variant="${variant}">`,
+    "  <AlertContent>",
+    `    <AlertTitle variant="${variant}">Unpublished changes</AlertTitle>`,
+    description
+      ? "    <AlertDescription>Visitors see your edits after you publish.</AlertDescription>"
+      : null,
+    "  </AlertContent>",
+    showActions ? "  <AlertActions>" : null,
+    ...(showActions ? actions : []),
+    showActions ? "  </AlertActions>" : null,
     "</Alert>",
   ]
     .filter((line): line is string => line !== null)
     .join("\n")
+}
+
+export function AlertPlayground() {
+  const [variant, setVariant] = useState<AlertVariant>("warning")
+  const [layout, setLayout] = useState<AlertLayout>("default")
+  const [description, setDescription] = useState(true)
+  const [showActions, setShowActions] = useState(true)
+
+  const actions =
+    layout === "banner" ? (
+      <>
+        <AlertAction>Publish</AlertAction>
+        <AlertClose>Dismiss</AlertClose>
+      </>
+    ) : (
+      <>
+        <AlertClose>Dismiss</AlertClose>
+        <AlertAction>Publish</AlertAction>
+      </>
+    )
 
   return (
     <PlaygroundPanel
       language="tsx"
-      code={code}
+      code={buildCode(variant, layout, description, showActions)}
       preview={
-        <div className="w-full max-w-xl">
-          <Alert variant={variant} banner={banner}>
-            <AlertIcon variant={variant} />
-            <AlertTitle>Deployment complete</AlertTitle>
-            <AlertDescription>
-              Readers can see the new version now.
-            </AlertDescription>
-            {action ? <AlertAction>Dismiss</AlertAction> : null}
+        <div className="w-full">
+          <Alert layout={layout} variant={variant}>
+            <AlertContent>
+              <AlertTitle variant={variant}>Unpublished changes</AlertTitle>
+              {description ? (
+                <AlertDescription>
+                  Visitors see your edits after you publish.
+                </AlertDescription>
+              ) : null}
+            </AlertContent>
+            {showActions ? <AlertActions>{actions}</AlertActions> : null}
           </Alert>
         </div>
       }
@@ -79,16 +110,23 @@ export function AlertPlayground() {
           onChange: (value) => setVariant(value as AlertVariant),
         },
         {
-          type: "switch",
-          label: "banner",
-          checked: banner,
-          onChange: setBanner,
+          type: "segmented",
+          label: "layout",
+          value: layout,
+          options: layoutOptions,
+          onChange: (value) => setLayout(value as AlertLayout),
         },
         {
           type: "switch",
-          label: "action",
-          checked: action,
-          onChange: setAction,
+          label: "description",
+          checked: description,
+          onChange: setDescription,
+        },
+        {
+          type: "switch",
+          label: "actions",
+          checked: showActions,
+          onChange: setShowActions,
         },
       ]}
     />
