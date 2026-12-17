@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { InboxScreen, type InboxItem } from "@minthe/ui/blocks/inbox-screen"
 
 const SAMPLE_ITEMS: InboxItem[] = [
@@ -44,18 +45,28 @@ const SAMPLE_ITEMS: InboxItem[] = [
   },
 ]
 
-export function InboxScreenDemo() {
-  return (
-    <div className="h-[560px] overflow-hidden rounded-lg border border-border">
-      <InboxScreen />
-    </div>
-  )
-}
-
 export function InboxPopulatedDemo() {
+  const [status, setStatus] = React.useState(
+    "Select an item or use the More actions menu."
+  )
   return (
-    <div className="h-[560px] overflow-hidden rounded-lg border border-border">
-      <InboxScreen items={SAMPLE_ITEMS} defaultSection="all" />
+    <div className="flex flex-col gap-2">
+      <div className="h-[560px] overflow-hidden rounded-lg border border-border">
+        <InboxScreen
+          items={SAMPLE_ITEMS}
+          defaultSection="all"
+          onDateRangeChange={(range) => setStatus(`Date range: ${range}`)}
+          onMarkAllRead={() => setStatus("Marked all items as read")}
+          onItemSelect={(item) => setStatus(`Selected: ${item.title}`)}
+        />
+      </div>
+      <p
+        role="status"
+        aria-live="polite"
+        className="text-meta-sm text-muted-foreground"
+      >
+        {status}
+      </p>
     </div>
   )
 }

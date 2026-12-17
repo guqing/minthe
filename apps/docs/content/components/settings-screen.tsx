@@ -1,8 +1,9 @@
-import {
-  SettingsDangerZoneDemo,
-  SettingsRowDemo,
-  SettingsScreenDemo,
-} from "@/components/examples/settings-screen-demos"
+import { SettingsSectionsDemo } from "@/components/examples/settings-screen/sections"
+import { SettingsDangerZoneDemo } from "@/components/examples/settings-screen/danger-zone"
+import { SettingsRowDemo } from "@/components/examples/settings-screen/settings-row"
+import { SettingsComposePageDemo } from "@/components/examples/settings-screen/compose-page"
+import { SettingsDangerZonePlacementDemo } from "@/components/examples/settings-screen/danger-zone-placement"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,53 +17,25 @@ export default defineComponentDoc({
       id: "sections",
       title: "Settings sections",
       description:
-        "用 SettingsSidebar + SettingsMain 组合各分区；点击侧栏切换 Domain setup、Site、Billing、API keys 和 Notifications。",
-      render: <SettingsScreenDemo />,
-      code: `<SettingsScreen>
-  <SettingsSidebar>
-    <SettingsSidebarSection title="Project">
-      <SettingsSidebarItem icon={<Globe />} active onSelect={() => setActive("domain")}>
-        Domain setup
-      </SettingsSidebarItem>
-      <SettingsSidebarItem icon={<PenLine />} active={false} onSelect={() => setActive("site")}>
-        Site
-      </SettingsSidebarItem>
-    </SettingsSidebarSection>
-    <SettingsSidebarSection title="Organization">
-      <SettingsSidebarItem icon={<Building2 />}>Billing</SettingsSidebarItem>
-      <SettingsSidebarItem icon={<KeyRound />}>API keys</SettingsSidebarItem>
-    </SettingsSidebarSection>
-    <SettingsSidebarSection title="Personal">
-      <SettingsSidebarItem icon={<Bell />}>Notifications</SettingsSidebarItem>
-    </SettingsSidebarSection>
-    <SettingsSidebarCard
-      title="Site configuration"
-      description="Navigation, theme, colors and logo."
-    />
-  </SettingsSidebar>
-  <SettingsMain>
-    <SettingsContent>
-      <SettingsHeader breadcrumb={["Project", "Domain setup"]} title="Set up your custom domain" />
-      {active === "domain" ? <DomainSetupSection /> : null}
-      {active === "site" ? <SiteSection /> : null}
-      {active === "billing" ? <BillingSection currentPlan="pro" /> : null}
-      {active === "keys" ? <ApiKeysSection /> : null}
-      {active === "notifications" ? <NotificationsSection /> : null}
-    </SettingsContent>
-  </SettingsMain>
-</SettingsScreen>`,
+        "用 SettingsSidebar + SettingsMain 组合各分区；点击侧栏切换 Domain setup、Site、Billing、API keys 和 Notifications，标题、面包屑与状态行同步更新。",
+      render: <SettingsSectionsDemo />,
+      code: exampleSources["settings-screen/sections"],
     },
     {
       id: "danger-zone",
       title: "Danger zone",
       description:
-        "不可逆操作放进 SettingsDangerZone，使用 destructive 语义色和 destructive 按钮。",
+        "不可逆操作放进 SettingsDangerZone，使用 destructive 语义色和 destructive 按钮；点击后在状态行显示结果。",
       render: <SettingsDangerZoneDemo />,
-      code: `<SettingsDangerZone
-  description="Purge unsaved changes and force-sync with your Git repository."
-  actionLabel="Reset editor"
-  onAction={handleReset}
-/>`,
+      code: exampleSources["settings-screen/danger-zone"],
+    },
+    {
+      id: "settings-row",
+      title: "Settings rows",
+      description:
+        "组合 SettingsSection、SettingsCard、SettingsRow、SettingsSwitchRow 和 SettingsSelectRow；开关与选择变化会更新状态行。",
+      render: <SettingsRowDemo />,
+      code: exampleSources["settings-screen/settings-row"],
     },
   ],
   anatomy: `<SettingsScreen>
@@ -97,7 +70,8 @@ export default defineComponentDoc({
         {
           name: "className",
           type: "string",
-          description: "只接受布局类；根容器自身是横向 flex，内置 56px 装饰性 rail 在 sm 以上显示。",
+          description:
+            "只接受布局类；根容器自身是横向 flex，内置 56px 装饰性 rail 在 sm 以上显示。",
         },
         {
           name: "children",
@@ -112,7 +86,7 @@ export default defineComponentDoc({
         {
           name: "title",
           type: "ReactNode",
-          description: "侧栏标题或分组标题；SettingsSidebar 默认 Settings。",
+          description: "侧栏标题或分组标题；SettingsSidebar 默认 Settings 并用作 aside 的 aria-label。",
         },
         {
           name: "icon",
@@ -123,7 +97,7 @@ export default defineComponentDoc({
           name: "active",
           type: "boolean",
           default: "false",
-          description: "选中态：accent 底色，并设置 aria-current=\"page\" 与 data-active。",
+          description: '选中态：accent 底色，并设置 aria-current="page" 与 data-active。',
         },
         {
           name: "href / onSelect",
@@ -136,104 +110,326 @@ export default defineComponentDoc({
           default: "false",
           description: "禁用导航行并阻止点击。",
         },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "SettingsSidebarCard",
       props: [
         { name: "icon", type: "ReactNode", description: "卡片左侧图标。" },
-        { name: "title / description", type: "ReactNode", description: "卡片标题与说明。" },
-        { name: "href / onSelect", type: "string / () => void", description: "作为链接或按钮触发。" },
+        {
+          name: "title / description",
+          type: "ReactNode",
+          description: "卡片标题与说明。",
+        },
+        {
+          name: "href / onSelect",
+          type: "string / () => void",
+          description: "作为链接或按钮触发。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "SettingsMain / SettingsContent / SettingsHeader",
       props: [
-        { name: "breadcrumb", type: "string[]", description: "Header 面包屑，使用 nav aria-label=\"Breadcrumb\"，最后一项 aria-current=\"page\"。" },
-        { name: "title / description", type: "ReactNode", description: "页面标题与可选说明。" },
-        { name: "className", type: "string", description: "只接受布局类。" },
+        {
+          name: "breadcrumb",
+          type: "string[]",
+          description: 'Header 面包屑，使用 nav aria-label="Breadcrumb"，最后一项 aria-current="page"。',
+        },
+        {
+          name: "title / description",
+          type: "ReactNode",
+          description: "页面标题与可选说明。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "SettingsSection / SettingsCard / SettingsRow",
       props: [
-        { name: "title", type: "ReactNode", description: "Section 标题，自动生成 aria-labelledby 关联。" },
-        { name: "action", type: "ReactNode", description: "Section 或 Row 右侧操作区。" },
-        { name: "icon", type: "ReactNode", description: "SettingsRow 左侧 32px 图标容器。" },
-        { name: "description", type: "ReactNode", description: "行或分区的辅助说明。" },
-        { name: "disabled / destructive", type: "boolean", default: "false", description: "禁用半透明或使用 destructive 文字。" },
+        {
+          name: "title",
+          type: "ReactNode",
+          description: "Section 标题，自动生成 aria-labelledby 关联。",
+        },
+        {
+          name: "action",
+          type: "ReactNode",
+          description: "Section 或 Row 右侧操作区。",
+        },
+        {
+          name: "icon",
+          type: "ReactNode",
+          description: "SettingsRow 左侧 32px 图标容器。",
+        },
+        {
+          name: "description",
+          type: "ReactNode",
+          description: "行或分区的辅助说明。",
+        },
+        {
+          name: "disabled / destructive",
+          type: "boolean",
+          default: "false",
+          description: "禁用半透明或使用 destructive 文字。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "SettingsSwitchRow / SettingsSelectRow",
       props: [
-        { name: "title", type: "ReactNode / string", description: "可见标题，同时作为 Switch label 或 Select 的 aria-label。" },
-        { name: "checked / defaultChecked / onCheckedChange", type: "同 Switch props", description: "原样透传给 Base UI Switch。" },
-        { name: "options", type: "{ label, value }[]", description: "SelectRow 的选项列表。" },
-        { name: "value / defaultValue / onValueChange", type: "string | null", description: "受控或非受控选择值。" },
-        { name: "disabled", type: "boolean", default: "false", description: "禁用控件并设置 data-disabled。" },
+        {
+          name: "icon / description",
+          type: "ReactNode",
+          description: "行左侧图标与辅助说明。",
+        },
+        {
+          name: "title",
+          type: "ReactNode / string",
+          description: "可见标题，同时作为 Switch label 或 Select 的 aria-label。",
+        },
+        {
+          name: "checked / defaultChecked / onCheckedChange",
+          type: "Switch props",
+          description: "SettingsSwitchRow 原样透传给 Base UI Switch。",
+        },
+        {
+          name: "options",
+          type: "{ label: string; value: string }[]",
+          description: "SettingsSelectRow 必填的选项列表。",
+        },
+        {
+          name: "value / defaultValue / onValueChange / placeholder",
+          type: "string | null",
+          description: "SettingsSelectRow 受控或非受控选择值、回调与占位文字。",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          description: "禁用控件并设置 data-disabled。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "SettingsDangerZone",
       props: [
-        { name: "title", type: "string", default: '"Danger zone"', description: "区域标题，也是 section 的可访问名称。" },
-        { name: "description", type: "ReactNode", description: "说明危险操作的影响。" },
-        { name: "actionLabel", type: "string", description: "必填。destructive 按钮文字。" },
-        { name: "onAction", type: "() => void", description: "点击危险操作按钮时触发。" },
+        {
+          name: "title",
+          type: "string",
+          default: '"Danger zone"',
+          description: "区域标题，也是 section 的可访问名称。",
+        },
+        {
+          name: "description",
+          type: "ReactNode",
+          description: "说明危险操作的影响。",
+        },
+        {
+          name: "actionLabel",
+          type: "string",
+          description: "必填。destructive 按钮文字。",
+        },
+        {
+          name: "onAction",
+          type: "() => void",
+          description: "点击危险操作按钮时触发。",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          description: "禁用危险操作按钮。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "DomainSetupSection",
       props: [
-        { name: "defaultDomains", type: "string[]", default: "[]", description: "初始已添加的域名列表。" },
-        { name: "onAddDomain", type: "(domain: string) => void", description: "点击 Add domain 后回调，输入为空时按钮禁用。" },
+        {
+          name: "defaultDomains",
+          type: "string[]",
+          default: "[]",
+          description: "初始已添加的域名列表。",
+        },
+        {
+          name: "onAddDomain",
+          type: "(domain: string) => void",
+          description: "点击 Add domain 后回调，输入为空时按钮禁用。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "SiteSection",
       props: [
-        { name: "defaultProjectName", type: "string", default: '"Mintlify Starter Kit"', description: "Project name 初始值。" },
-        { name: "onSave", type: "(name: string) => void", description: "修改后点击 Save 触发，保存后按钮回到禁用并显示 Saved 状态。" },
+        {
+          name: "defaultProjectName",
+          type: "string",
+          default: '"Mintlify Starter Kit"',
+          description: "Project name 初始值。",
+        },
+        {
+          name: "onSave",
+          type: "(name: string) => void",
+          description: "修改后点击 Save 触发，保存后按钮回到禁用并显示 Saved 状态。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "BillingSection",
       props: [
-        { name: "defaultPlan", type: '"free" | "pro" | "enterprise"', default: '"free"', description: "单选卡片初始选中的方案。" },
-        { name: "currentPlan", type: '"free" | "pro" | "enterprise"', default: '"free"', description: "当前生效方案，对应按钮显示为禁用的 Current plan。" },
-        { name: "onPlanChange", type: "(plan) => void", description: "切换方案单选时触发。" },
-        { name: "onUpgrade / onContact", type: "() => void", description: "Upgrade 与 Contact us 按钮回调。" },
+        {
+          name: "defaultPlan",
+          type: '"free" | "pro" | "enterprise"',
+          default: '"free"',
+          description: "单选卡片初始选中的方案。",
+        },
+        {
+          name: "currentPlan",
+          type: '"free" | "pro" | "enterprise"',
+          default: '"free"',
+          description: "当前生效方案，对应按钮显示为禁用的 Current plan。",
+        },
+        {
+          name: "onPlanChange",
+          type: "(plan: BillingPlan) => void",
+          description: "切换方案单选时触发。",
+        },
+        {
+          name: "onUpgrade",
+          type: "(plan: BillingPlan) => void",
+          description: "非当前、非 Enterprise 方案点击 Upgrade 时触发。",
+        },
+        {
+          name: "onContact",
+          type: "() => void",
+          description: "Enterprise 方案点击 Contact us 时触发。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "ApiKeysSection",
       props: [
-        { name: "projectId", type: "string", description: "只读 Project ID 输入框的值，复制按钮写入剪贴板。" },
-        { name: "onCreateKey", type: '(kind: "admin" | "assistant") => void', description: "创建 Admin 或 Assistant key 时触发，并在对应卡片追加 Created 行。" },
+        {
+          name: "projectId",
+          type: "string",
+          default: '"6af51bb0b5d93c1125a42121"',
+          description: "只读 Project ID 输入框的值，复制按钮写入剪贴板。",
+        },
+        {
+          name: "onCreateKey",
+          type: '(kind: "admin" | "assistant") => void',
+          description: "创建 Admin 或 Assistant key 时触发，并在对应卡片追加 Created 行。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
     {
       part: "NotificationsSection",
       props: [
-        { name: "defaultPreferences", type: "Partial<Record<NotificationKey, boolean>>", description: "覆盖默认通知开关状态。" },
-        { name: "onPreferenceChange", type: "(key, checked) => void", description: "任一通知开关变化时触发。" },
+        {
+          name: "defaultPreferences",
+          type: "Partial<Record<NotificationKey, boolean>>",
+          description: "覆盖默认通知开关状态，只在首次渲染读取。",
+        },
+        {
+          name: "onPreferenceChange",
+          type: "(key: NotificationKey, checked: boolean) => void",
+          description: "任一通知开关变化时触发。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
       ],
     },
   ],
   keys: [
     { keys: "Tab / Shift+Tab", action: "在侧栏导航、输入框、开关和按钮之间移动" },
     { keys: "Enter / Space", action: "激活导航项、切换开关、打开 Select" },
-    { keys: "Arrow Up / Arrow Down", action: "在 Select 弹出列表中移动选项，Enter 确认，Escape 关闭" },
+    {
+      keys: "Arrow Up / Arrow Down",
+      action: "在 Select 弹出列表中移动选项，Enter 确认，Escape 关闭",
+    },
   ],
   stylingHooks: [
-    { name: 'data-slot="settings-screen" / "settings-rail"', description: "根容器与 56px 装饰性 rail。" },
-    { name: 'data-slot="settings-sidebar" / "settings-main"', description: "280px 侧栏与主内容滚动区。" },
-    { name: 'data-slot="settings-sidebar-item"', description: "32px 高导航行；带 data-active 与 aria-current。" },
-    { name: 'data-slot="settings-section" / "settings-card"', description: "带标题的分区与卡片容器。" },
-    { name: 'data-slot="settings-row" / "settings-row-icon" / "settings-row-action"', description: "设置行、左侧图标框与右侧操作区。" },
-    { name: 'data-slot="settings-danger-zone"', description: "危险操作区域。" },
-    { name: "data-component=\"settings-screen\"", description: "根组件级选择器。" },
+    {
+      name: 'data-slot="settings-screen" / "settings-rail"',
+      description: "根容器与 56px 装饰性 rail。",
+    },
+    {
+      name: 'data-slot="settings-sidebar" / "settings-main"',
+      description: "280px 侧栏与主内容滚动区。",
+    },
+    {
+      name: 'data-slot="settings-sidebar-item"',
+      description: "32px 高导航行；带 data-active 与 aria-current。",
+    },
+    {
+      name: 'data-slot="settings-section" / "settings-card"',
+      description: "带标题的分区与卡片容器。",
+    },
+    {
+      name: 'data-slot="settings-row" / "settings-row-icon" / "settings-row-action"',
+      description: "设置行、左侧图标框与右侧操作区。",
+    },
+    {
+      name: 'data-slot="settings-danger-zone"',
+      description: "危险操作区域。",
+    },
+    {
+      name: 'data-component="settings-screen"',
+      description: "根组件级选择器。",
+    },
   ],
   classNameContract: [
     {
@@ -254,14 +450,15 @@ export default defineComponentDoc({
     {
       part: "SettingsRow / SettingsSwitchRow / SettingsSection",
       accepts: "margin, padding, gap, placement",
-      guidance: "不要改字号、颜色和边框粗细，需要视觉变体请扩展 token 或组合新组件。",
+      guidance:
+        "不要改字号、颜色和边框粗细，需要视觉变体请扩展 token 或组合新组件。",
     },
   ],
   accessibility: [
-    "侧栏使用 aside 并带可访问名称（默认取 title，例如 Settings），主内容使用 main，面包屑使用 nav aria-label=\"Breadcrumb\"。",
-    "当前导航项设置 aria-current=\"page\" 和 data-active；纯图标按钮（如复制 Project ID）必须提供 aria-label。",
+    '侧栏使用 aside 并带可访问名称（默认取 title，例如 Settings），主内容使用 main，面包屑使用 nav aria-label="Breadcrumb"。',
+    '当前导航项设置 aria-current="page" 和 data-active；纯图标按钮（如复制 Project ID）必须提供 aria-label。',
     "SettingsSwitchRow 用 label htmlFor 关联 Switch，并通过 aria-describedby 关联说明文字，读屏器名称就是可见行标题。",
-    "保存、复制和创建密钥的结果通过 role=\"status\" + aria-live=\"polite\" 宣告。",
+    '保存、复制和创建密钥的结果通过 role="status" + aria-live="polite" 宣告。',
     "危险操作区域是带 aria-label 的 section，按钮使用 destructive 变体，但仍需聚焦可见。",
   ],
   gotchas: [
@@ -274,24 +471,17 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Compose a settings page",
-      description: "侧栏分组按 Project / Organization / Personal 组织，右侧按选中项只渲染一个分区组件。",
-      render: <SettingsRowDemo />,
-      code: `<SettingsMain>
-  <SettingsContent>
-    <SettingsHeader breadcrumb={["Project", "Site"]} title="Site" />
-    <SiteSection onSave={saveProjectName} />
-  </SettingsContent>
-</SettingsMain>`,
+      description:
+        "侧栏分组按 Project / Organization / Personal 组织，右侧按选中项只渲染一个分区组件；onSave 回调把保存结果写入状态行。",
+      render: <SettingsComposePageDemo />,
+      code: exampleSources["settings-screen/compose-page"],
     },
     {
-      title: "Danger zone",
-      description: "把危险操作放在设置分区末尾，用 SettingsDangerZone 统一视觉与 aria 名称。",
-      render: <SettingsDangerZoneDemo />,
-      code: `<SettingsDangerZone
-  description="Purge unsaved changes and force-sync with your Git repository."
-  actionLabel="Reset editor"
-  onAction={resetEditor}
-/>`,
+      title: "Danger zone placement",
+      description:
+        "把危险操作放在设置分区末尾，用 SettingsDangerZone 统一视觉与 aria 名称。",
+      render: <SettingsDangerZonePlacementDemo />,
+      code: exampleSources["settings-screen/danger-zone-placement"],
     },
   ],
 })
