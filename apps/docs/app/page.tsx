@@ -22,10 +22,10 @@ import { Separator } from "@minthe/ui/separator"
 import { Skeleton } from "@minthe/ui/skeleton"
 import { Spinner } from "@minthe/ui/spinner"
 import { Switch } from "@minthe/ui/switch"
-import { DialogDemo } from "@/components/examples/dialog-demo"
+import { DialogDefaultDemo } from "@/components/examples/dialog/default"
 import { PopoverDemo } from "@/components/examples/popover-demo"
-import { TabsDemo } from "@/components/examples/tabs-demo"
-import { TooltipDemo } from "@/components/examples/tooltip-demo"
+import { TabsDefaultDemo } from "@/components/examples/tabs/default"
+import { TooltipDefaultDemo } from "@/components/examples/tooltip/default"
 import { TreeDemo } from "@/components/examples/tree-demo"
 
 const surfaces = [
@@ -269,15 +269,15 @@ export default function Home() {
 
       <Section eyebrow="Components" title="Overlays">
         <div className="flex flex-wrap items-center gap-2">
-          <DialogDemo />
+          <DialogDefaultDemo />
           <PopoverDemo />
-          <TooltipDemo />
+          <TooltipDefaultDemo />
         </div>
       </Section>
 
       <Section eyebrow="Components" title="Navigation">
         <div className="grid gap-6 lg:grid-cols-2">
-          <TabsDemo />
+          <TabsDefaultDemo />
           <TreeDemo />
         </div>
       </Section>

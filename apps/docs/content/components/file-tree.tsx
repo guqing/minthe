@@ -1,41 +1,40 @@
-import {
-  FileTreeCollapsedDemo,
-  FileTreeDemo,
-} from "@/components/examples/file-tree-demos"
+import { FileTreeDefaultDemo } from "@/components/examples/file-tree/default"
+import { FileTreeCollapsedDemo } from "@/components/examples/file-tree/collapsed"
+import { FileTreeCustomChromeDemo } from "@/components/examples/file-tree/custom-chrome"
+import { FileTreeRowHoverActionsDemo } from "@/components/examples/file-tree/row-hover-actions"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "file-tree",
   title: "File tree",
   description:
-    "280px 可收起写作侧栏，基于 Collapsible 和 Button：32px 目录行、4px 圆角、悬停和选中使用 5% 黑色叠层，文件夹默认展开。",
+    "280px 可收起写作侧栏，基于 Collapsible 和 Button：32px 目录行、4px 圆角、悬停和选中使用语义 token，文件夹默认展开。",
   group: "Blocks",
   examples: [
     {
       id: "default",
       title: "Page sidebar",
       description:
-        "文件夹默认展开；悬停时显示添加和更多操作，头部按钮收起侧栏后保留 40px 的展开把手。",
-      render: <FileTreeDemo />,
-      code: `<FileTree
-  items={items}
-  selectedId={selectedId}
-  onSelect={(item) => setSelectedId(item.id)}
-  onAdd={addPage}
-  onMore={openRowMenu}
-/>`,
+        "文件夹默认展开；悬停时显示添加和更多操作，头部按钮收起侧栏后保留 40px 的展开把手。画布反馈选中页、新增页和侧栏状态。",
+      render: <FileTreeDefaultDemo />,
+      code: exampleSources["file-tree/default"],
     },
     {
       id: "collapsed",
       title: "Collapsed by default",
-      description: "defaultOpen={false} 时只显示展开把手，点击后恢复完整的 280px 侧栏。",
+      description:
+        "defaultOpen={false} 时只显示展开把手，点击后恢复完整的 280px 侧栏；defaultSelectedId 保留初始选中项。",
       render: <FileTreeCollapsedDemo />,
-      code: `<FileTree
-  items={items}
-  defaultOpen={false}
-  selectedId={selectedId}
-  onSelect={(item) => setSelectedId(item.id)}
-/>`,
+      code: exampleSources["file-tree/collapsed"],
+    },
+    {
+      id: "custom-chrome",
+      title: "Custom header and footer",
+      description:
+        "title、footer 和 item 的 edited / disabled 标记可组合出页面元数据；行内动作通过 onAdd / onMore 回传。",
+      render: <FileTreeCustomChromeDemo />,
+      code: exampleSources["file-tree/custom-chrome"],
     },
   ],
   anatomy: `<FileTree
@@ -50,7 +49,7 @@ export default defineComponentDoc({
       ],
     },
   ]}
-  selectedId="introduction"
+  selectedId={selectedId}
   onSelect={(item) => setSelectedId(item.id)}
   onAdd={addPage}
   onMore={openRowMenu}
@@ -73,7 +72,8 @@ export default defineComponentDoc({
         {
           name: "expandedIds / defaultExpandedIds / onExpandedChange",
           type: "string[] / string[] / (ids: string[]) => void",
-          description: "受控或非受控的文件夹展开状态。未指定时，带 children 的文件夹默认展开。",
+          description:
+            "受控或非受控的文件夹展开状态。未指定时，带 children 的文件夹默认展开。",
         },
         {
           name: "open / defaultOpen / onOpenChange",
@@ -91,6 +91,12 @@ export default defineComponentDoc({
           type: "ReactNode",
           description: "头部标题、额外头部动作和底部插槽。",
         },
+        {
+          name: "ariaLabel / className",
+          type: "string / string",
+          description:
+            "aside 与树的可访问名称；className 只接受布局类，例如 height、margin、shrink。",
+        },
       ],
     },
   ],
@@ -102,16 +108,29 @@ export default defineComponentDoc({
   ],
   stylingHooks: [
     { name: 'data-slot="file-tree"', description: "侧栏根元素；展开时 w-70（280px）。" },
-    { name: "data-state=\"open\" / data-collapsed", description: "展开与收起状态。" },
-    { name: 'data-slot="file-tree-list"', description: "目录滚动容器，也是收起按钮 aria-controls 指向的元素。" },
+    {
+      name: 'data-state="open" / data-collapsed',
+      description: "展开与收起状态。",
+    },
+    {
+      name: 'data-slot="file-tree-list"',
+      description: "目录滚动容器，也是收起按钮 aria-controls 指向的元素。",
+    },
     { name: 'data-slot="tree"', description: '目录树列表，role="tree"。' },
     { name: "data-tree-row", description: "32px 目录行，悬停显示行内动作。" },
-    { name: "data-slot=\"file-tree-row-actions\"", description: "行内动作容器，与行触发器同级。" },
+    {
+      name: 'data-slot="file-tree-row-actions"',
+      description: "行内动作容器，与行触发器同级。",
+    },
+    {
+      name: 'data-slot="file-tree-footer"',
+      description: "底部固定插槽（传入 footer 时）。",
+    },
   ],
   classNameContract: [
     {
       part: "FileTree",
-      accepts: "height, position, border, radius, shrink",
+      accepts: "height, position, margin, shrink, overflow",
       guidance:
         "只改容器布局。侧栏展开宽度固定 w-70（280px），收起宽度 w-10（40px），颜色和内边距由组件决定。",
     },
@@ -131,12 +150,10 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Row hover actions",
-      description: "只在需要时传 onAdd / onMore；组件会在悬停或 focus-within 时显示动作区。",
-      code: `<FileTree
-  items={items}
-  onAdd={(folder) => createPage(folder?.id)}
-  onMore={(item) => openPageMenu(item)}
-/>`,
+      description:
+        "只在需要时传 onAdd / onMore；组件会在悬停或 focus-within 时显示动作区，并把动作反馈交回给外部。",
+      render: <FileTreeRowHoverActionsDemo />,
+      code: exampleSources["file-tree/row-hover-actions"],
     },
   ],
 })
