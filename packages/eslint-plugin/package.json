@@ -1,0 +1,21 @@
+{
+  "name": "@minthe/eslint-plugin",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./manifest.json": "./src/manifest.json"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "type-check": "node -e \"console.log('no type-check needed')\""
+  },
+  "devDependencies": {
+    "eslint": "catalog:",
+    "vitest": "catalog:"
+  },
+  "peerDependencies": {
+    "eslint": ">=9"
+  }
+}

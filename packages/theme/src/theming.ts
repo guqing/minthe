@@ -10,7 +10,22 @@ export type MintheTheme = {
   dark: Record<string, string>
 }
 
-const DEFAULT_BRAND = "#4CBBA5"
+export const DEFAULT_BRAND = "#4CBBA5"
+
+type Surface = {
+  name: string
+  light: string
+  dark: string
+}
+
+const SURFACES: Surface[] = [
+  { name: "background", light: "#F9F9F9", dark: "#191919" },
+  { name: "card", light: "#FCFCFC", dark: "#1F1F1F" },
+  { name: "popover", light: "#FFFFFF", dark: "#2A2A2A" },
+  { name: "muted", light: "#F0F0F0", dark: "#000000" },
+]
+
+const INK = ["#FFFFFF", "#000000"]
 
 function normalize(color: string | undefined, fallback: string): string {
   if (!color) return fallback
@@ -21,36 +36,103 @@ function normalize(color: string | undefined, fallback: string): string {
   return formatHex(parsed)
 }
 
+function normalizeOrNull(color: string | undefined): string | null {
+  if (!color) return null
+  const parsed = parse(color)
+  if (!parsed) {
+    throw new Error(`Minthe: unsupported color "${color}"`)
+  }
+  return formatHex(parsed)
+}
+
+function bestForeground(background: string): string {
+  let best = INK[0]
+  let bestContrast = 0
+  for (const ink of INK) {
+    const contrast = wcagContrast(ink, background)
+    if (contrast > bestContrast) {
+      best = ink
+      bestContrast = contrast
+    }
+  }
+  return best
+}
+
+function ensureContrastOnSurfaces(color: string, surfaces: string[], target: number): string {
+  const min = Math.min(...surfaces.map((surface) => wcagContrast(color, surface)))
+  if (min >= target) return color
+  const raw = parse(color) as { l?: number; c?: number; h?: number } | undefined
+  if (!raw) return color
+  const parsed = {
+    l: raw.l ?? 0.5,
+    c: raw.c ?? 0,
+    h: raw.h ?? 0,
+  }
+
+  // Lighten or darken towards the pole with higher contrast until the target is met.
+  const lightContrast = Math.max(...surfaces.map((surface) => wcagContrast("#FFFFFF", surface)))
+  const darkContrast = Math.max(...surfaces.map((surface) => wcagContrast("#000000", surface)))
+  const towardWhite = lightContrast >= darkContrast
+
+  for (let step = 1; step <= 20; step++) {
+    const t = step / 20
+    const mixed = {
+      mode: "oklch" as const,
+      l: towardWhite ? parsed.l * (1 - t) + 0.98 * t : parsed.l * (1 - t) + 0.08 * t,
+      c: parsed.c * (1 - t),
+      h: parsed.h,
+    }
+    const hex = formatHex(mixed)
+    if (hex) {
+      const contrast = Math.min(...surfaces.map((surface) => wcagContrast(hex, surface)))
+      if (contrast >= target) return hex
+    }
+  }
+
+  return towardWhite ? "#FFFFFF" : "#000000"
+}
+
 function foregroundFor(background: string): string {
-  const white = "#ffffff"
-  const black = "#000000"
-  return wcagContrast(white, background) >= wcagContrast(black, background)
-    ? white
-    : black
+  return wcagContrast("#FFFFFF", background) >= wcagContrast("#000000", background)
+    ? "#FFFFFF"
+    : "#000000"
+}
+
+function buildMode(brandInput: string, mode: "light" | "dark", overrides: { dark?: string }): Record<string, string> {
+  const surfaces = SURFACES.map((surface) => surface[mode])
+  const brand = brandInput
+  const brandForeground = foregroundFor(brand)
+  const focus = ensureContrastOnSurfaces(brand, surfaces, 3)
+  const selection = `color-mix(in oklch, ${brand} ${mode === "light" ? 18 : 22}%, var(--surface-main-surface-0))`
+
+  const vars: Record<string, string> = {
+    "--brand": brand,
+    "--brand-foreground": brandForeground,
+    "--ring": focus,
+    "--selection": selection,
+  }
+
+  if (overrides.dark) {
+    vars["--brand-dark"] = overrides.dark
+  }
+
+  return vars
 }
 
 /**
- * Build the brand/selection variables for `<html data-minthe-theme>`.
- * The 12-step brand scale is generated in Phase 6; this first pass keeps the
- * brand fill, foreground, focus ring, and selection band in sync.
+ * Build brand, focus, and selection variables for `<html data-minthe-theme>`.
+ * Brand fills are kept verbatim; text on brand and the focus ring are
+ * adjusted until they reach 4.5:1 / 3:1 against the Minthe surfaces.
  */
 export function createTheme({ brand = {} }: { brand?: BrandTheme } = {}): MintheTheme {
-  const light = normalize(brand.light, DEFAULT_BRAND)
-  const dark = normalize(brand.dark, light)
+  const defaultBrand = normalize(DEFAULT_BRAND, DEFAULT_BRAND)
+  const light = normalize(brand.light, defaultBrand)
+  const dark = normalizeOrNull(brand.dark) ?? normalize(brand.light, defaultBrand)
+  const darkIsExplicit = Boolean(brand.dark)
 
   return {
-    light: {
-      "--brand": light,
-      "--brand-foreground": foregroundFor(light),
-      "--ring": light,
-      "--selection": `color-mix(in oklch, ${light} 18%, var(--surface-main-surface-0))`,
-    },
-    dark: {
-      "--brand": dark,
-      "--brand-foreground": foregroundFor(dark),
-      "--ring": dark,
-      "--selection": `color-mix(in oklch, ${dark} 22%, var(--surface-main-surface-0))`,
-    },
+    light: buildMode(light, "light", { dark: darkIsExplicit ? dark : undefined }),
+    dark: buildMode(dark, "dark", { dark: darkIsExplicit ? dark : undefined }),
   }
 }
 
@@ -65,3 +147,5 @@ export function themeToCss(theme: MintheTheme): string {
     theme.dark
   )}\n`
 }
+
+export { SURFACES }

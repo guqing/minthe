@@ -18,7 +18,8 @@
     "./theming": "./src/theming.ts"
   },
   "scripts": {
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
@@ -28,6 +29,7 @@
   },
   "devDependencies": {
     "@types/culori": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   }
 }
