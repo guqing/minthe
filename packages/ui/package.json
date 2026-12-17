@@ -21,8 +21,12 @@
     "@minthe/theme": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
+    "katex": "catalog:",
     "lucide-react": "catalog:",
-    "tailwind-merge": "catalog:"
+    "mermaid": "catalog:",
+    "shiki": "catalog:",
+    "tailwind-merge": "catalog:",
+    "video.js": "catalog:"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "catalog:",
