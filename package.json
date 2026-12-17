@@ -13,9 +13,10 @@
     "lint": "node scripts/lint.mjs",
     "type-check": "pnpm -r --if-present type-check",
     "test": "pnpm -r --if-present test",
-    "build:registry": "node scripts/build-registry.mjs && shadcn build --output apps/docs/public/r",
+    "build:registry": "node scripts/build-registry.mjs && shadcn build --output apps/docs/public/r && node scripts/check-registry.mjs",
     "test:e2e": "playwright test",
-    "test:a11y": "playwright test --grep @a11y"
+    "test:a11y": "playwright test --grep @a11y",
+    "check:registry": "node scripts/check-registry.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "catalog:",
