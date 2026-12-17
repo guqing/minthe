@@ -1,0 +1,161 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "settings-screen",
+      "type": "registry:block",
+      "title": "Settings screen",
+      "description": "Project, organization and personal settings page block with section nav, setting rows, domain, site, billing, API keys, notifications and danger zone parts.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/badge",
+        "@minthe/button",
+        "@minthe/field",
+        "@minthe/input",
+        "@minthe/radio",
+        "@minthe/select",
+        "@minthe/switch",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/settings-screen.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/settings-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inbox-screen",
+      "type": "registry:block",
+      "title": "Inbox screen",
+      "description": "Inbox page block with section nav, per-section filters, date range and more menus, item list and empty states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/badge",
+        "@minthe/button",
+        "@minthe/menu",
+        "@minthe/segmented-control",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/inbox-screen.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/inbox-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-config-screen",
+      "type": "registry:block",
+      "title": "Site config screen",
+      "description": "docs.json site settings block with grouped section sidebar, form fields, live preview panel and source mode.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/badge",
+        "@minthe/button",
+        "@minthe/field",
+        "@minthe/input",
+        "@minthe/select",
+        "@minthe/switch",
+        "@minthe/textarea",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/site-config-screen.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/site-config-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "analytics-screen",
+      "type": "registry:block",
+      "title": "Analytics screen",
+      "description": "Analytics page block with traffic, rankings, assistant, search, automations and feedback sections, filter, date range, export and stat cards.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/badge",
+        "@minthe/button",
+        "@minthe/chart",
+        "@minthe/menu",
+        "@minthe/select",
+        "@minthe/table",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/analytics-screen.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/analytics-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "assistant-config-screen",
+      "type": "registry:block",
+      "title": "Assistant config screen",
+      "description": "Assistant configuration block with switches, support and sales emails, contact form, search domains, bot protection and starter questions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/badge",
+        "@minthe/button",
+        "@minthe/field",
+        "@minthe/input",
+        "@minthe/segmented-control",
+        "@minthe/switch",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/assistant-config-screen.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/assistant-config-screen.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mcp-config-screen",
+      "type": "registry:block",
+      "title": "MCP config screen",
+      "description": "MCP configuration block with client tabs, install connector, copyable commands, publish switch, redirect domains and credentials empty state.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/badge",
+        "@minthe/button",
+        "@minthe/field",
+        "@minthe/input",
+        "@minthe/switch",
+        "@minthe/tabs",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/mcp-config-screen.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/mcp-config-screen.tsx"
+        }
+      ]
+    }
+  ]
+}

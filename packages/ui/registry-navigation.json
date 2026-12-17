@@ -183,6 +183,26 @@
           "target": "@ui/api-field.tsx"
         }
       ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button group",
+      "description": "Segmented group of sibling controls with hairline seams, horizontal or vertical orientation, group semantics and render support.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/button-group.tsx",
+          "type": "registry:ui",
+          "target": "@ui/button-group.tsx"
+        }
+      ]
     }
   ]
 }

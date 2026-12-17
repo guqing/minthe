@@ -26,6 +26,23 @@ describe("form controls", () => {
     expect(screen.getByLabelText("Description")).toHaveValue("文档平台")
   })
 
+  it("supports Input align and font props without visual classNames", () => {
+    render(
+      <div>
+        <Input aria-label="Threshold" align="end" defaultValue={80} />
+        <Input aria-label="Project ID" font="code" defaultValue="proj_123" />
+      </div>
+    )
+
+    const threshold = screen.getByLabelText("Threshold")
+    expect(threshold).toHaveAttribute("data-align", "end")
+    expect(threshold).toHaveClass("text-right", "tabular-nums")
+
+    const projectId = screen.getByLabelText("Project ID")
+    expect(projectId).toHaveAttribute("data-font", "code")
+    expect(projectId).toHaveClass("font-mono", "text-code-sm")
+  })
+
   it("associates FieldLabel with its control", () => {
     render(
       <Field>

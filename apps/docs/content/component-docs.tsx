@@ -125,9 +125,23 @@ export const componentDocs: LegacyComponentDoc[] = [
         type: "boolean",
         description: "错误态；边框和阴影切到 destructive。",
       },
+      {
+        name: "align",
+        type: '"start" | "end"',
+        default: '"start"',
+        description:
+          "文本对齐方式。end 时右对齐并使用等宽数字，适合数值输入框；写入 data-align。",
+      },
+      {
+        name: "font",
+        type: '"body" | "code"',
+        default: '"body"',
+        description:
+          "文字字体。code 时使用等宽字体与 13px 代码字号，适合只读标识符；写入 data-font。",
+      },
     ],
     classNameContract:
-      "只接受宽度、margin、position 等布局类；不要改高度、圆角、边框颜色和背景。",
+      "只接受宽度、margin、position 等布局类；对齐与字体走 align / font，不要改高度、圆角、边框颜色和背景。",
   },
   {
     slug: "textarea",
