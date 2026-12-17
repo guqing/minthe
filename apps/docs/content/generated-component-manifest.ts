@@ -6,11 +6,32 @@ export type GeneratedComponentManifestItem = {
 }
 
 export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
+  { slug: "accordion", title: "Accordion", group: "Navigation" },
   { slug: "alert-dialog", title: "Alert dialog", group: "Overlays" },
+  { slug: "alert", title: "Alert", group: "Content" },
+  { slug: "api-field", title: "API field", group: "Navigation" },
+  { slug: "avatar", title: "Avatar", group: "Content" },
   { slug: "button", title: "Button", group: "Form controls" },
+  { slug: "card", title: "Card", group: "Content" },
+  { slug: "changelog", title: "Changelog", group: "Content" },
+  { slug: "collapsible", title: "Collapsible", group: "Navigation" },
+  { slug: "color-palette", title: "Color palette", group: "Content" },
   { slug: "combobox", title: "Combobox", group: "Overlays" },
+  { slug: "conditional-content", title: "Conditional content", group: "Content" },
   { slug: "context-menu", title: "Context menu", group: "Overlays" },
+  { slug: "docs-table", title: "Docs table", group: "Navigation" },
   { slug: "drawer", title: "Drawer", group: "Overlays" },
+  { slug: "embed", title: "Embed", group: "Content" },
+  { slug: "frame", title: "Frame", group: "Content" },
+  { slug: "highlight", title: "Highlight", group: "Content" },
+  { slug: "image", title: "Image", group: "Content" },
+  { slug: "link", title: "Link", group: "Navigation" },
+  { slug: "list", title: "List", group: "Navigation" },
   { slug: "menu", title: "Menu", group: "Overlays" },
-  { slug: "select", title: "Select", group: "Overlays" }
+  { slug: "middle-truncation", title: "Middle truncation", group: "Navigation" },
+  { slug: "pagination", title: "Pagination", group: "Navigation" },
+  { slug: "quote", title: "Quote", group: "Content" },
+  { slug: "select", title: "Select", group: "Overlays" },
+  { slug: "steps", title: "Steps", group: "Content" },
+  { slug: "table", title: "Table", group: "Navigation" }
 ]
