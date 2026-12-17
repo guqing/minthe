@@ -21,7 +21,10 @@
     "@minthe/theme": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
+    "katex": "catalog:",
     "lucide-react": "catalog:",
+    "mermaid": "catalog:",
+    "shiki": "catalog:",
     "tailwind-merge": "catalog:"
   },
   "devDependencies": {

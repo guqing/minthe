@@ -1,4 +1,130 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "items": []
+  "items": [
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Token-driven SVG time-series, funnel, and Sankey charts without a charting library.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code tray with lazy Shiki highlighting, copy, wrap, line marks, collapse, tabs, and language select.",
+      "dependencies": [
+        "lucide-react",
+        "shiki"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/tabs",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "formula",
+      "type": "registry:ui",
+      "title": "Formula",
+      "description": "Inline and block-card math with lazy KaTeX loading and source fallback.",
+      "dependencies": [
+        "katex"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/formula.tsx",
+          "type": "registry:ui",
+          "target": "@ui/formula.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mermaid",
+      "type": "registry:ui",
+      "title": "Mermaid",
+      "description": "Mermaid diagram card with lazy rendering, zoom controls, fullscreen dialog, and SSR source fallback.",
+      "dependencies": [
+        "lucide-react",
+        "mermaid"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/dialog",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/mermaid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mermaid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "type": "registry:ui",
+      "title": "Video",
+      "description": "Video card with native player fallback, GIF-style loop, and click-to-load YouTube, Vimeo, and Loom facade.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/video.tsx",
+          "type": "registry:ui",
+          "target": "@ui/video.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt",
+      "type": "registry:ui",
+      "title": "Prompt",
+      "description": "AI prompt card with copy, four-line clamp, and open-in Claude, ChatGPT, or Cursor links.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/prompt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prompt.tsx"
+        }
+      ]
+    }
+  ]
 }

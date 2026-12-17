@@ -8,26 +8,32 @@ import doc4 from "./components/avatar"
 import doc5 from "./components/button"
 import doc6 from "./components/card"
 import doc7 from "./components/changelog"
-import doc8 from "./components/collapsible"
-import doc9 from "./components/color-palette"
-import doc10 from "./components/combobox"
-import doc11 from "./components/conditional-content"
-import doc12 from "./components/context-menu"
-import doc13 from "./components/docs-table"
-import doc14 from "./components/drawer"
-import doc15 from "./components/embed"
-import doc16 from "./components/frame"
-import doc17 from "./components/highlight"
-import doc18 from "./components/image"
-import doc19 from "./components/link"
-import doc20 from "./components/list"
-import doc21 from "./components/menu"
-import doc22 from "./components/middle-truncation"
-import doc23 from "./components/pagination"
-import doc24 from "./components/quote"
-import doc25 from "./components/select"
-import doc26 from "./components/steps"
-import doc27 from "./components/table"
+import doc8 from "./components/chart"
+import doc9 from "./components/code-block"
+import doc10 from "./components/collapsible"
+import doc11 from "./components/color-palette"
+import doc12 from "./components/combobox"
+import doc13 from "./components/conditional-content"
+import doc14 from "./components/context-menu"
+import doc15 from "./components/docs-table"
+import doc16 from "./components/drawer"
+import doc17 from "./components/embed"
+import doc18 from "./components/formula"
+import doc19 from "./components/frame"
+import doc20 from "./components/highlight"
+import doc21 from "./components/image"
+import doc22 from "./components/link"
+import doc23 from "./components/list"
+import doc24 from "./components/menu"
+import doc25 from "./components/mermaid"
+import doc26 from "./components/middle-truncation"
+import doc27 from "./components/pagination"
+import doc28 from "./components/prompt"
+import doc29 from "./components/quote"
+import doc30 from "./components/select"
+import doc31 from "./components/steps"
+import doc32 from "./components/table"
+import doc33 from "./components/video"
 
 export const generatedComponentDocs: ComponentDoc[] = [
   doc0,
@@ -57,5 +63,11 @@ export const generatedComponentDocs: ComponentDoc[] = [
   doc24,
   doc25,
   doc26,
-  doc27
+  doc27,
+  doc28,
+  doc29,
+  doc30,
+  doc31,
+  doc32,
+  doc33
 ]
