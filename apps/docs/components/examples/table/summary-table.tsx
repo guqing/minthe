@@ -19,32 +19,32 @@ export function TableSummaryDemo() {
         <TableHeader>
           <TableRow>
             <TableHead>Workspace</TableHead>
-            <TableHead>Used</TableHead>
-            <TableHead>Quota</TableHead>
+            <TableHead className="text-right">Used</TableHead>
+            <TableHead className="text-right">Quota</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableRow>
             <TableCell>Documentation</TableCell>
-            <TableCell>620 GB</TableCell>
-            <TableCell>1 TB</TableCell>
+            <TableCell className="text-right">620 GB</TableCell>
+            <TableCell className="text-right">1 TB</TableCell>
           </TableRow>
           <TableRow>
             <TableCell>Marketing</TableCell>
-            <TableCell>310 GB</TableCell>
-            <TableCell>500 GB</TableCell>
+            <TableCell className="text-right">310 GB</TableCell>
+            <TableCell className="text-right">500 GB</TableCell>
           </TableRow>
           <TableRow>
             <TableCell>Archive</TableCell>
-            <TableCell>470 GB</TableCell>
-            <TableCell>1 TB</TableCell>
+            <TableCell className="text-right">470 GB</TableCell>
+            <TableCell className="text-right">1 TB</TableCell>
           </TableRow>
         </TableBody>
         <TableFooter>
           <TableRow>
             <TableCell>Total</TableCell>
-            <TableCell>1.4 TB</TableCell>
-            <TableCell>2.5 TB</TableCell>
+            <TableCell className="text-right">1.4 TB</TableCell>
+            <TableCell className="text-right">2.5 TB</TableCell>
           </TableRow>
         </TableFooter>
       </Table>

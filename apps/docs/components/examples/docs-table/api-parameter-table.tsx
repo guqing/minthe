@@ -19,8 +19,8 @@ const rows: DocsTableRow[] = [
   {
     id: "limit",
     cells: {
-      parameter: "limit",
-      type: "number",
+      parameter: <code className="font-mono text-code-sm">limit</code>,
+      type: <code className="font-mono text-code-sm">number</code>,
       status: { badge: { label: "Required", variant: "success" } },
       default: { copyable: "20", copyLabel: "Copy default limit" },
       notes: { link: { href: "/docs/limits", label: "Rate limits" } },
@@ -29,8 +29,8 @@ const rows: DocsTableRow[] = [
   {
     id: "cursor",
     cells: {
-      parameter: "cursor",
-      type: "string",
+      parameter: <code className="font-mono text-code-sm">cursor</code>,
+      type: <code className="font-mono text-code-sm">string</code>,
       status: { badge: { label: "Optional", variant: "outline" } },
       default: { copyable: "eyJwYWdlIjoyfQ", copyLabel: "Copy cursor example" },
       notes: "Opaque cursor from the previous response",
@@ -39,10 +39,10 @@ const rows: DocsTableRow[] = [
   {
     id: "team_id",
     cells: {
-      parameter: "team_id",
-      type: "string",
+      parameter: <code className="font-mono text-code-sm">team_id</code>,
+      type: <code className="font-mono text-code-sm">string</code>,
       status: { badge: { label: "Optional", variant: "outline" } },
-      default: "—",
+      default: <code className="font-mono text-code-sm">—</code>,
       notes: {
         link: { href: "/docs/teams", label: "Team workspaces" },
       },
@@ -51,8 +51,10 @@ const rows: DocsTableRow[] = [
   {
     id: "include_archived",
     cells: {
-      parameter: "include_archived",
-      type: "boolean",
+      parameter: (
+        <code className="font-mono text-code-sm">include_archived</code>
+      ),
+      type: <code className="font-mono text-code-sm">boolean</code>,
       status: { badge: { label: "Deprecated", variant: "warning" } },
       default: { copyable: "false", copyLabel: "Copy default value" },
       notes: "Use the status filter instead",

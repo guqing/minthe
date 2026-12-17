@@ -236,7 +236,7 @@ export default defineComponentDoc({
   ],
   gotchas: [
     "默认 single 模式：打开第二项会自动关闭第一项；需要同时展开时传 multiple。",
-    "内容默认在关闭后卸载，需要保留表单状态时给 Accordion、AccordionItem 或 AccordionContent 传 keepMounted。",
+    "内容默认在关闭后卸载，需要保留表单状态时给 Accordion 根元素或 AccordionContent 传 keepMounted。",
     "AccordionTrigger 已内置旋转箭头，不要再自己塞一个 ChevronDown。",
     "用 render 替换成链接或自定义元素时，如果目标不是原生按钮，必须传 nativeButton={false}。",
   ],
