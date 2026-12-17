@@ -47,6 +47,31 @@
   background-position: 0 0;
 }
 
+/* Mintlify registers these so the em-based scale resolves against the
+   .folium font size, and so margin overrides do not inherit into nested
+   prose nodes. Without this the same rules resolve against a child's own
+   font size (for example a 13px <pre>). */
+@property --_folium-s {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 15px;
+}
+
+@property --_folium-mt {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --_folium-before {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --_folium-follow {
+  syntax: "*";
+  inherits: false;
+}
+
 /* Mintlify prose (.folium) equivalents for page leads, example descriptions
    and API field descriptions. Kept in the components layer so utilities on
    child elements still win, as they do on the live site. */
