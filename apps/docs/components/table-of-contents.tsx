@@ -148,7 +148,6 @@ export function MobileToc({ items }: { items: TocItem[] }) {
 
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
-          showCloseButton={false}
           className="w-155 max-w-[calc(100%-2rem)] gap-1 rounded-box-8 bg-surface-main-surface-sunken-1 p-1 shadow-stronger sm:max-w-155"
         >
           <DialogTitle className="sr-only">On this page</DialogTitle>

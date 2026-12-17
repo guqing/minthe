@@ -5,8 +5,8 @@ import { createTheme, themeToCss } from "./theming"
 describe("theming", () => {
   it("returns light and dark token maps", () => {
     const theme = createTheme()
-    expect(theme.light["--brand"]).toBe("#4cbba5")
-    expect(theme.dark["--brand"]).toBe("#4cbba5")
+    expect(theme.light["--brand"]).toBe("#16433c")
+    expect(theme.dark["--brand"]).toBe("#004744")
     expect(theme.light["--ring"]).toBeTruthy()
     expect(theme.dark["--selection"]).toContain("color-mix")
   })

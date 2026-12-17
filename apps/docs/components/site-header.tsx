@@ -137,7 +137,6 @@ export function SiteHeader({
 
       <Dialog open={navOpen} onOpenChange={setNavOpen}>
         <DialogContent
-          showCloseButton={false}
           className="flex flex-col gap-0 overflow-hidden bg-surface-main-surface-1 p-0 shadow-stronger max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:h-auto max-sm:max-h-[calc(100dvh-2rem)] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-t-box-10 sm:inset-y-4 sm:right-4 sm:left-auto sm:h-[calc(100dvh-2rem)] sm:w-137.5 sm:max-w-137.5 sm:translate-x-0 sm:translate-y-0 sm:rounded-box-10"
         >
           <DialogTitle className="sr-only">Navigation</DialogTitle>

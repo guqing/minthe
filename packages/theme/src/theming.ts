@@ -10,7 +10,8 @@ export type MintheTheme = {
   dark: Record<string, string>
 }
 
-export const DEFAULT_BRAND = "#4CBBA5"
+export const DEFAULT_BRAND = "#16433C"
+export const DEFAULT_BRAND_DARK = "#004744"
 
 type Surface = {
   name: string
@@ -20,9 +21,9 @@ type Surface = {
 
 const SURFACES: Surface[] = [
   { name: "background", light: "#F9F9F9", dark: "#191919" },
-  { name: "card", light: "#FCFCFC", dark: "#1F1F1F" },
-  { name: "popover", light: "#FFFFFF", dark: "#2A2A2A" },
-  { name: "muted", light: "#F0F0F0", dark: "#000000" },
+  { name: "card", light: "#FCFCFC", dark: "#222222" },
+  { name: "popover", light: "#FFFFFF", dark: "#313131" },
+  { name: "muted", light: "#F0F0F0", dark: "#111111" },
 ]
 
 const INK = ["#FFFFFF", "#000000"]
@@ -126,8 +127,11 @@ function buildMode(brandInput: string, mode: "light" | "dark", overrides: { dark
  */
 export function createTheme({ brand = {} }: { brand?: BrandTheme } = {}): MintheTheme {
   const defaultBrand = normalize(DEFAULT_BRAND, DEFAULT_BRAND)
+  const defaultDarkBrand = normalize(DEFAULT_BRAND_DARK, DEFAULT_BRAND_DARK)
   const light = normalize(brand.light, defaultBrand)
-  const dark = normalizeOrNull(brand.dark) ?? normalize(brand.light, defaultBrand)
+  const dark =
+    normalizeOrNull(brand.dark) ??
+    (brand.light ? normalize(brand.light, defaultBrand) : defaultDarkBrand)
   const darkIsExplicit = Boolean(brand.dark)
 
   return {

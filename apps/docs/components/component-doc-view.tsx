@@ -194,12 +194,7 @@ function normalizeContractRows(doc: ComponentDoc): NormalizedContractRow[] {
 
 function LintContractTable({ doc }: { doc: ComponentDoc }) {
   const rows = normalizeContractRows(doc)
-  const fromExplicit = Boolean(doc.lintContract?.rows.length)
-  const intro = doc.lintContract?.intro
-    ? doc.lintContract.intro
-    : fromExplicit
-      ? null
-      : null
+  const intro = doc.lintContract?.intro ?? null
 
   return (
     <section aria-labelledby="lint-contract" className="flex flex-col">

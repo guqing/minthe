@@ -86,6 +86,7 @@
 
   --font-inter: "Inter Variable", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-paper-mono: "Paper Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --cursor-interactive: default;
 }
 
 /* Radius corners: Mintlify scales all corners from --mint-border-radius. */
@@ -305,18 +306,6 @@
   --color-gray-10: var(--gray-10);
   --color-gray-11: var(--gray-11);
   --color-gray-12: var(--gray-12);
-  --color-gray-a1: var(--gray-a1);
-  --color-gray-a2: var(--gray-a2);
-  --color-gray-a3: var(--gray-a3);
-  --color-gray-a4: var(--gray-a4);
-  --color-gray-a5: var(--gray-a5);
-  --color-gray-a6: var(--gray-a6);
-  --color-gray-a7: var(--gray-a7);
-  --color-gray-a8: var(--gray-a8);
-  --color-gray-a9: var(--gray-a9);
-  --color-gray-a10: var(--gray-a10);
-  --color-gray-a11: var(--gray-a11);
-  --color-gray-a12: var(--gray-a12);
   --color-brand-1: var(--brand-1);
   --color-brand-2: var(--brand-2);
   --color-brand-3: var(--brand-3);
@@ -767,5 +756,14 @@
   }
   .base-ui-disable-scrollbar::-webkit-scrollbar {
     display: none;
+  }
+  .cursor-interactive {
+    cursor: var(--cursor-interactive);
+  }
+  .cursor-\(--cursor-interactive\) {
+    cursor: var(--cursor-interactive);
+  }
+  .cursor-scrub {
+    cursor:image-set(url(data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20width=%2232%22%20height=%2224%22%20viewBox=%220%200%2032%2024%22%3E%3Cg%20transform=%22scale\(2\)%22%3E%3Cpath%20fill-rule=%22evenodd%22%20d=%22M0%205.9907V5.9957L5.997%2011.9917L5.998%207.9927H7.997H10.017V11.9927L15.997%205.9917L10.017%20-0.00730079L10.018%204.0117L7.997%204.0137H5.997L5.998%20-0.00830078L0%205.9907ZM1.411%205.9937L4.998%202.4057L4.997%204.9927H8.497H11.018V2.4077L14.583%205.9937L11.019%209.5787L11.018%206.9937H8.497L4.998%206.9927L4.997%209.5787L1.411%205.9937Z%22%20fill=%22%23fff%22/%3E%3Cpath%20fill-rule=%22evenodd%22%20d=%22M8.4971%206.9932H11.0181V9.5792L14.5831%205.9932L11.0181%202.4082V5.0132H8.4971H4.9971V2.4062L1.4111%205.9932L4.9971%209.5792V6.9922L8.4971%206.9932Z%22%20fill=%22%23000%22/%3E%3C/g%3E%3C/svg%3E) 2x) 8 6, ew-resize;
   }
 }

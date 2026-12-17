@@ -80,6 +80,107 @@ const KEYWORDS = new Set([
 
 type Token = { text: string; className?: string }
 
+const SHELL_KEYWORDS = new Set([
+  "if",
+  "then",
+  "else",
+  "elif",
+  "fi",
+  "for",
+  "in",
+  "do",
+  "done",
+  "while",
+  "case",
+  "esac",
+  "function",
+  "export",
+  "local",
+  "return",
+  "set",
+  "source",
+])
+
+function tokenizeShellLine(line: string): Token[] {
+  const tokens: Token[] = []
+  const push = (text: string, className?: string) => {
+    if (text) tokens.push({ text, className })
+  }
+  let i = 0
+  let atCommandStart = true
+  while (i < line.length) {
+    const ch = line[i] ?? ""
+    if (ch === "#") {
+      const previous = i === 0 ? "" : (line[i - 1] ?? "")
+      if (i === 0 || /[\s;|&(]/.test(previous)) {
+        push(line.slice(i), "text-text-main-weak")
+        break
+      }
+    }
+    if (ch === "'" || ch === '"' || ch === "`") {
+      let j = i + 1
+      while (j < line.length) {
+        if (line[j] === "\\" && ch !== "'") {
+          j += 2
+          continue
+        }
+        if (line[j] === ch) {
+          j += 1
+          break
+        }
+        j += 1
+      }
+      push(line.slice(i, j), "text-brand-11")
+      i = j
+      atCommandStart = false
+      continue
+    }
+    if (ch === "$") {
+      let j = i + 1
+      if (line[j] === "{") {
+        let depth = 1
+        j += 1
+        while (j < line.length && depth > 0) {
+          if (line[j] === "{") depth += 1
+          else if (line[j] === "}") depth -= 1
+          j += 1
+        }
+      } else {
+        while (j < line.length && /[A-Za-z0-9_]/.test(line[j] ?? "")) j += 1
+      }
+      push(line.slice(i, j), "text-blue-11")
+      i = j
+      continue
+    }
+    if (ch === ";" || ch === "|" || ch === "&") {
+      push(ch, "text-text-main-weak")
+      atCommandStart = true
+      i += 1
+      continue
+    }
+    if (/\s/.test(ch)) {
+      let j = i
+      while (j < line.length && /\s/.test(line[j] ?? "")) j += 1
+      push(line.slice(i, j))
+      i = j
+      continue
+    }
+    let j = i
+    while (j < line.length && !/[\s'"`$;|&]/.test(line[j] ?? "")) j += 1
+    const word = line.slice(i, j)
+    if (atCommandStart && SHELL_KEYWORDS.has(word)) {
+      push(word, "text-violet-11")
+    } else if (word.startsWith("-") && word.length > 1) {
+      push(word, "text-text-main-weak")
+    } else {
+      push(word)
+    }
+    atCommandStart = false
+    i = j
+  }
+  return tokens
+}
+
 function tokenizeLine(line: string, language: string): Token[] {
   if (!line) return [{ text: " " }]
   const tokens: Token[] = []
@@ -91,15 +192,7 @@ function tokenizeLine(line: string, language: string): Token[] {
   const isCss = language === "css"
   const isMarkup = ["html", "xml", "md", "markdown"].includes(language)
 
-  if (isShell) {
-    const comment = line.match(/(^|\s)(#.*)$/)
-    if (comment && comment.index !== undefined) {
-      tokenizeLine(line.slice(0, comment.index), "tsx").forEach((t) => tokens.push(t))
-      push(comment[1] ?? "", undefined)
-      push(comment[2], "text-text-main-weak")
-      return tokens
-    }
-  }
+  if (isShell) return tokenizeShellLine(line)
 
   const pattern = isCss
     ? /(\/\*.*?\*\/)|("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*')|([A-Za-z-]+)(?=\s*:)|([{}();:,])/g
@@ -113,12 +206,7 @@ function tokenizeLine(line: string, language: string): Token[] {
     if (match.index > lastIndex) {
       push(line.slice(lastIndex, match.index))
     }
-    if (isShell) {
-      const [full, , str, , punct] = match
-      if (str) push(str, "text-brand-11")
-      else if (punct) push(punct, "text-text-main-weak")
-      else push(full, "text-violet-11")
-    } else if (isCss) {
+    if (isCss) {
       const [full, comment, str, prop, punct] = match
       if (comment) push(comment, "text-text-main-weak")
       else if (str) push(str, "text-brand-11")
@@ -255,7 +343,10 @@ export function CodeBlock({
     "idle"
   )
   const copyTimer = useRef<number | null>(null)
-  const controlsId = useId()
+  const rawId = useId()
+  const idBase = `code-${rawId.replace(/[^A-Za-z0-9_-]/g, "")}`
+  const controlsId = `${idBase}-viewport`
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([])
   const viewportRef = useRef<HTMLDivElement>(null)
   const contentRef = useRef<HTMLPreElement>(null)
   const scrollTimer = useRef<number | null>(null)
@@ -381,6 +472,30 @@ export function CodeBlock({
   const copyButtonClass =
     "relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-6 py-1 text-14-bold text-text-main-base outline-hidden hover:bg-surface-hover-base focus-visible:shadow-weak-focus [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-main-base"
   const hasHeader = hasTabs || Boolean(title)
+  const activeTabIndex = hasTabs && tabs
+    ? Math.max(0, tabs.findIndex((tab) => tab.id === activeTab?.id))
+    : 0
+  const activeTabDomId = `${idBase}-tab-${activeTabIndex}`
+
+  function handleTabKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (!tabs || tabs.length === 0) return
+    let nextIndex = -1
+    if (event.key === "ArrowRight") {
+      nextIndex = (activeTabIndex + 1) % tabs.length
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (activeTabIndex - 1 + tabs.length) % tabs.length
+    } else if (event.key === "Home") {
+      nextIndex = 0
+    } else if (event.key === "End") {
+      nextIndex = tabs.length - 1
+    }
+    if (nextIndex < 0) return
+    event.preventDefault()
+    const nextTab = tabs[nextIndex]
+    if (!nextTab) return
+    setActiveTabId(nextTab.id)
+    tabRefs.current[nextIndex]?.focus()
+  }
 
   const copyButton = showCopy ? (
     <button
@@ -438,16 +553,25 @@ export function CodeBlock({
           {hasTabs ? (
             <div
               role="tablist"
+              aria-label={title ?? "Code tabs"}
+              onKeyDown={handleTabKeyDown}
               className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
             >
-              {tabs?.map((tab) => {
+              {tabs?.map((tab, index) => {
                 const active = tab.id === activeTab?.id
+                const tabDomId = `${idBase}-tab-${index}`
                 return (
                   <button
                     key={tab.id}
+                    ref={(node) => {
+                      tabRefs.current[index] = node
+                    }}
+                    id={tabDomId}
                     type="button"
                     role="tab"
                     aria-selected={active}
+                    aria-controls={controlsId}
+                    tabIndex={active ? 0 : -1}
                     onClick={() => setActiveTabId(tab.id)}
                     className={cn(
                       "flex h-7 shrink-0 items-center rounded-6 px-2 text-14-regular outline-hidden hover:bg-surface-hover-base focus-visible:shadow-focus-ring",
@@ -497,8 +621,11 @@ export function CodeBlock({
           <div
             ref={viewportRef}
             id={controlsId}
-            role="group"
-            aria-label={ariaLabel ?? title ?? `${activeLanguage} code`}
+            role={hasTabs ? "tabpanel" : "group"}
+            aria-label={
+              hasTabs ? undefined : (ariaLabel ?? title ?? `${activeLanguage} code`)
+            }
+            aria-labelledby={hasTabs ? activeTabDomId : undefined}
             data-component-item="code-block-viewport"
             style={{ ["--cb-collapsed" as string]: maxLines }}
             className={cn(
