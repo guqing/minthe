@@ -34,7 +34,7 @@
       ],
       "registryDependencies": [
         "@minthe/button",
-        "@minthe/tree",
+        "@minthe/collapsible",
         "@minthe/utils",
         "@minthe/theme"
       ],

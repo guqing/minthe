@@ -257,6 +257,9 @@ function CommandPalette({
       if (input.getAttribute("aria-controls") !== listboxId) {
         input.setAttribute("aria-controls", listboxId)
       }
+      if (input.getAttribute("aria-expanded") !== "true") {
+        input.setAttribute("aria-expanded", "true")
+      }
       if (activeOptionId) {
         if (input.getAttribute("aria-activedescendant") !== activeOptionId) {
           input.setAttribute("aria-activedescendant", activeOptionId)
@@ -269,7 +272,7 @@ function CommandPalette({
     const observer = new MutationObserver(sync)
     observer.observe(input, {
       attributes: true,
-      attributeFilter: ["aria-controls", "aria-activedescendant"],
+      attributeFilter: ["aria-controls", "aria-activedescendant", "aria-expanded"],
     })
     return () => {
       observer.disconnect()
@@ -357,7 +360,7 @@ function CommandPalette({
               items={[]}
               open={false}
               placeholder={placeholder}
-              inputClassName="h-11 w-full border-0 bg-transparent pr-3 pl-9 text-body"
+              inputClassName="h-11 w-full border-0 bg-transparent pr-3 pl-9 text-body shadow-none"
             />
           </div>
           <div

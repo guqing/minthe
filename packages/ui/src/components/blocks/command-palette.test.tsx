@@ -103,6 +103,7 @@ describe("CommandPalette", () => {
     expect(input.getAttribute("aria-controls")).toBe(
       screen.getByRole("listbox", { name: "Commands" }).id
     )
+    expect(input).toHaveAttribute("aria-expanded", "true")
     const first = screen.getByRole("option", { name: /Getting Started/ })
     expect(input).toHaveAttribute("aria-activedescendant", first.id)
 

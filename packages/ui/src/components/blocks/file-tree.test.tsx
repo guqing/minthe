@@ -124,6 +124,13 @@ describe("FileTree", () => {
     const row = screen.getByRole("button", { name: "Getting Started" })
     expect(row.querySelector("button, [role='button']")).toBeNull()
     expect(document.querySelectorAll("button button")).toHaveLength(0)
+    expect(row.className).not.toContain("text-body")
+    expect(row.className).not.toContain("rounded-sm")
+    const wrapper = row.closest('[data-slot="file-tree-row-wrapper"]')
+    expect(wrapper).toHaveClass("group/row")
+    expect(
+      wrapper?.querySelector('[data-slot="file-tree-row-actions"]')
+    ).toBeInTheDocument()
 
     const add = screen.getByRole("button", {
       name: "Add to Getting Started",

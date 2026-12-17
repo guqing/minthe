@@ -111,7 +111,6 @@ function RowAction({
       size="small"
       shape="square"
       aria-label={label}
-      className="size-6 p-0 text-icon [&_svg]:size-3.5"
       onClick={(event) => {
         event.stopPropagation()
         onClick()
@@ -147,10 +146,11 @@ function FileTreeRow({
   const isExpanded = ctx.expanded.includes(item.id)
   const indent = { paddingLeft: depth * 16 + 6 }
 
-  const rowClassName = cn(
-    "group/row h-8 w-full justify-start gap-1.5 rounded-sm px-1.5 text-body font-normal text-muted-foreground",
-    "hover:bg-accent hover:text-foreground",
-    isSelected && "bg-accent text-foreground"
+  const rowWrapperClassName = cn(
+    "group/row relative flex items-center",
+    "[&>[data-tree-row]]:w-full [&>[data-tree-row]]:justify-start [&>[data-tree-row]]:gap-1.5 [&>[data-tree-row]]:rounded-sm [&>[data-tree-row]]:px-1.5 [&>[data-tree-row]]:text-body [&>[data-tree-row]]:font-normal",
+    isSelected &&
+      "[&>[data-tree-row]]:bg-accent [&>[data-tree-row]]:text-foreground"
   )
 
   const content = (
@@ -177,7 +177,6 @@ function FileTreeRow({
     "data-tree-id": item.id,
     tabIndex: ctx.tabbableId === item.id ? 0 : -1,
     style: indent,
-    className: rowClassName,
     disabled: item.disabled,
     onFocus: () => ctx.onFocusRow(item.id),
   }
@@ -188,7 +187,7 @@ function FileTreeRow({
   const actions = hasActions ? (
     <div
       data-slot="file-tree-row-actions"
-      className="absolute top-1/2 right-1 flex -translate-y-1/2 items-center gap-0.5 opacity-0 transition-opacity group-hover/row:opacity-100 group-focus-within/row:opacity-100"
+      className="absolute top-1/2 right-1 flex -translate-y-1/2 items-center gap-0.5 opacity-0 transition-opacity group-hover/row:opacity-100 group-focus-within/row:opacity-100 [&_button]:size-6 [&_button]:rounded-sm [&_button]:text-icon [&_button_svg]:size-3.5"
     >
       {item.edited ? (
         <span
@@ -216,7 +215,7 @@ function FileTreeRow({
 
   const trigger = hasChildren ? (
     <CollapsibleTrigger
-      render={<Button variant="ghost" size="small" {...rowProps} />}
+      render={<Button variant="ghost" size="base" {...rowProps} />}
       onClick={() => ctx.onSelect(item)}
     >
       {content}
@@ -224,7 +223,7 @@ function FileTreeRow({
   ) : (
     <Button
       variant="ghost"
-      size="small"
+      size="base"
       {...rowProps}
       onClick={() => ctx.onSelect(item)}
       {...(item.href
@@ -248,7 +247,7 @@ function FileTreeRow({
           onOpenChange={(open) => ctx.onToggle(item.id, open)}
           disabled={item.disabled}
         >
-          <div className="relative flex items-center">
+          <div data-slot="file-tree-row-wrapper" className={rowWrapperClassName}>
             {trigger}
             {actions}
           </div>
@@ -275,7 +274,7 @@ function FileTreeRow({
       aria-selected={isSelected}
       aria-disabled={item.disabled || undefined}
     >
-      <div className="relative flex items-center">
+      <div data-slot="file-tree-row-wrapper" className={rowWrapperClassName}>
         {trigger}
         {actions}
       </div>
