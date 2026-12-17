@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import { CopyPageButton } from "@/components/copy-page-button"
+import { InlineMarkdown } from "@/components/inline-markdown"
 
 export function PageHeader({
   eyebrow,
@@ -40,7 +41,7 @@ export function PageHeader({
       </div>
       {description ? (
         <div className="folium text-pretty">
-          <p>{description}</p>
+          <p><InlineMarkdown text={description} /></p>
         </div>
       ) : null}
       {copyPage ? (

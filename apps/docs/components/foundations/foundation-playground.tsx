@@ -117,7 +117,7 @@ export function FoundationPlayground({
                 </SegmentedControl>
               ) : (
                 <Switch
-                  size="sm"
+                  size="small"
                   aria-label={control.label}
                   checked={control.checked}
                   onCheckedChange={control.onChange}

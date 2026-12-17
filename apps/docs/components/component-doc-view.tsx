@@ -3,6 +3,7 @@ import type { ComponentDoc, PropRow } from "@/content/component-doc-types"
 import { CodeBlock } from "@/components/code-block"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
+import { InlineMarkdown } from "@/components/inline-markdown"
 import { PageHeader } from "@/components/page-header"
 import { PreviewCard } from "@/components/preview-card"
 import { PrevNext } from "@/components/prev-next"
@@ -33,7 +34,7 @@ function ExampleBody({
         </Heading>
         {description ? (
           <div className="folium text-pretty">
-            <p>{description}</p>
+            <p><InlineMarkdown text={description} /></p>
           </div>
         ) : null}
       </div>
@@ -102,7 +103,7 @@ function ApiField({ prop }: { prop: PropRow }) {
             className="min-w-0 wrap-anywhere text-15-regular text-text-main-base"
             dir="auto"
           >
-            <span className="folium [--folium-size:1em]">{description}</span>
+            <span className="folium [--folium-size:1em]"><InlineMarkdown text={description} /></span>
           </div>
         </div>
         {hasDefault ? (

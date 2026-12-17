@@ -29,7 +29,7 @@ export function CollapsibleSwitchDemo() {
           aria-label="Password protection"
           checked={enabled}
           onCheckedChange={(checked) => setEnabled(checked)}
-          size="sm"
+          size="small"
         />
       </div>
       <CollapsiblePanel>

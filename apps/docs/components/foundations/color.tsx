@@ -302,7 +302,7 @@ export function ColorFoundation() {
           </label>
           <label className="flex items-center gap-2.5 text-13-bold text-text-main-strong">
             <Switch
-              size="sm"
+              size="small"
               defaultChecked
               aria-label="Preview deployments"
               className="h-5 w-7 rounded-3 bg-surface-main-surface-sunken-1 shadow-[var(--shadow-part-border-inverse),var(--shadow-part-layer-1)] data-checked:bg-surface-brand-base"

@@ -29,13 +29,13 @@ const PopoverSettingsExample = () => (
             <span className="text-13-bold text-text-main-strong">
               Show in navigation
             </span>
-            <Switch defaultChecked size="sm" />
+            <Switch defaultChecked size="small" />
           </label>
           <label className="flex items-center justify-between gap-3">
             <span className="text-13-bold text-text-main-strong">
               Hide from search
             </span>
-            <Switch size="sm" />
+            <Switch size="small" />
           </label>
         </PopoverPopup>
       </PopoverPositioner>
