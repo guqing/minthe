@@ -1,4 +1,8 @@
-import { ToastActionDemo, ToastDemo } from "@/components/examples/toast-demos"
+import { ToastActionDemo } from "@/components/examples/toast/action"
+import { ToastBasicDemo } from "@/components/examples/toast/basic"
+import { ToastPriorityDemo } from "@/components/examples/toast/priority"
+import { ToastPromiseDemo } from "@/components/examples/toast/promise"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -12,66 +16,25 @@ export default defineComponentDoc({
       id: "basic",
       title: "Basic toast",
       description:
-        "使用全局 toast.add 发出通知；点击按钮查看默认、success 和 error 三种样式。",
-      render: <ToastDemo />,
-      code: `import { Toaster, ToastProvider, toast } from "@minthe/ui/toast"
-import { Button } from "@minthe/ui/button"
-
-<ToastProvider>
-  <Toaster />
-  <Button
-    variant="primary"
-    size="base"
-    onClick={() =>
-      toast.add({
-        title: "Published",
-        description: "Your changes are live.",
-      })
-    }
-  >
-    Publish
-  </Button>
-</ToastProvider>`,
+        "每个演示使用独立 createToastManager，避免同页多个预览互相串消息；示例覆盖默认、success 和 error 三种样式。",
+      render: <ToastBasicDemo />,
+      code: exampleSources["toast/basic"],
     },
     {
       id: "action",
       title: "Action toast",
       description:
-        "需要按钮操作时在 add 的 actionProps 里传 children 和 onClick；用独立 manager 可以让每个演示互不影响。",
+        "需要按钮操作时在 add 的 actionProps 里传 children 和 onClick；用独立 manager 隔离每个演示。",
       render: <ToastActionDemo />,
-      code: `const manager = React.useMemo(() => createToastManager(), [])
-
-<ToastProvider toastManager={manager}>
-  <Toaster />
-  <Button
-    variant="secondary"
-    size="base"
-    onClick={() =>
-      manager.add({
-        title: "Page deleted",
-        description: "The page was moved to trash.",
-        actionProps: {
-          children: "Undo",
-          onClick: () => manager.add({ title: "Restored" }),
-        },
-      })
-    }
-  >
-    Delete page
-  </Button>
-</ToastProvider>`,
+      code: exampleSources["toast/action"],
     },
     {
       id: "priority",
       title: "Urgent update",
       description:
-        "priority=\"high\" 会使用更紧急的播报语义；关键消息可以同时设置 timeout={0} 让用户手动关闭。",
-      code: `toast.add({
-  title: "Session expired",
-  description: "Sign in again to keep editing.",
-  priority: "high",
-  timeout: 0,
-})`,
+        "priority=\"high\" 会使用更紧急的播报语义；关键消息同时设置 timeout={0}，由用户手动关闭。",
+      render: <ToastPriorityDemo />,
+      code: exampleSources["toast/priority"],
     },
   ],
   anatomy: `<ToastProvider>
@@ -261,39 +224,23 @@ import { Button } from "@minthe/ui/button"
     },
   ],
   accessibility: [
-    "通知区域由 Base UI 提供 region 语义和 aria-live=\"polite\"；高优先级 toast 使用 更紧急的语义。",
-    "ToastTitle 会自动关联到对话框的 aria-labelledby，因此每条 toast 至少提供 title。",
+    "通知区域由 Base UI 提供 region 语义和 aria-live=\"polite\"；高优先级 toast 使用更紧急的语义。",
+    "ToastTitle 会自动关联到通知的 aria-labelledby，因此每条 toast 至少提供 title。",
     "ToastClose 在通知未展开且未聚焦时会从辅助技术隐藏；可通过 F6 或点击聚焦 toast 后访问。",
     "自动关闭的 toast 要留出足够时间；需要用户确认的信息用 timeout={0} 或提供 action。",
   ],
   gotchas: [
-    "ToastProvider 和 Toaster 只在应用根部挂载一次；重复挂载 Toaster 会重复渲染同一条 toast。",
-    "全局 toast API 使用默认 manager；如果给 Provider 传入自定义 toastManager，记得对该 manager 调用 add。",
+    "ToastProvider 和 Toaster 只在应用根部挂载一次；多个预览同时挂载默认 manager 会重复渲染同一条 toast，演示里用 createToastManager 隔离。",
+    "全局 toast API 使用默认 manager；如果给 Provider 传入自定义 toastManager，记得对该 manager 调用 add / promise / close。",
     "没有 title 的 toast 仍会渲染，但最好同时提供 title 或通过 aria-label 等维护可访问名称。",
     "不要在 toast 里放需要复杂焦点的表单；需要交互时使用 Dialog 或 AlertDialog。",
   ],
   patterns: [
     {
-      title: "Undo action",
-      description: "删除类操作把撤销按钮放在 actionProps 里，避免额外弹窗。",
-      render: <ToastActionDemo />,
-      code: `manager.add({
-  title: "Page deleted",
-  description: "The page was moved to trash.",
-  actionProps: {
-    children: "Undo",
-    onClick: () => restorePage(),
-  },
-})`,
-    },
-    {
       title: "Promise feedback",
       description: "长时间任务用 promise 自动展示加载、成功和失败状态。",
-      code: `toast.promise(savePage(), {
-  loading: { title: "Saving", description: "Uploading changes." },
-  success: { title: "Saved", description: "Changes are live." },
-  error: { title: "Save failed", description: "Try again." },
-})`,
+      render: <ToastPromiseDemo />,
+      code: exampleSources["toast/promise"],
     },
   ],
 })

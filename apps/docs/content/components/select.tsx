@@ -1,10 +1,10 @@
 import { SelectPlayground } from "@/components/playgrounds/select"
-import {
-  SelectControlledDemo,
-  SelectDemo,
-  SelectDisabledDemo,
-  SelectGroupedDemo,
-} from "@/components/examples/select-demos"
+import { SelectBasicDemo } from "@/components/examples/select/basic"
+import { SelectControlledDemo } from "@/components/examples/select/controlled"
+import { SelectDisabledDemo } from "@/components/examples/select/disabled"
+import { SelectFormFieldDemo } from "@/components/examples/select/form-field"
+import { SelectGroupedDemo } from "@/components/examples/select/grouped"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -19,63 +19,31 @@ export default defineComponentDoc({
       id: "basic",
       title: "Basic",
       description:
-        "传 items 让 SelectValue 显示选项 label；触发按钮必须有可访问名称。",
-      render: <SelectDemo />,
-      code: `<Select items={frameworks} defaultValue="next">
-  <SelectTrigger aria-label="Framework" className="w-56">
-    <SelectValue placeholder="Choose framework" />
-  </SelectTrigger>
-  <SelectContent>
-    {frameworks.map((item) => (
-      <SelectItem key={item.value} value={item.value}>
-        {item.label}
-      </SelectItem>
-    ))}
-  </SelectContent>
-</Select>`,
+        "传 items 让 SelectValue 显示选项 label；选择后下方显示当前值。",
+      render: <SelectBasicDemo />,
+      code: exampleSources["select/basic"],
     },
     {
       id: "grouped",
-      title: "Grouped",
+      title: "Grouped options",
       description: "用 SelectGroup、SelectLabel 和 SelectSeparator 组织长列表。",
       render: <SelectGroupedDemo />,
-      code: `<SelectContent>
-  <SelectGroup>
-    <SelectLabel>Fruit</SelectLabel>
-    <SelectItem value="gala">Gala</SelectItem>
-    <SelectItem value="fuji">Fuji</SelectItem>
-  </SelectGroup>
-  <SelectSeparator />
-  <SelectGroup>
-    <SelectLabel>Vegetable</SelectLabel>
-    <SelectItem value="carrot">Carrot</SelectItem>
-  </SelectGroup>
-</SelectContent>`,
+      code: exampleSources["select/grouped"],
     },
     {
       id: "controlled",
       title: "Controlled",
       description:
-        "value 与 onValueChange 原样透传 Base UI；不要同时依赖内部状态更新显示。",
+        "value 与 onValueChange 原样透传 Base UI；受控时由父组件回写选中值。",
       render: <SelectControlledDemo />,
-      code: `const [framework, setFramework] = useState<string | null>("next")
-
-<Select
-  items={frameworks}
-  value={framework}
-  onValueChange={(value) => setFramework(value)}
->
-  ...
-</Select>`,
+      code: exampleSources["select/controlled"],
     },
     {
       id: "disabled",
       title: "Disabled",
-      description: "disabled 同时设置 data-disabled 和禁用交互。",
+      description: "disabled 同时设置 data-disabled 并禁用打开和选择。",
       render: <SelectDisabledDemo />,
-      code: `<Select items={frameworks} defaultValue="next" disabled>
-  ...
-</Select>`,
+      code: exampleSources["select/disabled"],
     },
   ],
   anatomy: `<Select items={frameworks} defaultValue="next">
@@ -143,6 +111,11 @@ export default defineComponentDoc({
           type: "ReactElement | function",
           description:
             "替换触发元素。render 不是 <button> 时加 nativeButton={false}。",
+        },
+        {
+          name: "id",
+          type: "string",
+          description: "配合 FieldLabel / Label 的 htmlFor 使用。",
         },
         {
           name: "className",
@@ -267,37 +240,28 @@ export default defineComponentDoc({
     {
       part: "SelectItem / SelectLabel / SelectGroup / SelectSeparator",
       accepts: "margin, grid, scroll-mt-*",
-      guidance: "不要改颜色、圆角、字号或字重，用 variant 或默认样式。",
+      guidance: "不要改颜色、圆角、字号或字重，用默认样式。",
     },
   ],
   accessibility: [
-    "SelectTrigger 必须有可访问名称：用 aria-label 或关联的 Field / Label。",
+    "SelectTrigger 必须有可访问名称：用 aria-label 或关联的 FieldLabel / Label。",
     "弹层打开时焦点在 listbox 内，Escape 关闭并把焦点还给触发器。",
-    "选项通过 role=\"option\" 和 aria-selected 暴露选中状态，base UI 会维护 aria-activedescendant。",
+    "选项通过 role=\"option\" 和 aria-selected 暴露选中状态，Base UI 会维护 aria-activedescendant。",
     "禁用选项仍可被读屏浏览，但不能被选择。",
   ],
   gotchas: [
     "SelectItem 只能放在 SelectContent 内；不要单独渲染。",
     "传 items（或给 SelectValue 自定义 children），否则触发器可能显示原始 value 而不是 label。",
-    "alignItemWithTrigger 默认 true 会覆盖 trigger，Minthe 默认设为 false；需要重叠对齐时再打开。",
+    "Minthe 默认把 alignItemWithTrigger 设为 false，避免弹层覆盖触发器；需要选中项与触发器对齐时再打开。",
     "render 换成非 <button> 元素时记得 nativeButton={false}。",
   ],
   patterns: [
     {
-      title: "表单字段",
+      title: "Form field",
       description:
-        "用 Field + FieldLabel 关联触发器；触发器已有 aria-label 时可省略标签。",
-      code: `<Field>
-  <FieldLabel>Framework</FieldLabel>
-  <Select items={frameworks}>
-    <SelectTrigger>
-      <SelectValue placeholder="Choose framework" />
-    </SelectTrigger>
-    <SelectContent>
-      <SelectItem value="next">Next.js</SelectItem>
-    </SelectContent>
-  </Select>
-</Field>`,
+        "用 Field + FieldLabel 关联触发器；触发器已有 aria-label 时可省略外部标签。",
+      render: <SelectFormFieldDemo />,
+      code: exampleSources["select/form-field"],
     },
   ],
 })

@@ -1,4 +1,8 @@
-import { MenuCheckableDemo, MenuDemo } from "@/components/examples/menu-demos"
+import { MenuBasicDemo } from "@/components/examples/menu/basic"
+import { MenuCheckableDemo } from "@/components/examples/menu/checkable"
+import { MenuInlineActionsDemo } from "@/components/examples/menu/inline-actions"
+import { MenuLinksDemo } from "@/components/examples/menu/links"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -12,22 +16,9 @@ export default defineComponentDoc({
       id: "basic",
       title: "Actions",
       description:
-        "MenuTrigger 用 render 换成 Button，菜单内容通过 MenuContent 渲染到 Portal。",
-      render: <MenuDemo />,
-      code: `<Menu>
-  <MenuTrigger render={<Button variant="secondary" size="base" />}>
-    Actions
-  </MenuTrigger>
-  <MenuContent>
-    <MenuGroup>
-      <MenuLabel>Page</MenuLabel>
-      <MenuItem>Duplicate</MenuItem>
-      <MenuItem>Rename</MenuItem>
-    </MenuGroup>
-    <MenuSeparator />
-    <MenuItem>Move to trash</MenuItem>
-  </MenuContent>
-</Menu>`,
+        "MenuTrigger 用 render 换成 Button，菜单内容通过 MenuContent 渲染到 Portal；点击后显示最后执行的动作。",
+      render: <MenuBasicDemo />,
+      code: exampleSources["menu/basic"],
     },
     {
       id: "checkable",
@@ -35,16 +26,15 @@ export default defineComponentDoc({
       description:
         "复选项用 MenuCheckboxItem，互斥选项放进 MenuRadioGroup + MenuRadioItem。",
       render: <MenuCheckableDemo />,
-      code: `<MenuContent>
-  <MenuCheckboxItem defaultChecked>Show grid</MenuCheckboxItem>
-  <MenuCheckboxItem>Show sidebar</MenuCheckboxItem>
-  <MenuSeparator />
-  <MenuRadioGroup defaultValue="comfortable">
-    <MenuLabel>Density</MenuLabel>
-    <MenuRadioItem value="comfortable">Comfortable</MenuRadioItem>
-    <MenuRadioItem value="compact">Compact</MenuRadioItem>
-  </MenuRadioGroup>
-</MenuContent>`,
+      code: exampleSources["menu/checkable"],
+    },
+    {
+      id: "links",
+      title: "Links and submenu",
+      description:
+        "导航项用 MenuLinkItem，嵌套操作放进 MenuSubmenu；子菜单沿用 MenuContent 渲染。",
+      render: <MenuLinksDemo />,
+      code: exampleSources["menu/links"],
     },
   ],
   anatomy: `<Menu>
@@ -127,7 +117,7 @@ export default defineComponentDoc({
       props: [
         {
           name: "side / align",
-          type: '"top" | "bottom" ... / "start" | "center" | "end"',
+          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
           default: '"bottom" / "start"',
           description: "弹层定位。",
         },
@@ -257,19 +247,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "行内操作菜单",
+      title: "Inline action menu",
       description: "复制、重命名等操作放在菜单里，破坏性操作单独分组并配分隔线。",
-      code: `<Menu>
-  <MenuTrigger render={<Button variant="ghost" size="small" shape="square" aria-label="More actions" />}>
-    <MoreHorizontal />
-  </MenuTrigger>
-  <MenuContent>
-    <MenuItem>Duplicate</MenuItem>
-    <MenuItem>Rename</MenuItem>
-    <MenuSeparator />
-    <MenuItem>Move to trash</MenuItem>
-  </MenuContent>
-</Menu>`,
+      render: <MenuInlineActionsDemo />,
+      code: exampleSources["menu/inline-actions"],
     },
   ],
 })

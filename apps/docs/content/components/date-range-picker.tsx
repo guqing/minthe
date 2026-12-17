@@ -1,7 +1,9 @@
-import {
-  DateRangePickerDemo,
-  DateRangePickerFormatDemo,
-} from "@/components/examples/date-range-picker-demos"
+import { DateRangePickerBasicDemo } from "@/components/examples/date-range-picker/basic"
+import { DateRangePickerCustomFormatDemo } from "@/components/examples/date-range-picker/custom-format"
+import { DateRangePickerKeyboardDemo } from "@/components/examples/date-range-picker/keyboard"
+import { DateRangePickerRelativePresetsDemo } from "@/components/examples/date-range-picker/relative-presets"
+import { DateRangePickerStartOnlyDemo } from "@/components/examples/date-range-picker/start-only-default"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,62 +18,24 @@ export default defineComponentDoc({
       title: "Range with presets",
       description:
         "presets 放在根节点上；点击预设会立即写入范围并关闭弹层，侧边栏与日历并排显示。",
-      render: <DateRangePickerDemo />,
-      code: `import { parseDate } from "@internationalized/date"
-
-const [range, setRange] = React.useState({
-  start: parseDate("2026-03-10"),
-  end: parseDate("2026-03-16"),
-})
-
-<DateRangePicker
-  value={range}
-  onValueChange={setRange}
-  presets={[
-    {
-      label: "Mar 10 – Mar 16",
-      range: {
-        start: parseDate("2026-03-10"),
-        end: parseDate("2026-03-16"),
-      },
-    },
-    {
-      label: "Single day",
-      range: () => ({
-        start: parseDate("2026-03-20"),
-        end: parseDate("2026-03-20"),
-      }),
-    },
-  ]}
->
-  <DateRangePickerTrigger />
-  <DateRangePickerContent />
-</DateRangePicker>`,
+      render: <DateRangePickerBasicDemo />,
+      code: exampleSources["date-range-picker/basic"],
     },
     {
       id: "custom-format",
       title: "Custom format",
-      description: "没有 presets 时内容区只渲染日历；用 format 自定义触发器上的范围文本。",
-      render: <DateRangePickerFormatDemo />,
-      code: `<DateRangePicker value={range} onValueChange={setRange}>
-  <DateRangePickerTrigger
-    format={(current) =>
-      current.start && current.end
-        ? \`\${current.start} → \${current.end}\`
-        : "Choose a range"
-    }
-  />
-  <DateRangePickerContent />
-</DateRangePicker>`,
+      description:
+        "没有 presets 时内容区只渲染日历；用 format 自定义触发器上的范围文本。",
+      render: <DateRangePickerCustomFormatDemo />,
+      code: exampleSources["date-range-picker/custom-format"],
     },
     {
       id: "keyboard",
       title: "Keyboard selection",
       description:
         "焦点在日历时用方向键移动日期，Enter/Space 第一次设置起点、第二次设置终点并关闭。",
-      code: `// 聚焦某天后：
-// ArrowRight 移动到下一天
-// Enter 设置 start，再移动到另一天按 Enter 完成 range`,
+      render: <DateRangePickerKeyboardDemo />,
+      code: exampleSources["date-range-picker/keyboard"],
     },
   ],
   anatomy: `<DateRangePicker
@@ -266,53 +230,21 @@ const [range, setRange] = React.useState({
     "第一次点击后 onValueChange 收到 { start, end: null } 且弹层保持打开；第二次点击才补齐 end 并关闭。",
     "受控模式下如果父组件没有回写第一次的 start，第二次点击会被当成新的起点；请同步更新 value。",
     "第二次点击早于起点的日期会把该日期设为新起点并继续等待终点，而不是自动交换顺序。",
-    "presets 的 range 函数只在渲染和点击时求值；使用 today() 做相对日期时要注意 SSR 与客户端可能跨日不一致，弹层内容在客户端交互后再展示。",
-    "只有一个月的网格；预设区域没有提供的 presets 时不渲染，也不占位。",
+    "presets 的 range 函数只在渲染和点击时求值；使用 today() 做相对日期时要注意 SSR 与客户端可能跨日不一致。",
+    "只有一个月的网格；预设区域没有提供 presets 时不渲染，也不占位。",
   ],
   patterns: [
     {
       title: "Relative presets",
       description: "用函数在点击时计算相对今天的范围，避免跨日缓存。",
-      code: `import { today, getLocalTimeZone } from "@internationalized/date"
-
-const presets = [
-  {
-    label: "Today",
-    range: () => {
-      const now = today(getLocalTimeZone())
-      return { start: now, end: now }
-    },
-  },
-  {
-    label: "Last 7 days",
-    range: () => {
-      const now = today(getLocalTimeZone())
-      return { start: now.subtract({ days: 6 }), end: now }
-    },
-  },
-]`,
-    },
-    {
-      title: "Formatted range trigger",
-      description: "范围格式化函数拿到的是当前 DateRange，可以自行处理未完成状态。",
-      render: <DateRangePickerFormatDemo />,
-      code: `<DateRangePickerTrigger
-  format={(current) =>
-    current.start && current.end
-      ? \`\${current.start} → \${current.end}\`
-      : "Choose a range"
-  }
-/>`,
+      render: <DateRangePickerRelativePresetsDemo />,
+      code: exampleSources["date-range-picker/relative-presets"],
     },
     {
       title: "Start-only default",
       description: "默认值允许只有 start，打开后会从该日期开始等待第二次点击。",
-      code: `<DateRangePicker
-  defaultValue={{ start: parseDate("2026-03-15"), end: null }}
->
-  <DateRangePickerTrigger />
-  <DateRangePickerContent />
-</DateRangePicker>`,
+      render: <DateRangePickerStartOnlyDemo />,
+      code: exampleSources["date-range-picker/start-only-default"],
     },
   ],
 })

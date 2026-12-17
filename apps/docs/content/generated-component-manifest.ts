@@ -27,6 +27,7 @@ export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
   { slug: "color-picker", title: "Color picker", group: "Overlays" },
   { slug: "combobox", title: "Combobox", group: "Overlays" },
   { slug: "command-palette", title: "Command palette", group: "Blocks" },
+  { slug: "command", title: "Command", group: "Navigation" },
   { slug: "conditional-content", title: "Conditional content", group: "Content" },
   { slug: "context-menu", title: "Context menu", group: "Overlays" },
   { slug: "date-picker", title: "Date picker", group: "Overlays" },
@@ -55,6 +56,7 @@ export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
   { slug: "number-input", title: "Number input", group: "Overlays" },
   { slug: "otp-input", title: "OTP input", group: "Overlays" },
   { slug: "pagination", title: "Pagination", group: "Navigation" },
+  { slug: "popover", title: "Popover", group: "Overlays" },
   { slug: "prompt", title: "Prompt", group: "Content" },
   { slug: "quote", title: "Quote", group: "Content" },
   { slug: "radio", title: "Radio", group: "Form controls" },
@@ -76,6 +78,7 @@ export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
   { slug: "textarea", title: "Textarea", group: "Form controls" },
   { slug: "toast", title: "Toast", group: "Overlays" },
   { slug: "tooltip", title: "Tooltip", group: "Overlays" },
+  { slug: "tree", title: "Tree", group: "Navigation" },
   { slug: "trial-bar", title: "Trial bar", group: "Blocks" },
   { slug: "video", title: "Video", group: "Media" }
 ]

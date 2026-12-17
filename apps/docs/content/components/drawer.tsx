@@ -1,7 +1,7 @@
-import {
-  DrawerBottomDemo,
-  DrawerDemo,
-} from "@/components/examples/drawer-demos"
+import { DrawerBottomDemo } from "@/components/examples/drawer/bottom"
+import { DrawerEditFormDemo } from "@/components/examples/drawer/edit-form"
+import { DrawerSideDemo } from "@/components/examples/drawer/side"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,29 +15,9 @@ export default defineComponentDoc({
       id: "side",
       title: "Side sheet",
       description:
-        "默认从右侧滑出并向右滑动关闭；DrawerContent 内置遮罩、视口和可选关闭按钮。",
-      render: <DrawerDemo />,
-      code: `<Drawer>
-  <DrawerTrigger render={<Button variant="secondary" size="base" />}>
-    Open drawer
-  </DrawerTrigger>
-  <DrawerContent>
-    <DrawerHeader>
-      <DrawerTitle>Project settings</DrawerTitle>
-      <DrawerDescription>
-        Update the project name, domain, and visibility.
-      </DrawerDescription>
-    </DrawerHeader>
-    <DrawerFooter>
-      <DrawerClose render={<Button variant="secondary" size="base" />}>
-        Cancel
-      </DrawerClose>
-      <Button variant="primary" size="base">
-        Save changes
-      </Button>
-    </DrawerFooter>
-  </DrawerContent>
-</Drawer>`,
+        "默认从右侧滑出并向右滑动关闭；DrawerContent 内置遮罩、视口和可选关闭按钮，保存或取消后显示结果。",
+      render: <DrawerSideDemo />,
+      code: exampleSources["drawer/side"],
     },
     {
       id: "bottom",
@@ -45,22 +25,7 @@ export default defineComponentDoc({
       description:
         "side=\"bottom\" 配合 swipeDirection=\"down\" 做底部抽屉。",
       render: <DrawerBottomDemo />,
-      code: `<Drawer swipeDirection="down">
-  <DrawerTrigger render={<Button variant="secondary" size="base" />}>
-    Open bottom sheet
-  </DrawerTrigger>
-  <DrawerContent side="bottom">
-    <DrawerHeader>
-      <DrawerTitle>Filter results</DrawerTitle>
-      <DrawerDescription>Narrow the list before exporting.</DrawerDescription>
-    </DrawerHeader>
-    <DrawerFooter>
-      <DrawerClose render={<Button variant="secondary" size="base" />}>
-        Close
-      </DrawerClose>
-    </DrawerFooter>
-  </DrawerContent>
-</Drawer>`,
+      code: exampleSources["drawer/bottom"],
     },
   ],
   anatomy: `<Drawer swipeDirection="right">
@@ -163,6 +128,11 @@ export default defineComponentDoc({
           type: "ReactElement | function",
           description: "通常 render 成 Button；点击后关闭抽屉。",
         },
+        {
+          name: "onClick",
+          type: "(event) => void",
+          description: "关闭前执行的回调。",
+        },
       ],
     },
     {
@@ -222,34 +192,17 @@ export default defineComponentDoc({
     "滑动关闭是附加手势，键盘和按钮关闭路径必须始终可用。",
   ],
   gotchas: [
-    "Drawer 的视觉方向由 DrawerContent 的 side 决定，关闭手势由 Drawer 的 swipeDirection 决定；默认分别是 right 和 right，底部抽屉请两边都设为 down。",
-    "默认从右侧滑出并向右滑动关闭；放左侧或底部时请同时设置 side 与 swipeDirection。",
+    "Drawer 的视觉方向由 DrawerContent 的 side 决定，关闭手势由 Drawer 的 swipeDirection 决定；底部抽屉请传 side=\"bottom\" 且 swipeDirection=\"down\"。",
     "抽屉内容过长时由内部 content body 滚动；不要把滚动容器再套在 DrawerContent 外层。",
+    "DrawerFooter 使用 mt-auto 把操作推到内容底部，适合内容较短的表单。",
     "render 换成非 <button> 时加 nativeButton={false}。",
   ],
   patterns: [
     {
-      title: "编辑表单抽屉",
-      description: "标题和说明放 Header，主次操作放 Footer，取消用 DrawerClose。",
-      render: <DrawerDemo />,
-      code: `<Drawer>
-  <DrawerTrigger render={<Button variant="secondary" size="base" />}>
-    Edit project
-  </DrawerTrigger>
-  <DrawerContent>
-    <DrawerHeader>
-      <DrawerTitle>Edit project</DrawerTitle>
-      <DrawerDescription>Changes apply immediately.</DrawerDescription>
-    </DrawerHeader>
-    <ProjectForm />
-    <DrawerFooter>
-      <DrawerClose render={<Button variant="secondary" size="base" />}>
-        Cancel
-      </DrawerClose>
-      <Button variant="primary" size="base">Save</Button>
-    </DrawerFooter>
-  </DrawerContent>
-</Drawer>`,
+      title: "Edit form drawer",
+      description: "标题和说明放 Header，字段放内容区，主次操作放 Footer，取消和保存用 DrawerClose。",
+      render: <DrawerEditFormDemo />,
+      code: exampleSources["drawer/edit-form"],
     },
   ],
 })

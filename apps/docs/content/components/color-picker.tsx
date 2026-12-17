@@ -1,4 +1,9 @@
-import { ColorPickerDemo } from "@/components/examples/color-picker-demos"
+import { ColorPickerBasicDemo } from "@/components/examples/color-picker/basic"
+import { ColorPickerCustomTriggerDemo } from "@/components/examples/color-picker/custom-trigger"
+import { ColorPickerDefaultContentDemo } from "@/components/examples/color-picker/default-content"
+import { ColorPickerWithPresetsDemo } from "@/components/examples/color-picker/color-with-presets"
+import { ColorPickerUncontrolledDemo } from "@/components/examples/color-picker/uncontrolled-with-default"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -12,44 +17,25 @@ export default defineComponentDoc({
       id: "basic",
       title: "Controlled color",
       description:
-        "受控 value 始终是规范化后的 6 位小写十六进制；触发器显示当前色块和值。",
-      render: <ColorPickerDemo />,
-      code: `const [value, setValue] = React.useState("#336699")
-
-<ColorPicker value={value} onValueChange={setValue}>
-  <ColorPickerTrigger />
-  <ColorPickerContent>
-    <div className="flex flex-col gap-2.5">
-      <ColorPickerInput />
-      <ColorPickerHexInput />
-      <ColorPickerPresets
-        colors={["#336699", "#4cbba5", "#111111", "#fcfcfc"]}
-      />
-    </div>
-  </ColorPickerContent>
-</ColorPicker>`,
+        "受控 value 始终是规范化后的 6 位小写十六进制；触发器显示当前色块和值，下方同步读数。",
+      render: <ColorPickerBasicDemo />,
+      code: exampleSources["color-picker/basic"],
     },
     {
       id: "default-content",
       title: "Default popover content",
       description:
         "不传 children 时 ColorPickerContent 默认渲染原生取色器和十六进制输入框。",
-      code: `<ColorPicker defaultValue="#4cbba5">
-  <ColorPickerTrigger />
-  <ColorPickerContent />
-</ColorPicker>`,
+      render: <ColorPickerDefaultContentDemo />,
+      code: exampleSources["color-picker/default-content"],
     },
     {
       id: "custom-trigger",
       title: "Custom trigger",
       description:
-        "触发器支持 Base UI 的 render prop；render 不是 button 时加 nativeButton={false}。",
-      code: `<ColorPicker defaultValue="#336699">
-  <ColorPickerTrigger
-    render={<button type="button" className="w-10 cursor-pointer" />}
-  />
-  <ColorPickerContent />
-</ColorPicker>`,
+        "触发器支持 Base UI 的 render prop，可以组合 Button 或自定义元素；非 button 元素加 nativeButton={false}。",
+      render: <ColorPickerCustomTriggerDemo />,
+      code: exampleSources["color-picker/custom-trigger"],
     },
   ],
   anatomy: `<ColorPicker value={value} onValueChange={setValue}>
@@ -105,6 +91,11 @@ export default defineComponentDoc({
           name: "children",
           type: "ReactNode",
           description: "默认显示色块和十六进制文本；自定义时请保留可读值。",
+        },
+        {
+          name: "id",
+          type: "string",
+          description: "配合外部 Label 的 htmlFor 关联。",
         },
         {
           name: "render",
@@ -251,19 +242,15 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Color with presets",
-      description: "预设色板放在十六进制输入下方，用统一间距排列。",
-      render: <ColorPickerDemo />,
-      code: `<ColorPickerPresets
-  colors={["#336699", "#4cbba5", "#111111", "#fcfcfc"]}
-/>`,
+      description: "预设色板放在内容区，用紧凑间距排列，点击后立即应用。",
+      render: <ColorPickerWithPresetsDemo />,
+      code: exampleSources["color-picker/color-with-presets"],
     },
     {
       title: "Uncontrolled with default",
-      description: "只关心最终结果时可以直接使用 defaultValue。",
-      code: `<ColorPicker defaultValue="#4cbba5">
-  <ColorPickerTrigger />
-  <ColorPickerContent />
-</ColorPicker>`,
+      description: "只关心结果时可以直接使用 defaultValue，并配合外部 Label 关联触发器。",
+      render: <ColorPickerUncontrolledDemo />,
+      code: exampleSources["color-picker/uncontrolled-with-default"],
     },
   ],
 })

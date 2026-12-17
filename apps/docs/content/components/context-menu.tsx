@@ -1,7 +1,7 @@
-import {
-  ContextMenuDemo,
-  ContextMenuCheckableDemo,
-} from "@/components/examples/context-menu-demos"
+import { ContextMenuBasicDemo } from "@/components/examples/context-menu/basic"
+import { ContextMenuCardActionsDemo } from "@/components/examples/context-menu/card-actions"
+import { ContextMenuCheckableDemo } from "@/components/examples/context-menu/checkable"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,38 +15,16 @@ export default defineComponentDoc({
       id: "basic",
       title: "Right click",
       description:
-        "ContextMenuTrigger 默认无视觉样式，示例用卡片表面类包裹可交互区域，右键打开菜单。",
-      render: <ContextMenuDemo />,
-      code: `<ContextMenu>
-  <ContextMenuTrigger>
-    Right-click anywhere in this area
-  </ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuGroup>
-      <ContextMenuLabel>Actions</ContextMenuLabel>
-      <ContextMenuItem>Duplicate</ContextMenuItem>
-      <ContextMenuItem>Rename</ContextMenuItem>
-    </ContextMenuGroup>
-    <ContextMenuSeparator />
-    <ContextMenuCheckboxItem defaultChecked>
-      Show grid
-    </ContextMenuCheckboxItem>
-  </ContextMenuContent>
-</ContextMenu>`,
+        "ContextMenuTrigger 默认无视觉样式，示例在触发区域内组合卡片表面，右键打开菜单并记录最后动作。",
+      render: <ContextMenuBasicDemo />,
+      code: exampleSources["context-menu/basic"],
     },
     {
-      id: "secondary",
-      title: "Grouped with checkbox",
-      description: "分组标题、分隔线和复选项可以组合使用。",
+      id: "checkable",
+      title: "Grouped with checkbox and radio",
+      description: "分组标题、分隔线、复选项和单选组可以组合使用。",
       render: <ContextMenuCheckableDemo />,
-      code: `<ContextMenuContent>
-  <ContextMenuGroup>
-    <ContextMenuLabel>View</ContextMenuLabel>
-    <ContextMenuItem>Open in new tab</ContextMenuItem>
-  </ContextMenuGroup>
-  <ContextMenuSeparator />
-  <ContextMenuCheckboxItem>Always on top</ContextMenuCheckboxItem>
-</ContextMenuContent>`,
+      code: exampleSources["context-menu/checkable"],
     },
   ],
   anatomy: `<ContextMenu>
@@ -95,7 +73,7 @@ export default defineComponentDoc({
           name: "className",
           type: "string",
           description:
-            "触发区域默认无样式；可按需加布局类，或像示例一样加卡片表面类。",
+            "触发区域默认无样式；只传布局类（宽度等），可见表面在内部元素上组合。",
         },
       ],
     },
@@ -104,7 +82,7 @@ export default defineComponentDoc({
       props: [
         {
           name: "side / align",
-          type: '"top" | "bottom" ... / "start" | "center" | "end"',
+          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
           default: '"bottom" / "start"',
           description: "相对指针或 anchor 的定位。",
         },
@@ -164,7 +142,7 @@ export default defineComponentDoc({
       part: "ContextMenuTrigger",
       accepts: "width, height, min-height, margin, grid placement（默认无视觉样式）",
       guidance:
-        "ContextMenuTrigger 默认不附带卡片样式；需要可见表面时由调用方或示例组合表面类。",
+        "ContextMenuTrigger 默认不附带卡片样式；需要可见表面时由内部子元素承担。",
     },
     {
       part: "ContextMenuContent",
@@ -191,19 +169,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "卡片操作区",
-      description: "把右键菜单绑定在文件卡片上，点击菜单项执行操作。",
-      code: `<ContextMenu>
-  <ContextMenuTrigger className="w-64">
-    <FileCard />
-  </ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuItem>Open</ContextMenuItem>
-    <ContextMenuItem>Rename</ContextMenuItem>
-    <ContextMenuSeparator />
-    <ContextMenuItem>Delete</ContextMenuItem>
-  </ContextMenuContent>
-</ContextMenu>`,
+      title: "Card actions",
+      description: "把右键菜单绑定在文件卡片上，点击菜单项执行操作并显示结果。",
+      render: <ContextMenuCardActionsDemo />,
+      code: exampleSources["context-menu/card-actions"],
     },
   ],
 })
