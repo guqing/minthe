@@ -1,10 +1,6 @@
 import { AccordionPlayground } from "@/components/playgrounds/accordion"
-import { AccordionDefaultDemo } from "@/components/examples/accordion/default"
-import { AccordionMultipleDemo } from "@/components/examples/accordion/multiple"
-import { AccordionControlledDemo } from "@/components/examples/accordion/controlled"
-import { AccordionDisabledDemo } from "@/components/examples/accordion/disabled"
-import { AccordionFaqSectionDemo } from "@/components/examples/accordion/faq-section"
-import { AccordionSettingsGroupsDemo } from "@/components/examples/accordion/settings-groups"
+import { AccordionJoinedDemo } from "@/components/examples/accordion/joined"
+import { AccordionSmallDemo } from "@/components/examples/accordion/small"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -12,248 +8,248 @@ export default defineComponentDoc({
   slug: "accordion",
   title: "Accordion",
   description:
-    "基于 Base UI Accordion 的纵向折叠分组：标题区、触发器和可动画内容，支持单项或多项同时展开。",
+    "Stacked disclosure sections. Each has a heading trigger and a height-animated panel, and you pass the open-state icon.",
   group: "Components",
   playground: <AccordionPlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default",
+      id: "joined",
+      title: "Joined with the icon at the end",
       description:
-        "默认一次只展开一项；点击已展开项会关闭它。组件会为触发器补上旋转箭头。",
-      render: <AccordionDefaultDemo />,
-      code: exampleSources["accordion/default"],
+        "All items share one card. Pass a plus and a minus icon, and the indicator swaps between them.",
+      render: <AccordionJoinedDemo />,
+      code: exampleSources["accordion/joined"],
     },
     {
-      id: "multiple",
-      title: "Multiple",
+      id: "small",
+      title: "Small",
       description:
-        "传入 multiple 后可以同时展开多项；单个 AccordionItem 也可以单独 disabled。",
-      render: <AccordionMultipleDemo />,
-      code: exampleSources["accordion/multiple"],
-    },
-    {
-      id: "controlled",
-      title: "Controlled",
-      description:
-        "传 value 和 onValueChange 接管展开状态，并在下方显示当前展开的分组便于核对。",
-      render: <AccordionControlledDemo />,
-      code: exampleSources["accordion/controlled"],
-    },
-    {
-      id: "disabled",
-      title: "Disabled",
-      description:
-        "根级 disabled 会禁用全部触发器，并保持 aria 状态与视觉禁用态一致。",
-      render: <AccordionDisabledDemo />,
-      code: exampleSources["accordion/disabled"],
+        "`size=\"small\"` is the default, for dashboards. With `variant=\"simple\"` , items have no box.",
+      render: <AccordionSmallDemo />,
+      code: exampleSources["accordion/small"],
     },
   ],
-  anatomy: `<Accordion defaultValue={["item"]} multiple={false}>
-  <AccordionItem value="item">
-    <AccordionHeader>
-      <AccordionTrigger>Section title</AccordionTrigger>
-    </AccordionHeader>
-    <AccordionContent>Panel content</AccordionContent>
-  </AccordionItem>
-</Accordion>`,
+  anatomy: `import { Accordion } from "@minthe/ui/accordion";
+
+export const Faq = () => (
+  <Accordion defaultValue={["git"]} multiple size="base" variant="filled">
+    <AccordionItem value="git">
+      <AccordionHeader>
+        <AccordionTrigger>
+          <AccordionIndicator>
+            <ChevronRight />
+          </AccordionIndicator>
+          <AccordionTitle>
+            Can I skip connecting a Git provider?
+          </AccordionTitle>
+        </AccordionTrigger>
+      </AccordionHeader>
+      <AccordionPanel>
+        Yes. Mintlify creates a private repository for you.
+      </AccordionPanel>
+    </AccordionItem>
+  </Accordion>
+);`,
   props: [
     {
-      part: "Accordion",
+      part: "Root",
       props: [
         {
-          name: "value / defaultValue",
-          type: "unknown[]",
-          description: "受控或非受控的展开项 value 数组。",
+          name: "variant",
+          required: true,
+          type: '"simple" | "filled" | "joined"',
+          description:
+            "`filled` paints a sunken card per item. `joined` puts all items on one sunken card with a 1px top border between items.",
         },
         {
-          name: "onValueChange",
-          type: "(value, eventDetails) => void",
-          description: "展开项变化回调，保留 Base UI eventDetails 和 cancel()。",
+          name: "size",
+          type: '"small" | "base"',
+          default: '"small"',
+          description:
+            "`small` is dashboard density. `base` is docs geometry: 12px padding, 10px gap. Hover tints the item background, except `small` + `simple` , where only text and indicator tint.",
+        },
+        {
+          name: "side",
+          type: '"start" | "end"',
+          default: '"start"',
+          description:
+            "Where the `Indicator` sits. With `start` , the panel indents 26px to line up with the title. Logical, so RTL flips it.",
+        },
+        {
+          name: "defaultValue",
+          type: "Value[]",
+          default: "[]",
+          description: "Uncontrolled open items. Always an array.",
+        },
+        {
+          name: "value, onValueChange",
+          type: "Value[]",
+          description:
+            "Controlled. `onValueChange` is `(value, eventDetails) => void` .",
         },
         {
           name: "multiple",
           type: "boolean",
           default: "false",
-          description: "允许同时展开多项。",
+          description: "By default only one item is open at a time.",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "禁用整个分组。",
-        },
-        {
-          name: "keepMounted",
-          type: "boolean",
-          default: "false",
-          description: "关闭时保留面板 DOM。",
+          description: "Disables every item.",
         },
         {
           name: "hiddenUntilFound",
           type: "boolean",
           default: "false",
-          description: "用 hidden=\"until-found\" 支持浏览器页内查找展开。",
+          description:
+            'Closed panels stay in the DOM as `hidden="until-found"` , so find in page opens them.',
         },
         {
-          name: "render",
-          type: "ReactElement | function",
-          description: "替换根元素。",
+          name: "keepMounted",
+          type: "boolean",
+          default: "false",
+          description: "Keeps closed panels mounted.",
         },
       ],
     },
     {
-      part: "AccordionItem",
+      part: "Item",
       props: [
         {
           name: "value",
           type: "unknown",
-          description: "唯一标识；未传时自动生成。",
+          description:
+            "Set it whenever you use `defaultValue` or `value` .",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "禁用当前项。",
+          description:
+            "Panel locked, item at 50% opacity, trigger natively `disabled` so Tab skips it.",
         },
         {
           name: "onOpenChange",
           type: "(open, eventDetails) => void",
-          description: "当前项展开或关闭回调。",
-        },
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "替换条目根元素。",
+          description: "",
         },
       ],
     },
     {
-      part: "AccordionHeader",
+      part: "Indicator",
       props: [
         {
-          name: "render",
-          type: "ReactElement | function",
-          description: "替换标题元素；默认渲染 <h3>。",
+          name: "rotation",
+          type: "90 | -90 | 180",
+          default: "90",
+          description:
+            "Turns on open: `90` for a right chevron at the start, `180` for a down chevron at the end. Only a single child turns; with `ExpandIcon` + `CollapseIcon` nothing turns. In RTL, `90` and `-90` mirror, following the nearest `dir` .",
         },
       ],
     },
     {
-      part: "AccordionTrigger",
+      part: "Shared by several parts",
       props: [
         {
           name: "render",
           type: "ReactElement | function",
-          description: "替换触发元素；不是 <button> 时传 nativeButton={false}。",
-        },
-        {
-          name: "nativeButton",
-          type: "boolean",
-          default: "true",
-          description: "render 目标是否为原生按钮。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用触发器。",
-        },
-      ],
-    },
-    {
-      part: "AccordionContent",
-      props: [
-        {
-          name: "keepMounted",
-          type: "boolean",
-          default: "false",
-          description: "覆盖根级 keepMounted，关闭时保留面板。",
-        },
-        {
-          name: "hiddenUntilFound",
-          type: "boolean",
-          default: "false",
-          description: "覆盖根级 hiddenUntilFound。",
-        },
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "替换面板元素。",
+          description:
+            "Base UI render prop, e.g. `render={ }` on `Header` .",
+          default: "Root",
         },
       ],
     },
   ],
+  lintContract: {
+    intro:
+      "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: ["variant", "size", "side"],
+      },
+      {
+        part: "Item",
+        accepts: ["m-*", "order-*", "self-*", "col-*", "scroll-mt-*"],
+        lookWith: [""],
+      },
+    ],
+  },
   keys: [
-    { keys: "Tab", action: "在各触发器之间移动焦点" },
-    { keys: "Enter / Space", action: "展开或收起当前项" },
-    { keys: "Tab", action: "进入已展开面板内的可交互元素" },
+    { keys: "Enter / Space", action: "Opens or closes the focused item" },
+    {
+      keys: "Tab / Shift+Tab",
+      action: "Moves between triggers and the focusables in open panels",
+    },
   ],
   stylingHooks: [
-    { name: 'data-slot="accordion"', description: "根元素。" },
-    { name: 'data-slot="accordion-item"', description: "条目容器。" },
-    { name: 'data-slot="accordion-header"', description: "标题容器，默认 <h3>。" },
-    { name: 'data-slot="accordion-trigger"', description: "触发按钮。" },
-    { name: 'data-slot="accordion-content"', description: "动画面板。" },
-    { name: 'data-slot="accordion-content-inner"', description: "面板内边距容器。" },
-    { name: "data-open / data-closed", description: "条目和面板的展开状态。" },
-    { name: "data-panel-open", description: "触发器展开状态，用于旋转箭头。" },
-    { name: "data-starting-style / data-ending-style", description: "高度动画起止帧。" },
-    { name: "--accordion-panel-height", description: "Base UI 提供的面板高度变量。" },
-    { name: "focus-visible:shadow-focus-ring", description: "1px 内环 + 2px 外环。" },
-  ],
-  classNameContract: [
     {
-      part: "Accordion",
-      accepts: "width, max-w-*, margin, grid placement",
-      guidance: "只改布局；间距由内部条目负责。",
+      name: "data-component-item",
+      description:
+        "Per part: `accordion`, `accordion-item`, `accordion-header`, `accordion-trigger`, `accordion-trigger-indicator`, `accordion-expand-icon`, `accordion-collapse-icon`, `accordion-title`, `accordion-panel`, `accordion-panel-box`.",
     },
     {
-      part: "AccordionItem",
-      accepts: "width, margin, grid placement",
-      guidance: "边框和最后一项去掉底边由组件控制。",
+      name: "Root data attributes",
+      description:
+        "`Root` carries `data-variant`, `data-size`, `data-side`.",
     },
     {
-      part: "AccordionHeader",
-      accepts: "width, margin, flex layout",
-      guidance: "不要改字号和字重。",
+      name: "Open / disabled state",
+      description:
+        "`Item`, `Header`, `Panel` get `data-open`/`data-closed`, `data-disabled`, `data-index`. `Trigger` gets `data-panel-open` and `data-disabled`, never `data-open`. A `Trigger` given `render` drops `accordion-trigger`.",
     },
-    {
-      part: "AccordionTrigger",
-      accepts: "width, margin, justify-*, gap-*, text-align",
-      guidance: "文字字号、颜色、内边距和箭头由组件控制。",
-    },
-    {
-      part: "AccordionContent",
-      accepts: "width, margin, grid placement",
-      guidance: "内边距和高度动画由组件控制；内容放进默认 inner 容器。",
-    },
-  ],
-  accessibility: [
-    "AccordionHeader 默认渲染 <h3>，把触发器包在真实标题里，保留页面标题层级。",
-    "Base UI 自动维护 aria-expanded、aria-controls 和面板的 region/aria-labelledby 关联。",
-    "禁用的条目会设置 data-disabled 并从 Tab 顺序和交互中排除。",
-    "展开/收起仅用 Enter 和 Space 触发；不要额外绑定方向键漫游焦点。",
   ],
   gotchas: [
-    "默认 single 模式：打开第二项会自动关闭第一项；需要同时展开时传 multiple。",
-    "内容默认在关闭后卸载，需要保留表单状态时给 Accordion 根元素或 AccordionContent 传 keepMounted。",
-    "AccordionTrigger 已内置旋转箭头，不要再自己塞一个 ChevronDown。",
-    "用 render 替换成链接或自定义元素时，如果目标不是原生按钮，必须传 nativeButton={false}。",
+    "Pass an `Indicator`. Without one the trigger shows no state glyph and the panel loses its 26px indent.",
+    "Keep `Indicator` and `Title` as direct children of `Trigger`; rotation, icon swap and hover read the direct parent.",
+    "There is no leading icon or description slot in the trigger.",
+    "Closed panels unmount unless `keepMounted` or `hiddenUntilFound`, so inputs inside lose state.",
+    "`Header` renders an `<h3>`; use `render={<h2 />}` when the outline needs another level.",
+    "`Title` is part of the button's accessible name. Don't put links or buttons in it.",
+    "`Panel` clips overflow for the height animation. Wrap wide tables or code in your own `overflow-x-auto` `<div>`.",
+    "The focus ring wraps the whole item, answer included, except on `small` + `simple`, which rings only the trigger.",
+    "Inside `.folium`, question and answer take the surrounding size and leading (`--folium-size`). Outside, they are 15/24.",
+    "To nest, put a `Root` with `size=\"base\" variant=\"simple\"` directly inside a `Panel`; a wrapper `<div>` in between turns off the nested styling. Under a simple parent a 1px line runs down from the parent indicator; under filled or joined the group sits on translucent gray, so deeper groups get darker.",
+    "Disabled items leave the tab order, so keep their title clear on its own.",
+    "Two accordions with identical trigger text produce duplicate region names (axe `landmark-unique`). Vary the labels.",
   ],
   patterns: [
     {
-      title: "FAQ section",
-      description:
-        "长答案放在 AccordionContent 中，保持标题短语化并默认展开第一项。",
-      render: <AccordionFaqSectionDemo />,
-      code: exampleSources["accordion/faq-section"],
+      title: "Indicator at the end with plus and minus, on one joined card",
+      code: `<Accordion multiple side="end" size="base" variant="joined">
+  <AccordionItem value="a">
+    <AccordionHeader>
+      <AccordionTrigger>
+        <AccordionIndicator>
+          <AccordionExpandIcon>
+            <Plus />
+          </AccordionExpandIcon>
+          <AccordionCollapseIcon>
+            <Minus />
+          </AccordionCollapseIcon>
+        </AccordionIndicator>
+        <AccordionTitle>Advanced features</AccordionTitle>
+      </AccordionTrigger>
+    </AccordionHeader>
+    <AccordionPanel>…</AccordionPanel>
+  </AccordionItem>
+</Accordion>`,
     },
     {
-      title: "Settings groups",
+      title: "End chevron",
       description:
-        "设置或 API 文档的多组说明可以传 multiple，让用户同时比对几组内容。",
-      render: <AccordionSettingsGroupsDemo />,
-      code: exampleSources["accordion/settings-groups"],
+        "Pass a down-pointing chevron with `<AccordionIndicator rotation={180}>`.",
+    },
+    {
+      title: "Controlled, several open at once",
+      code: `"use client";
+const [open, setOpen] = useState<string[]>(["billing"]);
+<Accordion multiple onValueChange={setOpen} value={open} variant="filled">
+  …
+</Accordion>;`,
     },
   ],
 })

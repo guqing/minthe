@@ -3,99 +3,260 @@
 import { useState } from "react"
 import {
   Accordion,
-  AccordionContent,
+  AccordionCollapseIcon,
+  AccordionExpandIcon,
   AccordionHeader,
+  AccordionIndicator,
   AccordionItem,
+  AccordionPanel,
+  AccordionTitle,
   AccordionTrigger,
+  type AccordionIndicatorRotation,
+  type AccordionSide,
+  type AccordionSize,
+  type AccordionVariant,
 } from "@minthe/ui/accordion"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const items = [
+const ITEMS = [
   {
-    value: "getting-started",
-    trigger: "What is Minthe?",
-    content:
-      "Minthe is the shadcn component library for the Mentha design system.",
+    answer:
+      "Yes. Mintlify creates a private repository for you, and you can connect one later.",
+    question: "Can I skip connecting a Git provider?",
+    value: "git",
   },
   {
-    value: "installation",
-    trigger: "How do I install a component?",
-    content:
-      "Run the shadcn add command for the component slug, then import it from @minthe/ui.",
+    answer: "Yes. Every push builds a new preview.",
+    question: "Do previews update on every push?",
+    value: "previews",
   },
   {
-    value: "theming",
-    trigger: "Can I customize the colors?",
-    content:
-      "Override the semantic tokens in your theme stylesheet instead of restyling individual parts.",
+    answer: "Yes. Add it under Settings.",
+    question: "Can I use my own domain?",
+    value: "domain",
   },
 ]
 
-export function AccordionPlayground() {
-  const [multiple, setMultiple] = useState(false)
-  const [disabled, setDisabled] = useState(false)
-  const [openFirst, setOpenFirst] = useState(true)
+const ChevronRight = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M6 2.67 10.86 7.53a.67.67 0 0 1 0 .94L6 13.33"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
 
-  const code = [
-    "<Accordion",
-    '  className="w-full max-w-lg"',
-    multiple ? "  multiple" : null,
-    disabled ? "  disabled" : null,
-    openFirst ? '  defaultValue={["getting-started"]}' : null,
-    ">",
-    ...items.flatMap((item) => [
-      `  <AccordionItem value="${item.value}">`,
-      "    <AccordionHeader>",
-      `      <AccordionTrigger>${item.trigger}</AccordionTrigger>`,
-      "    </AccordionHeader>",
-      `    <AccordionContent>${item.content}</AccordionContent>`,
-      "  </AccordionItem>",
+const ChevronDown = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M3.33 6 7.53 10.2a.67.67 0 0 0 .94 0L12.67 6"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
+
+const Plus = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M8 3.5V8M8 8V12.5M8 8H3.5M8 8H12.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
+
+const Minus = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M3.5 8H12.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+)
+
+function buildCode({
+  variant,
+  size,
+  side,
+  icon,
+}: {
+  variant: AccordionVariant
+  size: AccordionSize
+  side: AccordionSide
+  icon: string
+}) {
+  const plusMinus = icon === "plus and minus"
+  const chevron = side === "end" ? "<ChevronDown />" : "<ChevronRight />"
+  const indicator = plusMinus
+    ? `\
+        <Accordion.Indicator>
+          <Accordion.ExpandIcon>
+            <Plus />
+          </Accordion.ExpandIcon>
+          <Accordion.CollapseIcon>
+            <Minus />
+          </Accordion.CollapseIcon>
+        </Accordion.Indicator>`
+    : `\
+        <Accordion.Indicator${side === "end" ? " rotation={180}" : ""}>
+          ${chevron}
+        </Accordion.Indicator>`
+
+  return [
+    'import { Accordion } from "@minthe/ui/accordion";',
+    "",
+    'const ChevronRight = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2.67 10.86 7.53a.67.67 0 0 1 0 .94L6 13.33" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;',
+    ...(side === "end"
+      ? [
+          'const ChevronDown = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 6 7.53 10.2a.67.67 0 0 0 .94 0L12.67 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;',
+        ]
+      : []),
+    ...(plusMinus
+      ? [
+          'const Plus = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.5V8M8 8V12.5M8 8H3.5M8 8H12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;',
+          'const Minus = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;',
+        ]
+      : []),
+    "",
+    `<Accordion.Root defaultValue={["git"]} size="${size}" side="${side}" variant="${variant}">`,
+    ...ITEMS.flatMap((item) => [
+      `  <Accordion.Item value="${item.value}">`,
+      "    <Accordion.Header>",
+      "      <Accordion.Trigger>",
+      indicator,
+      `        <Accordion.Title>${item.question}</Accordion.Title>`,
+      "      </Accordion.Trigger>",
+      "    </Accordion.Header>",
+      `    <Accordion.Panel>${item.answer}</Accordion.Panel>`,
+      "  </Accordion.Item>",
     ]),
-    "</Accordion>",
-  ]
-    .filter((line): line is string => line !== null)
-    .join("\n")
+    "</Accordion.Root>",
+  ].join("\n")
+}
+
+export function AccordionPlayground() {
+  const [variant, setVariant] = useState<AccordionVariant>("filled")
+  const [size, setSize] = useState<AccordionSize>("base")
+  const [side, setSide] = useState<AccordionSide>("start")
+  const [icon, setIcon] = useState("chevron")
+
+  const rotation: AccordionIndicatorRotation = side === "end" ? 180 : 90
 
   return (
     <PlaygroundPanel
       language="tsx"
-      code={code}
+      code={buildCode({ variant, size, side, icon })}
       preview={
         <Accordion
-          key={`${multiple}-${disabled}-${openFirst}`}
-          multiple={multiple}
-          disabled={disabled}
-          defaultValue={openFirst ? ["getting-started"] : undefined}
-          className="w-full max-w-lg"
+          key={`${variant}-${size}-${side}-${icon}`}
+          className="w-full max-w-120"
+          defaultValue={["git"]}
+          size={size}
+          side={side}
+          variant={variant}
         >
-          {items.map((item) => (
+          {ITEMS.map((item) => (
             <AccordionItem key={item.value} value={item.value}>
               <AccordionHeader>
-                <AccordionTrigger>{item.trigger}</AccordionTrigger>
+                <AccordionTrigger>
+                  <AccordionIndicator rotation={rotation}>
+                    {icon === "plus and minus" ? (
+                      <>
+                        <AccordionExpandIcon>
+                          <Plus />
+                        </AccordionExpandIcon>
+                        <AccordionCollapseIcon>
+                          <Minus />
+                        </AccordionCollapseIcon>
+                      </>
+                    ) : side === "end" ? (
+                      <ChevronDown />
+                    ) : (
+                      <ChevronRight />
+                    )}
+                  </AccordionIndicator>
+                  <AccordionTitle>{item.question}</AccordionTitle>
+                </AccordionTrigger>
               </AccordionHeader>
-              <AccordionContent>{item.content}</AccordionContent>
+              <AccordionPanel>{item.answer}</AccordionPanel>
             </AccordionItem>
           ))}
         </Accordion>
       }
       controls={[
         {
-          type: "switch",
-          label: "multiple",
-          checked: multiple,
-          onChange: setMultiple,
+          type: "select",
+          label: "variant",
+          value: variant,
+          options: [
+            { label: "simple", value: "simple" },
+            { label: "filled", value: "filled" },
+            { label: "joined", value: "joined" },
+          ],
+          onChange: (value) => setVariant(value as AccordionVariant),
         },
         {
-          type: "switch",
-          label: "disabled",
-          checked: disabled,
-          onChange: setDisabled,
+          type: "segmented",
+          label: "size",
+          value: size,
+          options: [
+            { label: "small", value: "small" },
+            { label: "base", value: "base" },
+          ],
+          onChange: (value) => setSize(value as AccordionSize),
         },
         {
-          type: "switch",
-          label: "defaultOpen",
-          checked: openFirst,
-          onChange: setOpenFirst,
+          type: "segmented",
+          label: "side",
+          value: side,
+          options: [
+            { label: "start", value: "start" },
+            { label: "end", value: "end" },
+          ],
+          onChange: (value) => setSide(value as AccordionSide),
+        },
+        {
+          type: "segmented",
+          label: "icon",
+          value: icon,
+          options: [
+            { label: "chevron", value: "chevron" },
+            { label: "plus and minus", value: "plus and minus" },
+          ],
+          onChange: setIcon,
         },
       ]}
     />

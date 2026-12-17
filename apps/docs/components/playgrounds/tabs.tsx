@@ -3,71 +3,54 @@
 import { useState } from "react"
 import {
   Tabs,
-  TabsContent,
+  TabsIndicator,
   TabsList,
-  TabsTrigger,
+  TabsPanel,
+  TabsTab,
+  type TabsVariant,
 } from "@minthe/ui/tabs"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const panels = [
-  {
-    value: "overview",
-    label: "Overview",
-    content: "Traffic, rankings, and assistant activity in one place.",
-  },
-  {
-    value: "activity",
-    label: "Activity",
-    content: "Recent edits, comments, and suggestions.",
-  },
-  {
-    value: "settings",
-    label: "Settings",
-    content: "Project details, domains, and access.",
-  },
-]
+function buildCode(variant: TabsVariant, disabled: boolean) {
+  return `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@minthe/ui/tabs";
+
+<Tabs defaultValue="overview"${variant === "underline" ? "" : ` variant="${variant}"`}>
+  <TabsList aria-label="Workspace sections">
+    <TabsTab value="overview">Overview</TabsTab>
+    <TabsTab value="projects">Projects</TabsTab>
+    <TabsTab value="settings"${disabled ? " disabled" : ""}>Settings</TabsTab>
+    <TabsIndicator />
+  </TabsList>
+  <TabsPanel value="overview">Traffic and recent edits.</TabsPanel>
+  <TabsPanel value="projects">Milestones and deadlines.</TabsPanel>
+  <TabsPanel value="settings">Members and billing.</TabsPanel>
+</Tabs>`
+}
 
 export function TabsPlayground() {
-  const [variant, setVariant] = useState<"default" | "line">("default")
-
-  const code = [
-    '<Tabs defaultValue="overview" className="w-full max-w-md">',
-    `  <TabsList${variant === "line" ? ' variant="line"' : ""}>`,
-    ...panels.map(
-      (panel) =>
-        `    <TabsTrigger value="${panel.value}">${panel.label}</TabsTrigger>`
-    ),
-    "  </TabsList>",
-    ...panels.flatMap((panel) => [
-      `  <TabsContent value="${panel.value}" className="text-body text-muted-foreground">`,
-      `    ${panel.content}`,
-      "  </TabsContent>",
-    ]),
-    "</Tabs>",
-  ].join("\n")
+  const [variant, setVariant] = useState<TabsVariant>("underline")
+  const [disabled, setDisabled] = useState(false)
 
   return (
     <PlaygroundPanel
       language="tsx"
-      code={code}
+      code={buildCode(variant, disabled)}
       preview={
-        <Tabs defaultValue="overview" className="w-full max-w-md">
-          <TabsList variant={variant}>
-            {panels.map((panel) => (
-              <TabsTrigger key={panel.value} value={panel.value}>
-                {panel.label}
-              </TabsTrigger>
-            ))}
+        <Tabs
+          key={`${variant}-${disabled}`}
+          className="w-fit max-w-80"
+          defaultValue="overview"
+          variant={variant}
+        >
+          <TabsList aria-label="Workspace sections">
+            <TabsTab value="overview">Overview</TabsTab>
+            <TabsTab value="projects">Projects</TabsTab>
+            <TabsTab value="settings" disabled={disabled}>Settings</TabsTab>
+            <TabsIndicator />
           </TabsList>
-          {panels.map((panel) => (
-            <TabsContent
-              key={panel.value}
-              value={panel.value}
-              className="text-body text-muted-foreground"
-            >
-              {panel.content}
-            </TabsContent>
-          ))}
+          <TabsPanel value="overview">Traffic and recent edits.</TabsPanel>
+          <TabsPanel value="projects">Milestones and deadlines.</TabsPanel>
+          <TabsPanel value="settings">Members and billing.</TabsPanel>
         </Tabs>
       }
       controls={[
@@ -76,10 +59,16 @@ export function TabsPlayground() {
           label: "variant",
           value: variant,
           options: [
-            { label: "default", value: "default" },
-            { label: "line", value: "line" },
+            { label: "underline", value: "underline" },
+            { label: "segmented", value: "segmented" },
           ],
-          onChange: (value) => setVariant(value as "default" | "line"),
+          onChange: (value) => setVariant(value as TabsVariant),
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

@@ -3,107 +3,130 @@
 import * as React from "react"
 import { cn } from "@/lib/cn"
 
-export type StepStatus = "pending" | "current" | "complete" | "error"
 export type StepsVariant = "timeline" | "divided"
+export type StepsMarkerVariant = "box" | "circle" | "number" | "dot"
+export type StepsLine = "solid" | "dashed"
 
-type StepsItemContextValue = {
-  index: number
-  status: StepStatus
+type StepsContextValue = {
+  variant: StepsVariant
+  marker: StepsMarkerVariant
+  line: StepsLine
 }
 
-const StepsItemContext = React.createContext<StepsItemContextValue>({
-  index: 1,
-  status: "pending",
+const StepsContext = React.createContext<StepsContextValue>({
+  variant: "timeline",
+  marker: "box",
+  line: "solid",
 })
 
-export interface StepsProps extends React.ComponentProps<"ol"> {
+const rootBase =
+  "m-0 flex min-w-0 list-none flex-col p-0 [--steps-text-line:1lh] [print-color-adjust:exact] not-in-[.folium]:text-15-regular"
+
+const timelineBase =
+  "[--steps-content-end:1.75rem] [--steps-divider:transparent] [--steps-item-bg:transparent] [--steps-item-gap:1rem] [--steps-item-padding:0px] [--steps-item-radius:0px] [--steps-line-color:var(--stroke-main-base)] in-data-[component-item=alert]:[--steps-line-color:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--steps-line-color:var(--stroke-main-strong)] [--steps-line:block] [--steps-rail-end:0.625rem] [--steps-symbol-justify:center] [--steps-dot-bg:transparent] [--steps-dot-size:auto] [--steps-icon-color:var(--icon-main-base)] [--steps-number:counter(mentha-steps)] [--steps-symbol-bg:var(--surface-special-gray)] [--steps-symbol-color:var(--text-special-gray)] [--steps-symbol-radius:var(--corner-3)] [--steps-line-style:solid]"
+
+const markerVariant: Record<StepsMarkerVariant, string> = {
+  box: "",
+  circle: "[--steps-symbol-radius:9999px]",
+  number:
+    "[--steps-symbol-bg:transparent] [--steps-symbol-color:var(--text-main-weak)]",
+  dot: "[--steps-symbol-bg:transparent] [--steps-symbol-color:transparent] [--steps-number:''] [--steps-dot-size:0.4375rem] [--steps-dot-bg:var(--icon-main-weak)]",
+}
+
+const dividedBase =
+  "gap-[calc(1.25rem+1px)] [--steps-content-end:0px] [--steps-divider:var(--stroke-main-base)] in-data-[component-item=alert]:[--steps-divider:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--steps-divider:var(--stroke-main-strong)] [--steps-dot-bg:transparent] [--steps-dot-size:auto] [--steps-icon-color:var(--icon-main-weak)] [--steps-item-gap:0.5rem] [--steps-item-padding:1rem] [--steps-item-radius:var(--corner-box-8)] [--steps-line:none] [--steps-number:counter(mentha-steps,decimal-leading-zero)] [--steps-rail-end:0px] [--steps-symbol-bg:transparent] [--steps-symbol-color:var(--text-main-weak)] [--steps-symbol-justify:flex-start] [--steps-symbol-radius:0px] forced-colors:[--steps-divider:CanvasText] [--steps-item-bg:transparent]"
+
+export interface StepsProps extends Omit<React.ComponentProps<"ol">, "start"> {
   variant?: StepsVariant
+  marker?: StepsMarkerVariant
+  line?: StepsLine
+  background?: boolean
+  start?: number
 }
 
 function Steps({
   variant = "timeline",
+  marker = "box",
+  line = "solid",
+  background = false,
+  start = 1,
   className,
+  style,
   children,
   ...props
 }: StepsProps) {
-  const items = React.Children.map(children, (child, index) => {
-    if (
-      React.isValidElement<StepsItemProps>(child) &&
-      child.type === StepsItem
-    ) {
-      return React.cloneElement(child, {
-        index: child.props.index ?? index + 1,
-      })
-    }
-    return child
-  })
-
+  const isDivided = variant === "divided"
   return (
-    <ol
-      data-slot="steps"
-      data-variant={variant}
-      className={cn("group/steps flex flex-col", className)}
-      {...props}
-    >
-      {items}
-    </ol>
-  )
-}
-
-export interface StepsItemProps extends React.ComponentProps<"li"> {
-  index?: number
-  status?: StepStatus
-}
-
-function StepsItem({
-  index = 1,
-  status = "pending",
-  className,
-  children,
-  ...props
-}: StepsItemProps) {
-  return (
-    <StepsItemContext.Provider value={{ index, status }}>
-      <li
-        data-slot="steps-item"
-        data-status={status}
+    <StepsContext.Provider value={{ variant, marker, line }}>
+      <ol
+        data-slot="steps"
+        data-component="steps"
+        data-component-item="steps"
+        data-variant={variant}
+        role="list"
+        start={start}
+        style={{
+          counterReset: `mentha-steps ${start - 1}`,
+          ...style,
+        }}
         className={cn(
-          "relative flex gap-3 last:pb-0",
-          "group-data-[variant=timeline]/steps:pb-6",
-          "group-data-[variant=timeline]/steps:before:absolute group-data-[variant=timeline]/steps:before:top-7 group-data-[variant=timeline]/steps:before:bottom-0 group-data-[variant=timeline]/steps:before:left-3 group-data-[variant=timeline]/steps:before:w-px group-data-[variant=timeline]/steps:before:-translate-x-1/2 group-data-[variant=timeline]/steps:before:bg-border group-data-[variant=timeline]/steps:last:before:hidden",
-          "group-data-[variant=divided]/steps:border-b group-data-[variant=divided]/steps:border-border group-data-[variant=divided]/steps:py-3 group-data-[variant=divided]/steps:first:pt-0 group-data-[variant=divided]/steps:last:border-b-0 group-data-[variant=divided]/steps:last:pb-0",
+          rootBase,
+          isDivided ? dividedBase : timelineBase,
+          !isDivided && markerVariant[marker],
+          !isDivided && line === "dashed" && "[--steps-line-style:dashed]",
+          isDivided && background && "[--steps-item-bg:var(--surface-special-gray)]",
           className
         )}
         {...props}
       >
         {children}
-      </li>
-    </StepsItemContext.Provider>
+      </ol>
+    </StepsContext.Provider>
   )
 }
 
-function StepsIndicator({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<"span">) {
-  const { index, status } = React.useContext(StepsItemContext)
+export interface StepsItemProps extends React.ComponentProps<"li"> {
+  index?: number
+  status?: string
+}
 
+function StepsItem({ className, children, ...props }: StepsItemProps) {
+  const { index: _index, status: _status, ...rest } = props
+  return (
+    <li
+      data-slot="steps-item"
+      data-component-item="steps-item"
+      className={cn(
+        "relative m-0 flex min-w-0 gap-(--steps-item-gap) rounded-(--steps-item-radius) bg-(--steps-item-bg) p-(--steps-item-padding) [counter-increment:mentha-steps] before:pointer-events-none before:absolute before:inset-x-0 before:-top-2.75 before:h-px before:bg-(--steps-divider) first:before:hidden",
+        className
+      )}
+      {...rest}
+    >
+      {children}
+    </li>
+  )
+}
+
+export interface StepsMarkerProps extends React.ComponentProps<"span"> {}
+
+function StepsMarker({ className, children, ...props }: StepsMarkerProps) {
   return (
     <span
-      data-slot="steps-indicator"
-      data-status={status}
+      data-slot="steps-marker"
+      data-component-item="steps-marker"
       className={cn(
-        "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full border text-meta tabular-nums",
-        "data-[status=pending]:border-border data-[status=pending]:bg-background data-[status=pending]:text-muted-foreground",
-        "data-[status=current]:border-primary data-[status=current]:bg-primary data-[status=current]:text-primary-foreground",
-        "data-[status=complete]:border-brand data-[status=complete]:bg-brand/10 data-[status=complete]:text-brand",
-        "data-[status=error]:border-destructive data-[status=error]:bg-destructive-surface data-[status=error]:text-destructive",
+        "flex shrink-0 flex-col items-center gap-2.5 self-stretch pb-(--steps-rail-end) after:[display:var(--steps-line)] after:w-0 after:flex-1 after:border-s after:[border-inline-start-style:var(--steps-line-style)] after:border-(--steps-line-color) [li:last-child>&]:pb-0 [li:last-child>&]:after:hidden",
         className
       )}
       {...props}
     >
-      {children ?? index}
+      <span
+        data-slot="steps-marker-symbol"
+        data-component-item="steps-marker-symbol"
+        className="mt-[calc((var(--steps-text-line)-1.5rem)/2)] flex size-6 shrink-0 items-center [justify-content:var(--steps-symbol-justify)] rounded-(--steps-symbol-radius) bg-(--steps-symbol-bg) font-mono text-13-mono text-(--steps-symbol-color) tabular-nums empty:before:size-(--steps-dot-size) empty:before:rounded-full empty:before:bg-(--steps-dot-bg) empty:before:content-(--steps-number) [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-(--steps-icon-color)"
+      >
+        {children}
+      </span>
     </span>
   )
 }
@@ -112,7 +135,11 @@ function StepsContent({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="steps-content"
-      className={cn("flex min-w-0 flex-1 flex-col gap-0.5 pt-0.5", className)}
+      data-component-item="steps-content"
+      className={cn(
+        "flex min-w-0 flex-1 flex-col gap-1 pb-(--steps-content-end) wrap-anywhere text-(--alert-ink,var(--text-main-weak)) *:first:mt-0 *:last:mb-0 [li:last-child>&]:pb-0",
+        className
+      )}
       {...props}
     />
   )
@@ -122,7 +149,12 @@ function StepsTitle({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="steps-title"
-      className={cn("text-label text-foreground", className)}
+      data-component-item="steps-title"
+      dir="auto"
+      className={cn(
+        "text-left font-medium text-(--alert-ink,var(--text-main-base)) print:break-after-avoid [:where([dir=rtl]_*):not(:where([dir=rtl]_[dir=ltr]_*)),:where([dir=rtl]_[dir=ltr]_[dir=rtl]_*)]:text-right [&>:is(h1,h2,h3,h4,h5,h6,p)]:m-0 [&>:is(h1,h2,h3,h4,h5,h6,p)]:tracking-[inherit] [&>:is(h1,h2,h3,h4,h5,h6,p)]:text-inherit [&>:is(h1,h2,h3,h4,h5,h6,p)]:[font:inherit]",
+        className
+      )}
       {...props}
     />
   )
@@ -131,15 +163,23 @@ function StepsTitle({ className, ...props }: React.ComponentProps<"div">) {
 function StepsDescription({
   className,
   ...props
-}: React.ComponentProps<"p">) {
+}: React.ComponentProps<"div">) {
   return (
-    <p
+    <div
       data-slot="steps-description"
-      className={cn("text-body text-muted-foreground", className)}
+      data-component-item="steps-description"
+      data-folium-flow=""
+      dir="auto"
+      className={cn(
+        "text-left text-(--alert-ink,var(--text-main-weak)) [&>:first-child]:mt-2 [:where([dir=rtl]_*):not(:where([dir=rtl]_[dir=ltr]_*)),:where([dir=rtl]_[dir=ltr]_[dir=rtl]_*)]:text-right",
+        className
+      )}
       {...props}
     />
   )
 }
+
+const StepsIndicator = StepsMarker
 
 export {
   Steps,
@@ -147,5 +187,6 @@ export {
   StepsDescription,
   StepsIndicator,
   StepsItem,
+  StepsMarker,
   StepsTitle,
 }

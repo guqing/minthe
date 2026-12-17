@@ -17,7 +17,7 @@ function Demo({
   onValueChange?: (value: string[]) => void
 }) {
   return (
-    <Accordion multiple={multiple} onValueChange={onValueChange}>
+    <Accordion multiple={multiple} onValueChange={onValueChange} variant="filled">
       <AccordionItem value="one">
         <AccordionHeader>
           <AccordionTrigger>First section</AccordionTrigger>

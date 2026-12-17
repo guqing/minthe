@@ -1,8 +1,8 @@
-import { ListVariantsDemo } from "@/components/examples/list/variants"
-import { ListLinksDemo } from "@/components/examples/list/links"
-import { ListStartDemo } from "@/components/examples/list/start"
+import { ListPlayground } from "@/components/playgrounds/list"
+import { ListBulletedDemo } from "@/components/examples/list/bulleted"
+import { ListNumberedDemo } from "@/components/examples/list/numbered"
+import { ListBoxedDemo } from "@/components/examples/list/boxed"
 import { ListChecklistDemo } from "@/components/examples/list/checklist"
-import { ListRelatedDocsDemo } from "@/components/examples/list/related-docs"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -10,128 +10,149 @@ export default defineComponentDoc({
   slug: "list",
   title: "List",
   description:
-    "语义列表：bullet 用 ul、numbered 用 ol、checked 用 ul 加 CSS 伪元素勾选标记；列表项统一使用 ListItem。",
+    "A bulleted, numbered, or checked list for docs prose, drawn as a `<ul>` or `<ol>` with CSS markers.",
   group: "Components",
+  playground: <ListPlayground />,
   examples: [
     {
-      id: "variants",
-      title: "Variants",
+      id: "bulleted",
+      title: "Bulleted",
       description:
-        "bullet 和 numbered 使用原生 ::marker 着色；checked 用 CSS ::before/::after 画出 brand 色勾选框。",
-      render: <ListVariantsDemo />,
-      code: exampleSources["list/variants"],
+        "The default bullets. Nest a `List.Root` inside an item, and the marker changes at each level.",
+      render: <ListBulletedDemo />,
+      code: exampleSources["list/bulleted"],
     },
     {
-      id: "links",
-      title: "Links inside lists",
+      id: "numbered",
+      title: "Numbered",
       description:
-        "列表项里可以放 Link；链接自身的下划线和 15px 字号与列表正文一致。",
-      render: <ListLinksDemo />,
-      code: exampleSources["list/links"],
+        '`marker="number"` renders an `<ol>` . Nested levels count `1.` , `a.` , and `i.`',
+      render: <ListNumberedDemo />,
+      code: exampleSources["list/numbered"],
     },
     {
-      id: "start",
-      title: "Numbered start",
+      id: "boxed",
+      title: "Boxed numbers",
       description:
-        "numbered 变体支持 start 和 reversed，对应原生 <ol> 属性，用于从已有步骤继续编号。",
-      render: <ListStartDemo />,
-      code: exampleSources["list/start"],
+        "Boxed numbers, here continuing from step 4 with `start` .",
+      render: <ListBoxedDemo />,
+      code: exampleSources["list/boxed"],
+    },
+    {
+      id: "checklist",
+      title: "Checklist",
+      description:
+        "A read-only Checkbox in `List.Marker` . Checked items switch to weak text.",
+      render: <ListChecklistDemo />,
+      code: exampleSources["list/checklist"],
     },
   ],
-  anatomy: `<List variant="numbered" start={1}>
-  <ListItem>First item</ListItem>
-  <ListItem>Second item</ListItem>
+  anatomy: `<List marker="number">
+  <ListItem>Install the CLI and sign in.</ListItem>
+  <ListItem>
+    Create a docs project.
+    <List marker="number">
+      <ListItem>Pick a theme.</ListItem>
+    </List>
+  </ListItem>
+</List>
+
+<List>
+  <ListItem>
+    <ListMarker>
+      <Checkbox aria-label="Write the quickstart" checked readOnly />
+    </ListMarker>
+    Write the quickstart
+  </ListItem>
 </List>`,
   props: [
     {
-      part: "List",
+      part: "Root",
       props: [
         {
-          name: "variant",
-          type: '"bullet" | "numbered" | "checked"',
-          default: '"bullet"',
-          description: "numbered 渲染 <ol>，其余渲染 <ul>；checked 用 CSS 勾选标记。",
+          name: "marker",
+          type: '"dot" | "number" | "box"',
+          default: '"dot"',
+          description:
+            '`"dot"` renders a ` ` ; `"number"` and `"box"` render an ` ` .',
         },
         {
           name: "start",
           type: "number",
-          description: "仅 numbered 使用，对应 <ol start>。",
+          description:
+            'A whole number, only with `marker="number"` or `"box"` . Defaults to `1` , or to the item count when `reversed` .',
         },
         {
           name: "reversed",
           type: "boolean",
-          description: "仅 numbered 使用，对应 <ol reversed>。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "List 的直接子元素应是 ListItem，checked 标记只作用于直接子项。",
+          default: "false",
+          description:
+            'Only with `marker="number"` or `"box"` . Counts down, like ` ` .',
         },
       ],
     },
     {
-      part: "ListItem",
+      part: "Item",
       props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "列表项内容，可以是文本、Link 或嵌套结构。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；最小宽度由组件设置。",
+          name: "value",
+          type: "number",
+          description:
+            "A whole number. Sets this item's number; later items count on from it.",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Tab", action: "移入列表中的链接或可交互元素" },
-    { keys: "—", action: "列表本身不拦截方向键，方向键按浏览器默认滚动页面" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="list"', description: "ul / ol 根元素。" },
-    { name: 'data-slot="list-item"', description: "li 元素。" },
-    { name: 'data-variant="bullet|numbered|checked"', description: "列表变体标记。" },
-    { name: "marker:text-muted-foreground", description: "bullet / numbered 的标记颜色。" },
-    { name: "::before / ::after", description: "checked 列表项的勾选方块和勾。" },
-  ],
-  classNameContract: [
-    {
-      part: "List",
-      accepts: "width, max-w-*, margin, placement, gap-*",
-      guidance:
-        "只改布局和间距。list-style、标记颜色和 checked 伪元素由 variant 决定，不要用 className 重设。",
-    },
-    {
-      part: "ListItem",
-      accepts: "width, margin, padding, placement",
-      guidance: "不要给 ListItem 加 list-style；checked 的缩进由 List 的直接子选择器统一控制。",
-    },
-  ],
-  accessibility: [
-    "bullet 与 checked 渲染 <ul>，numbered 渲染 <ol>，屏幕阅读器可以读出列表项数量。",
-    "checked 只是视觉勾选样式，不代表可交互 checkbox；需要可切换状态时使用 Checkbox 不要用列表标记。",
-    "有意义的列表提供 aria-label 或前置标题，避免只有视觉分组。",
-    "numbered 传 start 时语义顺序与视觉编号保持一致。",
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: ["marker"],
+      },
+    ],
+  },
   gotchas: [
-    "checked 的勾选标记用 [&>li] 直接子选择器绘制；不要把 ListItem 包进额外的 div，否则标记会丢失。",
-    "嵌套列表请再放一个独立的 List，不要手写 ul 套在 ListItem 里指望继承标记样式。",
-    "List 的间距是 6px；需要更紧或更松时用 className 的 gap 类，而不要逐项改 margin。",
+    "`Item` is a block, not a flex row. Pass text, `<code>`, links and `<strong>` straight in, so inline Markdown stays on one line.",
+    "`dot` text starts 24px from the inline start. For `number` and `box`, the gutter fits the widest number: 24px up to two digits, then wider, so the text moves toward the end as numbers grow. Numbers end 8px before the text.",
+    "Nest a `List` inside a `ListItem`. The nested list indents by the parent's gutter and gets 6px above it; a margin class on the nested `Root` replaces the 6px. Markers cycle every three levels: disc, ring, square; `1.`, `a.`, `i.`. Each list type counts only its own levels, so a numbered list inside a bulleted item starts at `1.`.",
+    "When the list starts at 1, the CSS numbers are hidden from screen readers, so don't repeat them in the text. With another `start`, `reversed`, or an item `value`, screen readers read the visible number out.",
+    "A checklist item turns weak when its `ListMarker` holds a checked Checkbox or native checkbox. Use `readOnly` for docs checklists; Checkbox then drops its hover and pointer cursor. Name each checkbox after the task (`aria-label` or `aria-labelledby`), not its state.",
+    "Markers stay on the first line. A first child with its own top margin pushes the text below the marker.",
+    "Inside `.folium`, the text takes the surrounding size and leading, including `--folium-size`; marker sizes do not change. Elsewhere List is 15/24 and ignores a smaller parent size.",
   ],
   patterns: [
     {
-      title: "Checklist",
-      description: "发布前检查项用 checked 变体；每项保持短语化。",
-      render: <ListChecklistDemo />,
-      code: exampleSources["list/checklist"],
+      title: "Markdown mapping",
+      code: `const components = {
+  ul: (props) => <List {...props} />,
+  ol: ({ start, reversed, type: _type, ...props }) => (
+    <List marker="number" reversed={reversed} start={start} {...props} />
+  ),
+  li: ({ value, ...props }) => (
+    <ListItem
+      value={value === undefined ? undefined : Number(value)}
+      {...props}
+    />
+  ),
+};`,
     },
     {
-      title: "Related docs",
-      description: "相关阅读列表用 bullet，链接直接作为列表项内容。",
-      render: <ListRelatedDocsDemo />,
-      code: exampleSources["list/related-docs"],
+      title: "Counting down",
+      description: "Renders `2.` and `1.`.",
+      code: `<List marker="number" reversed>
+  <ListItem>Ship the release.</ListItem>
+  <ListItem>Write the changelog.</ListItem>
+</List>`,
+    },
+    {
+      title: "Boxed numbers from a given step",
+      code: `<List marker="box" start={4}>
+  <ListItem>Add a custom domain.</ListItem>
+  <ListItem>Invite your team.</ListItem>
+</List>`,
     },
   ],
 })

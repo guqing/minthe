@@ -1,14 +1,25 @@
 "use client"
 
-import { List, ListItem } from "@minthe/ui/list"
+import { Checkbox } from "@minthe/ui/checkbox"
+import { List, ListItem, ListMarker } from "@minthe/ui/list"
+
+const TASKS = [
+  { done: true, task: "Write the quickstart" },
+  { done: true, task: "Add the API reference" },
+  { done: false, task: "Invite your team" },
+]
 
 export function ListChecklistDemo() {
   return (
-    <List variant="checked" className="max-w-md">
-      <ListItem>Published site</ListItem>
-      <ListItem>Verified custom domain</ListItem>
-      <ListItem>Invited the team</ListItem>
-      <ListItem>Enabled weekly backups</ListItem>
+    <List className="w-fit max-w-60">
+      {TASKS.map(({ done, task }) => (
+        <ListItem key={task}>
+          <ListMarker>
+            <Checkbox aria-label={task} checked={done} readOnly />
+          </ListMarker>
+          {task}
+        </ListItem>
+      ))}
     </List>
   )
 }

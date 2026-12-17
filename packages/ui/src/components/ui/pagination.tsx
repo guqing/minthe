@@ -1,192 +1,234 @@
 "use client"
 
 import * as React from "react"
-import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cn } from "@/lib/cn"
-import { Button } from "@/components/ui/button"
 
-type PageToken = number | "ellipsis"
+export type PaginationEntry = number | "start-ellipsis" | "end-ellipsis"
 
-function buildPageRange(
-  page: number,
-  pageCount: number,
-  siblingCount: number
-): PageToken[] {
-  if (pageCount <= 0) return []
-  if (pageCount === 1) return [1]
-
-  const sibling = Math.max(0, Math.floor(siblingCount))
-  const leftSibling = Math.max(2, page - sibling)
-  const rightSibling = Math.min(pageCount - 1, page + sibling)
-  const showLeftEllipsis = leftSibling > 3
-  const showRightEllipsis = rightSibling < pageCount - 2
-  const tokens: PageToken[] = []
-
-  if (showLeftEllipsis) {
-    tokens.push(1, "ellipsis")
-  } else {
-    for (let item = 1; item < leftSibling; item += 1) {
-      tokens.push(item)
-    }
-  }
-
-  for (let item = leftSibling; item <= rightSibling; item += 1) {
-    tokens.push(item)
-  }
-
-  if (showRightEllipsis) {
-    tokens.push("ellipsis", pageCount)
-  } else {
-    for (let item = rightSibling + 1; item <= pageCount; item += 1) {
-      tokens.push(item)
-    }
-  }
-
-  return tokens
+export interface PaginationItemsOptions {
+  page: number
+  count: number
+  siblings?: number
+  boundaries?: number
 }
 
-export interface PaginationProps
-  extends Omit<React.ComponentProps<"nav">, "onChange"> {
-  page?: number
-  defaultPage?: number
-  pageCount: number
-  onPageChange?: (page: number) => void
-  siblingCount?: number
-  totalItems?: number
-  pageSize?: number
-  showSummary?: boolean
-  disabled?: boolean
-  previousLabel?: React.ReactNode
-  nextLabel?: React.ReactNode
-  navLabel?: string
+function range(from: number, to: number) {
+  const result: number[] = []
+  for (let item = from; item <= to; item += 1) result.push(item)
+  return result
+}
+
+export function paginationItems({
+  page,
+  count,
+  siblings = 1,
+  boundaries = 1,
+}: PaginationItemsOptions): PaginationEntry[] {
+  const total = Math.max(0, Math.floor(count))
+  if (total === 0) return []
+  const safeBoundaries = Math.max(1, Math.floor(boundaries))
+  const safeSiblings = Math.max(0, Math.floor(siblings))
+  const current = Math.min(Math.max(1, Math.floor(page)), total)
+  const slots = safeBoundaries * 2 + safeSiblings * 2 + 3
+
+  if (total <= slots) {
+    return range(1, total)
+  }
+
+  const startPages = range(1, Math.min(safeBoundaries, total))
+  const endPages = range(
+    Math.max(total - safeBoundaries + 1, safeBoundaries + 1),
+    total
+  )
+
+  const siblingsStart = Math.max(
+    Math.min(
+      current - safeSiblings,
+      total - safeBoundaries * 3 - safeSiblings * 2 - 1
+    ),
+    safeBoundaries + 1
+  )
+  const siblingsEnd = Math.min(
+    Math.max(
+      current + safeSiblings,
+      safeBoundaries + safeSiblings * 2 + 2
+    ),
+    total - safeBoundaries
+  )
+
+  const entries: PaginationEntry[] = [...startPages]
+  if (siblingsStart > safeBoundaries + 2) {
+    entries.push("start-ellipsis")
+  } else if (siblingsStart > safeBoundaries + 1) {
+    entries.push(safeBoundaries + 1)
+  }
+  entries.push(...range(siblingsStart, siblingsEnd))
+  if (siblingsEnd < total - safeBoundaries - 1) {
+    entries.push("end-ellipsis")
+  } else if (siblingsEnd < total - safeBoundaries) {
+    entries.push(total - safeBoundaries)
+  }
+  entries.push(...endPages)
+  return entries
 }
 
 function Pagination({
-  page,
-  defaultPage = 1,
-  pageCount,
-  onPageChange,
-  siblingCount = 1,
-  totalItems,
-  pageSize,
-  showSummary = true,
-  disabled = false,
-  previousLabel = "Previous",
-  nextLabel = "Next",
-  navLabel = "Pagination",
   className,
-  "aria-label": ariaLabel,
   ...props
-}: PaginationProps) {
-  const [internalPage, setInternalPage] = React.useState(defaultPage)
-  const totalPages = Math.max(1, Math.floor(pageCount))
-  const requestedPage = page ?? internalPage
-  const currentPage = Math.min(Math.max(1, requestedPage), totalPages)
-  const range = buildPageRange(currentPage, totalPages, siblingCount)
-
-  const goToPage = (nextPage: number) => {
-    const clamped = Math.min(Math.max(1, nextPage), totalPages)
-    if (clamped === currentPage || disabled) return
-    if (page === undefined) setInternalPage(clamped)
-    onPageChange?.(clamped)
-  }
-
-  let summary = `Page ${currentPage} of ${totalPages}`
-  if (totalItems !== undefined && pageSize && pageSize > 0) {
-    const startItem =
-      totalItems === 0 ? 0 : (currentPage - 1) * pageSize + 1
-    const endItem = Math.min(totalItems, currentPage * pageSize)
-    summary = `Showing ${startItem}–${endItem} of ${totalItems}`
-  }
-
+}: React.ComponentProps<"nav">) {
   return (
     <nav
       data-slot="pagination"
       data-component="pagination"
-      aria-label={ariaLabel ?? navLabel}
+      data-component-item="pagination"
       className={cn(
-        "flex w-full flex-wrap items-center justify-between gap-2",
+        "flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 print:hidden",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function PaginationStatus({
+  className,
+  ...props
+}: React.ComponentProps<"output">) {
+  return (
+    <output
+      data-slot="pagination-status"
+      data-component-item="pagination-status"
+      aria-atomic="true"
+      aria-live="polite"
+      className={cn(
+        "min-w-0 text-15-regular wrap-anywhere text-text-main-weak tabular-nums",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function PaginationList({
+  className,
+  ...props
+}: React.ComponentProps<"ul">) {
+  return (
+    <ul
+      data-slot="pagination-list"
+      data-component-item="pagination-list"
+      className={cn(
+        "ms-auto -me-1.5 flex shrink-0 list-none items-center gap-1 p-0",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function PaginationItem({
+  className,
+  ...props
+}: React.ComponentProps<"li">) {
+  return (
+    <li
+      data-slot="pagination-item"
+      data-component-item="pagination-item"
+      className={cn("flex", className)}
+      {...props}
+    />
+  )
+}
+
+const pageClass =
+  "flex h-7 min-w-7 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-6 px-2 text-14-bold text-text-main-base tabular-nums no-underline outline-hidden transition-colors duration-150 ease-out select-none [print-color-adjust:exact] not-aria-[current=page]:not-data-disabled:hover:bg-surface-hover-base not-aria-[current=page]:not-data-disabled:hover:text-text-main-strong focus-visible:shadow-weak-focus aria-[current=page]:bg-surface-special-gray aria-[current=page]:text-text-main-strong data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:aria-[current=page]:outline-2 forced-colors:aria-[current=page]:-outline-offset-2 forced-colors:aria-[current=page]:outline-[Highlight]"
+
+export interface PaginationPageProps extends ButtonPrimitive.Props {
+  current?: boolean
+}
+
+function PaginationPage({
+  className,
+  current = false,
+  focusableWhenDisabled = true,
+  ...props
+}: PaginationPageProps) {
+  return (
+    <ButtonPrimitive
+      data-slot="pagination-page"
+      data-component-item="pagination-page"
+      aria-current={current ? "page" : undefined}
+      focusableWhenDisabled={focusableWhenDisabled}
+      className={cn(pageClass, className)}
+      {...props}
+    />
+  )
+}
+
+const arrowClass =
+  "flex h-7 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-6 px-1.5 text-icon-main-base no-underline outline-hidden transition-colors duration-150 ease-out select-none not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-text-main-strong focus-visible:shadow-weak-focus data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:data-disabled:text-[GrayText] [&_svg]:size-4 [&_svg]:shrink-0 rtl:[&_svg]:rotate-180"
+
+function PaginationPrevious({
+  className,
+  focusableWhenDisabled = true,
+  ...props
+}: ButtonPrimitive.Props) {
+  return (
+    <ButtonPrimitive
+      data-slot="pagination-previous"
+      data-component-item="pagination-previous"
+      focusableWhenDisabled={focusableWhenDisabled}
+      className={cn(arrowClass, className)}
+      {...props}
+    />
+  )
+}
+
+function PaginationNext({
+  className,
+  focusableWhenDisabled = true,
+  ...props
+}: ButtonPrimitive.Props) {
+  return (
+    <ButtonPrimitive
+      data-slot="pagination-next"
+      data-component-item="pagination-next"
+      focusableWhenDisabled={focusableWhenDisabled}
+      className={cn(arrowClass, className)}
+      {...props}
+    />
+  )
+}
+
+function PaginationEllipsis({
+  className,
+  children = "…",
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="pagination-ellipsis"
+      data-component-item="pagination-ellipsis"
+      aria-hidden="true"
+      className={cn(
+        "flex h-7 min-w-7 items-center justify-center text-14-bold text-text-main-weak select-none",
         className
       )}
       {...props}
     >
-      {showSummary ? (
-        <span
-          data-slot="pagination-summary"
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="text-meta-sm tabular-nums text-muted-foreground"
-        >
-          {summary}
-        </span>
-      ) : null}
-      <div
-        data-slot="pagination-controls"
-        className="flex items-center gap-1"
-      >
-        <Button
-          type="button"
-          data-component="pagination-previous"
-          variant="ghost"
-          size="small"
-          disabled={disabled || currentPage <= 1}
-          onClick={() => goToPage(currentPage - 1)}
-        >
-          <ChevronLeft aria-hidden="true" />
-          {previousLabel}
-        </Button>
-        <ul
-          data-slot="pagination-list"
-          className="flex items-center gap-1"
-        >
-          {range.map((token, index) =>
-            token === "ellipsis" ? (
-              <li
-                key={`ellipsis-${index}`}
-                data-slot="pagination-item"
-                aria-hidden="true"
-              >
-                <span
-                  data-slot="pagination-ellipsis"
-                  className="inline-flex h-7 w-7 items-center justify-center text-meta-sm text-muted-foreground"
-                >
-                  …
-                </span>
-              </li>
-            ) : (
-              <li key={token} data-slot="pagination-item">
-                <Button
-                  type="button"
-                  data-component="pagination-page"
-                  variant={token === currentPage ? "secondary" : "ghost"}
-                  size="small"
-                  shape="square"
-                  aria-label={`Page ${token}`}
-                  aria-current={token === currentPage ? "page" : undefined}
-                  disabled={disabled}
-                  onClick={() => goToPage(token)}
-                >
-                  {token}
-                </Button>
-              </li>
-            )
-          )}
-        </ul>
-        <Button
-          type="button"
-          data-component="pagination-next"
-          variant="ghost"
-          size="small"
-          disabled={disabled || currentPage >= totalPages}
-          onClick={() => goToPage(currentPage + 1)}
-        >
-          {nextLabel}
-          <ChevronRight aria-hidden="true" />
-        </Button>
-      </div>
-    </nav>
+      {children}
+    </span>
   )
 }
 
-export { Pagination }
+export {
+  Pagination,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationList,
+  PaginationNext,
+  PaginationPage,
+  PaginationPrevious,
+  PaginationStatus,
+}

@@ -1,6 +1,6 @@
-import { ScrollAreaBasicDemo } from "@/components/examples/scroll-area/basic"
-import { ScrollAreaPanelDemo } from "@/components/examples/scroll-area/panel"
-import { ScrollAreaSectionsDemo } from "@/components/examples/scroll-area/sections"
+import { ScrollAreaPlayground } from "@/components/playgrounds/scroll-area"
+import { ScrollAreaHorizontalDemo } from "@/components/examples/scroll-area/horizontal"
+import { ScrollAreaBothAxesDemo } from "@/components/examples/scroll-area/both-axes"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -8,127 +8,232 @@ export default defineComponentDoc({
   slug: "scroll-area",
   title: "Scroll area",
   description:
-    "基于 Base UI Scroll Area 的滚动容器，自带细圆角滚动条和可聚焦视口；必须给容器明确高度或最大高度才会出现滚动。",
+    "A Base UI scroll area with the Mentha scrollbar: the native bar is hidden, and a thin rounded thumb fades in on hover or scroll.",
   group: "Components",
+  playground: <ScrollAreaPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
+      id: "horizontal",
+      title: "Horizontal",
       description:
-        "外层容器负责宽度、边框和圆角；ScrollArea 只给固定高度（h-40）和宽度（w-full），内容超出后出现垂直滚动条。",
-      render: <ScrollAreaBasicDemo />,
-      code: exampleSources["scroll-area/basic"],
+        "Content with `w-max` and `flex-row` keeps its width, so the strip scrolls sideways.",
+      render: <ScrollAreaHorizontalDemo />,
+      code: exampleSources["scroll-area/horizontal"],
     },
     {
-      id: "sections",
-      title: "Grouped list",
+      id: "both-axes",
+      title: "Both axes",
       description:
-        "内容可以按分组纵向排列；分组标题使用 meta-sm，条目使用 body。",
-      render: <ScrollAreaSectionsDemo />,
-      code: exampleSources["scroll-area/sections"],
+        "One `ScrollArea.Scrollbar` per axis, plus a `ScrollArea.Corner` where the two meet.",
+      render: <ScrollAreaBothAxesDemo />,
+      code: exampleSources["scroll-area/both-axes"],
     },
   ],
-  anatomy: `<div className="w-64 overflow-hidden rounded-md border border-border">
-  <ScrollArea className="h-40 w-full">
-    <div className="flex flex-col gap-2 p-3">
-      {/* scrollable content */}
-    </div>
-  </ScrollArea>
-</div>`,
+  anatomy: `<ScrollArea className="h-40 max-w-lg rounded-box-6 border border-stroke-main-weak bg-surface-main-surface-1">
+  <ScrollAreaViewport className="focus-visible:rounded-box-6">
+    <ScrollAreaContent className="gap-3 p-3">
+      {paragraphs.map((paragraph) => (
+        <p className="text-14-regular text-text-main-base" key={paragraph}>
+          {paragraph}
+        </p>
+      ))}
+    </ScrollAreaContent>
+  </ScrollAreaViewport>
+  <ScrollAreaScrollbar>
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+</ScrollArea>`,
   props: [
     {
-      part: "ScrollArea",
+      part: "Root",
       props: [
         {
-          name: "className",
-          type: "string",
-          description:
-            "必须提供高度或最大高度以及宽度（如 h-40 w-full），滚动条才会出现；只写布局类，边框和圆角放在外层容器。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "可滚动内容，渲染在内部 viewport 中。",
-        },
-        {
           name: "overflowEdgeThreshold",
-          type: "number | Partial<{ xStart: number; xEnd: number; yStart: number; yEnd: number }>",
+          type: "number | { xStart?, xEnd?, yStart?, yEnd? }",
           default: "0",
-          description: "触发溢出边缘状态属性前的像素阈值。",
+          description:
+            "Pixels before the `data-overflow-*` edge attributes flip.",
         },
         {
           name: "render",
           type: "ReactElement | function",
-          description: "替换根元素。",
+          description: "Swaps the outer ` ` .",
         },
       ],
     },
     {
-      part: "ScrollBar",
+      part: "Viewport",
+      props: [
+        {
+          name: "aria-label",
+          type: "string",
+          description: "Names the scroll region; ScrollArea adds none.",
+        },
+      ],
+    },
+    {
+      part: "Scrollbar",
       props: [
         {
           name: "orientation",
           type: '"vertical" | "horizontal"',
           default: '"vertical"',
-          description:
-            "滚动条方向，写入 data-orientation；ScrollArea 内置使用默认的垂直滚动条，ScrollBar 单独导出用于需要自定义滚动条组合的场景。",
+          description: "One `Scrollbar` per axis.",
         },
         {
           name: "keepMounted",
           type: "boolean",
           default: "false",
-          description: "视口不可滚动时是否仍保留滚动条 DOM 元素。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；滑块颜色固定使用 border。",
+          description:
+            "Keeps the scrollbar in the DOM when the axis does not overflow.",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Tab", action: "聚焦 / 离开可滚动视口" },
-    { keys: "Arrow keys / Page Up / Page Down", action: "聚焦后滚动内容" },
+  lintContract: {
+    intro:
+      "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: [
+          "w-*",
+          "min-w-*",
+          "max-w-*",
+          "h-*",
+          "min-h-*",
+          "max-h-*",
+          "m-*",
+          "order-*",
+          "self-*",
+          "col-*",
+          "rounded-*",
+          "border",
+          "border-*",
+          "bg-*",
+          "after:shadow-*",
+          "overflow-hidden",
+          "isolate",
+        ],
+        lookWith: [""],
+      },
+      {
+        part: "Content",
+        accepts: [
+          "w-*",
+          "min-w-*",
+          "max-w-*",
+          "h-*",
+          "min-h-*",
+          "max-h-*",
+          "flex-row",
+          "flex-wrap",
+          "grid",
+          "grid-cols-*",
+          "items-*",
+          "justify-*",
+          "gap-*",
+          "p-*",
+          "px-*",
+          "py-*",
+          "ps-*",
+          "pe-*",
+          "pt-*",
+          "pb-*",
+        ],
+        lookWith: [""],
+      },
+      {
+        part: "Scrollbar",
+        accepts: ["translate-x-*", "translate-y-*"],
+        lookWith: ["orientation"],
+      },
+      {
+        part: "Viewport",
+        accepts: ["focus-visible:rounded-*", "overscroll-*", "touch-*"],
+        lookWith: [""],
+      },
+    ],
+  },
+  accessibility: [
+    "`Viewport` gets `tabindex=\"0\"` only while it overflows, and keyboard scrolling is native. Name it with `aria-label` when the region needs a name.",
   ],
   stylingHooks: [
-    { name: 'data-slot="scroll-area"', description: "根容器。" },
-    { name: 'data-slot="scroll-area-viewport"', description: "可滚动视口，可聚焦并带 focus-visible 焦点环。" },
-    { name: 'data-slot="scroll-area-scrollbar"', description: "滚动条轨道。" },
-    { name: 'data-slot="scroll-area-thumb"', description: "圆角滚动条滑块，颜色使用 border。" },
-    { name: 'data-orientation="vertical"', description: "滚动条方向。" },
-  ],
-  classNameContract: [
     {
-      part: "ScrollArea",
-      accepts: "width, height, max-height, margin, placement",
-      guidance:
-        "只写布局尺寸类，高度或 max-height 是必需的；边框和圆角放在外层容器，不要覆盖滚动条颜色或视口样式。",
+      name: "data-component-item",
+      description:
+        "`scroll-area`, `scroll-area-viewport`, `scroll-area-content`, `scroll-area-scrollbar`, `scroll-area-thumb`, `scroll-area-corner`.",
     },
     {
-      part: "ScrollBar",
-      accepts: "margin, placement",
-      guidance:
-        "只改布局；轨道、滑块颜色和尺寸由组件决定，不要覆盖。",
+      name: "State attributes",
+      description:
+        "Base UI state attributes, present only when true: `data-scrolling` and the edge attributes `data-has-overflow-{x,y}` and `data-overflow-{x,y}-{start,end}` on `Root`, `Viewport`, `Content`, and `Scrollbar` (`Thumb` has `data-scrolling` only); `data-hovering` on `Scrollbar`; `data-orientation` (`vertical` or `horizontal`) on `Scrollbar` and `Thumb`. A hovered thumb is `[data-component-item=\"scroll-area-scrollbar\"][data-hovering] > [data-component-item=\"scroll-area-thumb\"]`. Dialog, Drawer, and Command bodies embed a ScrollArea, so their scrollbars match these values too; scope with a child combinator or the owner's value.",
     },
-  ],
-  accessibility: [
-    "ScrollArea 视口默认可聚焦（tabIndex=0）并带 focus-visible 焦点环，键盘可以滚动内容。",
-    "滚动容器内容保持自然 DOM 顺序；不要用 position: absolute 打乱阅读顺序。",
-    "需要提示可滚动时，在容器上添加 aria-label 或可见标题说明区域内容。",
   ],
   gotchas: [
-    "没有设置高度或 max-height 时内容会撑开容器，不会出现滚动条。",
-    "不要把交互菜单或 Dialog 挂在滚动内容的 overflow 边界之外导致裁剪；需要浮层时使用 Dialog、Popover 等自带锚点定位的组件。",
-    "ScrollArea 内置只渲染垂直 ScrollBar，横向溢出可以滚动但没有可见的横向滚动条样式。",
-    "滚动条滑块颜色使用 border token，不要在 className 里改滚动条颜色。",
+    "`Root` has no intrinsic size, so nothing scrolls without a bound: `h-*` or `max-h-*` for vertical, a bounded width for horizontal, `min-h-0 flex-1` in a flex column.",
+    "`Content` is `flex flex-col` at the viewport width, so wide children wrap instead of scrolling. For horizontal scrolling give it `w-max` (plus `flex-row` for a row, `min-w-full` to fill the viewport).",
+    "Scrollbars show only on hover or while scrolling, and Base UI unmounts one whose axis does not overflow unless it has `keepMounted`. Without `Scrollbar` there is no visible affordance.",
+    "Each axis needs its own `Scrollbar > Thumb`; add `Corner` only when both are present.",
+    "Inside `Drawer`, set `data-base-ui-swipe-ignore=\"\"` on `Viewport` so scrolling does not start a swipe-to-dismiss (`Drawer.Content` already does this for its body).",
+    "For edge fades, read `data-overflow-{x,y}-{start,end}` on `Root` or the `--scroll-area-overflow-{x,y}-{start,end}` pixel variables on `Viewport`. The variables are registered with `inherits: false`, so use them in `Viewport`'s own styles (a `mask-image`), not on its children or pseudo-elements.",
   ],
   patterns: [
     {
-      title: "Panel with fixed header",
-      description: "外部容器负责边框，标题固定在顶部，ScrollArea 只包住可滚动的日志主体。",
-      render: <ScrollAreaPanelDemo />,
-      code: exampleSources["scroll-area/panel"],
+      title: "Horizontal strip",
+      code: `<ScrollArea className="max-w-lg rounded-box-6 border border-stroke-main-weak bg-surface-main-surface-1">
+  <ScrollAreaViewport className="focus-visible:rounded-box-6">
+    <ScrollAreaContent className="w-max flex-row gap-3 p-3">
+      {cells.map((cell) => (
+        <div
+          className="size-20 shrink-0 rounded-box-6 bg-surface-special-gray"
+          key={cell}
+        />
+      ))}
+    </ScrollAreaContent>
+  </ScrollAreaViewport>
+  <ScrollAreaScrollbar orientation="horizontal">
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+</ScrollArea>`,
+    },
+    {
+      title: "Both axes",
+      code: `<ScrollArea className="h-64 max-w-lg rounded-box-6 border border-stroke-main-weak bg-surface-main-surface-1">
+  <ScrollAreaViewport className="focus-visible:rounded-box-6">
+    <ScrollAreaContent className="w-max p-3">
+      <div className="grid grid-cols-[repeat(8,5rem)] gap-3">{cells}</div>
+    </ScrollAreaContent>
+  </ScrollAreaViewport>
+  <ScrollAreaScrollbar>
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+  <ScrollAreaScrollbar orientation="horizontal">
+    <ScrollAreaThumb />
+  </ScrollAreaScrollbar>
+  <ScrollAreaCorner />
+</ScrollArea>`,
+    },
+    {
+      title: "Filling a flex column (header and footer stay put)",
+      code: `<div className="flex h-80 flex-col">
+  <header className="shrink-0">…</header>
+  <ScrollArea className="min-h-0 w-full flex-1">
+    <ScrollAreaViewport>
+      <ScrollAreaContent className="gap-1 px-5 py-1">
+        {children}
+      </ScrollAreaContent>
+    </ScrollAreaViewport>
+    <ScrollAreaScrollbar>
+      <ScrollAreaThumb />
+    </ScrollAreaScrollbar>
+  </ScrollArea>
+  <footer className="shrink-0">…</footer>
+</div>`,
+    },
+    {
+      title: "Native scroller with the Mentha look (what Popover, Textarea, and Table use)",
+      code: `<div className="scroll-area-scrollbar max-h-64 overflow-y-auto">…</div>`,
     },
   ],
 })

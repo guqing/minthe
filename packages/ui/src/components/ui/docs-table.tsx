@@ -1,84 +1,318 @@
 "use client"
 
 import * as React from "react"
-import { Check, Copy } from "lucide-react"
+import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cn } from "@/lib/cn"
-import { Badge, type BadgeProps } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Link } from "@/components/ui/link"
-import { Pagination } from "@/components/ui/pagination"
-import {
-  Table,
-  TableBody,
-  TableCaption,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table"
 
-export type DocsTableBadge = {
-  label: React.ReactNode
-  variant?: BadgeProps["variant"]
-  size?: BadgeProps["size"]
+export type DocsTableVariant = "minimal" | "grid"
+export type DocsTableLayout = "equal" | "auto"
+export type DocsTableAlign = "start" | "center" | "end"
+export type DocsTableCellVariant = "subtle" | "strong"
+
+type TableStatusContextValue = {
+  setStatus: (value: string) => void
 }
 
-export type DocsTableCellLink = {
-  href: string
-  label?: React.ReactNode
-  external?: boolean
+const TableStatusContext = React.createContext<TableStatusContextValue>({
+  setStatus: () => {},
+})
+
+const rootBase =
+  "relative flex min-w-0 flex-col gap-3 [--docs-table-line:var(--stroke-main-base)] not-in-[.folium]:text-15-regular in-data-[component-item=alert]:[--docs-table-line:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--docs-table-line:var(--stroke-main-strong)] in-[.not-folium]:text-15-regular print:block [--docs-table-cell-py:1.25rem] [--docs-table-edge:0px] [--docs-table-frame:0px] [--docs-table-head-bg:transparent] [--docs-table-head-py:0.75rem] [--docs-table-line-bottom:1px] [--docs-table-line-start:0px] [--docs-table-line-top:0px] [--docs-table-radius:0px] [--docs-table-body-bg:transparent] [--docs-table-rail:0px] [--docs-table-room:2px] [--docs-table-track:-1.5px] [--docs-table-shift:0px] has-[[rowspan]:not([rowspan='1'])]:[--docs-table-edge:0.75rem]"
+
+const gridRoot =
+  "[--docs-table-cell-py:0.625rem] [--docs-table-edge:0.75rem] [--docs-table-frame:1px] [--docs-table-head-bg:var(--surface-main-surface-sunken-1)] [--docs-table-head-py:0.25rem] [--docs-table-line-bottom:0px] [--docs-table-line-start:1px] [--docs-table-line-top:1px] [--docs-table-radius:var(--corner-box-6)] [--docs-table-rail:1px] [--docs-table-room:0px] [--docs-table-track:8px] [--docs-table-shift:1px] [[data-component-item=alert]:not([data-variant=default])_&]:[--docs-table-head-bg:var(--alert-stroke)] [--docs-table-body-bg:transparent] in-data-[component-item=frame-content]:[--docs-table-body-bg:var(--surface-main-surface-0)]"
+
+export interface DocsTableRootProps
+  extends React.ComponentProps<"div"> {
+  variant?: DocsTableVariant
 }
 
-export type DocsTableCellObject = {
-  text?: React.ReactNode
-  badge?: DocsTableBadge
-  link?: DocsTableCellLink
-  copyable?: string | number
-  copyLabel?: string
+function DocsTableRoot({
+  variant = "minimal",
+  className,
+  children,
+  ...props
+}: DocsTableRootProps) {
+  const [status, setStatus] = React.useState("")
+  return (
+    <TableStatusContext.Provider value={{ setStatus }}>
+      <div
+        data-slot="docs-table"
+        data-component="docs-table"
+        data-component-item="docs-table"
+        data-variant={variant}
+        className={cn(rootBase, variant === "grid" && gridRoot, className)}
+        {...props}
+      >
+        {children}
+        <output
+          data-slot="docs-table-status"
+          data-component-item="docs-table-status"
+          aria-atomic="true"
+          aria-live="polite"
+          className="sr-only select-none"
+        >
+          {status}
+        </output>
+      </div>
+    </TableStatusContext.Provider>
+  )
 }
 
-export type DocsTableCellValue = React.ReactNode | DocsTableCellObject
+const scrollerClass =
+  "group/docs-table-scroller relative -mx-(--docs-table-room) overflow-x-auto overflow-y-hidden overscroll-x-none rounded-(--docs-table-radius) border-(length:--docs-table-frame) border-(--docs-table-line) bg-(--docs-table-body-bg) px-(--docs-table-room) outline-hidden focus-visible:shadow-focus-ring [scrollbar-width:thin] [scrollbar-color:transparent_transparent] [&::-webkit-scrollbar]:h-2.5 [&::-webkit-scrollbar]:w-2.5 [&::-webkit-scrollbar]:bg-transparent [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-track:horizontal]:mx-(--docs-table-track) [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:border-[3.5px] [&::-webkit-scrollbar-thumb]:border-transparent [&::-webkit-scrollbar-thumb]:bg-clip-padding [&::-webkit-scrollbar-thumb]:bg-transparent [&::-webkit-scrollbar-corner]:bg-transparent [&:hover::-webkit-scrollbar-thumb]:bg-icon-main-base supports-[not_selector(::-webkit-scrollbar-thumb)]:data-overflowing:[scrollbar-color:var(--icon-main-base)_transparent] print:overflow-visible print:rounded-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 data-overflowing:[&::-webkit-scrollbar-thumb]:bg-icon-main-base"
 
-export type DocsTableColumn = {
-  key: string
-  header: React.ReactNode
-  align?: "left" | "center" | "right"
+const tableBase =
+  "-ms-(--docs-table-shift) -mt-(--docs-table-shift) border-separate border-spacing-0 border-(--docs-table-line) group-data-rail/docs-table-scroller:border-b-(length:--docs-table-rail) print:w-full print:table-auto"
+
+const tableLayout: Record<DocsTableLayout, string> = {
+  equal:
+    "w-[calc(100%+var(--docs-table-shift))] table-fixed [--docs-table-column:7.5rem] [--docs-table-wrap:anywhere]",
+  auto: "min-w-[calc(100%+var(--docs-table-shift))] table-auto [--docs-table-column:initial] [--docs-table-wrap:break-word]",
 }
 
-export type DocsTableRow = {
-  id?: string
-  cells: Record<string, DocsTableCellValue>
+export interface DocsTableContentProps
+  extends React.ComponentProps<"table"> {
+  layout?: DocsTableLayout
 }
 
-export interface DocsTableProps {
-  columns: DocsTableColumn[]
-  rows: DocsTableRow[]
-  caption?: React.ReactNode
-  rowHeader?: boolean
-  emptyMessage?: React.ReactNode
-  pageSize?: number
-  page?: number
-  defaultPage?: number
-  onPageChange?: (page: number) => void
-  onCopy?: (value: string) => void
+function DocsTableContent({
+  layout = "equal",
+  className,
+  children,
+  ...props
+}: DocsTableContentProps) {
+  const scrollerRef = React.useRef<HTMLDivElement | null>(null)
+  const [overflowing, setOverflowing] = React.useState<boolean | null>(null)
+
+  React.useEffect(() => {
+    const el = scrollerRef.current
+    if (!el) return
+    const check = () => setOverflowing(el.scrollWidth > el.clientWidth + 1)
+    check()
+    if (typeof ResizeObserver === "undefined") return
+    const observer = new ResizeObserver(check)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={scrollerRef}
+      data-slot="docs-table-scroller"
+      data-component-item="docs-table-scroller"
+      data-overflowing={overflowing ? "" : undefined}
+      tabIndex={overflowing === false ? undefined : 0}
+      className={scrollerClass}
+    >
+      <table
+        data-slot="docs-table-content"
+        data-component-item="docs-table-content"
+        data-layout={layout}
+        className={cn(tableBase, tableLayout[layout], className)}
+        {...props}
+      >
+        {children}
+      </table>
+    </div>
+  )
+}
+
+function DocsTableHeader({ className, ...props }: React.ComponentProps<"thead">) {
+  return (
+    <thead
+      data-slot="docs-table-header"
+      data-component-item="docs-table-header"
+      className={cn("bg-(--docs-table-head-bg) [print-color-adjust:exact]", className)}
+      {...props}
+    />
+  )
+}
+
+function DocsTableBody({ className, ...props }: React.ComponentProps<"tbody">) {
+  return (
+    <tbody
+      data-slot="docs-table-body"
+      data-component-item="docs-table-body"
+      className={className}
+      {...props}
+    />
+  )
+}
+
+function DocsTableRow({ className, ...props }: React.ComponentProps<"tr">) {
+  return (
+    <tr
+      data-slot="docs-table-row"
+      data-component-item="docs-table-row"
+      className={cn("print:break-inside-avoid", className)}
+      {...props}
+    />
+  )
+}
+
+function alignClass(align: DocsTableAlign | undefined) {
+  if (align === "center") return "text-center"
+  if (align === "end") return "text-end"
+  return "text-start"
+}
+
+const cellBase =
+  "w-[calc(var(--docs-table-column)*var(--docs-table-span,1))] border-s-(length:--docs-table-line-start) border-t-(length:--docs-table-line-top) border-b-(length:--docs-table-line-bottom) border-(--docs-table-line) px-3 py-(--docs-table-cell-py) align-top [overflow-wrap:var(--docs-table-wrap)] first:ps-(--docs-table-edge) last:pe-(--docs-table-edge) **:data-[component-item=badge]:align-baseline print:w-auto print:wrap-anywhere [&_:is(a,code)]:[overflow-wrap:var(--docs-table-wrap)] [thead>tr>&]:py-(--docs-table-head-py)"
+
+export interface DocsTableHeaderCellProps
+  extends Omit<React.ComponentProps<"th">, "align"> {
+  align?: DocsTableAlign
+}
+
+function DocsTableHeaderCell({
+  align = "start",
+  className,
+  ...props
+}: DocsTableHeaderCellProps) {
+  return (
+    <th
+      scope="col"
+      data-slot="docs-table-header-cell"
+      data-component-item="docs-table-header-cell"
+      className={cn(
+        cellBase,
+        "font-normal text-(--alert-ink,var(--text-main-base)) forced-colors:font-medium",
+        alignClass(align),
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export interface DocsTableRowHeaderProps
+  extends Omit<React.ComponentProps<"th">, "align"> {
+  align?: DocsTableAlign
+}
+
+function DocsTableRowHeader({
+  align = "start",
+  className,
+  ...props
+}: DocsTableRowHeaderProps) {
+  return (
+    <th
+      scope="row"
+      data-slot="docs-table-row-header"
+      data-component-item="docs-table-row-header"
+      className={cn(
+        cellBase,
+        "bg-(--docs-table-head-bg) font-normal text-(--alert-ink,var(--text-main-base)) [print-color-adjust:exact] forced-colors:font-medium",
+        alignClass(align),
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export interface DocsTableCellProps
+  extends Omit<React.ComponentProps<"td">, "align"> {
+  align?: DocsTableAlign
+  variant?: DocsTableCellVariant
+}
+
+function DocsTableCell({
+  align = "start",
+  variant = "subtle",
+  className,
+  children,
+  ...props
+}: DocsTableCellProps) {
+  const childArray = React.Children.toArray(children)
+  const solo =
+    childArray.length === 1 && React.isValidElement(childArray[0])
+  return (
+    <td
+      data-slot="docs-table-cell"
+      data-component-item="docs-table-cell"
+      data-folium-flow=""
+      data-variant={variant}
+      data-solo={solo ? "" : undefined}
+      className={cn(
+        cellBase,
+        "relative *:first:mt-0 *:last:mb-0 data-numeric:tabular-nums data-solo:[&>a]:after:absolute data-solo:[&>a]:after:inset-0",
+        variant === "strong"
+          ? "text-(--alert-ink,var(--text-main-base))"
+          : "text-(--alert-ink,var(--text-main-weak))",
+        alignClass(align),
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </td>
+  )
+}
+
+type CopyContextValue = {
+  copied: boolean
+  failed: boolean
+  labelId: string
+}
+
+const CopyContext = React.createContext<CopyContextValue | null>(null)
+
+function useCopyContext() {
+  const ctx = React.useContext(CopyContext)
+  if (!ctx) throw new Error("Copy parts must be used inside DocsTableCopy")
+  return ctx
+}
+
+function DocsTableCopyIcon({ children }: { children?: React.ReactNode }) {
+  const { copied } = useCopyContext()
+  return copied ? null : <>{children}</>
+}
+
+function DocsTableCopiedIcon({ children }: { children?: React.ReactNode }) {
+  const { copied } = useCopyContext()
+  return copied ? <>{children}</> : null
+}
+
+function DocsTableCopyLabel({ children }: { children?: React.ReactNode }) {
+  const { labelId } = useCopyContext()
+  return <span id={labelId}>{children}</span>
+}
+
+function DocsTableCopied({ children = "Copied" }: { children?: React.ReactNode }) {
+  return <span>{children}</span>
+}
+
+function DocsTableCopyFailed({
+  children = "Copy failed",
+}: {
+  children?: React.ReactNode
+}) {
+  return <span>{children}</span>
+}
+
+const copyControlTypes = [
+  DocsTableCopyIcon,
+  DocsTableCopiedIcon,
+  DocsTableCopyLabel,
+  DocsTableCopied,
+  DocsTableCopyFailed,
+]
+
+export interface DocsTableCopyProps {
+  text: string
+  children?: React.ReactNode
   className?: string
 }
 
-export interface DocsTableCopyValueProps
-  extends Omit<React.ComponentProps<"span">, "children" | "onCopy"> {
-  value: string
-  copyLabel?: string
-  onCopy?: (value: string) => void
-}
-
-function DocsTableCopyValue({
-  value,
-  copyLabel,
-  onCopy,
-  className,
-  ...props
-}: DocsTableCopyValueProps) {
+function DocsTableCopy({ text, children, className }: DocsTableCopyProps) {
+  const { setStatus } = React.useContext(TableStatusContext)
   const [copied, setCopied] = React.useState(false)
+  const [failed, setFailed] = React.useState(false)
+  const labelId = React.useId()
+  const valueRef = React.useRef<HTMLSpanElement | null>(null)
   const timeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(null)
 
   React.useEffect(() => {
@@ -87,224 +321,217 @@ function DocsTableCopyValue({
     }
   }, [])
 
+  const valueChildren: React.ReactNode[] = []
+  const iconChildren: React.ReactNode[] = []
+  const hiddenChildren: React.ReactNode[] = []
+
+  React.Children.forEach(children, (child) => {
+    if (
+      React.isValidElement(child) &&
+      copyControlTypes.includes(child.type as typeof DocsTableCopyIcon)
+    ) {
+      if (
+        child.type === DocsTableCopyIcon ||
+        child.type === DocsTableCopiedIcon
+      ) {
+        iconChildren.push(child)
+      } else {
+        hiddenChildren.push(child)
+      }
+      return
+    }
+    valueChildren.push(child)
+  })
+
   const handleCopy = async () => {
-    if (!navigator.clipboard?.writeText) return
+    if (!navigator.clipboard?.writeText) {
+      setFailed(true)
+      setStatus("Copy failed")
+      return
+    }
     try {
-      await navigator.clipboard.writeText(value)
+      await navigator.clipboard.writeText(text)
       setCopied(true)
-      onCopy?.(value)
+      setFailed(false)
+      setStatus("Copied")
       if (timeoutRef.current) clearTimeout(timeoutRef.current)
       timeoutRef.current = setTimeout(() => setCopied(false), 1500)
     } catch {
       setCopied(false)
+      setFailed(true)
+      setStatus("Copy failed")
+      const node = valueRef.current
+      if (node) {
+        const selection = window.getSelection()
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        selection?.removeAllRanges()
+        selection?.addRange(range)
+      }
     }
   }
 
   return (
-    <span
-      data-slot="docs-table-copyable"
-      className={cn("inline-flex max-w-full items-center gap-1", className)}
-      {...props}
-    >
-      <code
-        data-slot="docs-table-copyable-value"
-        className="min-w-0 truncate rounded-sm bg-muted px-1.5 py-0.5 font-mono text-code-sm text-foreground"
+    <CopyContext.Provider value={{ copied, failed, labelId }}>
+      <span
+        data-slot="docs-table-copy"
+        data-component-item="docs-table-copy"
+        className={cn(
+          "flex h-[1lh] min-w-0 items-center gap-1.5 print:h-auto",
+          className
+        )}
       >
-        {value}
-      </code>
-      <Button
-        type="button"
-        data-component="docs-table-copy-button"
-        variant="ghost"
-        size="small"
-        shape="square"
-        aria-label={copied ? "Copied" : copyLabel ?? `Copy ${value}`}
-        onClick={handleCopy}
-      >
-        {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-      </Button>
-    </span>
-  )
-}
-
-function isCellObject(value: DocsTableCellValue): value is DocsTableCellObject {
-  return (
-    typeof value === "object" &&
-    value !== null &&
-    !React.isValidElement(value) &&
-    !Array.isArray(value) &&
-    ("text" in value ||
-      "badge" in value ||
-      "link" in value ||
-      "copyable" in value)
-  )
-}
-
-function alignClassName(align: DocsTableColumn["align"]) {
-  if (align === "center") return "text-center"
-  if (align === "right") return "text-right"
-  return undefined
-}
-
-function DocsTableCellContent({
-  value,
-  onCopy,
-}: {
-  value: DocsTableCellValue
-  onCopy?: (value: string) => void
-}) {
-  if (value === null || value === undefined) return null
-
-  if (!isCellObject(value)) {
-    return <>{value}</>
-  }
-
-  return (
-    <span
-      data-slot="docs-table-cell-content"
-      className="inline-flex flex-wrap items-center gap-1.5"
-    >
-      {value.text !== undefined && value.text !== null ? (
-        <span data-slot="docs-table-cell-text">{value.text}</span>
-      ) : null}
-      {value.link ? (
-        <Link href={value.link.href} external={value.link.external}>
-          {value.link.label ?? value.link.href}
-        </Link>
-      ) : null}
-      {value.badge ? (
-        <Badge
-          variant={value.badge.variant}
-          size={value.badge.size ?? "small"}
+        <span
+          ref={valueRef}
+          data-slot="docs-table-copy-value"
+          data-component-item="docs-table-copy-value"
+          dir="auto"
+          className="min-w-0 flex-1 truncate text-(--alert-ink,var(--text-main-weak)) ltr:text-left rtl:text-right print:overflow-visible print:wrap-anywhere print:whitespace-normal"
         >
-          {value.badge.label}
-        </Badge>
-      ) : null}
-      {value.copyable !== undefined && value.copyable !== null ? (
-        <DocsTableCopyValue
-          value={String(value.copyable)}
-          copyLabel={value.copyLabel}
-          onCopy={onCopy}
-        />
-      ) : null}
-    </span>
+          {valueChildren}
+        </span>
+        <button
+          type="button"
+          data-slot="docs-table-copy-button"
+          data-component-item="docs-table-copy-button"
+          data-variant="tertiary"
+          aria-labelledby={labelId}
+          className="inline-flex h-7 w-7 shrink-0 cursor-pointer touch-manipulation items-center justify-center gap-0.5 rounded-6 bg-surface-special-gray p-0 text-14-bold whitespace-nowrap text-text-main-strong no-underline outline-hidden transition-colors duration-150 select-none not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-special-gray focus-visible:shadow-weak-focus focus-visible:outline-hidden [&_svg]:size-4 [&_svg]:shrink-0 [&_:where(svg)]:text-icon-main-base print:hidden"
+          onClick={handleCopy}
+        >
+          {iconChildren}
+        </button>
+        <span hidden>
+          {hiddenChildren.length > 0 ? (
+            hiddenChildren
+          ) : (
+            <span id={labelId}>Copy</span>
+          )}
+        </span>
+      </span>
+    </CopyContext.Provider>
   )
 }
 
-function DocsTable({
-  columns,
-  rows,
-  caption,
-  rowHeader = false,
-  emptyMessage = "No data",
-  pageSize,
-  page,
-  defaultPage = 1,
-  onPageChange,
-  onCopy,
+function DocsTablePagination({
   className,
-}: DocsTableProps) {
-  const [internalPage, setInternalPage] = React.useState(defaultPage)
-  const usesPager = Boolean(pageSize && pageSize > 0)
-  const totalPages = usesPager
-    ? Math.max(1, Math.ceil(rows.length / (pageSize as number)))
-    : 1
-  const requestedPage = page ?? internalPage
-  const currentPage = Math.min(Math.max(1, requestedPage), totalPages)
-
-  const visibleRows = usesPager
-    ? rows.slice(
-        (currentPage - 1) * (pageSize as number),
-        currentPage * (pageSize as number)
-      )
-    : rows
-
-  const handlePageChange = (nextPage: number) => {
-    if (page === undefined) setInternalPage(nextPage)
-    onPageChange?.(nextPage)
-  }
-
+  ...props
+}: React.ComponentProps<"div">) {
   return (
     <div
-      data-slot="docs-table"
-      data-component="docs-table"
-      className={cn("flex w-full flex-col gap-3", className)}
-    >
-      <Table>
-        {caption ? <TableCaption>{caption}</TableCaption> : null}
-        <TableHeader>
-          <TableRow>
-            {columns.map((column) => (
-              <TableHead
-                key={column.key}
-                className={alignClassName(column.align)}
-              >
-                {column.header}
-              </TableHead>
-            ))}
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {visibleRows.length === 0 ? (
-            <TableRow>
-              <TableCell
-                colSpan={Math.max(1, columns.length)}
-                className="py-6 text-center"
-              >
-                <span className="text-muted-foreground">{emptyMessage}</span>
-              </TableCell>
-            </TableRow>
-          ) : (
-            visibleRows.map((row, rowIndex) => (
-              <TableRow key={row.id ?? rowIndex}>
-                {columns.map((column, columnIndex) => {
-                  const content = (
-                    <DocsTableCellContent
-                      value={row.cells[column.key]}
-                      onCopy={onCopy}
-                    />
-                  )
-
-                  if (rowHeader && columnIndex === 0) {
-                    return (
-                      <TableHead
-                        key={column.key}
-                        scope="row"
-                        variant="row"
-                        className={alignClassName(column.align)}
-                      >
-                        {content}
-                      </TableHead>
-                    )
-                  }
-
-                  return (
-                    <TableCell
-                      key={column.key}
-                      className={alignClassName(column.align)}
-                    >
-                      {content}
-                    </TableCell>
-                  )
-                })}
-              </TableRow>
-            ))
-          )}
-        </TableBody>
-      </Table>
-      {usesPager && totalPages > 1 ? (
-        <div data-slot="docs-table-pager" className="flex items-center">
-          <Pagination
-            page={currentPage}
-            pageCount={totalPages}
-            totalItems={rows.length}
-            pageSize={pageSize}
-            onPageChange={handlePageChange}
-          />
-        </div>
-      ) : null}
-    </div>
+      data-slot="docs-table-pagination"
+      data-component-item="docs-table-pagination"
+      className={cn(
+        "flex min-w-0 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-14-regular text-(--alert-ink,var(--text-main-weak)) print:hidden",
+        className
+      )}
+      {...props}
+    />
   )
 }
 
-export { DocsTable, DocsTableCopyValue }
+function DocsTablePaginationStatus({
+  className,
+  ...props
+}: React.ComponentProps<"output">) {
+  return (
+    <output
+      data-slot="docs-table-pagination-status"
+      data-component-item="docs-table-pagination-status"
+      aria-atomic="true"
+      aria-live="polite"
+      className={cn("min-w-0 wrap-anywhere tabular-nums", className)}
+      {...props}
+    />
+  )
+}
+
+function DocsTablePaginationControls({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="docs-table-pagination-controls"
+      data-component-item="docs-table-pagination-controls"
+      className={cn("ms-auto -me-1 flex shrink-0 items-center gap-1", className)}
+      {...props}
+    />
+  )
+}
+
+const pagerButtonClass =
+  "flex size-6 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-6 text-(--alert-ink,var(--icon-main-base)) outline-hidden transition-colors duration-150 ease-out select-none not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-(--alert-ink,var(--text-main-strong)) focus-visible:shadow-weak-focus data-disabled:cursor-not-allowed data-disabled:opacity-50 motion-reduce:transition-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 forced-colors:data-disabled:text-[GrayText] [&_svg]:size-4 [&_svg]:shrink-0 rtl:[&_svg]:rotate-180"
+
+function DocsTablePaginationPrevious({
+  className,
+  focusableWhenDisabled = true,
+  ...props
+}: ButtonPrimitive.Props) {
+  return (
+    <ButtonPrimitive
+      data-slot="docs-table-pagination-previous"
+      data-component-item="docs-table-pagination-previous"
+      focusableWhenDisabled={focusableWhenDisabled}
+      className={cn(pagerButtonClass, className)}
+      {...props}
+    />
+  )
+}
+
+function DocsTablePaginationNext({
+  className,
+  focusableWhenDisabled = true,
+  ...props
+}: ButtonPrimitive.Props) {
+  return (
+    <ButtonPrimitive
+      data-slot="docs-table-pagination-next"
+      data-component-item="docs-table-pagination-next"
+      focusableWhenDisabled={focusableWhenDisabled}
+      className={cn(pagerButtonClass, className)}
+      {...props}
+    />
+  )
+}
+
+function DocsTablePaginationPage({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="docs-table-pagination-page"
+      data-component-item="docs-table-pagination-page"
+      dir="ltr"
+      className={cn("tabular-nums", className)}
+      {...props}
+    />
+  )
+}
+
+const DocsTable = DocsTableRoot
+
+export {
+  DocsTable,
+  DocsTableBody,
+  DocsTableCell,
+  DocsTableContent,
+  DocsTableCopied,
+  DocsTableCopiedIcon,
+  DocsTableCopy,
+  DocsTableCopyFailed,
+  DocsTableCopyIcon,
+  DocsTableCopyLabel,
+  DocsTableHeader,
+  DocsTableHeaderCell,
+  DocsTablePagination,
+  DocsTablePaginationControls,
+  DocsTablePaginationNext,
+  DocsTablePaginationPage,
+  DocsTablePaginationPrevious,
+  DocsTablePaginationStatus,
+  DocsTableRoot,
+  DocsTableRow,
+  DocsTableRowHeader,
+}
