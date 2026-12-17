@@ -6,5 +6,11 @@ export type GeneratedComponentManifestItem = {
 }
 
 export const generatedComponentManifest: GeneratedComponentManifestItem[] = [
-  { slug: "button", title: "Button", group: "Form controls" }
+  { slug: "alert-dialog", title: "Alert dialog", group: "Overlays" },
+  { slug: "button", title: "Button", group: "Form controls" },
+  { slug: "combobox", title: "Combobox", group: "Overlays" },
+  { slug: "context-menu", title: "Context menu", group: "Overlays" },
+  { slug: "drawer", title: "Drawer", group: "Overlays" },
+  { slug: "menu", title: "Menu", group: "Overlays" },
+  { slug: "select", title: "Select", group: "Overlays" }
 ]
