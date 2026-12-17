@@ -330,6 +330,7 @@ function InputError({
 
 const InputNamespace = Object.assign(Input, {
   Root: InputRoot,
+  Addon: InputAddon,
   Action: InputAction,
   Control: InputControl,
   Description: InputDescription,
