@@ -17,6 +17,11 @@ import {
   SwitchDemo,
   TextareaDemo,
 } from "@/components/examples/phase1-demos"
+import { BadgePlayground } from "@/components/playgrounds/badge"
+import { CheckboxPlayground } from "@/components/playgrounds/checkbox"
+import { InputPlayground } from "@/components/playgrounds/input"
+import { SwitchPlayground } from "@/components/playgrounds/switch"
+import { componentGroupForSlug } from "./docs-nav"
 
 export type PropRow = {
   name: string
@@ -30,6 +35,7 @@ export type LegacyComponentDoc = {
   title: string
   description: string
   demo: ReactNode
+  playground?: ReactNode
   props: PropRow[]
   classNameContract: string
 }
@@ -73,6 +79,7 @@ export const componentDocs: LegacyComponentDoc[] = [
     title: "Badge",
     description: "13px 的静态标签，带 alert、success、warning 和 info 变体。",
     demo: <BadgeDemo />,
+    playground: <BadgePlayground />,
     props: [
       {
         name: "variant",
@@ -109,6 +116,7 @@ export const componentDocs: LegacyComponentDoc[] = [
     description:
       "抬升表面上的单行字段，带 Mentha 焦点环和 invalid 状态。",
     demo: <InputDemo />,
+    playground: <InputPlayground />,
     props: [
       {
         name: "value / defaultValue",
@@ -197,6 +205,7 @@ export const componentDocs: LegacyComponentDoc[] = [
     title: "Checkbox",
     description: "15px 的 Base UI 复选框，带 Mentha 勾选标记。",
     demo: <CheckboxDemo />,
+    playground: <CheckboxPlayground />,
     props: [
       {
         name: "checked / defaultChecked",
@@ -236,6 +245,7 @@ export const componentDocs: LegacyComponentDoc[] = [
     title: "Switch",
     description: "28px 下沉轨道，滑块 20px，选中轨道使用 brand 色。",
     demo: <SwitchDemo />,
+    playground: <SwitchPlayground />,
     props: [
       {
         name: "checked / defaultChecked",
@@ -337,7 +347,8 @@ export function toUnifiedDoc(doc: LegacyComponentDoc): UnifiedComponentDoc {
     slug: doc.slug,
     title: doc.title,
     description: doc.description,
-    group: "Form controls",
+    group: componentGroupForSlug(doc.slug, "Form controls"),
+    playground: doc.playground,
     examples: [
       {
         id: "preview",

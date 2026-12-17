@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "trial-bar",
-  title: "TrialBar",
+  title: "Trial bar",
   description:
     "顶部的可关闭试用提示条，左侧图标，中间说明，右侧提供 Explore plans 和 Dismiss 两个动作，默认使用语义 token 适配明暗主题。",
   group: "Blocks",

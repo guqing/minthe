@@ -4,6 +4,7 @@ export type PropRow = {
   name: string
   type: string
   default?: string
+  required?: boolean
   description: string
 }
 
@@ -49,6 +50,7 @@ export type ComponentDoc = {
   description: string
   group: string
   install?: string
+  playground?: ReactNode
   examples: Example[]
   anatomy?: string
   props?: PartProps[]

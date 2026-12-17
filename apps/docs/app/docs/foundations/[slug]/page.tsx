@@ -1,6 +1,7 @@
-import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Badge } from "@minthe/ui/badge"
+import { DocsPageShell } from "@/components/docs-page-shell"
+import { PageHeader } from "@/components/page-header"
+import { PrevNext } from "@/components/prev-next"
 import { foundationDocs } from "@/content/foundation-docs"
 
 export function generateStaticParams() {
@@ -24,39 +25,35 @@ export default async function FoundationPage({
   const next = foundationDocs[index + 1]
 
   return (
-    <article className="flex flex-col gap-8 pb-16">
-      <header className="flex flex-col gap-3">
-        <Badge variant="secondary" size="small">
-          Foundation
-        </Badge>
-        <h1 className="text-title">{doc.title}</h1>
-        <p className="max-w-2xl text-body-lg text-muted-foreground">
-          {doc.description}
-        </p>
-      </header>
-      <section className="flex flex-col gap-3">{doc.content}</section>
-      <div className="flex items-center justify-between gap-4 border-t border-border pt-6">
-        {prev ? (
-          <Link
-            href={`/docs/foundations/${prev.slug}`}
-            className="text-body text-muted-foreground hover:text-foreground"
-          >
-            ← {prev.title}
-          </Link>
-        ) : (
-          <span />
-        )}
-        {next ? (
-          <Link
-            href={`/docs/foundations/${next.slug}`}
-            className="text-body text-muted-foreground hover:text-foreground"
-          >
-            {next.title} →
-          </Link>
-        ) : (
-          <span />
-        )}
-      </div>
-    </article>
+    <DocsPageShell toc={doc.sections}>
+      <PageHeader
+        eyebrow="Foundations"
+        title={doc.title}
+        description={doc.description}
+        copyPage={{
+          markdownUrl: `/docs/foundations/${doc.slug}.md`,
+          pageUrl: `/docs/foundations/${doc.slug}`,
+        }}
+      />
+      {doc.content}
+      <PrevNext
+        prev={
+          prev
+            ? {
+                title: prev.title,
+                href: `/docs/foundations/${prev.slug}`,
+              }
+            : undefined
+        }
+        next={
+          next
+            ? {
+                title: next.title,
+                href: `/docs/foundations/${next.slug}`,
+              }
+            : undefined
+        }
+      />
+    </DocsPageShell>
   )
 }

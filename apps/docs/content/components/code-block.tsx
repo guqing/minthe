@@ -1,3 +1,4 @@
+import { CodeBlockPlayground } from "@/components/playgrounds/code-block"
 import {
   CodeBlockBasicDemo,
   CodeBlockCollapseDemo,
@@ -11,6 +12,7 @@ export default defineComponentDoc({
   description:
     "带标题栏、复制、换行、行标记、折叠、Tabs 和语言选择的代码托盘。Shiki 在客户端按需加载；SSR 或高亮失败时保留可读的纯 <pre> 回退。",
   group: "Content",
+  playground: <CodeBlockPlayground />,
   examples: [
     {
       id: "basic",

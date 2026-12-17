@@ -1,3 +1,4 @@
+import { ButtonPlayground } from "@/components/playgrounds/button"
 import { Plus } from "lucide-react"
 import { Button } from "@minthe/ui/button"
 import { ButtonDemo } from "@/components/examples/phase1-demos"
@@ -9,6 +10,7 @@ export default defineComponentDoc({
   description:
     "Mentha 的唯一按钮原语：label、可选图标、loading 状态和六种强调层级。导航用 render 换成链接，不要用 onClick 跳转。",
   group: "Form controls",
+  playground: <ButtonPlayground />,
   examples: [
     {
       id: "variants",

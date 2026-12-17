@@ -7,7 +7,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "site-config-screen",
-  title: "Site config screen",
+  title: "Site config",
   description:
     "docs.json 站点设置组合块：280px 分组侧栏（General、Styling、Branding、Typography、Navbar、Footer、Banner、Codeblocks、Navigation、API reference、Redirects、SEO、Analytics、404、Variables）、表单编辑区、实时预览面板和 Source mode 源码视图。",
   group: "Blocks",

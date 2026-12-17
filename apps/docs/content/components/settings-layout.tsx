@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "settings-layout",
-  title: "SettingsLayout",
+  title: "Settings layout",
   description:
     "设置页外壳：左侧复用 Rail，中间是 280px 的 Project / Organization / Personal 分组导航，右侧是独立滚动的设置内容插槽。",
   group: "Blocks",

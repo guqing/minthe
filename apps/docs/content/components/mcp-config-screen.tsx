@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
     slug: "mcp-config-screen",
-    title: "MCP config screen",
+    title: "MCP config",
     description:
       "MCP 配置页组合块：Connect 客户端选择（Claude、ChatGPT、Cursor、Others）、Install connector、可复制的安装命令、Publishing 开关、Redirect URIs 域名列表，以及 Credentials 页的凭证空状态。",
     group: "Blocks",

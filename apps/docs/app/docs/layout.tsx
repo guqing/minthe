@@ -1,28 +1,23 @@
-import Link from "next/link"
 import { DocsSidebar } from "@/components/docs-sidebar"
-import { ThemeToggle } from "@/components/theme-toggle"
+import { SiteHeader } from "@/components/site-header"
+import { getDocsNav } from "@/content/docs-nav"
+import { buildSearchIndex } from "@/content/search-index"
 
 export default function DocsLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
+  const navGroups = getDocsNav()
+  const searchEntries = buildSearchIndex()
+
   return (
-    <div className="mx-auto flex w-full max-w-7xl gap-8 px-6 py-10">
-      <aside className="hidden w-64 shrink-0 lg:block">
-        <div className="sticky top-10 flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-2">
-            <Link
-              href="/"
-              className="flex items-center gap-2 text-heading-sm text-foreground"
-            >
-              <span className="size-2 rounded-full bg-brand" />
-              Minthe
-            </Link>
-            <ThemeToggle />
-          </div>
-          <DocsSidebar />
-        </div>
-      </aside>
-      <div className="min-w-0 flex-1">{children}</div>
+    <div className="min-h-dvh bg-background">
+      <SiteHeader navGroups={navGroups} searchEntries={searchEntries} />
+      <div className="mx-auto flex w-full max-w-[1920px]">
+        <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-[270px] shrink-0 overflow-y-auto border-r border-border min-[1022px]:block">
+          <DocsSidebar groups={navGroups} />
+        </aside>
+        <div className="min-w-0 flex-1">{children}</div>
+      </div>
     </div>
   )
 }
