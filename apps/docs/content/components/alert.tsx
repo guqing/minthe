@@ -94,7 +94,8 @@ export default defineComponentDoc({
           name: "variant / size",
           type: "ButtonVariant / ButtonSize",
           default: '"secondary" / "small"',
-          description: "透传给 Button；也可用 render 换成链接。",
+          description:
+            "透传给 Button；用 render 换成链接时一并传 nativeButton={false}。",
         },
         {
           name: "onClick",

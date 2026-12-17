@@ -56,7 +56,7 @@ function Image({
           <ZoomIn />
         </span>
       </DialogTrigger>
-      <DialogContent className="max-w-[min(90vw,64rem)] p-2">
+      <DialogContent className="max-w-[min(90vw,64rem)] p-2 sm:max-w-[min(90vw,64rem)]">
         <DialogTitle className="sr-only">{alt}</DialogTitle>
         <img
           data-slot="image-zoom-img"

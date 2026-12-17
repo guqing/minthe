@@ -84,7 +84,7 @@ export default defineComponentDoc({
         {
           name: "href",
           type: "string",
-          description: "传入后渲染为锚点，支持路由 Link 时可用 render 结构。",
+          description: "传入后渲染为原生锚点；不支持路由 Link，见 Gotchas。",
         },
         {
           name: "stretched",

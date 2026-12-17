@@ -142,14 +142,14 @@ function ColorPalette({
                 <th scope="col" className="w-10 px-3 py-2">
                   <span className="sr-only">Swatch</span>
                 </th>
-                <th scope="col" className="px-3 py-2 font-medium">
+                <th scope="col" className="px-3 py-2">
                   Name
                 </th>
-                <th scope="col" className="px-3 py-2 font-medium">
+                <th scope="col" className="px-3 py-2">
                   Value
                 </th>
                 {hasDescription ? (
-                  <th scope="col" className="px-3 py-2 font-medium">
+                  <th scope="col" className="px-3 py-2">
                     Usage
                   </th>
                 ) : null}
