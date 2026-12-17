@@ -617,6 +617,800 @@
           "target": "@ui/segmented-control.tsx"
         }
       ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "Token-driven SVG time-series, funnel, and Sankey charts without a charting library.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/chart.tsx",
+          "type": "registry:ui",
+          "target": "@ui/chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code tray with lazy Shiki highlighting, copy, wrap, line marks, collapse, tabs, and language select.",
+      "dependencies": [
+        "lucide-react",
+        "shiki"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/tabs",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/code-block.tsx",
+          "type": "registry:ui",
+          "target": "@ui/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "formula",
+      "type": "registry:ui",
+      "title": "Formula",
+      "description": "Inline and block-card math with lazy KaTeX loading and source fallback.",
+      "dependencies": [
+        "katex"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/formula.tsx",
+          "type": "registry:ui",
+          "target": "@ui/formula.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mermaid",
+      "type": "registry:ui",
+      "title": "Mermaid",
+      "description": "Mermaid diagram card with lazy rendering, zoom controls, fullscreen dialog, and SSR source fallback.",
+      "dependencies": [
+        "lucide-react",
+        "mermaid"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/dialog",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/mermaid.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mermaid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video",
+      "type": "registry:ui",
+      "title": "Video",
+      "description": "Video card with native player fallback, GIF-style loop, and click-to-load YouTube, Vimeo, and Loom facade.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/video.tsx",
+          "type": "registry:ui",
+          "target": "@ui/video.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt",
+      "type": "registry:ui",
+      "title": "Prompt",
+      "description": "AI prompt card with copy, four-line clamp, and open-in Claude, ChatGPT, or Cursor links.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/prompt.tsx",
+          "type": "registry:ui",
+          "target": "@ui/prompt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline status message with destructive, success, warning and info variants plus banner styling.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Surface container with header, title, description, action, media, icon and footer parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Square 16-48px Base UI avatar with image, letter or icon fallback, loading shimmer and group.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "highlight",
+      "type": "registry:ui",
+      "title": "Highlight",
+      "description": "Inline mark with semantic color and background variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/highlight.tsx",
+          "type": "registry:ui",
+          "target": "@ui/highlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote",
+      "type": "registry:ui",
+      "title": "Quote",
+      "description": "Blockquote with optional attribution in rule, card and ornament variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/quote.tsx",
+          "type": "registry:ui",
+          "target": "@ui/quote.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conditional-content",
+      "type": "registry:ui",
+      "title": "Conditional content",
+      "description": "Striped sunken block that marks content shown only to some readers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/conditional-content.tsx",
+          "type": "registry:ui",
+          "target": "@ui/conditional-content.tsx"
+        }
+      ]
+    },
+    {
+      "name": "frame",
+      "type": "registry:ui",
+      "title": "Frame",
+      "description": "Gray frame around an example, screenshot or video with an optional caption.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/frame.tsx",
+          "type": "registry:ui",
+          "target": "@ui/frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "Content image with rounded corners, optional frame, caption and click-to-zoom dialog.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/dialog",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/image.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "embed",
+      "type": "registry:ui",
+      "title": "Embed",
+      "description": "Low-level parts for link and file cards with optional render-element root.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/embed.tsx",
+          "type": "registry:ui",
+          "target": "@ui/embed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Ordered steps rendered as a timeline or divided rows with status markers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:ui",
+      "title": "Changelog",
+      "description": "Timeline of release notes with version, date, title and content parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/changelog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/changelog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-palette",
+      "type": "registry:ui",
+      "title": "Color palette",
+      "description": "Filled color tiles in a compact grid or a titled rows table with name and value.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/color-palette.tsx",
+          "type": "registry:ui",
+          "target": "@ui/color-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Stacked disclosure sections on Base UI Accordion with single or multiple open items.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/accordion.tsx",
+          "type": "registry:ui",
+          "target": "@ui/accordion.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Single expandable panel on Base UI Collapsible, with an animated height transition.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/collapsible.tsx",
+          "type": "registry:ui",
+          "target": "@ui/collapsible.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Semantic navigation with numbered pages, previous and next buttons, and a live page count.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/pagination.tsx",
+          "type": "registry:ui",
+          "target": "@ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "15px text link with a 1px underline, optional icons, and external link handling.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/link.tsx",
+          "type": "registry:ui",
+          "target": "@ui/link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "list",
+      "type": "registry:ui",
+      "title": "List",
+      "description": "Bulleted, numbered, and checked lists built from semantic lists and CSS markers.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/list.tsx",
+          "type": "registry:ui",
+          "target": "@ui/list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Semantic data table parts with a scrollable bordered container and Mentha tokens.",
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "docs-table",
+      "type": "registry:ui",
+      "title": "Docs table",
+      "description": "Content table with header row and column, badge, link and copyable cells, plus an optional pager.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/badge",
+        "@minthe/button",
+        "@minthe/link",
+        "@minthe/pagination",
+        "@minthe/table",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/docs-table.tsx",
+          "type": "registry:ui",
+          "target": "@ui/docs-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "middle-truncation",
+      "type": "registry:ui",
+      "title": "Middle truncation",
+      "description": "Single-line text that cuts mid-string while keeping the start and end visible.",
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/middle-truncation.tsx",
+          "type": "registry:ui",
+          "target": "@ui/middle-truncation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "api-field",
+      "type": "registry:ui",
+      "title": "API field",
+      "description": "Card for an API parameter or response field with badges, footer strips and a collapsible child disclosure.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/collapsible",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/api-field.tsx",
+          "type": "registry:ui",
+          "target": "@ui/api-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Stacked notifications on Base UI Toast with a mounted Toaster and global toast API.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/toast.tsx",
+          "type": "registry:ui",
+          "target": "@ui/toast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:ui",
+      "title": "Number input",
+      "description": "Numeric field on Base UI Number Field with stepper buttons and scrub area.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/number-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/number-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP input",
+      "description": "One-time code input built on Base UI OTP Field with per-character slots.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/otp-input.tsx",
+          "type": "registry:ui",
+          "target": "@ui/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:ui",
+      "title": "Color picker",
+      "description": "Native color input in a Popover with hex normalization and preset swatches.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/input",
+        "@minthe/popover",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/color-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/color-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Single-month calendar grid in a Popover with roving tabindex and keyboard navigation.",
+      "dependencies": [
+        "@internationalized/date@3.12.4",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/popover",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:ui",
+      "title": "Date range picker",
+      "description": "One-month range calendar in a Popover with presets beside the grid.",
+      "dependencies": [
+        "@internationalized/date@3.12.4",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/popover",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/date-range-picker.tsx",
+          "type": "registry:ui",
+          "target": "@ui/date-range-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Dropdown selection on Base UI Select with grouped options and a check indicator.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/select.tsx",
+          "type": "registry:ui",
+          "target": "@ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Filterable combobox input backed by Base UI Combobox.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/combobox.tsx",
+          "type": "registry:ui",
+          "target": "@ui/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu",
+      "type": "registry:ui",
+      "title": "Menu",
+      "description": "Action menu with groups, checkable items, radio groups, and submenus on Base UI Menu.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context menu",
+      "description": "Right-click menu positioned at the pointer on Base UI Context Menu.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/context-menu.tsx",
+          "type": "registry:ui",
+          "target": "@ui/context-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "alert-dialog",
+      "type": "registry:ui",
+      "title": "Alert dialog",
+      "description": "Modal confirmation dialog that requires an explicit user response, built on Base UI Alert Dialog.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert-dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Edge panel with swipe dismissal and configurable side, built on Base UI Drawer.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/drawer.tsx",
+          "type": "registry:ui",
+          "target": "@ui/drawer.tsx"
+        }
+      ]
     }
   ]
 }
