@@ -811,6 +811,43 @@
   );
 }
 
+@supports (color: color-mix(in lab, red, red)) {
+  :root {
+    --skeleton-shine: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--black-a3) 10%, transparent) 10%,
+      color-mix(in srgb, var(--black-a3) 35%, transparent) 20%,
+      color-mix(in srgb, var(--black-a3) 65%, transparent) 30%,
+      color-mix(in srgb, var(--black-a3) 90%, transparent) 40%,
+      var(--black-a3) 50%,
+      color-mix(in srgb, var(--black-a3) 90%, transparent) 60%,
+      color-mix(in srgb, var(--black-a3) 65%, transparent) 70%,
+      color-mix(in srgb, var(--black-a3) 35%, transparent) 80%,
+      color-mix(in srgb, var(--black-a3) 10%, transparent) 90%,
+      transparent 100%
+    );
+  }
+
+  .dark,
+  [data-minthe-theme="dark"] {
+    --skeleton-shine: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--white-a3) 10%, transparent) 10%,
+      color-mix(in srgb, var(--white-a3) 35%, transparent) 20%,
+      color-mix(in srgb, var(--white-a3) 65%, transparent) 30%,
+      color-mix(in srgb, var(--white-a3) 90%, transparent) 40%,
+      var(--white-a3) 50%,
+      color-mix(in srgb, var(--white-a3) 90%, transparent) 60%,
+      color-mix(in srgb, var(--white-a3) 65%, transparent) 70%,
+      color-mix(in srgb, var(--white-a3) 35%, transparent) 80%,
+      color-mix(in srgb, var(--white-a3) 10%, transparent) 90%,
+      transparent 100%
+    );
+  }
+}
+
 @keyframes spinner-linear {
   to {
     transform: rotate(1turn);

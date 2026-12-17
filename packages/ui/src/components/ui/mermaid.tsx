@@ -37,15 +37,17 @@ function sequenceConfig(
     themeVariables: {
       fontSize: "13px",
       fontFamily: "var(--font-sans)",
+      nodePaddingX: "18px",
+      nodePaddingY: "14px",
       ...themeVariables,
     },
     flowchart: {
-      diagramPadding: 4,
+      diagramPadding: 8,
       nodeSpacing: 30,
       rankSpacing: 40,
       padding: 8,
       wrappingWidth: 100,
-      minNodeWidth: 80,
+      minNodeWidth: 0,
     },
     sequence: {
       actorFontSize: 13,
