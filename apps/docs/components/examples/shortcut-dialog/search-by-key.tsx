@@ -40,7 +40,7 @@ export function ShortcutDialogSearchByKeyDemo() {
         }
         sections={sections}
         title="Editing shortcuts"
-        description="Type ⌘ K or Shift S to match by key combination."
+        description="Type ⌘ K or ⌘ ⇧ S to match by key combination."
         enableShortcut={false}
         onOpenChange={setOpen}
       />

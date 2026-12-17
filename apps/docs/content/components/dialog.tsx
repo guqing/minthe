@@ -35,7 +35,7 @@ export default defineComponentDoc({
       id: "without-close-button",
       title: "Without close button",
       description:
-        "需要自定义头部操作时传 showCloseButton={false}，但必须保留 DialogTitle 和显式关闭方式。",
+        "不需要右上角关闭按钮时传 showCloseButton={false}，同时保留 DialogTitle 和显式关闭方式。",
       render: <DialogWithoutCloseButtonDemo />,
       code: exampleSources["dialog/without-close-button"],
     },
@@ -95,7 +95,7 @@ export default defineComponentDoc({
           name: "showCloseButton",
           type: "boolean",
           default: "true",
-          description: "右上角是否渲染关闭按钮。",
+          description: "是否在右上角渲染默认关闭按钮；关闭后需要提供显式关闭方式。",
         },
         {
           name: "children",
@@ -106,6 +106,22 @@ export default defineComponentDoc({
           name: "className",
           type: "string",
           description: "只接受布局类，例如 max-w-md 或位置调整。",
+        },
+      ],
+    },
+    {
+      part: "DialogOverlay / DialogPortal",
+      props: [
+        {
+          name: "children",
+          type: "ReactNode",
+          description:
+            "DialogContent 内部已自动包裹 DialogPortal 和 DialogOverlay；只有需要自定义遮罩或挂载位置时才直接使用这两个 part。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类，例如 position、margin。",
         },
       ],
     },

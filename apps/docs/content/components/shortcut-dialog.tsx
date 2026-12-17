@@ -129,7 +129,7 @@ export default defineComponentDoc({
     {
       title: "Search by key",
       description:
-        "输入 ⌘ K 或 Shift S 会匹配包含这些按键的快捷键行；适合在快捷键较多的编辑器里按组合键查找。",
+        "输入 ⌘ K 或 ⌘ ⇧ S 会匹配包含这些按键的快捷键行；适合在快捷键较多的编辑器里按组合键查找。",
       render: <ShortcutDialogSearchByKeyDemo />,
       code: exampleSources["shortcut-dialog/search-by-key"],
     },

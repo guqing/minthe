@@ -88,6 +88,11 @@ export default defineComponentDoc({
           description: "顶栏动作回调；onMoreAction 收到更多菜单项的 id。",
         },
         {
+          name: "onExplorePlans / onDismissTrial",
+          type: "() => void",
+          description: "默认 TrialBar 的 Explore plans 和 Dismiss 回调。",
+        },
+        {
           name: "editedLabel / previewActive",
           type: "ReactNode / boolean",
           default: '"Edited 2h ago" / false',
@@ -116,7 +121,7 @@ export default defineComponentDoc({
     { keys: "Tab", action: "在顶栏按钮、标题和正文之间移动焦点" },
     { keys: "Enter", action: "提交可编辑标题并退出编辑" },
     { keys: "Enter / Space", action: "触发顶栏按钮或打开菜单" },
-    { keys: "Escape", action: "关闭 More 菜单或试用条上的浮层" },
+    { keys: "Escape", action: "关闭 More 菜单并把焦点还给触发按钮" },
   ],
   stylingHooks: [
     {

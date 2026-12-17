@@ -77,9 +77,10 @@ export default defineComponentDoc({
             "项目菜单里的项目列表与选择回调；每项包含 id、name 和可选 mark。",
         },
         {
-          name: "organizationName / activeProjectId",
-          type: "string / string",
-          description: "项目菜单里的组织名，以及受控的当前项目 id。",
+          name: "organizationName",
+          type: "string",
+          default: '"Workspace"',
+          description: "项目菜单里的组织名称。",
         },
         {
           name: "projectActions / helpItems / profileItems",

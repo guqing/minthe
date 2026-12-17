@@ -144,7 +144,7 @@ export default defineComponentDoc({
   ],
   gotchas: [
     "行内动作渲染为行触发器旁边的独立按钮，不嵌套在行按钮内部；它们默认透明度为 0，悬停或 focus-within 时显示，但始终可键盘聚焦。",
-    "收起侧栏时目录列表不会渲染，内部展开和选中状态会回到初始值；需要保留时请受控传入 expandedIds 和 selectedId。",
+    "收起侧栏时目录列表不渲染，但组件实例保留内部展开和选中状态，重新展开后会继续沿用；需要从外部控制或跨挂载保留时请受控传入 expandedIds 和 selectedId。",
     "默认把有 children 的文件夹设为 defaultOpen，需要默认收起的文件夹显式传 defaultOpen: false。",
   ],
   patterns: [
