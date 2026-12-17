@@ -1,4 +1,8 @@
-import { FrameDemo } from "@/components/examples/frame-demos"
+import { FrameDefaultDemo } from "@/components/examples/frame/default"
+import { FrameUncaptionedDemo } from "@/components/examples/frame/uncaptioned"
+import { FrameFramedMediaDemo } from "@/components/examples/frame/framed-media"
+import { FrameEdgeToEdgeScreenshotDemo } from "@/components/examples/frame/edge-to-edge-screenshot"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -9,14 +13,28 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
-      id: "demo",
+      id: "default",
       title: "Captioned example",
       description:
-        "Frame 会给内容加灰色边框和 padding；图注渲染在下方 figcaption 中。",
-      render: <FrameDemo />,
-      code: `<Frame caption="Example: search field with keyboard shortcut">
-  <div className="...">Example content</div>
-</Frame>`,
+        "Frame 给内容加灰色边框、圆角和 p-2 内边距；caption 渲染在下方 figcaption 中。",
+      render: <FrameDefaultDemo />,
+      code: exampleSources["frame/default"],
+    },
+    {
+      id: "uncaptioned",
+      title: "Uncaptioned frame",
+      description:
+        "不传 caption 时不渲染 figcaption，只保留媒体容器。",
+      render: <FrameUncaptionedDemo />,
+      code: exampleSources["frame/uncaptioned"],
+    },
+    {
+      id: "framed-media",
+      title: "Framed media",
+      description:
+        "直接子元素 img / video 会被铺满宽度并加圆角；默认内边距让媒体与边框保持间距。",
+      render: <FrameFramedMediaDemo />,
+      code: exampleSources["frame/framed-media"],
     },
   ],
   anatomy: `<Frame caption="Dashboard overview">
@@ -76,9 +94,8 @@ export default defineComponentDoc({
     {
       title: "Edge-to-edge screenshot",
       description: "截图用 p-0 去掉内边距，图注仍保留在图外。",
-      code: `<Frame caption="Settings page" contentClassName="p-0">
-  <img src="/settings.png" alt="Settings page" />
-</Frame>`,
+      render: <FrameEdgeToEdgeScreenshotDemo />,
+      code: exampleSources["frame/edge-to-edge-screenshot"],
     },
   ],
 })

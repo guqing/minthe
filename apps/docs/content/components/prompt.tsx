@@ -1,7 +1,9 @@
-import {
-  PromptDefaultDemo,
-  PromptTargetsDemo,
-} from "@/components/examples/prompt-demos"
+import { PromptDefaultDemo } from "@/components/examples/prompt/default"
+import { PromptTargetsDemo } from "@/components/examples/prompt/targets"
+import { PromptNoTargetsDemo } from "@/components/examples/prompt/no-targets"
+import { PromptCustomActionDemo } from "@/components/examples/prompt/custom-action"
+import { PromptSingleTargetDemo } from "@/components/examples/prompt/single-target"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -17,23 +19,31 @@ export default defineComponentDoc({
       description:
         "正文视觉上截断到四行，但完整 prompt 仍在 DOM 中，复制和跳转都使用完整文本。",
       render: <PromptDefaultDemo />,
-      code: `<Prompt
-  title="Rewrite the intro paragraph"
-  description="Clamps long prompts to four lines"
-  prompt={promptText}
-/>`,
+      code: exampleSources["prompt/default"],
     },
     {
       id: "targets",
-      title: "Subset of targets",
+      title: "Target subset",
       description:
-        "用 targets 控制打开的入口；只传需要的助手或编辑器。",
+        "用 targets 控制打开的入口；只传需要的助手或编辑器，顺序即渲染顺序。",
       render: <PromptTargetsDemo />,
-      code: `<Prompt
-  title="Audit accessibility"
-  prompt="Review this component for keyboard traps..."
-  targets={["claude", "chatgpt"]}
-/>`,
+      code: exampleSources["prompt/targets"],
+    },
+    {
+      id: "no-targets",
+      title: "Copy only",
+      description:
+        "targets 传空数组时不渲染 Open in 区域，只保留复制按钮。",
+      render: <PromptNoTargetsDemo />,
+      code: exampleSources["prompt/no-targets"],
+    },
+    {
+      id: "custom-action",
+      title: "Custom action",
+      description:
+        "actions 追加到标题栏右侧、复制按钮之前；演示用一个轻量按钮在两个 prompt 之间切换。",
+      render: <PromptCustomActionDemo />,
+      code: exampleSources["prompt/custom-action"],
     },
   ],
   anatomy: `<Prompt
@@ -124,14 +134,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "按工作流裁剪入口",
-      description: "只需要 Claude 和 ChatGPT 时用 targets 去掉不用的入口，减少视觉噪声。",
-      render: <PromptTargetsDemo />,
-      code: `<Prompt
-  title="Audit accessibility"
-  prompt={prompt}
-  targets={["claude", "chatgpt"]}
-/>`,
+      title: "Single target with long prompt",
+      description: "只保留一个目标入口时传单元素数组；长 prompt 仍保留全文供复制和跳转，视觉上截断到四行。",
+      render: <PromptSingleTargetDemo />,
+      code: exampleSources["prompt/single-target"],
     },
   ],
 })

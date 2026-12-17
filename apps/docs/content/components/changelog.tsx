@@ -1,4 +1,8 @@
-import { ChangelogDemo } from "@/components/examples/changelog-demos"
+import { ChangelogDefaultDemo } from "@/components/examples/changelog/default"
+import { ChangelogTimelineDemo } from "@/components/examples/changelog/timeline"
+import { ChangelogListContentDemo } from "@/components/examples/changelog/list-content"
+import { ChangelogBreakingChangeReleaseDemo } from "@/components/examples/changelog/breaking-change-release"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -9,23 +13,28 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
-      id: "demo",
+      id: "default",
+      title: "Default entry",
+      description:
+        "单条记录用 ChangelogEntry 包裹，header 放版本和日期，标题与正文按语义分层。",
+      render: <ChangelogDefaultDemo />,
+      code: exampleSources["changelog/default"],
+    },
+    {
+      id: "timeline",
       title: "Release timeline",
       description:
-        "每条记录用 ChangelogEntry 包裹，header 放版本和日期，标题与正文按语义分层。",
-      render: <ChangelogDemo />,
-      code: `<Changelog>
-  <ChangelogEntry>
-    <ChangelogHeader>
-      <ChangelogVersion>v1.2.0</ChangelogVersion>
-      <ChangelogDate dateTime="2026-12-01">December 1, 2026</ChangelogDate>
-    </ChangelogHeader>
-    <ChangelogTitle>Content UI components</ChangelogTitle>
-    <ChangelogContent>
-      <p>Added Alert, Card, Avatar and the content primitives.</p>
-    </ChangelogContent>
-  </ChangelogEntry>
-</Changelog>`,
+        "多个 ChangelogEntry 自动用左侧时间线和圆点连接，最新版本放在最前面。",
+      render: <ChangelogTimelineDemo />,
+      code: exampleSources["changelog/timeline"],
+    },
+    {
+      id: "list-content",
+      title: "List content",
+      description:
+        "ChangelogContent 支持段落和列表；一个版本的多项变更建议用列表列出。",
+      render: <ChangelogListContentDemo />,
+      code: exampleSources["changelog/list-content"],
     },
   ],
   anatomy: `<Changelog>
@@ -153,17 +162,9 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Breaking change release",
-      description: "在内容区域用高亮标出需要迁移的变更。",
-      code: `<ChangelogEntry>
-  <ChangelogHeader>
-    <ChangelogVersion>v2.0.0</ChangelogVersion>
-    <ChangelogDate dateTime="2027-01-15">January 15, 2027</ChangelogDate>
-  </ChangelogHeader>
-  <ChangelogTitle>Breaking changes</ChangelogTitle>
-  <ChangelogContent>
-    <p>Legacy props were removed. See the migration guide.</p>
-  </ChangelogContent>
-</ChangelogEntry>`,
+      description: "在内容区域用高亮标出需要迁移的变更，并给出下一步。",
+      render: <ChangelogBreakingChangeReleaseDemo />,
+      code: exampleSources["changelog/breaking-change-release"],
     },
   ],
 })

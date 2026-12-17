@@ -1,8 +1,9 @@
-import {
-  AvatarFallbackDemo,
-  AvatarGroupDemo,
-  AvatarSizesDemo,
-} from "@/components/examples/avatar-demos"
+import { AvatarDefaultDemo } from "@/components/examples/avatar/default"
+import { AvatarSizesDemo } from "@/components/examples/avatar/sizes"
+import { AvatarFallbackDemo } from "@/components/examples/avatar/fallback"
+import { AvatarGroupDemo } from "@/components/examples/avatar/group"
+import { AvatarMemberStackDemo } from "@/components/examples/avatar/member-stack"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -13,37 +14,36 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
+      id: "default",
+      title: "Default avatar",
+      description:
+        "传入图片和姓名兜底；图片加载完成后显示头像，失败或未加载时显示首字母。",
+      render: <AvatarDefaultDemo />,
+      code: exampleSources["avatar/default"],
+    },
+    {
       id: "sizes",
       title: "Sizes",
       description:
         "Minthe 的头像始终是方形，五档尺寸分别是 16、24、32、40、48px。",
       render: <AvatarSizesDemo />,
-      code: `<Avatar size="md">
-  <AvatarFallback name="Ada Lovelace" />
-</Avatar>`,
+      code: exampleSources["avatar/sizes"],
     },
     {
       id: "fallback",
-      title: "Image, letters and icon fallback",
+      title: "Fallback states",
       description:
-        "传入 name 时 AvatarFallback 自动生成首字母；也可以放图标。演示按钮在加载图片和首字母之间切换。",
+        "传入 name 时 AvatarFallback 自动生成首字母，也可以放图标。演示按钮在有图和无图之间切换，展示兜底状态。",
       render: <AvatarFallbackDemo />,
-      code: `<Avatar size="xl">
-  <AvatarImage src="/avatar.png" alt="Ada Lovelace" />
-  <AvatarFallback name="Ada Lovelace" />
-</Avatar>`,
+      code: exampleSources["avatar/fallback"],
     },
     {
       id: "group",
-      title: "AvatarGroup",
+      title: "Avatar group",
       description:
         "AvatarGroup 横向叠放并给头像加背景色描边，用来表示成员列表；末尾可放一个 +N 的兜底头像。",
       render: <AvatarGroupDemo />,
-      code: `<AvatarGroup aria-label="Project editors">
-  <Avatar><AvatarFallback name="Ada Lovelace" /></Avatar>
-  <Avatar><AvatarFallback name="Grace Hopper" /></Avatar>
-  <Avatar><AvatarFallback>+3</AvatarFallback></Avatar>
-</AvatarGroup>`,
+      code: exampleSources["avatar/group"],
     },
   ],
   anatomy: `<Avatar size="lg">
@@ -155,12 +155,9 @@ export default defineComponentDoc({
     {
       title: "Member stack",
       description:
-        "在成员列表末尾放一个明确数量的 +N 兜底头像，避免无限增长。",
-      code: `<AvatarGroup aria-label="4 editors">
-  <Avatar size="sm"><AvatarFallback name="Ada Lovelace" /></Avatar>
-  <Avatar size="sm"><AvatarFallback name="Grace Hopper" /></Avatar>
-  <Avatar size="sm"><AvatarFallback>+2</AvatarFallback></Avatar>
-</AvatarGroup>`,
+        "在成员列表末尾放一个明确数量的 +N 兜底头像，避免无限增长；小尺寸头像同样通过 size 控制。",
+      render: <AvatarMemberStackDemo />,
+      code: exampleSources["avatar/member-stack"],
     },
   ],
 })

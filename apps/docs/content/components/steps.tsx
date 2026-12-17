@@ -1,7 +1,8 @@
-import {
-  StepsDividedDemo,
-  StepsTimelineDemo,
-} from "@/components/examples/steps-demos"
+import { StepsTimelineDemo } from "@/components/examples/steps/timeline"
+import { StepsDividedDemo } from "@/components/examples/steps/divided"
+import { StepsErrorDemo } from "@/components/examples/steps/error"
+import { StepsProgressComputedFromStepDemo } from "@/components/examples/steps/progress-computed-from-step"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,42 +16,25 @@ export default defineComponentDoc({
       id: "timeline",
       title: "Timeline",
       description:
-        "时间线用左侧竖线连接编号圆点，最后一个步骤自动隐藏连线；状态控制编号的颜色和底色。",
+        "时间线用左侧竖线连接编号圆点，最后一个步骤自动隐藏连线；状态控制编号的颜色和底色。当前步骤可加 aria-current=\"step\"。",
       render: <StepsTimelineDemo />,
-      code: `<Steps variant="timeline">
-  <StepsItem status="complete">
-    <StepsIndicator />
-    <StepsContent>
-      <StepsTitle>Install</StepsTitle>
-      <StepsDescription>Add @minthe/ui to your project.</StepsDescription>
-    </StepsContent>
-  </StepsItem>
-  <StepsItem status="current">
-    <StepsIndicator />
-    <StepsContent>
-      <StepsTitle>Configure</StepsTitle>
-      <StepsDescription>Import the theme tokens once.</StepsDescription>
-    </StepsContent>
-  </StepsItem>
-</Steps>`,
+      code: exampleSources["steps/timeline"],
     },
     {
       id: "divided",
-      title: "Divided rows with status",
+      title: "Divided rows",
       description:
-        "divided 用横向分隔线代替时间线；演示通过按钮切换当前步骤，并自动把之前的步骤标成 complete。",
+        "divided 用横向分隔线代替时间线；演示通过 Back / Next step 切换当前步骤，并自动把之前的步骤标成 complete。",
       render: <StepsDividedDemo />,
-      code: `<Steps variant="divided">
-  {steps.map((step, index) => (
-    <StepsItem key={step.title} status={statusFor(index, current)}>
-      <StepsIndicator />
-      <StepsContent>
-        <StepsTitle>{step.title}</StepsTitle>
-        <StepsDescription>{step.description}</StepsDescription>
-      </StepsContent>
-    </StepsItem>
-  ))}
-</Steps>`,
+      code: exampleSources["steps/divided"],
+    },
+    {
+      id: "error",
+      title: "Error state",
+      description:
+        "error 状态使用 destructive token 标出失败步骤，并保留后续 pending 步骤，方便说明下一步。",
+      render: <StepsErrorDemo />,
+      code: exampleSources["steps/error"],
     },
   ],
   anatomy: `<Steps variant="timeline">
@@ -177,14 +161,11 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "Progress computed from step",
+      title: "Task checklist",
       description:
-        "用当前步骤索引推导每一步的 status，保持 UI 和业务进度一致。",
-      code: `function statusFor(index: number, current: number): StepStatus {
-  if (index < current) return "complete"
-  if (index === current) return "current"
-  return "pending"
-}`,
+        "每个任务项自带 Mark done / Reopen 操作，status 由已完成集合推导，当前进行项是第一个未完成任务。",
+      render: <StepsProgressComputedFromStepDemo />,
+      code: exampleSources["steps/progress-computed-from-step"],
     },
   ],
 })

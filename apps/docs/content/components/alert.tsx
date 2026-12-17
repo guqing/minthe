@@ -1,42 +1,51 @@
 import { AlertPlayground } from "@/components/playgrounds/alert"
-import {
-  AlertBannerDemo,
-  AlertVariantsDemo,
-} from "@/components/examples/alert-demos"
+import { AlertDefaultDemo } from "@/components/examples/alert/default"
+import { AlertVariantsDemo } from "@/components/examples/alert/variants"
+import { AlertBannerDemo } from "@/components/examples/alert/banner"
+import { AlertActionDemo } from "@/components/examples/alert/action"
+import { AlertTopNoticeDemo } from "@/components/examples/alert/top-notice"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "alert",
   title: "Alert",
   description:
-    "行内状态提示，支持 destructive、success、warning、info 四种语义变体和 banner 通栏样式。用 AlertAction 放一个轻量操作，不要让提示承担主要导航。",
+    "行内状态提示，支持 default、destructive、success、warning、info 五种语义变体和 banner 通栏样式。用 AlertAction 放一个轻量操作，不要让提示承担主要导航。",
   group: "Content",
   playground: <AlertPlayground />,
   examples: [
     {
+      id: "default",
+      title: "Default",
+      description:
+        "中性提示用于保存、同步等普通反馈；默认 role 是 alert，加载时出现的静态提示传 role=\"status\"。",
+      render: <AlertDefaultDemo />,
+      code: exampleSources["alert/default"],
+    },
+    {
       id: "variants",
       title: "Variants",
       description:
-        "按语义选择 variant，不按颜色选择。默认样式用于中性提示，四种状态变体自带 surface、border 和 icon token。",
+        "按语义选择 variant，不按颜色选择。四种状态变体自带 surface、border 和 icon token，图标作为直接子元素进入左侧 icon 列。",
       render: <AlertVariantsDemo />,
-      code: `<Alert variant="success">
-  <CircleCheck />
-  <AlertTitle>Published</AlertTitle>
-  <AlertDescription>Readers can see the new version now.</AlertDescription>
-</Alert>`,
+      code: exampleSources["alert/variants"],
     },
     {
       id: "banner",
-      title: "Banner",
+      title: "Banner with restore",
       description:
-        "banner 去掉左右和上边框，适合放在页面或文档顶部。AlertAction 默认是 secondary + small 的 Button。",
+        "banner 去掉左右和上边框，适合放在页面或文档顶部。演示用本地状态关闭横幅，并保留一个恢复入口。",
       render: <AlertBannerDemo />,
-      code: `<Alert variant="info" banner>
-  <Info />
-  <AlertTitle>Migration guide updated</AlertTitle>
-  <AlertDescription>Follow the new steps before upgrading to v2.</AlertDescription>
-  <AlertAction onClick={dismiss}>Dismiss</AlertAction>
-</Alert>`,
+      code: exampleSources["alert/banner"],
+    },
+    {
+      id: "action",
+      title: "With action",
+      description:
+        "AlertAction 默认是 secondary + small 的 Button，适合确认或跳转等轻量操作；操作后应在标题和说明中给出结果。",
+      render: <AlertActionDemo />,
+      code: exampleSources["alert/action"],
     },
   ],
   anatomy: `<Alert variant="destructive">
@@ -145,19 +154,11 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "Dismissible banner",
+      title: "Page top notice",
       description:
-        "横幅用本地状态记录是否显示，关闭后保留一个恢复入口或直接移除。",
-      code: `const [visible, setVisible] = useState(true)
-
-{visible ? (
-  <Alert variant="info" banner>
-    <Info />
-    <AlertTitle>Migration guide updated</AlertTitle>
-    <AlertDescription>Follow the new steps before upgrading.</AlertDescription>
-    <AlertAction onClick={() => setVisible(false)}>Dismiss</AlertAction>
-  </Alert>
-) : null}`,
+        "文档页或控制台顶部的通栏提示用 banner + warning，搭配 primary 的链接操作引导到迁移说明；静态提示传 role=\"status\"。",
+      render: <AlertTopNoticeDemo />,
+      code: exampleSources["alert/top-notice"],
     },
   ],
 })

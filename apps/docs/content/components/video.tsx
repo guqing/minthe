@@ -1,8 +1,9 @@
-import {
-  VideoEmbedDemo,
-  VideoLoopDemo,
-  VideoPlayerDemo,
-} from "@/components/examples/video-demos"
+import { VideoPlayerDemo } from "@/components/examples/video/player"
+import { VideoLoopDemo } from "@/components/examples/video/loop"
+import { VideoEmbedDemo } from "@/components/examples/video/embed"
+import { VideoPosterDemo } from "@/components/examples/video/poster"
+import { VideoAmbientLoopWithoutControlsDemo } from "@/components/examples/video/ambient-loop-without-controls"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -18,12 +19,7 @@ export default defineComponentDoc({
       description:
         "使用原生 <video controls> 播放器，不加载额外播放器库；controls、autoPlay、loop、muted 依次透传。",
       render: <VideoPlayerDemo />,
-      code: `<Video
-  src="https://example.com/demo.mp4"
-  title="Product demo"
-  poster="/poster.jpg"
-  caption="Two minute walkthrough"
-/>`,
+      code: exampleSources["video/player"],
     },
     {
       id: "loop",
@@ -31,24 +27,23 @@ export default defineComponentDoc({
       description:
         "variant=\"loop\" 时默认静音、自动播放、循环且不显示控件，适合背景演示或动画替代。",
       render: <VideoLoopDemo />,
-      code: `<Video
-  variant="loop"
-  src="https://example.com/loop.mp4"
-  title="Ambient loop"
-  aspectRatio="4/3"
-/>`,
+      code: exampleSources["video/loop"],
     },
     {
       id: "embed",
       title: "Click-to-load embed",
       description:
-        "variant=\"embed\" 先显示带播放按钮的门面，点击后才创建第三方 iframe，避免首屏加载播放器脚本。",
+        "variant=\"embed\" 先显示带播放按钮的门面，点击后才创建第三方 iframe，避免首屏加载播放器脚本。门面按钮支持键盘 Enter / Space。",
       render: <VideoEmbedDemo />,
-      code: `<Video
-  variant="embed"
-  src="https://www.youtube.com/watch?v=VIDEO_ID"
-  title="Launch video"
-/>`,
+      code: exampleSources["video/embed"],
+    },
+    {
+      id: "poster",
+      title: "Poster and aspect ratio",
+      description:
+        "poster 作为视频封面在第一帧加载前显示；aspectRatio 控制画框比例，支持 16/9、4/3 和 1/1。",
+      render: <VideoPosterDemo />,
+      code: exampleSources["video/poster"],
     },
   ],
   anatomy: `<Video
@@ -152,10 +147,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "无控件的环境循环",
-      description: "背景氛围动图用 loop + 4/3，并给出简短的 caption 说明内容。",
-      render: <VideoLoopDemo />,
-      code: `<Video variant="loop" src="/ambient.mp4" title="Ambient loop" aspectRatio="4/3" />`,
+      title: "Ambient loop without controls",
+      description: "方形氛围动图用 loop + 1/1，并配 poster 封面与简短 caption。",
+      render: <VideoAmbientLoopWithoutControlsDemo />,
+      code: exampleSources["video/ambient-loop-without-controls"],
     },
   ],
 })

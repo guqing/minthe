@@ -1,4 +1,8 @@
-import { ConditionalContentDemo } from "@/components/examples/conditional-content-demos"
+import { ConditionalContentDefaultDemo } from "@/components/examples/conditional-content/default"
+import { ConditionalContentLabeledDemo } from "@/components/examples/conditional-content/labeled"
+import { ConditionalContentHeaderlessDemo } from "@/components/examples/conditional-content/headerless"
+import { ConditionalContentPlanGatedSectionDemo } from "@/components/examples/conditional-content/plan-gated-section"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -9,14 +13,28 @@ export default defineComponentDoc({
   group: "Content",
   examples: [
     {
-      id: "demo",
-      title: "Audience blocks",
+      id: "default",
+      title: "Default block",
       description:
-        "默认标题是 Conditional content；可以用 label 和 audience 说明条件，也可以两者都设为 null 只保留斜纹块。",
-      render: <ConditionalContentDemo />,
-      code: `<ConditionalContent label="Internal only" audience="Enterprise plan">
-  <p>The entire block is visible only to Enterprise workspaces.</p>
-</ConditionalContent>`,
+        "不传 label 和 audience 时使用默认标题 “Conditional content”；正文直接放在 children 里。",
+      render: <ConditionalContentDefaultDemo />,
+      code: exampleSources["conditional-content/default"],
+    },
+    {
+      id: "labeled",
+      title: "Labeled audience",
+      description:
+        "label 说明条件，audience 在标题栏右侧渲染为受众徽章，例如 Enterprise plan。",
+      render: <ConditionalContentLabeledDemo />,
+      code: exampleSources["conditional-content/labeled"],
+    },
+    {
+      id: "headerless",
+      title: "Headerless block",
+      description:
+        "label 和 audience 都传 null 时隐藏整个标题栏，只保留斜纹背景和正文。",
+      render: <ConditionalContentHeaderlessDemo />,
+      code: exampleSources["conditional-content/headerless"],
     },
   ],
   anatomy: `<ConditionalContent label="Internal only" audience="Enterprise plan">
@@ -73,12 +91,9 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Plan-gated section",
-      description: "在文档中标记仅企业版可用的步骤，并在正文中重复说明。",
-      code: `{isEnterprise ? (
-  <ConditionalContent label="Enterprise only" audience="Admin">
-    <p>Configure SSO in workspace settings.</p>
-  </ConditionalContent>
-) : null}`,
+      description: "只传 label 不传 audience 时标题栏只显示条件标签；正文再次写明 Enterprise plan，避免只靠徽章表达条件。",
+      render: <ConditionalContentPlanGatedSectionDemo />,
+      code: exampleSources["conditional-content/plan-gated-section"],
     },
   ],
 })
