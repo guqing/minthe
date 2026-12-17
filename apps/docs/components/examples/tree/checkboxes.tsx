@@ -1,17 +1,7 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  Tree,
-  TreeCheckbox,
-  TreeChevron,
-  TreeFileIcon,
-  TreeFolderIcon,
-  TreeGroup,
-  TreeItem,
-  TreeLabel,
-  TreeRow,
-} from "@minthe/ui/tree"
+import { Tree } from "@minthe/ui/tree";
+import { useState } from "react";
 
 const SECTIONS = [
   {
@@ -24,40 +14,42 @@ const SECTIONS = [
     pages: ["Authentication", "Endpoints", "Errors"],
     value: "api",
   },
-]
+];
 
-export function TreeCheckboxesDemo() {
-  const [checked, setChecked] = useState<string[]>(["guides/Analytics"])
+const CheckboxesExample = () => {
+  const [checked, setChecked] = useState<string[]>(["guides/Analytics"]);
 
   return (
-    <Tree
+    <Tree.Root
       aria-label="Pages to export"
       checked={checked}
       className="w-fit max-w-62.5"
       onCheckedChange={setChecked}
     >
       {SECTIONS.map((section) => (
-        <TreeItem defaultExpanded key={section.value} value={section.value}>
-          <TreeRow>
-            <TreeCheckbox />
-            <TreeChevron />
-            <TreeFolderIcon />
-            <TreeLabel>{section.name}</TreeLabel>
-          </TreeRow>
-          <TreeGroup>
+        <Tree.Item defaultExpanded key={section.value} value={section.value}>
+          <Tree.Row>
+            <Tree.Checkbox />
+            <Tree.Chevron />
+            <Tree.FolderIcon />
+            <Tree.Label>{section.name}</Tree.Label>
+          </Tree.Row>
+          <Tree.Group>
             {section.pages.map((page) => (
-              <TreeItem key={page} value={`${section.value}/${page}`}>
-                <TreeRow>
-                  <TreeCheckbox />
-                  <TreeChevron />
-                  <TreeFileIcon />
-                  <TreeLabel>{page}</TreeLabel>
-                </TreeRow>
-              </TreeItem>
+              <Tree.Item key={page} value={`${section.value}/${page}`}>
+                <Tree.Row>
+                  <Tree.Checkbox />
+                  <Tree.Chevron />
+                  <Tree.FileIcon />
+                  <Tree.Label>{page}</Tree.Label>
+                </Tree.Row>
+              </Tree.Item>
             ))}
-          </TreeGroup>
-        </TreeItem>
+          </Tree.Group>
+        </Tree.Item>
       ))}
-    </Tree>
-  )
-}
+    </Tree.Root>
+  );
+};
+
+export default CheckboxesExample;

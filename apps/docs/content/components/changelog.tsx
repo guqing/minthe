@@ -1,5 +1,5 @@
-import { ChangelogMonthsDemo } from "@/components/examples/changelog/months"
-import { ChangelogRichBodyDemo } from "@/components/examples/changelog/rich-body"
+import ChangelogMonthsDemo from "@/components/examples/changelog/months"
+import ChangelogRichBodyDemo from "@/components/examples/changelog/rich-body"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { ChangelogPlayground } from "@/components/playgrounds/changelog"
 import { defineComponentDoc } from "../component-doc-types"

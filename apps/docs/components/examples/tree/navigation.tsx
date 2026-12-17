@@ -1,16 +1,6 @@
-"use client"
+"use client";
 
-import {
-  Tree,
-  TreeChevron,
-  TreeEnd,
-  TreeFileIcon,
-  TreeFolderIcon,
-  TreeGroup,
-  TreeItem,
-  TreeLabel,
-  TreeRow,
-} from "@minthe/ui/tree"
+import { Tree } from "@minthe/ui/tree";
 
 const SECTIONS = [
   {
@@ -22,32 +12,32 @@ const SECTIONS = [
     pages: ["Custom domains", "Analytics", "Redirects"],
   },
   { name: "API reference", pages: ["Authentication", "Endpoints", "Errors"] },
-]
+];
 
-export function TreeNavigationDemo() {
-  return (
-    <Tree aria-label="Pages" className="w-fit max-w-62.5">
-      {SECTIONS.map((section, index) => (
-        <TreeItem defaultExpanded={index === 0} key={section.name}>
-          <TreeRow>
-            <TreeChevron />
-            <TreeFolderIcon />
-            <TreeLabel>{section.name}</TreeLabel>
-            <TreeEnd>{section.pages.length}</TreeEnd>
-          </TreeRow>
-          <TreeGroup>
-            {section.pages.map((page) => (
-              <TreeItem key={page}>
-                <TreeRow>
-                  <TreeChevron />
-                  <TreeFileIcon />
-                  <TreeLabel>{page}</TreeLabel>
-                </TreeRow>
-              </TreeItem>
-            ))}
-          </TreeGroup>
-        </TreeItem>
-      ))}
-    </Tree>
-  )
-}
+const NavigationExample = () => (
+  <Tree.Root aria-label="Pages" className="w-fit max-w-62.5">
+    {SECTIONS.map((section, index) => (
+      <Tree.Item defaultExpanded={index === 0} key={section.name}>
+        <Tree.Row>
+          <Tree.Chevron />
+          <Tree.FolderIcon />
+          <Tree.Label>{section.name}</Tree.Label>
+          <Tree.End>{section.pages.length}</Tree.End>
+        </Tree.Row>
+        <Tree.Group>
+          {section.pages.map((page) => (
+            <Tree.Item key={page}>
+              <Tree.Row>
+                <Tree.Chevron />
+                <Tree.FileIcon />
+                <Tree.Label>{page}</Tree.Label>
+              </Tree.Row>
+            </Tree.Item>
+          ))}
+        </Tree.Group>
+      </Tree.Item>
+    ))}
+  </Tree.Root>
+);
+
+export default NavigationExample;

@@ -1,16 +1,7 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  InputAction,
-  InputControl,
-  InputDescription,
-  InputGroup,
-  InputHeader,
-  InputLabel,
-  InputRoot,
-  InputSuffix,
-} from "@minthe/ui/input"
+import { Input } from "@minthe/ui/input";
+import { useState } from "react";
 
 const Eye = () => (
   <svg
@@ -35,35 +26,37 @@ const Eye = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
-export function InputPasswordDemo() {
-  const [visible, setVisible] = useState(false)
+const PasswordExample = () => {
+  const [visible, setVisible] = useState(false);
 
   return (
-    <InputRoot className="w-full max-w-60" name="password">
-      <InputHeader>
-        <InputLabel>Password</InputLabel>
-      </InputHeader>
-      <InputGroup size="base">
-        <InputControl
+    <Input.Root className="w-full max-w-60" name="password">
+      <Input.Header>
+        <Input.Label>Password</Input.Label>
+      </Input.Header>
+      <Input.Group size="base">
+        <Input.Control
           autoComplete="current-password"
           defaultValue="correct horse battery staple"
           type={visible ? "text" : "password"}
         />
-        <InputSuffix>
-          <InputAction
+        <Input.Suffix>
+          <Input.Action
             aria-label="Show password"
             aria-pressed={visible}
             onClick={() => {
-              setVisible((value) => !value)
+              setVisible((value) => !value);
             }}
           >
             <Eye />
-          </InputAction>
-        </InputSuffix>
-      </InputGroup>
-      <InputDescription>At least 12 characters.</InputDescription>
-    </InputRoot>
-  )
-}
+          </Input.Action>
+        </Input.Suffix>
+      </Input.Group>
+      <Input.Description>At least 12 characters.</Input.Description>
+    </Input.Root>
+  );
+};
+
+export default PasswordExample;

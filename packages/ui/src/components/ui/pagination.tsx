@@ -222,8 +222,19 @@ function PaginationEllipsis({
   )
 }
 
+const PaginationNamespace = Object.assign(Pagination, {
+  Root: Pagination,
+  Ellipsis: PaginationEllipsis,
+  Item: PaginationItem,
+  List: PaginationList,
+  Next: PaginationNext,
+  Page: PaginationPage,
+  Previous: PaginationPrevious,
+  Status: PaginationStatus,
+})
+
 export {
-  Pagination,
+  PaginationNamespace as Pagination,
   PaginationEllipsis,
   PaginationItem,
   PaginationList,

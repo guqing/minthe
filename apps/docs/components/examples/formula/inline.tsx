@@ -1,17 +1,20 @@
 "use client"
 
-import { FormulaInline } from "@minthe/ui/formula"
-import { renderToString } from "katex"
+import { Formula } from "@minthe/ui/formula";
+import { renderToString } from "katex";
 
-const ENERGY = renderToString(String.raw`E = mc^2`)
+import { KatexStyles } from "../katex-styles";
 
-export function FormulaInlineDemo() {
-  return (
-    <p className="max-w-120 text-15-regular text-text-main-base">
-      Mass and energy are related by{" "}
-      <span className="whitespace-nowrap">
-        <FormulaInline dangerouslySetInnerHTML={{ __html: ENERGY }} />.
-      </span>
-    </p>
-  )
-}
+const ENERGY = renderToString(String.raw`E = mc^2`);
+
+const InlineExample = () => (
+  <p className="max-w-120 text-15-regular text-text-main-base">
+    <KatexStyles />
+    Mass and energy are related by{" "}
+    <span className="whitespace-nowrap">
+      <Formula.Inline dangerouslySetInnerHTML={{ __html: ENERGY }} />.
+    </span>
+  </p>
+);
+
+export default InlineExample;

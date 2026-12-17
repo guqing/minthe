@@ -401,8 +401,23 @@ function DialogOverlay({
   )
 }
 
+const DialogNamespace = Object.assign(Dialog, {
+  Root: Dialog,
+  Backdrop: DialogBackdrop,
+  Close: DialogClose,
+  Content: DialogContent,
+  Description: DialogDescription,
+  Footer: DialogFooter,
+  Header: DialogHeader,
+  Popup: DialogPopup,
+  Portal: DialogPortal,
+  Title: DialogTitle,
+  Trigger: DialogTrigger,
+  Viewport: DialogViewport,
+})
+
 export {
-  Dialog,
+  DialogNamespace as Dialog,
   DialogBackdrop,
   DialogClose,
   DialogContent,

@@ -1,54 +1,42 @@
-"use client"
+"use client";
 
-import {
-  AlertDialog,
-  AlertDialogBackdrop,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogPopup,
-  AlertDialogPortal,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-  AlertDialogViewport,
-} from "@minthe/ui/alert-dialog"
-import { Button } from "@minthe/ui/button"
-import { useState } from "react"
+import { AlertDialog } from "@minthe/ui/alert-dialog";
+import { Button } from "@minthe/ui/button";
+import { useState } from "react";
 
-const AlertDialogAsyncConfirmExample = () => {
-  const [open, setOpen] = useState(false)
-  const [pending, setPending] = useState(false)
+const AsyncConfirmExample = () => {
+  const [open, setOpen] = useState(false);
+  const [pending, setPending] = useState(false);
 
   const handleRevoke = () => {
-    setPending(true)
+    setPending(true);
     setTimeout(() => {
-      setPending(false)
-      setOpen(false)
-    }, 1200)
-  }
+      setPending(false);
+      setOpen(false);
+    }, 1200);
+  };
 
   return (
-    <AlertDialog onOpenChange={setOpen} open={open}>
-      <AlertDialogTrigger
+    <AlertDialog.Root onOpenChange={setOpen} open={open}>
+      <AlertDialog.Trigger
         render={
           <Button size="base" variant="secondary">
             Revoke API key
           </Button>
         }
       />
-      <AlertDialogPortal>
-        <AlertDialogBackdrop />
-        <AlertDialogViewport>
-          <AlertDialogPopup>
-            <AlertDialogContent>
-              <AlertDialogTitle>Revoke this key?</AlertDialogTitle>
-              <AlertDialogDescription>
+      <AlertDialog.Portal>
+        <AlertDialog.Backdrop />
+        <AlertDialog.Viewport>
+          <AlertDialog.Popup>
+            <AlertDialog.Content>
+              <AlertDialog.Title>Revoke this key?</AlertDialog.Title>
+              <AlertDialog.Description>
                 Requests using it stop working right away.
-              </AlertDialogDescription>
-            </AlertDialogContent>
-            <AlertDialogFooter>
-              <AlertDialogClose
+              </AlertDialog.Description>
+            </AlertDialog.Content>
+            <AlertDialog.Footer>
+              <AlertDialog.Close
                 render={
                   <Button size="base" variant="secondary">
                     Cancel
@@ -63,12 +51,12 @@ const AlertDialogAsyncConfirmExample = () => {
               >
                 Revoke
               </Button>
-            </AlertDialogFooter>
-          </AlertDialogPopup>
-        </AlertDialogViewport>
-      </AlertDialogPortal>
-    </AlertDialog>
-  )
-}
+            </AlertDialog.Footer>
+          </AlertDialog.Popup>
+        </AlertDialog.Viewport>
+      </AlertDialog.Portal>
+    </AlertDialog.Root>
+  );
+};
 
-export default AlertDialogAsyncConfirmExample
+export default AsyncConfirmExample;

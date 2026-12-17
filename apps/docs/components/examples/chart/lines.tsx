@@ -1,19 +1,12 @@
 "use client"
 
-import {
-  Chart,
-  ChartHeader,
-  ChartLegend,
-  ChartLines,
-  ChartTitle,
-  type ChartSeries,
-  type ChartStackedDatum,
-} from "@minthe/ui/chart"
+import { Chart } from "@minthe/ui/chart";
+import type { ChartSeries, ChartStackedDatum } from "@minthe/ui/chart";
 
 const SERIES: ChartSeries[] = [
   { key: "guides", label: "Guides" },
   { key: "api", label: "API" },
-]
+];
 
 const DATA: ChartStackedDatum[] = [
   { date: "2026-11-25", values: { api: 2984, guides: 4139 } },
@@ -23,22 +16,22 @@ const DATA: ChartStackedDatum[] = [
   { date: "2026-11-29", values: { api: 1468, guides: 2604 } },
   { date: "2026-11-30", values: { api: 3158, guides: 4364 } },
   { date: "2026-12-01", values: { api: 3083, guides: 4573 } },
-]
+];
 
-export function ChartLinesDemo() {
-  return (
-    <Chart
-      className="w-full"
-      data={DATA}
-      palette="related"
-      paletteIndex={3}
-      series={SERIES}
-    >
-      <ChartHeader>
-        <ChartTitle>Page views</ChartTitle>
-      </ChartHeader>
-      <ChartLines />
-      <ChartLegend />
-    </Chart>
-  )
-}
+const LinesExample = () => (
+  <Chart.Root
+    className="w-full"
+    data={DATA}
+    palette="related"
+    paletteIndex={3}
+    series={SERIES}
+  >
+    <Chart.Header>
+      <Chart.Title>Page views</Chart.Title>
+    </Chart.Header>
+    <Chart.Lines />
+    <Chart.Legend />
+  </Chart.Root>
+);
+
+export default LinesExample;

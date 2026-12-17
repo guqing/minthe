@@ -99,4 +99,8 @@ function Highlight({
   )
 }
 
-export { Highlight }
+const HighlightNamespace = Object.assign(Highlight, {
+  Root: Highlight,
+})
+
+export { HighlightNamespace as Highlight }

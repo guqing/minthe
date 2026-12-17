@@ -1,77 +1,64 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  Drawer,
-  DrawerBackdrop,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerPopup,
-  DrawerPortal,
-  DrawerTitle,
-  DrawerTrigger,
-  DrawerViewport,
-} from "@minthe/ui/drawer"
-import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
-import { useState } from "react"
+import { Button } from "@minthe/ui/button";
+import { Drawer } from "@minthe/ui/drawer";
+import { Input } from "@minthe/ui/input";
+import { useState } from "react";
 
-const DrawerEditProfileExample = () => {
-  const [open, setOpen] = useState(false)
+const EditProfileExample = () => {
+  const [open, setOpen] = useState(false);
 
   return (
-    <Drawer onOpenChange={setOpen} open={open}>
-      <DrawerTrigger
+    <Drawer.Root onOpenChange={setOpen} open={open}>
+      <Drawer.Trigger
         render={
           <Button size="base" variant="secondary">
             Edit profile
           </Button>
         }
       />
-      <DrawerPortal>
-        <DrawerBackdrop />
-        <DrawerViewport>
-          <DrawerPopup>
-            <DrawerHeader>
-              <DrawerTitle>Edit profile</DrawerTitle>
-              <DrawerDescription>
+      <Drawer.Portal>
+        <Drawer.Backdrop />
+        <Drawer.Viewport>
+          <Drawer.Popup>
+            <Drawer.Header>
+              <Drawer.Title>Edit profile</Drawer.Title>
+              <Drawer.Description>
                 Your name and role show on pages you author.
-              </DrawerDescription>
-            </DrawerHeader>
-            <DrawerContent>
+              </Drawer.Description>
+            </Drawer.Header>
+            <Drawer.Content>
               <form
                 className="flex flex-col gap-4"
                 id="profile"
                 onSubmit={(event) => {
-                  event.preventDefault()
-                  setOpen(false)
+                  event.preventDefault();
+                  setOpen(false);
                 }}
               >
-                <InputRoot name="name">
-                  <InputHeader>
-                    <InputLabel>Name</InputLabel>
-                  </InputHeader>
-                  <InputGroup size="base" surface={2}>
-                    <InputControl
+                <Input.Root name="name">
+                  <Input.Header>
+                    <Input.Label>Name</Input.Label>
+                  </Input.Header>
+                  <Input.Group size="base" surface={2}>
+                    <Input.Control
                       autoComplete="name"
                       defaultValue="Ada Park"
                     />
-                  </InputGroup>
-                </InputRoot>
-                <InputRoot name="role">
-                  <InputHeader>
-                    <InputLabel>Role</InputLabel>
-                  </InputHeader>
-                  <InputGroup size="base" surface={2}>
-                    <InputControl defaultValue="Developer advocate" />
-                  </InputGroup>
-                </InputRoot>
+                  </Input.Group>
+                </Input.Root>
+                <Input.Root name="role">
+                  <Input.Header>
+                    <Input.Label>Role</Input.Label>
+                  </Input.Header>
+                  <Input.Group size="base" surface={2}>
+                    <Input.Control defaultValue="Developer advocate" />
+                  </Input.Group>
+                </Input.Root>
               </form>
-            </DrawerContent>
-            <DrawerFooter>
-              <DrawerClose
+            </Drawer.Content>
+            <Drawer.Footer>
+              <Drawer.Close
                 render={
                   <Button size="base" variant="secondary">
                     Cancel
@@ -86,12 +73,12 @@ const DrawerEditProfileExample = () => {
               >
                 Save
               </Button>
-            </DrawerFooter>
-          </DrawerPopup>
-        </DrawerViewport>
-      </DrawerPortal>
-    </Drawer>
-  )
-}
+            </Drawer.Footer>
+          </Drawer.Popup>
+        </Drawer.Viewport>
+      </Drawer.Portal>
+    </Drawer.Root>
+  );
+};
 
-export default DrawerEditProfileExample
+export default EditProfileExample;

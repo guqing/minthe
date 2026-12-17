@@ -522,4 +522,8 @@ function KbdGroup({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
-export { Kbd, KbdPlatformScript, KbdGroup }
+const KbdNamespace = Object.assign(Kbd, {
+  Root: Kbd,
+})
+
+export { KbdNamespace as Kbd, KbdPlatformScript, KbdGroup }

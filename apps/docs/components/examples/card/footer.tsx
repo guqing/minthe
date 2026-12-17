@@ -1,16 +1,9 @@
 "use client"
 
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardIcon,
-  CardTitle,
-} from "@minthe/ui/card"
-import { Link } from "@minthe/ui/link"
+import { Card } from "@minthe/ui/card";
+import { Link } from "@minthe/ui/link";
 
-type IconProps = { children: React.ReactNode; className?: string }
+type IconProps = { children: React.ReactNode; className?: string };
 
 const Icon = ({ children, className }: IconProps) => (
   <svg
@@ -27,7 +20,7 @@ const Icon = ({ children, className }: IconProps) => (
   >
     {children}
   </svg>
-)
+);
 
 const Globe = () => (
   <Icon>
@@ -35,23 +28,23 @@ const Globe = () => (
     <path d="M8 14.33C6.53 14.33 5.33 11.5 5.33 8C5.33 4.5 6.53 1.67 8 1.67C9.47 1.67 10.67 4.5 10.67 8C10.67 11.5 9.47 14.33 8 14.33Z" />
     <path d="M14 8H2" />
   </Icon>
-)
+);
 
-export function CardFooterDemo() {
-  return (
-    <Card className="w-full max-w-88" variant="separator">
-      <CardIcon>
-        <Globe />
-      </CardIcon>
-      <CardContent>
-        <CardTitle>
-          <h3>Custom domain</h3>
-        </CardTitle>
-        <CardDescription>Point your own domain at your docs.</CardDescription>
-        <CardFooter>
-          <Link href="#custom-domain">Set up a domain</Link>
-        </CardFooter>
-      </CardContent>
-    </Card>
-  )
-}
+const FooterExample = () => (
+  <Card.Root className="w-full max-w-88" variant="separator">
+    <Card.Icon>
+      <Globe />
+    </Card.Icon>
+    <Card.Content>
+      <Card.Title>
+        <h3>Custom domain</h3>
+      </Card.Title>
+      <Card.Description>Point your own domain at your docs.</Card.Description>
+      <Card.Footer>
+        <Link href="#custom-domain">Set up a domain</Link>
+      </Card.Footer>
+    </Card.Content>
+  </Card.Root>
+);
+
+export default FooterExample;

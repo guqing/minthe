@@ -514,8 +514,32 @@ function DocsTablePaginationPage({
 
 const DocsTable = DocsTableRoot
 
+const DocsTableNamespace = Object.assign(DocsTableRoot, {
+  Root: DocsTableRoot,
+  Content: DocsTableContent,
+  Header: DocsTableHeader,
+  HeaderCell: DocsTableHeaderCell,
+  Body: DocsTableBody,
+  Row: DocsTableRow,
+  Cell: DocsTableCell,
+  RowHeader: DocsTableRowHeader,
+  Copy: DocsTableCopy,
+  CopyLabel: DocsTableCopyLabel,
+  CopyIcon: DocsTableCopyIcon,
+  Copied: DocsTableCopied,
+  CopiedIcon: DocsTableCopiedIcon,
+  CopyFailed: DocsTableCopyFailed,
+  Pagination: DocsTablePagination,
+  PaginationControls: DocsTablePaginationControls,
+  PaginationPrevious: DocsTablePaginationPrevious,
+  PaginationPage: DocsTablePaginationPage,
+  PaginationNext: DocsTablePaginationNext,
+  PaginationStatus: DocsTablePaginationStatus,
+})
+
 export {
-  DocsTable,
+  DocsTableNamespace as DocsTable,
+  DocsTableNamespace as Table,
   DocsTableBody,
   DocsTableCell,
   DocsTableContent,

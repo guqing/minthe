@@ -30,4 +30,8 @@ function Skeleton({
   )
 }
 
-export { Skeleton }
+const SkeletonNamespace = Object.assign(Skeleton, {
+  Root: Skeleton,
+})
+
+export { SkeletonNamespace as Skeleton }

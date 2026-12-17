@@ -447,8 +447,21 @@ function NumberInputScrubAreaCursor({
   );
 }
 
+const NumberInputNamespace = Object.assign(NumberInput, {
+  Root: NumberInput,
+  Control: NumberInputControl,
+  Decrement: NumberInputDecrement,
+  Description: NumberInputDescription,
+  Error: NumberInputError,
+  Group: NumberInputGroup,
+  Header: NumberInputHeader,
+  Increment: NumberInputIncrement,
+  Label: NumberInputLabel,
+  ScrubArea: NumberInputScrubArea,
+})
+
 export {
-  NumberInput,
+  NumberInputNamespace as NumberInput,
   NumberInputControl,
   NumberInputDecrement,
   NumberInputDescription,

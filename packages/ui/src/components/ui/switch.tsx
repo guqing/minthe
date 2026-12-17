@@ -160,8 +160,19 @@ function SwitchDescription({
   )
 }
 
+const SwitchNamespace = Object.assign(Switch, {
+  Root: Switch,
+  Content: SwitchContent,
+  Description: SwitchDescription,
+  Field: SwitchField,
+  Header: SwitchHeader,
+  Hint: SwitchHint,
+  Label: SwitchLabel,
+  Thumb: SwitchThumb,
+})
+
 export {
-  Switch,
+  SwitchNamespace as Switch,
   SwitchContent,
   SwitchDescription,
   SwitchField,

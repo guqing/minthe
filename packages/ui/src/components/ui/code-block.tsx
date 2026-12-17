@@ -1251,8 +1251,12 @@ function CodeBlockScript() {
   return null;
 }
 
+const CodeBlockNamespace = Object.assign(CodeBlock, {
+  Root: CodeBlock,
+})
+
 export {
-  CodeBlock,
+  CodeBlockNamespace as CodeBlock,
   CodeBlockAction,
   CodeBlockActions,
   CodeBlockCode,

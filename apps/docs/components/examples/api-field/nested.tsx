@@ -1,21 +1,6 @@
 "use client"
 
-import {
-  ApiField,
-  ApiFieldCard,
-  ApiFieldClose,
-  ApiFieldContent,
-  ApiFieldDescription,
-  ApiFieldHeader,
-  ApiFieldList,
-  ApiFieldName,
-  ApiFieldNames,
-  ApiFieldPanel,
-  ApiFieldRequired,
-  ApiFieldSummary,
-  ApiFieldTrigger,
-  ApiFieldType,
-} from "@minthe/ui/api-field"
+import { ApiField } from "@minthe/ui/api-field";
 
 const CHILDREN = [
   {
@@ -36,55 +21,55 @@ const CHILDREN = [
     required: false,
     type: "boolean",
   },
-]
+];
 
-export function ApiFieldNestedDemo() {
-  return (
-    <ApiFieldList className="w-full max-w-160">
-      <ApiField>
-        <ApiFieldCard>
-          <ApiFieldContent>
-            <ApiFieldHeader>
-              <ApiFieldName>
-                redirects<ApiFieldRequired>required</ApiFieldRequired>
-              </ApiFieldName>
-              <ApiFieldType>object[], Body</ApiFieldType>
-            </ApiFieldHeader>
-            <ApiFieldDescription>
-              Redirects to apply on publish.
-            </ApiFieldDescription>
-          </ApiFieldContent>
-          <ApiFieldSummary>
-            <ApiFieldNames>source*, destination*, permanent</ApiFieldNames>
-            <ApiFieldTrigger>Show 3 children</ApiFieldTrigger>
-          </ApiFieldSummary>
-        </ApiFieldCard>
-        <ApiFieldPanel aria-label="Children of redirects">
-          <ApiFieldList>
-            {CHILDREN.map((child) => (
-              <ApiField key={child.name}>
-                <ApiFieldCard>
-                  <ApiFieldContent>
-                    <ApiFieldHeader>
-                      <ApiFieldName>
-                        {child.name}
-                        {child.required ? (
-                          <ApiFieldRequired>required</ApiFieldRequired>
-                        ) : null}
-                      </ApiFieldName>
-                      <ApiFieldType>{child.type}</ApiFieldType>
-                    </ApiFieldHeader>
-                    <ApiFieldDescription>
-                      {child.description}
-                    </ApiFieldDescription>
-                  </ApiFieldContent>
-                </ApiFieldCard>
-              </ApiField>
-            ))}
-          </ApiFieldList>
-          <ApiFieldClose>Hide redirects</ApiFieldClose>
-        </ApiFieldPanel>
-      </ApiField>
-    </ApiFieldList>
-  )
-}
+const NestedExample = () => (
+  <ApiField.List className="w-full max-w-160">
+    <ApiField.Root>
+      <ApiField.Card>
+        <ApiField.Content>
+          <ApiField.Header>
+            <ApiField.Name>
+              redirects<ApiField.Required>required</ApiField.Required>
+            </ApiField.Name>
+            <ApiField.Type>object[], Body</ApiField.Type>
+          </ApiField.Header>
+          <ApiField.Description>
+            Redirects to apply on publish.
+          </ApiField.Description>
+        </ApiField.Content>
+        <ApiField.Summary>
+          <ApiField.Names>source*, destination*, permanent</ApiField.Names>
+          <ApiField.Trigger>Show 3 children</ApiField.Trigger>
+        </ApiField.Summary>
+      </ApiField.Card>
+      <ApiField.Panel aria-label="Children of redirects">
+        <ApiField.List>
+          {CHILDREN.map((child) => (
+            <ApiField.Root key={child.name}>
+              <ApiField.Card>
+                <ApiField.Content>
+                  <ApiField.Header>
+                    <ApiField.Name>
+                      {child.name}
+                      {child.required ? (
+                        <ApiField.Required>required</ApiField.Required>
+                      ) : null}
+                    </ApiField.Name>
+                    <ApiField.Type>{child.type}</ApiField.Type>
+                  </ApiField.Header>
+                  <ApiField.Description>
+                    {child.description}
+                  </ApiField.Description>
+                </ApiField.Content>
+              </ApiField.Card>
+            </ApiField.Root>
+          ))}
+        </ApiField.List>
+        <ApiField.Close>Hide redirects</ApiField.Close>
+      </ApiField.Panel>
+    </ApiField.Root>
+  </ApiField.List>
+);
+
+export default NestedExample;

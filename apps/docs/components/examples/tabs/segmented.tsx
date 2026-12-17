@@ -1,25 +1,25 @@
-"use client"
+"use client";
 
-import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@minthe/ui/tabs"
+import { Tabs } from "@minthe/ui/tabs";
 
-export function TabsSegmentedDemo() {
-  return (
-    <Tabs className="w-fit max-w-80" defaultValue="npm" variant="segmented">
-      <TabsList aria-label="Package manager">
-        <TabsTab value="npm">npm</TabsTab>
-        <TabsTab value="pnpm">pnpm</TabsTab>
-        <TabsTab value="yarn">yarn</TabsTab>
-        <TabsIndicator />
-      </TabsList>
-      <TabsPanel value="npm">
-        <code className="text-13-mono">npm i -g mint</code>
-      </TabsPanel>
-      <TabsPanel value="pnpm">
-        <code className="text-13-mono">pnpm add -g mint</code>
-      </TabsPanel>
-      <TabsPanel value="yarn">
-        <code className="text-13-mono">yarn global add mint</code>
-      </TabsPanel>
-    </Tabs>
-  )
-}
+const SegmentedExample = () => (
+  <Tabs.Root className="w-fit max-w-80" defaultValue="npm" variant="segmented">
+    <Tabs.List aria-label="Package manager">
+      <Tabs.Tab value="npm">npm</Tabs.Tab>
+      <Tabs.Tab value="pnpm">pnpm</Tabs.Tab>
+      <Tabs.Tab value="yarn">yarn</Tabs.Tab>
+      <Tabs.Indicator />
+    </Tabs.List>
+    <Tabs.Panel value="npm">
+      <code className="text-13-mono">npm i -g mint</code>
+    </Tabs.Panel>
+    <Tabs.Panel value="pnpm">
+      <code className="text-13-mono">pnpm add -g mint</code>
+    </Tabs.Panel>
+    <Tabs.Panel value="yarn">
+      <code className="text-13-mono">yarn global add mint</code>
+    </Tabs.Panel>
+  </Tabs.Root>
+);
+
+export default SegmentedExample;

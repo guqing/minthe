@@ -1,21 +1,15 @@
 "use client"
 
-import {
-  Embed,
-  EmbedContent,
-  EmbedMeta,
-  EmbedTile,
-  EmbedTitle,
-} from "@minthe/ui/embed"
+import { Embed } from "@minthe/ui/embed";
 
-export function EmbedBrokenDemo() {
-  return (
-    <Embed broken className="w-full max-w-120">
-      <EmbedTile />
-      <EmbedContent>
-        <EmbedTitle>File unavailable</EmbedTitle>
-        <EmbedMeta>This file was moved or deleted</EmbedMeta>
-      </EmbedContent>
-    </Embed>
-  )
-}
+const BrokenExample = () => (
+  <Embed.Root broken className="w-full max-w-120">
+    <Embed.Tile />
+    <Embed.Content>
+      <Embed.Title>File unavailable</Embed.Title>
+      <Embed.Meta>This file was moved or deleted</Embed.Meta>
+    </Embed.Content>
+  </Embed.Root>
+);
+
+export default BrokenExample;

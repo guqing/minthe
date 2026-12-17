@@ -1,31 +1,32 @@
 "use client"
 
-import { ColorPicker, ColorPickerAlphaSlider, ColorPickerArea, ColorPickerClose, ColorPickerControl, ColorPickerEyedropper, ColorPickerGroup, ColorPickerHeader, ColorPickerHueSlider, ColorPickerLabel, ColorPickerOpacity, ColorPickerPortal, ColorPickerPositioner, ColorPickerPopup, ColorPickerSwatch, ColorPickerToolbar } from "@minthe/ui/color-picker"
+import { ColorPicker } from "@minthe/ui/color-picker";
+import { ColorPickerOpacity } from "@minthe/ui/color-picker/opacity";
 
-export function ColorPickerOpacityDemo() {
-  return (
-    <ColorPicker className="w-64" defaultValue="#0D9373CC" name="background">
-      <ColorPickerHeader>
-        <ColorPickerLabel>Header background</ColorPickerLabel>
-      </ColorPickerHeader>
-      <ColorPickerGroup size="base">
-        <ColorPickerControl placeholder="0D9373" />
-        <ColorPickerOpacity />
-        <ColorPickerSwatch />
-      </ColorPickerGroup>
-      <ColorPickerPortal>
-        <ColorPickerPositioner>
-          <ColorPickerPopup>
-            <ColorPickerToolbar>
-              <ColorPickerEyedropper />
-              <ColorPickerClose />
-            </ColorPickerToolbar>
-            <ColorPickerArea />
-            <ColorPickerAlphaSlider />
-            <ColorPickerHueSlider />
-          </ColorPickerPopup>
-        </ColorPickerPositioner>
-      </ColorPickerPortal>
-    </ColorPicker>
-  )
-}
+const OpacityExample = () => (
+  <ColorPicker.Root className="w-64" defaultValue="#0D9373CC" name="background">
+    <ColorPicker.Header>
+      <ColorPicker.Label>Header background</ColorPicker.Label>
+    </ColorPicker.Header>
+    <ColorPicker.Group size="base">
+      <ColorPicker.Control placeholder="0D9373" />
+      <ColorPickerOpacity />
+      <ColorPicker.Swatch />
+    </ColorPicker.Group>
+    <ColorPicker.Portal>
+      <ColorPicker.Positioner>
+        <ColorPicker.Popup>
+          <ColorPicker.Toolbar>
+            <ColorPicker.Eyedropper />
+            <ColorPicker.Close />
+          </ColorPicker.Toolbar>
+          <ColorPicker.Area />
+          <ColorPicker.AlphaSlider />
+          <ColorPicker.HueSlider />
+        </ColorPicker.Popup>
+      </ColorPicker.Positioner>
+    </ColorPicker.Portal>
+  </ColorPicker.Root>
+);
+
+export default OpacityExample;

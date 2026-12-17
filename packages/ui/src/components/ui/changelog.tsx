@@ -412,8 +412,22 @@ function ChangelogBody({ className, ...props }: React.ComponentProps<"div">) {
 
 const ChangelogContent = ChangelogBody
 
+const ChangelogNamespace = Object.assign(Changelog, {
+  Root: Changelog,
+  Body: ChangelogBody,
+  Date: ChangelogDate,
+  Entry: ChangelogEntry,
+  Header: ChangelogHeader,
+  Marker: ChangelogMarker,
+  Month: ChangelogMonth,
+  MonthTitle: ChangelogMonthTitle,
+  Tags: ChangelogTags,
+  Title: ChangelogTitle,
+  Version: ChangelogVersion,
+})
+
 export {
-  Changelog,
+  ChangelogNamespace as Changelog,
   ChangelogBody,
   ChangelogContent,
   ChangelogDate,

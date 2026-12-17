@@ -1,6 +1,6 @@
 import { StepsPlayground } from "@/components/playgrounds/steps"
-import { StepsDividedDemo } from "@/components/examples/steps/divided"
-import { StepsRichContentDemo } from "@/components/examples/steps/rich-content"
+import StepsDividedDemo from "@/components/examples/steps/divided"
+import StepsRichContentDemo from "@/components/examples/steps/rich-content"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

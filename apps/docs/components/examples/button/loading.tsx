@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
 import { Button } from "@minthe/ui/button";
+import { useState } from "react";
 
 const LoadingExample = () => {
   const [saving, setSaving] = useState(false);

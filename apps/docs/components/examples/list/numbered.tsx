@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import { List, ListItem } from "@minthe/ui/list"
+import { List } from "@minthe/ui/list";
 
-export function ListNumberedDemo() {
-  return (
-    <List className="w-fit max-w-60" marker="number">
-      <ListItem>Install the CLI</ListItem>
-      <ListItem>
-        Create a project
-        <List marker="number">
-          <ListItem>Pick a theme</ListItem>
-          <ListItem>Add your logo</ListItem>
-        </List>
-      </ListItem>
-      <ListItem>Push to deploy</ListItem>
-    </List>
-  )
-}
+const NumberedExample = () => (
+  <List.Root className="w-fit max-w-60" marker="number">
+    <List.Item>Install the CLI</List.Item>
+    <List.Item>
+      Create a project
+      <List.Root marker="number">
+        <List.Item>Pick a theme</List.Item>
+        <List.Item>Add your logo</List.Item>
+      </List.Root>
+    </List.Item>
+    <List.Item>Push to deploy</List.Item>
+  </List.Root>
+);
+
+export default NumberedExample;

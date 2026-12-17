@@ -1,24 +1,7 @@
-"use client"
+"use client";
 
-import {
-  Select,
-  SelectDescription,
-  SelectField,
-  SelectHeader,
-  SelectIcon,
-  SelectItem,
-  SelectItemIndicator,
-  SelectItemText,
-  SelectLabel,
-  SelectList,
-  SelectOptional,
-  SelectPopup,
-  SelectPortal,
-  SelectPositioner,
-  SelectTrigger,
-  SelectValue,
-} from "@minthe/ui/select"
-import { TooltipInfo } from "@minthe/ui/tooltip"
+import { Select } from "@minthe/ui/select";
+import { Tooltip } from "@minthe/ui/tooltip";
 
 const REGIONS = [
   { label: "Frankfurt", value: "fra1" },
@@ -26,39 +9,39 @@ const REGIONS = [
   { label: "San Francisco", value: "sfo1" },
   { label: "Singapore", value: "sin1" },
   { label: "Tokyo", value: "hnd1" },
-]
+];
 
-export function SelectLabeledDemo() {
-  return (
-    <SelectField className="w-full max-w-60" name="region">
-      <SelectHeader>
-        <SelectLabel>
-          Region
-          <SelectOptional>(Optional)</SelectOptional>
-        </SelectLabel>
-        <TooltipInfo>Where your functions run by default</TooltipInfo>
-      </SelectHeader>
-      <Select items={REGIONS}>
-        <SelectTrigger size="base">
-          <SelectValue placeholder="Select a region" />
-          <SelectIcon />
-        </SelectTrigger>
-        <SelectPortal>
-          <SelectPositioner alignItemWithTrigger>
-            <SelectPopup>
-              <SelectList>
-                {REGIONS.map((region) => (
-                  <SelectItem key={region.value} value={region.value}>
-                    <SelectItemIndicator />
-                    <SelectItemText>{region.label}</SelectItemText>
-                  </SelectItem>
-                ))}
-              </SelectList>
-            </SelectPopup>
-          </SelectPositioner>
-        </SelectPortal>
-      </Select>
-      <SelectDescription>You can move a project later.</SelectDescription>
-    </SelectField>
-  )
-}
+const LabeledExample = () => (
+  <Select.Field className="w-full max-w-60" name="region">
+    <Select.Header>
+      <Select.Label>
+        Region
+        <Select.Optional>(Optional)</Select.Optional>
+      </Select.Label>
+      <Tooltip.Info>Where your functions run by default</Tooltip.Info>
+    </Select.Header>
+    <Select.Root items={REGIONS}>
+      <Select.Trigger size="base">
+        <Select.Value placeholder="Select a region" />
+        <Select.Icon />
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner alignItemWithTrigger>
+          <Select.Popup>
+            <Select.List>
+              {REGIONS.map((region) => (
+                <Select.Item key={region.value} value={region.value}>
+                  <Select.ItemIndicator />
+                  <Select.ItemText>{region.label}</Select.ItemText>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
+    <Select.Description>You can move a project later.</Select.Description>
+  </Select.Field>
+);
+
+export default LabeledExample;

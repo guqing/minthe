@@ -1,7 +1,7 @@
 import { TextareaPlayground } from "@/components/playgrounds/textarea"
-import { TextareaLabeledDemo } from "@/components/examples/textarea/labeled"
-import { TextareaAutosizeDemo } from "@/components/examples/textarea/autosize"
-import { TextareaValidationDemo } from "@/components/examples/textarea/validation"
+import TextareaLabeledDemo from "@/components/examples/textarea/labeled"
+import TextareaAutosizeDemo from "@/components/examples/textarea/autosize"
+import TextareaValidationDemo from "@/components/examples/textarea/validation"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

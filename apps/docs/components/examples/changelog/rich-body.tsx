@@ -1,61 +1,52 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge"
-import {
-  Changelog,
-  ChangelogBody,
-  ChangelogDate,
-  ChangelogEntry,
-  ChangelogHeader,
-  ChangelogTags,
-  ChangelogTitle,
-  ChangelogVersion,
-} from "@minthe/ui/changelog"
+import { Badge } from "@minthe/ui/badge";
+import { Changelog } from "@minthe/ui/changelog";
 
-export function ChangelogRichBodyDemo() {
-  return (
-    <div className="folium w-full">
-      <Changelog>
-        <ChangelogEntry id="v2-4-0">
-          <ChangelogHeader>
-            <ChangelogTitle>
-              <h2>File attachments</h2>
-            </ChangelogTitle>
-            <ChangelogVersion>v2.4.0</ChangelogVersion>
-            <ChangelogTags>
-              <Badge size="inline" type="color">
-                Assistant
-              </Badge>
-            </ChangelogTags>
-          </ChangelogHeader>
-          <ChangelogDate dateTime="2026-10-28">October 28, 2026</ChangelogDate>
-          <ChangelogBody>
-            <p>Readers can attach PDFs and images.</p>
-            <img
-              alt="Mint leaves on a dark background"
-              height={768}
-              loading="lazy"
-              src="/changelog/mint-leaves.jpg"
-              width={1376}
-            />
-            <ul>
-              <li>Up to five files per message.</li>
-              <li>Up to 20 MB each.</li>
-            </ul>
-          </ChangelogBody>
-        </ChangelogEntry>
-        <ChangelogEntry id="week-42">
-          <ChangelogHeader>
-            <ChangelogTitle>
-              <h2>Smaller fixes</h2>
-            </ChangelogTitle>
-          </ChangelogHeader>
-          <ChangelogDate>Week 42</ChangelogDate>
-          <ChangelogBody>
-            <p>Tables keep their header row when printed.</p>
-          </ChangelogBody>
-        </ChangelogEntry>
-      </Changelog>
-    </div>
-  )
-}
+const RichBodyExample = () => (
+  <div className="folium w-full">
+    <Changelog.Root>
+      <Changelog.Entry id="v2-4-0">
+        <Changelog.Header>
+          <Changelog.Title>
+            <h2>File attachments</h2>
+          </Changelog.Title>
+          <Changelog.Version>v2.4.0</Changelog.Version>
+          <Changelog.Tags>
+            <Badge size="inline" type="color">
+              Assistant
+            </Badge>
+          </Changelog.Tags>
+        </Changelog.Header>
+        <Changelog.Date dateTime="2026-10-28">October 28, 2026</Changelog.Date>
+        <Changelog.Body>
+          <p>Readers can attach PDFs and images.</p>
+          <img
+            alt="Mint leaves on a dark background"
+            height={768}
+            loading="lazy"
+            src="/changelog/mint-leaves.jpg"
+            width={1376}
+          />
+          <ul>
+            <li>Up to five files per message.</li>
+            <li>Up to 20 MB each.</li>
+          </ul>
+        </Changelog.Body>
+      </Changelog.Entry>
+      <Changelog.Entry id="week-42">
+        <Changelog.Header>
+          <Changelog.Title>
+            <h2>Smaller fixes</h2>
+          </Changelog.Title>
+        </Changelog.Header>
+        <Changelog.Date>Week 42</Changelog.Date>
+        <Changelog.Body>
+          <p>Tables keep their header row when printed.</p>
+        </Changelog.Body>
+      </Changelog.Entry>
+    </Changelog.Root>
+  </div>
+);
+
+export default RichBodyExample;

@@ -1,6 +1,6 @@
 import { AccordionPlayground } from "@/components/playgrounds/accordion"
-import { AccordionJoinedDemo } from "@/components/examples/accordion/joined"
-import { AccordionSmallDemo } from "@/components/examples/accordion/small"
+import AccordionJoinedDemo from "@/components/examples/accordion/joined"
+import AccordionSmallDemo from "@/components/examples/accordion/small"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

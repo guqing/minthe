@@ -1,6 +1,6 @@
 import { CollapsiblePlayground } from "@/components/playgrounds/collapsible"
-import { CollapsibleAdvancedOptionsDemo } from "@/components/examples/collapsible/advanced-options"
-import { CollapsibleSwitchDemo } from "@/components/examples/collapsible/switch"
+import CollapsibleAdvancedOptionsDemo from "@/components/examples/collapsible/advanced-options"
+import CollapsibleSwitchDemo from "@/components/examples/collapsible/switch"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

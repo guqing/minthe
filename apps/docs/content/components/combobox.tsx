@@ -1,8 +1,8 @@
 import { ComboboxPlayground } from "@/components/playgrounds/combobox"
-import { ComboboxLabeledDemo } from "@/components/examples/combobox/labeled"
-import { ComboboxChipsDemo } from "@/components/examples/combobox/chips"
-import { ComboboxGroupsDemo } from "@/components/examples/combobox/groups"
-import { ComboboxInvalidDemo } from "@/components/examples/combobox/invalid"
+import ComboboxLabeledDemo from "@/components/examples/combobox/labeled"
+import ComboboxChipsDemo from "@/components/examples/combobox/chips"
+import ComboboxGroupsDemo from "@/components/examples/combobox/groups"
+import ComboboxInvalidDemo from "@/components/examples/combobox/invalid"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

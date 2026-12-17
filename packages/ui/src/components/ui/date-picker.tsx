@@ -274,8 +274,21 @@ function DatePickerCalendar(
   );
 }
 
+const DatePickerNamespace = Object.assign(DatePicker, {
+  Root: DatePicker,
+  Calendar: DatePickerCalendar,
+  Description: DatePickerDescription,
+  Header: DatePickerHeader,
+  Label: DatePickerLabel,
+  Optional: DatePickerOptional,
+  Popup: DatePickerPopup,
+  Portal: DatePickerPortal,
+  Positioner: DatePickerPositioner,
+  Trigger: DatePickerTrigger,
+})
+
 export {
-  DatePicker,
+  DatePickerNamespace as DatePicker,
   DatePickerCalendar,
   DatePickerDescription,
   DatePickerError,

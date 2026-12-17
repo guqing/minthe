@@ -1305,8 +1305,27 @@ function ColorPickerOpacity({
   )
 }
 
+const ColorPickerNamespace = Object.assign(ColorPicker, {
+  Root: ColorPicker,
+  AlphaSlider: ColorPickerAlphaSlider,
+  Area: ColorPickerArea,
+  Close: ColorPickerClose,
+  Control: ColorPickerControl,
+  Description: ColorPickerDescription,
+  Eyedropper: ColorPickerEyedropper,
+  Group: ColorPickerGroup,
+  Header: ColorPickerHeader,
+  HueSlider: ColorPickerHueSlider,
+  Label: ColorPickerLabel,
+  Popup: ColorPickerPopup,
+  Portal: ColorPickerPortal,
+  Positioner: ColorPickerPositioner,
+  Swatch: ColorPickerSwatch,
+  Toolbar: ColorPickerToolbar,
+})
+
 export {
-  ColorPicker,
+  ColorPickerNamespace as ColorPicker,
   ColorPickerAlphaSlider,
   ColorPickerArea,
   ColorPickerClose,

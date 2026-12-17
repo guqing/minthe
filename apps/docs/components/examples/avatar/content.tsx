@@ -1,6 +1,6 @@
 "use client"
 
-import { Avatar, AvatarFallback, AvatarImage } from "@minthe/ui/avatar";
+import { Avatar } from "@minthe/ui/avatar";
 
 type IconProps = { children: React.ReactNode; className?: string };
 
@@ -33,21 +33,21 @@ const PHOTO =
 
 const ContentExample = () => (
   <div className="flex items-center gap-3">
-    <Avatar aria-label="Luna" size={40}>
-      <AvatarImage src={PHOTO} />
-      <AvatarFallback>Luna</AvatarFallback>
-    </Avatar>
-    <Avatar aria-label="Grace Hopper" size={40}>
-      <AvatarFallback>Grace Hopper</AvatarFallback>
-    </Avatar>
-    <Avatar aria-label="Guest" size={40}>
-      <AvatarFallback>
+    <Avatar.Root aria-label="Luna" size={40}>
+      <Avatar.Image src={PHOTO} />
+      <Avatar.Fallback>Luna</Avatar.Fallback>
+    </Avatar.Root>
+    <Avatar.Root aria-label="Grace Hopper" size={40}>
+      <Avatar.Fallback>Grace Hopper</Avatar.Fallback>
+    </Avatar.Root>
+    <Avatar.Root aria-label="Guest" size={40}>
+      <Avatar.Fallback>
         <User />
-      </AvatarFallback>
-    </Avatar>
-    <Avatar aria-label="Acme docs" seed="acme-docs" size={40}>
-      <AvatarFallback>Acme docs</AvatarFallback>
-    </Avatar>
+      </Avatar.Fallback>
+    </Avatar.Root>
+    <Avatar.Root aria-label="Acme docs" seed="acme-docs" size={40}>
+      <Avatar.Fallback>Acme docs</Avatar.Fallback>
+    </Avatar.Root>
   </div>
 );
 

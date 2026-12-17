@@ -517,8 +517,21 @@ function TooltipContent({
   )
 }
 
+const TooltipNamespace = Object.assign(Tooltip, {
+  Root: Tooltip,
+  Description: TooltipDescription,
+  Info: TooltipInfo,
+  Link: TooltipLink,
+  Popup: TooltipPopup,
+  Portal: TooltipPortal,
+  Positioner: TooltipPositioner,
+  Provider: TooltipProvider,
+  Title: TooltipTitle,
+  Trigger: TooltipTrigger,
+})
+
 export {
-  Tooltip,
+  TooltipNamespace as Tooltip,
   TooltipContent,
   TooltipDescription,
   TooltipInfo,

@@ -1,8 +1,8 @@
 import { CheckboxPlayground } from "@/components/playgrounds/checkbox"
-import { CheckboxLabeledDemo } from "@/components/examples/checkbox/labeled"
-import { CheckboxCardsDemo } from "@/components/examples/checkbox/cards"
-import { CheckboxSelectAllDemo } from "@/components/examples/checkbox/select-all"
-import { CheckboxSettingsDemo } from "@/components/examples/checkbox/settings"
+import CheckboxLabeledDemo from "@/components/examples/checkbox/labeled"
+import CheckboxCardsDemo from "@/components/examples/checkbox/cards"
+import CheckboxSelectAllDemo from "@/components/examples/checkbox/select-all"
+import CheckboxSettingsDemo from "@/components/examples/checkbox/settings"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

@@ -1,44 +1,36 @@
-"use client"
+"use client";
 
-import {
-  Tree,
-  TreeFileIcon,
-  TreeFolderIcon,
-  TreeGroup,
-  TreeItem,
-  TreeLabel,
-  TreeRow,
-} from "@minthe/ui/tree"
+import { Tree } from "@minthe/ui/tree";
 
-export function TreeHighlightDemo() {
-  return (
-    <Tree aria-label="Guides" className="w-fit max-w-62.5">
-      <TreeItem defaultExpanded>
-        <TreeRow>
-          <TreeFolderIcon />
-          <TreeLabel>guides</TreeLabel>
-        </TreeRow>
-        <TreeGroup>
-          <TreeItem>
-            <TreeRow>
-              <TreeFileIcon />
-              <TreeLabel>quickstart.mdx</TreeLabel>
-            </TreeRow>
-          </TreeItem>
-          <TreeItem highlight>
-            <TreeRow>
-              <TreeFileIcon />
-              <TreeLabel>custom-domain.mdx</TreeLabel>
-            </TreeRow>
-          </TreeItem>
-          <TreeItem>
-            <TreeRow>
-              <TreeFileIcon />
-              <TreeLabel>redirects.mdx</TreeLabel>
-            </TreeRow>
-          </TreeItem>
-        </TreeGroup>
-      </TreeItem>
-    </Tree>
-  )
-}
+const HighlightExample = () => (
+  <Tree.Root aria-label="Guides" className="w-fit max-w-62.5">
+    <Tree.Item defaultExpanded>
+      <Tree.Row>
+        <Tree.FolderIcon />
+        <Tree.Label>guides</Tree.Label>
+      </Tree.Row>
+      <Tree.Group>
+        <Tree.Item>
+          <Tree.Row>
+            <Tree.FileIcon />
+            <Tree.Label>quickstart.mdx</Tree.Label>
+          </Tree.Row>
+        </Tree.Item>
+        <Tree.Item highlight>
+          <Tree.Row>
+            <Tree.FileIcon />
+            <Tree.Label>custom-domain.mdx</Tree.Label>
+          </Tree.Row>
+        </Tree.Item>
+        <Tree.Item>
+          <Tree.Row>
+            <Tree.FileIcon />
+            <Tree.Label>redirects.mdx</Tree.Label>
+          </Tree.Row>
+        </Tree.Item>
+      </Tree.Group>
+    </Tree.Item>
+  </Tree.Root>
+);
+
+export default HighlightExample;

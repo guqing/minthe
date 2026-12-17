@@ -591,8 +591,32 @@ function SelectContent({
   )
 }
 
+const SelectNamespace = Object.assign(Select, {
+  Root: Select,
+  Description: SelectDescription,
+  Error: SelectError,
+  Field: SelectField,
+  Group: SelectGroup,
+  GroupLabel: SelectGroupLabel,
+  Header: SelectHeader,
+  Icon: SelectIcon,
+  Item: SelectItem,
+  ItemEnd: SelectItemEnd,
+  ItemIndicator: SelectItemIndicator,
+  ItemText: SelectItemText,
+  Label: SelectLabel,
+  List: SelectList,
+  Optional: SelectOptional,
+  Popup: SelectPopup,
+  Portal: SelectPortal,
+  Positioner: SelectPositioner,
+  Separator: SelectSeparator,
+  Trigger: SelectTrigger,
+  Value: SelectValue,
+})
+
 export {
-  Select,
+  SelectNamespace as Select,
   SelectContent,
   SelectDescription,
   SelectError,

@@ -1,7 +1,7 @@
 import { CommandPlayground } from "@/components/playgrounds/command"
-import { CommandGroupedDemo } from "@/components/examples/command/grouped"
-import { CommandPathsDemo } from "@/components/examples/command/paths"
-import { CommandTranslatedDemo } from "@/components/examples/command/translated"
+import CommandGroupedDemo from "@/components/examples/command/grouped"
+import CommandPathsDemo from "@/components/examples/command/paths"
+import CommandTranslatedDemo from "@/components/examples/command/translated"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

@@ -1,31 +1,22 @@
-"use client"
+"use client";
 
-import {
-  Switch,
-  SwitchContent,
-  SwitchDescription,
-  SwitchField,
-  SwitchHeader,
-  SwitchHint,
-  SwitchLabel,
-  SwitchThumb,
-} from "@minthe/ui/switch"
+import { Switch } from "@minthe/ui/switch";
 
-export function SwitchLabeledDemo() {
-  return (
-    <SwitchField className="w-fit max-w-80" name="feedback">
-      <Switch defaultChecked size="small">
-        <SwitchThumb />
-      </Switch>
-      <SwitchContent>
-        <SwitchHeader>
-          <SwitchLabel>Page feedback</SwitchLabel>
-          <SwitchHint>(Optional)</SwitchHint>
-        </SwitchHeader>
-        <SwitchDescription>
-          Readers can rate each page and leave a comment.
-        </SwitchDescription>
-      </SwitchContent>
-    </SwitchField>
-  )
-}
+const LabeledExample = () => (
+  <Switch.Field className="w-fit max-w-80" name="feedback">
+    <Switch.Root defaultChecked size="small">
+      <Switch.Thumb />
+    </Switch.Root>
+    <Switch.Content>
+      <Switch.Header>
+        <Switch.Label>Page feedback</Switch.Label>
+        <Switch.Hint>(Optional)</Switch.Hint>
+      </Switch.Header>
+      <Switch.Description>
+        Readers can rate each page and leave a comment.
+      </Switch.Description>
+    </Switch.Content>
+  </Switch.Field>
+);
+
+export default LabeledExample;

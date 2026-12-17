@@ -170,8 +170,22 @@ function AlertDialogCancel(props: AlertDialogPrimitive.Close.Props) {
   return <AlertDialogClose {...props} />
 }
 
+const AlertDialogNamespace = Object.assign(AlertDialog, {
+  Root: AlertDialog,
+  Backdrop: AlertDialogBackdrop,
+  Close: AlertDialogClose,
+  Content: AlertDialogContent,
+  Description: AlertDialogDescription,
+  Footer: AlertDialogFooter,
+  Popup: AlertDialogPopup,
+  Portal: AlertDialogPortal,
+  Title: AlertDialogTitle,
+  Trigger: AlertDialogTrigger,
+  Viewport: AlertDialogViewport,
+})
+
 export {
-  AlertDialog,
+  AlertDialogNamespace as AlertDialog,
   AlertDialogAction,
   AlertDialogBackdrop,
   AlertDialogCancel,

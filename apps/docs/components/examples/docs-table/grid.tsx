@@ -1,15 +1,6 @@
 "use client"
 
-import {
-  DocsTable,
-  DocsTableBody,
-  DocsTableCell,
-  DocsTableContent,
-  DocsTableHeader,
-  DocsTableHeaderCell,
-  DocsTableRow,
-  DocsTableRowHeader,
-} from "@minthe/ui/docs-table"
+import { Table } from "@minthe/ui/docs-table";
 
 const ROWS = [
   {
@@ -20,31 +11,31 @@ const ROWS = [
   },
   { enterprise: "Custom", free: "1", label: "Seats", pro: "5" },
   { enterprise: "Unlimited", free: "1", label: "Custom domains", pro: "3" },
-]
+];
 
-export function DocsTableGridDemo() {
-  return (
-    <DocsTable className="w-full" variant="grid">
-      <DocsTableContent aria-label="Limits per plan">
-        <DocsTableHeader>
-          <DocsTableRow>
-            <DocsTableCell />
-            <DocsTableHeaderCell>Free</DocsTableHeaderCell>
-            <DocsTableHeaderCell>Pro</DocsTableHeaderCell>
-            <DocsTableHeaderCell>Enterprise</DocsTableHeaderCell>
-          </DocsTableRow>
-        </DocsTableHeader>
-        <DocsTableBody>
-          {ROWS.map((row) => (
-            <DocsTableRow key={row.label}>
-              <DocsTableRowHeader>{row.label}</DocsTableRowHeader>
-              <DocsTableCell data-numeric>{row.free}</DocsTableCell>
-              <DocsTableCell data-numeric>{row.pro}</DocsTableCell>
-              <DocsTableCell>{row.enterprise}</DocsTableCell>
-            </DocsTableRow>
-          ))}
-        </DocsTableBody>
-      </DocsTableContent>
-    </DocsTable>
-  )
-}
+const GridExample = () => (
+  <Table.Root className="w-full" variant="grid">
+    <Table.Content aria-label="Limits per plan">
+      <Table.Header>
+        <Table.Row>
+          <Table.Cell />
+          <Table.HeaderCell>Free</Table.HeaderCell>
+          <Table.HeaderCell>Pro</Table.HeaderCell>
+          <Table.HeaderCell>Enterprise</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {ROWS.map((row) => (
+          <Table.Row key={row.label}>
+            <Table.RowHeader>{row.label}</Table.RowHeader>
+            <Table.Cell data-numeric>{row.free}</Table.Cell>
+            <Table.Cell data-numeric>{row.pro}</Table.Cell>
+            <Table.Cell>{row.enterprise}</Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Content>
+  </Table.Root>
+);
+
+export default GridExample;

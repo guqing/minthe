@@ -328,8 +328,22 @@ function InputError({
   )
 }
 
+const InputNamespace = Object.assign(Input, {
+  Root: InputRoot,
+  Action: InputAction,
+  Control: InputControl,
+  Description: InputDescription,
+  Error: InputError,
+  Group: InputGroup,
+  Header: InputHeader,
+  Label: InputLabel,
+  Optional: InputOptional,
+  Shortcut: InputShortcut,
+  Suffix: InputSuffix,
+})
+
 export {
-  Input,
+  InputNamespace as Input,
   InputAction,
   InputAddon,
   InputControl,

@@ -183,8 +183,19 @@ function TextareaError({
   )
 }
 
+const TextareaNamespace = Object.assign(Textarea, {
+  Root: TextareaRoot,
+  Control: TextareaControl,
+  Description: TextareaDescription,
+  Error: TextareaError,
+  Group: TextareaGroup,
+  Header: TextareaHeader,
+  Label: TextareaLabel,
+  Optional: TextareaOptional,
+})
+
 export {
-  Textarea,
+  TextareaNamespace as Textarea,
   TextareaControl,
   TextareaDescription,
   TextareaError,

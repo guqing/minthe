@@ -134,8 +134,16 @@ function ConditionalContentContent({
   )
 }
 
+const ConditionalContentNamespace = Object.assign(ConditionalContent, {
+  Root: ConditionalContent,
+  Content: ConditionalContentContent,
+  Description: ConditionalContentDescription,
+  Header: ConditionalContentHeader,
+  Title: ConditionalContentTitle,
+})
+
 export {
-  ConditionalContent,
+  ConditionalContentNamespace as ConditionalContent,
   ConditionalContentContent,
   ConditionalContentDescription,
   ConditionalContentHeader,

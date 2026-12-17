@@ -38,60 +38,60 @@ export default defineComponentDoc({
       code: exampleSources["mermaid/error"],
     },
   ],
-  anatomy: `<Mermaid className="w-full" source={SOURCE}>
-  <MermaidHeader>
-    <MermaidTitle>Release flow</MermaidTitle>
-    <MermaidActions>
-      <MermaidZoomOut>
+  anatomy: `<Mermaid.Root className="w-full" source={SOURCE}>
+  <Mermaid.Header>
+    <Mermaid.Title>Release flow</Mermaid.Title>
+    <Mermaid.Actions>
+      <Mermaid.ZoomOut>
         <ZoomOutIcon />
-        <MermaidLabel>Zoom out</MermaidLabel>
-      </MermaidZoomOut>
-      <MermaidZoomIn>
+        <Mermaid.Label>Zoom out</Mermaid.Label>
+      </Mermaid.ZoomOut>
+      <Mermaid.ZoomIn>
         <ZoomInIcon />
-        <MermaidLabel>Zoom in</MermaidLabel>
-      </MermaidZoomIn>
-      <MermaidExpand>
+        <Mermaid.Label>Zoom in</Mermaid.Label>
+      </Mermaid.ZoomIn>
+      <Mermaid.Expand>
         <ExpandIcon />
-        <MermaidLabel>Open full screen</MermaidLabel>
-      </MermaidExpand>
-    </MermaidActions>
-  </MermaidHeader>
-  <MermaidCanvas aria-label="Release flow" />
-  <MermaidError>
+        <Mermaid.Label>Open full screen</Mermaid.Label>
+      </Mermaid.Expand>
+    </Mermaid.Actions>
+  </Mermaid.Header>
+  <Mermaid.Canvas aria-label="Release flow" />
+  <Mermaid.Error>
     This diagram could not be rendered.
-    <MermaidErrorMessage />
-  </MermaidError>
-  <MermaidDialogRoot>
-    <MermaidDialogHeader>
-      <MermaidDialogTitle>Release flow</MermaidDialogTitle>
-      <MermaidDialogClose>
+    <Mermaid.ErrorMessage />
+  </Mermaid.Error>
+  <MermaidDialog.Root>
+    <MermaidDialog.Header>
+      <MermaidDialog.Title>Release flow</MermaidDialog.Title>
+      <MermaidDialog.Close>
         <CloseIcon />
-        <MermaidLabel>Close</MermaidLabel>
-      </MermaidDialogClose>
-    </MermaidDialogHeader>
-    <MermaidDialogCanvas aria-label="Release flow">
-      <MermaidDialogToolbar>
-        <MermaidDialogZoom>
-          <MermaidZoomOut>
+        <Mermaid.Label>Close</Mermaid.Label>
+      </MermaidDialog.Close>
+    </MermaidDialog.Header>
+    <MermaidDialog.Canvas aria-label="Release flow">
+      <MermaidDialog.Toolbar>
+        <MermaidDialog.Zoom>
+          <Mermaid.ZoomOut>
             <MinusIcon />
-            <MermaidLabel>Zoom out</MermaidLabel>
-          </MermaidZoomOut>
-          <MermaidDialogZoomLevel />
-          <MermaidZoomIn>
+            <Mermaid.Label>Zoom out</Mermaid.Label>
+          </Mermaid.ZoomOut>
+          <MermaidDialog.ZoomLevel />
+          <Mermaid.ZoomIn>
             <PlusIcon />
-            <MermaidLabel>Zoom in</MermaidLabel>
-          </MermaidZoomIn>
-        </MermaidDialogZoom>
-        <MermaidDialogReset>
-          <MermaidDialogResetIcon>
+            <Mermaid.Label>Zoom in</Mermaid.Label>
+          </Mermaid.ZoomIn>
+        </MermaidDialog.Zoom>
+        <MermaidDialog.Reset>
+          <MermaidDialog.ResetIcon>
             <UndoIcon />
-          </MermaidDialogResetIcon>
+          </MermaidDialog.ResetIcon>
           Reset
-        </MermaidDialogReset>
-      </MermaidDialogToolbar>
-    </MermaidDialogCanvas>
-  </MermaidDialogRoot>
-</Mermaid>`,
+        </MermaidDialog.Reset>
+      </MermaidDialog.Toolbar>
+    </MermaidDialog.Canvas>
+  </MermaidDialog.Root>
+</Mermaid.Root>`,
   props: [
     {
       part: "renderMermaid",

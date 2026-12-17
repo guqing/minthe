@@ -328,8 +328,18 @@ function AlertClose({ className, children, ...props }: AlertCloseProps) {
   )
 }
 
+const AlertNamespace = Object.assign(Alert, {
+  Root: Alert,
+  Action: AlertAction,
+  Actions: AlertActions,
+  Close: AlertClose,
+  Content: AlertContent,
+  Description: AlertDescription,
+  Title: AlertTitle,
+})
+
 export {
-  Alert,
+  AlertNamespace as Alert,
   AlertActions,
   AlertClose,
   AlertContent,

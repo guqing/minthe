@@ -1,21 +1,7 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge"
-import {
-  DocsTable,
-  DocsTableBody,
-  DocsTableCell,
-  DocsTableContent,
-  DocsTableCopied,
-  DocsTableCopiedIcon,
-  DocsTableCopy,
-  DocsTableCopyFailed,
-  DocsTableCopyIcon,
-  DocsTableCopyLabel,
-  DocsTableHeader,
-  DocsTableHeaderCell,
-  DocsTableRow,
-} from "@minthe/ui/docs-table"
+import { Badge } from "@minthe/ui/badge";
+import { Table } from "@minthe/ui/docs-table";
 
 const Clipboard = () => (
   <svg
@@ -40,7 +26,7 @@ const Clipboard = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const Check = () => (
   <svg
@@ -58,54 +44,52 @@ const Check = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const PLANS = [
   { key: "sk_free_4eC39H", name: "Free", status: "Beta" },
   { key: "sk_pro_9aF21K", name: "Pro", status: "Stable" },
   { key: "sk_ent_7bD45J", name: "Enterprise", status: "Stable" },
-]
+];
 
-export function DocsTablePlansDemo() {
-  return (
-    <DocsTable className="w-full" variant="minimal">
-      <DocsTableContent aria-label="Plans">
-        <DocsTableHeader>
-          <DocsTableRow>
-            <DocsTableHeaderCell>Plan</DocsTableHeaderCell>
-            <DocsTableHeaderCell>Status</DocsTableHeaderCell>
-            <DocsTableHeaderCell>Key</DocsTableHeaderCell>
-          </DocsTableRow>
-        </DocsTableHeader>
-        <DocsTableBody>
-          {PLANS.map((plan) => (
-            <DocsTableRow key={plan.name}>
-              <DocsTableCell variant="strong">{plan.name}</DocsTableCell>
-              <DocsTableCell>
-                <Badge size="inline">{plan.status}</Badge>
-              </DocsTableCell>
-              <DocsTableCell>
-                <DocsTableCopy text={plan.key}>
-                  {plan.key}
-                  <DocsTableCopyIcon>
-                    <Clipboard />
-                  </DocsTableCopyIcon>
-                  <DocsTableCopiedIcon>
-                    <Check />
-                  </DocsTableCopiedIcon>
-                  <DocsTableCopyLabel>
-                    Copy the {plan.name} key
-                  </DocsTableCopyLabel>
-                  <DocsTableCopied>Copied</DocsTableCopied>
-                  <DocsTableCopyFailed>
-                    Copy failed, the key is selected
-                  </DocsTableCopyFailed>
-                </DocsTableCopy>
-              </DocsTableCell>
-            </DocsTableRow>
-          ))}
-        </DocsTableBody>
-      </DocsTableContent>
-    </DocsTable>
-  )
-}
+const PlansExample = () => (
+  <Table.Root className="w-full" variant="minimal">
+    <Table.Content aria-label="Plans">
+      <Table.Header>
+        <Table.Row>
+          <Table.HeaderCell>Plan</Table.HeaderCell>
+          <Table.HeaderCell>Status</Table.HeaderCell>
+          <Table.HeaderCell>Key</Table.HeaderCell>
+        </Table.Row>
+      </Table.Header>
+      <Table.Body>
+        {PLANS.map((plan) => (
+          <Table.Row key={plan.name}>
+            <Table.Cell variant="strong">{plan.name}</Table.Cell>
+            <Table.Cell>
+              <Badge size="inline">{plan.status}</Badge>
+            </Table.Cell>
+            <Table.Cell>
+              <Table.Copy text={plan.key}>
+                {plan.key}
+                <Table.CopyIcon>
+                  <Clipboard />
+                </Table.CopyIcon>
+                <Table.CopiedIcon>
+                  <Check />
+                </Table.CopiedIcon>
+                <Table.CopyLabel>Copy the {plan.name} key</Table.CopyLabel>
+                <Table.Copied>Copied</Table.Copied>
+                <Table.CopyFailed>
+                  Copy failed, the key is selected
+                </Table.CopyFailed>
+              </Table.Copy>
+            </Table.Cell>
+          </Table.Row>
+        ))}
+      </Table.Body>
+    </Table.Content>
+  </Table.Root>
+);
+
+export default PlansExample;

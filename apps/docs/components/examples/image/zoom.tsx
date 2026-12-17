@@ -1,20 +1,7 @@
-"use client"
+"use client";
 
-import {
-  Image,
-  ImageLightboxActions,
-  ImageLightboxBackdrop,
-  ImageLightboxClose,
-  ImageLightboxContent,
-  ImageLightboxExpand,
-  ImageLightboxPortal,
-  ImageLightboxRoot,
-  ImageLightboxTrigger,
-  ImageLightboxViewport,
-  ImageLightboxZoomIn,
-  ImageLightboxZoomOut,
-  ImageMedia,
-} from "@minthe/ui/image"
+import { Image } from "@minthe/ui/image";
+import { ImageLightbox } from "@minthe/ui/image";
 
 const Expand = () => (
   <svg
@@ -32,7 +19,7 @@ const Expand = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const Plus = () => (
   <svg
@@ -49,7 +36,7 @@ const Plus = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const Minus = () => (
   <svg
@@ -66,7 +53,7 @@ const Minus = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const Cross = () => (
   <svg
@@ -83,44 +70,44 @@ const Cross = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
-export function ImageZoomDemo() {
-  return (
-    <Image className="w-full max-w-120">
-      <ImageMedia>
-        <ImageLightboxRoot>
-          <ImageLightboxTrigger>
-            <img
-              alt="Mint leaves on a dark background"
-              height={768}
-              loading="lazy"
-              src="/changelog/mint-leaves.jpg"
-              width={1376}
-            />
-          </ImageLightboxTrigger>
-          <ImageLightboxExpand aria-label="Expand image: mint leaves">
-            <Expand />
-          </ImageLightboxExpand>
-          <ImageLightboxPortal>
-            <ImageLightboxBackdrop />
-            <ImageLightboxContent aria-label="Mint leaves">
-              <ImageLightboxViewport />
-              <ImageLightboxActions>
-                <ImageLightboxZoomOut aria-label="Zoom out">
-                  <Minus />
-                </ImageLightboxZoomOut>
-                <ImageLightboxZoomIn aria-label="Zoom in">
-                  <Plus />
-                </ImageLightboxZoomIn>
-                <ImageLightboxClose aria-label="Close">
-                  <Cross />
-                </ImageLightboxClose>
-              </ImageLightboxActions>
-            </ImageLightboxContent>
-          </ImageLightboxPortal>
-        </ImageLightboxRoot>
-      </ImageMedia>
-    </Image>
-  )
-}
+const ZoomExample = () => (
+  <Image.Root className="w-full max-w-120">
+    <Image.Media>
+      <ImageLightbox.Root>
+        <ImageLightbox.Trigger>
+          <img
+            alt="Mint leaves on a dark background"
+            height={768}
+            loading="lazy"
+            src="/changelog/mint-leaves.jpg"
+            width={1376}
+          />
+        </ImageLightbox.Trigger>
+        <ImageLightbox.Expand aria-label="Expand image: mint leaves">
+          <Expand />
+        </ImageLightbox.Expand>
+        <ImageLightbox.Portal>
+          <ImageLightbox.Backdrop />
+          <ImageLightbox.Content aria-label="Mint leaves">
+            <ImageLightbox.Viewport />
+            <ImageLightbox.Actions>
+              <ImageLightbox.ZoomOut aria-label="Zoom out">
+                <Minus />
+              </ImageLightbox.ZoomOut>
+              <ImageLightbox.ZoomIn aria-label="Zoom in">
+                <Plus />
+              </ImageLightbox.ZoomIn>
+              <ImageLightbox.Close aria-label="Close">
+                <Cross />
+              </ImageLightbox.Close>
+            </ImageLightbox.Actions>
+          </ImageLightbox.Content>
+        </ImageLightbox.Portal>
+      </ImageLightbox.Root>
+    </Image.Media>
+  </Image.Root>
+);
+
+export default ZoomExample;

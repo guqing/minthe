@@ -121,8 +121,15 @@ function CollapsibleContent({
   )
 }
 
+const CollapsibleNamespace = Object.assign(Collapsible, {
+  Root: Collapsible,
+  Icon: CollapsibleIcon,
+  Panel: CollapsiblePanel,
+  Trigger: CollapsibleTrigger,
+})
+
 export {
-  Collapsible,
+  CollapsibleNamespace as Collapsible,
   CollapsibleContent,
   CollapsibleIcon,
   CollapsiblePanel,

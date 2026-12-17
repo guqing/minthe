@@ -1,36 +1,28 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  Tooltip,
-  TooltipDescription,
-  TooltipPopup,
-  TooltipPortal,
-  TooltipPositioner,
-  TooltipTitle,
-  TooltipTrigger,
-} from "@minthe/ui/tooltip"
+import { Button } from "@minthe/ui/button";
+import { Tooltip } from "@minthe/ui/tooltip";
 
-const TooltipDescriptionExample = () => (
-  <Tooltip>
-    <TooltipTrigger
+const DescriptionExample = () => (
+  <Tooltip.Root>
+    <Tooltip.Trigger
       render={
         <Button size="base" variant="primary">
           Publish
         </Button>
       }
     />
-    <TooltipPortal>
-      <TooltipPositioner>
-        <TooltipPopup>
-          <TooltipTitle>Publish 12 changes</TooltipTitle>
-          <TooltipDescription>
+    <Tooltip.Portal>
+      <Tooltip.Positioner>
+        <Tooltip.Popup>
+          <Tooltip.Title>Publish 12 changes</Tooltip.Title>
+          <Tooltip.Description>
             Readers see them within a minute.
-          </TooltipDescription>
-        </TooltipPopup>
-      </TooltipPositioner>
-    </TooltipPortal>
-  </Tooltip>
-)
+          </Tooltip.Description>
+        </Tooltip.Popup>
+      </Tooltip.Positioner>
+    </Tooltip.Portal>
+  </Tooltip.Root>
+);
 
-export default TooltipDescriptionExample
+export default DescriptionExample;

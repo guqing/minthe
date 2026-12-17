@@ -1,25 +1,8 @@
-"use client"
+"use client";
 
-import {
-  Combobox,
-  ComboboxClear,
-  ComboboxEmpty,
-  ComboboxField,
-  ComboboxHeader,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxItemText,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPortal,
-  ComboboxPositioner,
-  ComboboxTrigger,
-} from "@minthe/ui/combobox"
+import { Combobox } from "@minthe/ui/combobox";
 
-type Region = { label: string; value: string }
+type Region = { label: string; value: string };
 
 const REGIONS: Region[] = [
   { label: "Frankfurt", value: "fra1" },
@@ -29,36 +12,36 @@ const REGIONS: Region[] = [
   { label: "San Francisco", value: "sfo1" },
   { label: "Singapore", value: "sin1" },
   { label: "Tokyo", value: "hnd1" },
-]
+];
 
-export function ComboboxLabeledDemo() {
-  return (
-    <ComboboxField className="w-60" name="region">
-      <ComboboxHeader>
-        <ComboboxLabel>Region</ComboboxLabel>
-      </ComboboxHeader>
-      <Combobox items={REGIONS}>
-        <ComboboxInputGroup size="base">
-          <ComboboxInput placeholder="Search regions" />
-          <ComboboxClear />
-          <ComboboxTrigger />
-        </ComboboxInputGroup>
-        <ComboboxPortal>
-          <ComboboxPositioner>
-            <ComboboxPopup>
-              <ComboboxEmpty>No region found.</ComboboxEmpty>
-              <ComboboxList>
-                {(region: Region) => (
-                  <ComboboxItem key={region.value} value={region}>
-                    <ComboboxItemIndicator />
-                    <ComboboxItemText>{region.label}</ComboboxItemText>
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxPopup>
-          </ComboboxPositioner>
-        </ComboboxPortal>
-      </Combobox>
-    </ComboboxField>
-  )
-}
+const LabeledExample = () => (
+  <Combobox.Field className="w-60" name="region">
+    <Combobox.Header>
+      <Combobox.Label>Region</Combobox.Label>
+    </Combobox.Header>
+    <Combobox.Root items={REGIONS}>
+      <Combobox.InputGroup size="base">
+        <Combobox.Input placeholder="Search regions" />
+        <Combobox.Clear />
+        <Combobox.Trigger />
+      </Combobox.InputGroup>
+      <Combobox.Portal>
+        <Combobox.Positioner>
+          <Combobox.Popup>
+            <Combobox.Empty>No region found.</Combobox.Empty>
+            <Combobox.List>
+              {(region: Region) => (
+                <Combobox.Item key={region.value} value={region}>
+                  <Combobox.ItemIndicator />
+                  <Combobox.ItemText>{region.label}</Combobox.ItemText>
+                </Combobox.Item>
+              )}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
+    </Combobox.Root>
+  </Combobox.Field>
+);
+
+export default LabeledExample;

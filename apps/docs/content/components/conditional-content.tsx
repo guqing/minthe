@@ -1,5 +1,5 @@
-import { ConditionalContentMarkdownDemo } from "@/components/examples/conditional-content/markdown"
-import { ConditionalContentTitleOnlyDemo } from "@/components/examples/conditional-content/title-only"
+import ConditionalContentMarkdownDemo from "@/components/examples/conditional-content/markdown"
+import ConditionalContentTitleOnlyDemo from "@/components/examples/conditional-content/title-only"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { ConditionalContentPlayground } from "@/components/playgrounds/conditional-content"
 import { defineComponentDoc } from "../component-doc-types"

@@ -5,6 +5,21 @@ import { fileURLToPath } from "node:url"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const examplesDir = path.join(repoRoot, "apps/docs/components/examples")
 const target = path.join(examplesDir, "generated-sources.ts")
+const referenceClientKeys = new Set(
+  JSON.parse(
+    fs.readFileSync(
+      path.join(repoRoot, "scripts/reference-client-examples.json"),
+      "utf8"
+    )
+  )
+)
+
+// Demo files need "use client" to run, but the reference examples only show it
+// when the Mintlify source had it. Strip the directive we added for the rest.
+function toDisplaySource(key, source) {
+  if (referenceClientKeys.has(key)) return source
+  return source.replace(/^["']use client["'];?\r?\n(?:\r?\n)?/, "")
+}
 
 function collectFiles(dir, slug, acc) {
   if (!fs.existsSync(dir)) return
@@ -26,7 +41,10 @@ if (fs.existsSync(examplesDir)) {
 
 const keys = Object.keys(files).sort()
 const rows = keys.map((key) => {
-  const source = fs.readFileSync(files[key], "utf8")
+  const source = toDisplaySource(
+    key,
+    fs.readFileSync(files[key], "utf8")
+  )
   return `  ${JSON.stringify(key)}: ${JSON.stringify(source)}`
 })
 

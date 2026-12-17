@@ -1,5 +1,5 @@
-import { DatePickerLabeledDemo } from "@/components/examples/date-picker/labeled"
-import { DatePickerFutureDemo } from "@/components/examples/date-picker/future"
+import DatePickerLabeledDemo from "@/components/examples/date-picker/labeled"
+import DatePickerFutureDemo from "@/components/examples/date-picker/future"
 import { DatePickerPlayground } from "@/components/playgrounds/date-picker"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"

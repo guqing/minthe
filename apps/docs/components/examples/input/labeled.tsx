@@ -1,30 +1,22 @@
-"use client"
+"use client";
 
-import {
-  InputControl,
-  InputDescription,
-  InputGroup,
-  InputHeader,
-  InputLabel,
-  InputOptional,
-  InputRoot,
-} from "@minthe/ui/input"
-import { TooltipInfo } from "@minthe/ui/tooltip"
+import { Input } from "@minthe/ui/input";
+import { Tooltip } from "@minthe/ui/tooltip";
 
-export function InputLabeledDemo() {
-  return (
-    <InputRoot className="w-full max-w-60" name="domain">
-      <InputHeader>
-        <InputLabel>
-          Custom domain
-          <InputOptional>(Optional)</InputOptional>
-        </InputLabel>
-        <TooltipInfo>Public address of your docs</TooltipInfo>
-      </InputHeader>
-      <InputGroup size="base">
-        <InputControl autoComplete="url" placeholder="docs.acme.com" />
-      </InputGroup>
-      <InputDescription>Add a CNAME record first.</InputDescription>
-    </InputRoot>
-  )
-}
+const LabeledExample = () => (
+  <Input.Root className="w-full max-w-60" name="domain">
+    <Input.Header>
+      <Input.Label>
+        Custom domain
+        <Input.Optional>(Optional)</Input.Optional>
+      </Input.Label>
+      <Tooltip.Info>Public address of your docs</Tooltip.Info>
+    </Input.Header>
+    <Input.Group size="base">
+      <Input.Control autoComplete="url" placeholder="docs.acme.com" />
+    </Input.Group>
+    <Input.Description>Add a CNAME record first.</Input.Description>
+  </Input.Root>
+);
+
+export default LabeledExample;

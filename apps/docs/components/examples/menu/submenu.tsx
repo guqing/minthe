@@ -1,49 +1,39 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  Menu,
-  MenuItem,
-  MenuPopup,
-  MenuPortal,
-  MenuPositioner,
-  MenuSeparator,
-  MenuSubmenu,
-  MenuSubmenuTrigger,
-  MenuTrigger,
-} from "@minthe/ui/menu"
+import { Button } from "@minthe/ui/button";
+import { Menu } from "@minthe/ui/menu";
 
-const MenuSubmenuExample = () => (
-  <Menu>
-    <MenuTrigger
+const SubmenuExample = () => (
+  <Menu.Root>
+    <Menu.Trigger
       render={
         <Button size="base" variant="secondary">
           Organize
         </Button>
       }
     />
-    <MenuPortal>
-      <MenuPositioner align="start">
-        <MenuPopup>
-          <MenuItem>Rename</MenuItem>
-          <MenuSubmenu>
-            <MenuSubmenuTrigger>Move to</MenuSubmenuTrigger>
-            <MenuPortal>
-              <MenuPositioner>
-                <MenuPopup>
-                  <MenuItem>Getting started</MenuItem>
-                  <MenuItem>Guides</MenuItem>
-                  <MenuItem>API reference</MenuItem>
-                </MenuPopup>
-              </MenuPositioner>
-            </MenuPortal>
-          </MenuSubmenu>
-          <MenuSeparator />
-          <MenuItem variant="destructive">Archive</MenuItem>
-        </MenuPopup>
-      </MenuPositioner>
-    </MenuPortal>
-  </Menu>
-)
+    <Menu.Portal>
+      <Menu.Positioner align="start">
+        <Menu.Popup>
+          <Menu.Item>Rename</Menu.Item>
+          <Menu.SubmenuRoot>
+            <Menu.SubmenuTrigger>Move to</Menu.SubmenuTrigger>
+            <Menu.Portal>
+              <Menu.Positioner>
+                <Menu.Popup>
+                  <Menu.Item>Getting started</Menu.Item>
+                  <Menu.Item>Guides</Menu.Item>
+                  <Menu.Item>API reference</Menu.Item>
+                </Menu.Popup>
+              </Menu.Positioner>
+            </Menu.Portal>
+          </Menu.SubmenuRoot>
+          <Menu.Separator />
+          <Menu.Item variant="destructive">Archive</Menu.Item>
+        </Menu.Popup>
+      </Menu.Positioner>
+    </Menu.Portal>
+  </Menu.Root>
+);
 
-export default MenuSubmenuExample
+export default SubmenuExample;

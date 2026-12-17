@@ -231,4 +231,8 @@ function MiddleTruncationScript({ nonce }: { nonce?: string }) {
   )
 }
 
-export { MiddleTruncation, MiddleTruncationScript }
+const MiddleTruncationNamespace = Object.assign(MiddleTruncation, {
+  Root: MiddleTruncation,
+})
+
+export { MiddleTruncationNamespace as MiddleTruncation, MiddleTruncationScript }

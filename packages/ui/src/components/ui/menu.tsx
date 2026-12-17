@@ -556,8 +556,28 @@ function MenuContent({
   )
 }
 
+const MenuNamespace = Object.assign(Menu, {
+  Root: Menu,
+  CheckboxItem: MenuCheckboxItem,
+  CheckboxItemIndicator: MenuCheckboxItemIndicator,
+  CheckboxItemSwitch: MenuCheckboxItemSwitch,
+  Item: MenuItem,
+  ItemDescription: MenuItemDescription,
+  ItemShortcut: MenuItemShortcut,
+  Popup: MenuPopup,
+  Portal: MenuPortal,
+  Positioner: MenuPositioner,
+  RadioGroup: MenuRadioGroup,
+  RadioItem: MenuRadioItem,
+  RadioItemIndicator: MenuRadioItemIndicator,
+  Separator: MenuSeparator,
+  SubmenuRoot: MenuSubmenuRoot,
+  SubmenuTrigger: MenuSubmenuTrigger,
+  Trigger: MenuTrigger,
+})
+
 export {
-  Menu,
+  MenuNamespace as Menu,
   MenuBackdrop,
   MenuCheckboxItem,
   MenuCheckboxItemIndicator,

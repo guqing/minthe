@@ -1,15 +1,7 @@
 "use client"
 
 import { ZoomInIcon, ZoomOutIcon } from "./icons"
-import {
-  Mermaid,
-  MermaidActions,
-  MermaidCanvas,
-  MermaidHeader,
-  MermaidLabel,
-  MermaidZoomIn,
-  MermaidZoomOut,
-} from "@minthe/ui/mermaid"
+import { Mermaid } from "@minthe/ui/mermaid"
 
 const SOURCE = `sequenceDiagram
   accTitle: Sign-in flow
@@ -21,20 +13,20 @@ const SOURCE = `sequenceDiagram
 
 export function MermaidNoTitleDemo() {
   return (
-    <Mermaid className="w-full" source={SOURCE}>
-      <MermaidHeader>
-        <MermaidActions>
-          <MermaidZoomOut>
+    <Mermaid.Root className="w-full" source={SOURCE}>
+      <Mermaid.Header>
+        <Mermaid.Actions>
+          <Mermaid.ZoomOut>
             <ZoomOutIcon />
-            <MermaidLabel>Zoom out</MermaidLabel>
-          </MermaidZoomOut>
-          <MermaidZoomIn>
+            <Mermaid.Label>Zoom out</Mermaid.Label>
+          </Mermaid.ZoomOut>
+          <Mermaid.ZoomIn>
             <ZoomInIcon />
-            <MermaidLabel>Zoom in</MermaidLabel>
-          </MermaidZoomIn>
-        </MermaidActions>
-      </MermaidHeader>
-      <MermaidCanvas aria-label="Sign-in flow" />
-    </Mermaid>
+            <Mermaid.Label>Zoom in</Mermaid.Label>
+          </Mermaid.ZoomIn>
+        </Mermaid.Actions>
+      </Mermaid.Header>
+      <Mermaid.Canvas aria-label="Sign-in flow" />
+    </Mermaid.Root>
   )
 }

@@ -1,6 +1,6 @@
 import { PaginationPlayground } from "@/components/playgrounds/pagination"
-import { PaginationButtonsDemo } from "@/components/examples/pagination/buttons"
-import { PaginationLinksDemo } from "@/components/examples/pagination/links"
+import PaginationButtonsDemo from "@/components/examples/pagination/buttons"
+import PaginationLinksDemo from "@/components/examples/pagination/links"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

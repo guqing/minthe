@@ -1,43 +1,34 @@
-"use client"
+"use client";
 
-import {
-  Radio,
-  RadioContent,
-  RadioField,
-  RadioGroup,
-  RadioHeader,
-  RadioIndicator,
-  RadioLabel,
-  RadioOption,
-} from "@minthe/ui/radio"
+import { Radio } from "@minthe/ui/radio";
 
 const FORMATS = [
   { label: "Markdown", value: "md" },
   { label: "MDX", value: "mdx" },
   { label: "HTML", value: "html" },
-]
+];
 
-export function RadioHorizontalDemo() {
-  return (
-    <RadioField name="format">
-      <RadioGroup
-        aria-label="Export format"
-        className="flex-row gap-5"
-        defaultValue="mdx"
-      >
-        {FORMATS.map((format) => (
-          <RadioOption key={format.value}>
-            <Radio value={format.value}>
-              <RadioIndicator />
-            </Radio>
-            <RadioContent>
-              <RadioHeader>
-                <RadioLabel>{format.label}</RadioLabel>
-              </RadioHeader>
-            </RadioContent>
-          </RadioOption>
-        ))}
-      </RadioGroup>
-    </RadioField>
-  )
-}
+const HorizontalExample = () => (
+  <Radio.Field name="format">
+    <Radio.Group
+      aria-label="Export format"
+      className="flex-row gap-5"
+      defaultValue="mdx"
+    >
+      {FORMATS.map((format) => (
+        <Radio.Option key={format.value}>
+          <Radio.Root value={format.value}>
+            <Radio.Indicator />
+          </Radio.Root>
+          <Radio.Content>
+            <Radio.Header>
+              <Radio.Label>{format.label}</Radio.Label>
+            </Radio.Header>
+          </Radio.Content>
+        </Radio.Option>
+      ))}
+    </Radio.Group>
+  </Radio.Field>
+);
+
+export default HorizontalExample;

@@ -1,58 +1,58 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import { OTPInput, OTPInputDescription, OTPInputError, OTPInputGroup, OTPInputHeader, OTPInputLabel, OTPInputSeparator, OTPInputSlot } from "@minthe/ui/otp-input"
-import { useEffect, useRef, useState } from "react"
+import { Button } from "@minthe/ui/button";
+import { OTPInput } from "@minthe/ui/otp-input";
+import { useEffect, useRef, useState } from "react";
 
-const CODE = "123456"
-const VERIFY_DELAY = 800
+const CODE = "123456";
+const VERIFY_DELAY = 800;
 
-type Status = "idle" | "verifying" | "accepted" | "rejected"
+type Status = "idle" | "verifying" | "accepted" | "rejected";
 
-export function OTPInputVerifyDemo() {
-  const [value, setValue] = useState("")
-  const [status, setStatus] = useState<Status>("idle")
-  const root = useRef<HTMLFieldSetElement>(null)
-  const timer = useRef<ReturnType<typeof setTimeout>>(null)
+const VerifyExample = () => {
+  const [value, setValue] = useState("");
+  const [status, setStatus] = useState<Status>("idle");
+  const root = useRef<HTMLFieldSetElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout>>(null);
 
   useEffect(
     () => () => {
       if (timer.current !== null) {
-        clearTimeout(timer.current)
+        clearTimeout(timer.current);
       }
     },
     []
-  )
+  );
 
   const verify = (code: string) => {
-    setStatus("verifying")
+    setStatus("verifying");
     timer.current = setTimeout(() => {
       if (code === CODE) {
-        setStatus("accepted")
-        return
+        setStatus("accepted");
+        return;
       }
-      setStatus("rejected")
-      setValue("")
-      root.current?.querySelector("input")?.focus()
-    }, VERIFY_DELAY)
-  }
+      setStatus("rejected");
+      setValue("");
+      root.current?.querySelector("input")?.focus();
+    }, VERIFY_DELAY);
+  };
 
   return (
     <form
       className="flex w-fit flex-col gap-3"
       onSubmit={(event) => {
-        event.preventDefault()
-        verify(value)
+        event.preventDefault();
+        verify(value);
       }}
     >
-      <OTPInput
+      <OTPInput.Root
         invalid={status === "rejected"}
         length={6}
         name="code"
         onValueChange={(next) => {
-          setValue(next)
+          setValue(next);
           if (status === "rejected") {
-            setStatus("idle")
+            setStatus("idle");
           }
         }}
         onValueComplete={verify}
@@ -60,27 +60,27 @@ export function OTPInputVerifyDemo() {
         ref={root}
         value={value}
       >
-        <OTPInputHeader>
-          <OTPInputLabel>Verification code</OTPInputLabel>
-        </OTPInputHeader>
-        <OTPInputGroup size="base">
-          <OTPInputSlot />
-          <OTPInputSlot />
-          <OTPInputSlot />
-          <OTPInputSeparator />
-          <OTPInputSlot />
-          <OTPInputSlot />
-          <OTPInputSlot />
-        </OTPInputGroup>
-        <OTPInputDescription>
+        <OTPInput.Header>
+          <OTPInput.Label>Verification code</OTPInput.Label>
+        </OTPInput.Header>
+        <OTPInput.Group size="base">
+          <OTPInput.Slot />
+          <OTPInput.Slot />
+          <OTPInput.Slot />
+          <OTPInput.Separator />
+          <OTPInput.Slot />
+          <OTPInput.Slot />
+          <OTPInput.Slot />
+        </OTPInput.Group>
+        <OTPInput.Description>
           {status === "accepted"
             ? "Code accepted."
             : "Enter the code we emailed you."}
-        </OTPInputDescription>
+        </OTPInput.Description>
         {status === "rejected" ? (
-          <OTPInputError match>That code is wrong. Try again.</OTPInputError>
+          <OTPInput.Error match>That code is wrong. Try again.</OTPInput.Error>
         ) : null}
-      </OTPInput>
+      </OTPInput.Root>
       <Button
         disabled={value.length < 6}
         loading={status === "verifying"}
@@ -91,5 +91,7 @@ export function OTPInputVerifyDemo() {
         Verify
       </Button>
     </form>
-  )
-}
+  );
+};
+
+export default VerifyExample;

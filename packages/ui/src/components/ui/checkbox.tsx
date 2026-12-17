@@ -211,8 +211,19 @@ function CheckboxDescription({
   )
 }
 
+const CheckboxNamespace = Object.assign(Checkbox, {
+  Root: Checkbox,
+  Content: CheckboxContent,
+  Description: CheckboxDescription,
+  Field: CheckboxField,
+  Header: CheckboxHeader,
+  Hint: CheckboxHint,
+  Indicator: CheckboxIndicator,
+  Label: CheckboxLabel,
+})
+
 export {
-  Checkbox,
+  CheckboxNamespace as Checkbox,
   CheckboxContent,
   CheckboxDescription,
   CheckboxField,

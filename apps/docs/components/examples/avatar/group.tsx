@@ -1,13 +1,8 @@
 "use client";
 
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarGroup,
-  AvatarOverflow,
-  type AvatarGroupSize,
-} from "@minthe/ui/avatar";
-import { Menu, MenuContent, MenuItem, MenuTrigger } from "@minthe/ui/menu";
+import { Avatar } from "@minthe/ui/avatar";
+import type { AvatarGroupSize } from "@minthe/ui/avatar";
+import { Menu } from "@minthe/ui/menu";
 
 const PEOPLE = [
   "Ada Lovelace",
@@ -24,29 +19,40 @@ type OverflowProps = {
 };
 
 const Overflow = ({ hidden, size }: OverflowProps) => (
-  <Menu>
-    <MenuTrigger render={<AvatarOverflow count={hidden.length} size={size} />} />
-    <MenuContent align="start">
-      {PEOPLE.slice(PEOPLE.length - hidden.length).map((name) => (
-        <MenuItem key={name}>
-          <Avatar size={16}>
-            <AvatarFallback>{name}</AvatarFallback>
-          </Avatar>
-          {name}
-        </MenuItem>
-      ))}
-    </MenuContent>
-  </Menu>
+  <Menu.Root>
+    <Menu.Trigger
+      render={<Avatar.Overflow count={hidden.length} size={size} />}
+    />
+    <Menu.Portal>
+      <Menu.Positioner align="start">
+        <Menu.Popup>
+          {PEOPLE.slice(PEOPLE.length - hidden.length).map((name) => (
+            <Menu.Item key={name}>
+              <Avatar.Root size={16}>
+                <Avatar.Fallback>{name}</Avatar.Fallback>
+              </Avatar.Root>
+              {name}
+            </Menu.Item>
+          ))}
+        </Menu.Popup>
+      </Menu.Positioner>
+    </Menu.Portal>
+  </Menu.Root>
 );
 
 const GroupExample = () => (
-  <AvatarGroup aria-label="Collaborators" max={4} overflow={Overflow} size={32}>
+  <Avatar.Group
+    aria-label="Collaborators"
+    max={4}
+    overflow={Overflow}
+    size={32}
+  >
     {PEOPLE.map((name) => (
-      <Avatar aria-label={name} key={name} size={32}>
-        <AvatarFallback>{name}</AvatarFallback>
-      </Avatar>
+      <Avatar.Root aria-label={name} key={name} size={32}>
+        <Avatar.Fallback>{name}</Avatar.Fallback>
+      </Avatar.Root>
     ))}
-  </AvatarGroup>
+  </Avatar.Group>
 );
 
 export default GroupExample;

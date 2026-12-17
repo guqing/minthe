@@ -356,8 +356,20 @@ function CardMedia({ className, ...props }: React.ComponentProps<"div">) {
   )
 }
 
+const CardNamespace = Object.assign(Card, {
+  Root: Card,
+  Content: CardContent,
+  Description: CardDescription,
+  Footer: CardFooter,
+  Group: CardGroup,
+  Icon: CardIcon,
+  Image: CardImage,
+  Link: CardLink,
+  Title: CardTitle,
+})
+
 export {
-  Card,
+  CardNamespace as Card,
   CardAction,
   CardContent,
   CardDescription,

@@ -23,4 +23,8 @@ function Separator({
   )
 }
 
-export { Separator }
+const SeparatorNamespace = Object.assign(Separator, {
+  Root: Separator,
+})
+
+export { SeparatorNamespace as Separator }

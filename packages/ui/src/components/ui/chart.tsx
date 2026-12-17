@@ -1625,8 +1625,20 @@ function ChartTable({
 
 const ChartRoot = Chart
 
+const ChartNamespace = Object.assign(Chart, {
+  Root: Chart,
+  Bars: ChartBars,
+  Distribution: ChartDistribution,
+  Funnel: ChartFunnel,
+  Header: ChartHeader,
+  Legend: ChartLegend,
+  Lines: ChartLines,
+  Sankey: ChartSankey,
+  Title: ChartTitle,
+})
+
 export {
-  Chart,
+  ChartNamespace as Chart,
   ChartBars,
   ChartDistribution,
   ChartFunnel,

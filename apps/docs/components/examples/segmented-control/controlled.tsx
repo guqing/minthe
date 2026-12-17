@@ -1,7 +1,7 @@
 "use client";
 
+import { SegmentedControl } from "@minthe/ui/segmented-control";
 import { useState } from "react";
-import { SegmentedControl, SegmentedControlItem } from "@minthe/ui/segmented-control";
 
 const PLANS = [
   { label: "Monthly", price: "$300 per month", value: "monthly" },
@@ -13,17 +13,17 @@ const ControlledExample = () => {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      <SegmentedControl
+      <SegmentedControl.Root
         aria-label="Billing period"
         onValueChange={setPeriod}
         value={period}
       >
         {PLANS.map((plan) => (
-          <SegmentedControlItem key={plan.value} value={plan.value}>
+          <SegmentedControl.Item key={plan.value} value={plan.value}>
             {plan.label}
-          </SegmentedControlItem>
+          </SegmentedControl.Item>
         ))}
-      </SegmentedControl>
+      </SegmentedControl.Root>
       <p className="text-14-regular text-text-main-base tabular-nums">
         Pro: {PLANS.find((plan) => plan.value === period)?.price}
       </p>

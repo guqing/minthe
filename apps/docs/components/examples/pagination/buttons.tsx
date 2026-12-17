@@ -1,19 +1,9 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  Pagination,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationList,
-  PaginationNext,
-  PaginationPage,
-  PaginationPrevious,
-  PaginationStatus,
-  paginationItems,
-} from "@minthe/ui/pagination"
+import { Pagination, paginationItems } from "@minthe/ui/pagination";
+import { useState } from "react";
 
-type IconProps = { children: React.ReactNode; className?: string }
+type IconProps = { children: React.ReactNode; className?: string };
 
 const Icon = ({ children, className }: IconProps) => (
   <svg
@@ -30,75 +20,77 @@ const Icon = ({ children, className }: IconProps) => (
   >
     {children}
   </svg>
-)
+);
 
 const ChevronLeft = () => (
   <Icon>
     <path d="M10 2.67L5.14 7.53C4.88 7.79 4.88 8.21 5.14 8.47L10 13.33" />
   </Icon>
-)
+);
 
 const ChevronRight = () => (
   <Icon>
     <path d="M6 2.67L10.86 7.53C11.12 7.79 11.12 8.21 10.86 8.47L6 13.33" />
   </Icon>
-)
+);
 
-const TOTAL = 248
-const PAGE_SIZE = 20
-const COUNT = Math.ceil(TOTAL / PAGE_SIZE)
+const TOTAL = 248;
+const PAGE_SIZE = 20;
+const COUNT = Math.ceil(TOTAL / PAGE_SIZE);
 
-export function PaginationButtonsDemo() {
-  const [page, setPage] = useState(1)
-  const first = (page - 1) * PAGE_SIZE + 1
-  const last = Math.min(page * PAGE_SIZE, TOTAL)
+const ButtonsExample = () => {
+  const [page, setPage] = useState(1);
+  const first = (page - 1) * PAGE_SIZE + 1;
+  const last = Math.min(page * PAGE_SIZE, TOTAL);
 
   return (
-    <Pagination aria-label="Changelog pages">
-      <PaginationStatus>
+    <Pagination.Root aria-label="Changelog pages">
+      <Pagination.Status>
         Showing {first} to {last} of {TOTAL} updates
-      </PaginationStatus>
-      <PaginationList>
-        <PaginationItem>
-          <PaginationPrevious
+      </Pagination.Status>
+      <Pagination.List>
+        <Pagination.Item>
+          <Pagination.Previous
             aria-label="Previous page"
             disabled={page === 1}
             onClick={() => {
-              setPage(page - 1)
+              setPage(page - 1);
             }}
           >
             <ChevronLeft />
-          </PaginationPrevious>
-        </PaginationItem>
+          </Pagination.Previous>
+        </Pagination.Item>
         {paginationItems({ count: COUNT, page }).map((entry) => (
-          <PaginationItem key={entry}>
+          <Pagination.Item key={entry}>
             {typeof entry === "number" ? (
-              <PaginationPage
+              <Pagination.Page
                 aria-label={`Page ${entry}`}
                 current={entry === page}
                 onClick={() => {
-                  setPage(entry)
+                  setPage(entry);
                 }}
               >
                 {entry}
-              </PaginationPage>
+              </Pagination.Page>
             ) : (
-              <PaginationEllipsis>…</PaginationEllipsis>
+              <Pagination.Ellipsis>…</Pagination.Ellipsis>
             )}
-          </PaginationItem>
+          </Pagination.Item>
         ))}
-        <PaginationItem>
-          <PaginationNext
+        <Pagination.Item>
+          <Pagination.Next
             aria-label="Next page"
             disabled={page === COUNT}
             onClick={() => {
-              setPage(page + 1)
+              setPage(page + 1);
             }}
           >
             <ChevronRight />
-          </PaginationNext>
-        </PaginationItem>
-      </PaginationList>
-    </Pagination>
-  )
-}
+          </Pagination.Next>
+        </Pagination.Item>
+      </Pagination.List>
+    </Pagination.Root>
+  );
+};
+
+export default ButtonsExample;

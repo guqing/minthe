@@ -369,8 +369,16 @@ function AvatarOverflow({
   )
 }
 
+const AvatarNamespace = Object.assign(Avatar, {
+  Root: Avatar,
+  Fallback: AvatarFallback,
+  Group: AvatarGroup,
+  Image: AvatarImage,
+  Overflow: AvatarOverflow,
+})
+
 export {
-  Avatar,
+  AvatarNamespace as Avatar,
   AvatarFallback,
   AvatarGroup,
   AvatarImage,

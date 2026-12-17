@@ -1,24 +1,24 @@
 "use client"
 
-import { DateRangePicker, DateRangePickerCalendar, DateRangePickerHeader, DateRangePickerLabel, DateRangePickerPortal, DateRangePickerPositioner, DateRangePickerPopup, DateRangePickerTrigger } from "@minthe/ui/date-range-picker"
+import { DateRangePicker } from "@minthe/ui/date-range-picker";
 
-export function DateRangePickerCalendarOnlyDemo() {
-  return (
-    <DateRangePicker
-      defaultValue={{ end: "2026-11-14", start: "2026-11-03" }}
-      name="sprint"
-    >
-      <DateRangePickerHeader>
-        <DateRangePickerLabel>Sprint</DateRangePickerLabel>
-      </DateRangePickerHeader>
-      <DateRangePickerTrigger size="base" />
-      <DateRangePickerPortal>
-        <DateRangePickerPositioner>
-          <DateRangePickerPopup>
-            <DateRangePickerCalendar />
-          </DateRangePickerPopup>
-        </DateRangePickerPositioner>
-      </DateRangePickerPortal>
-    </DateRangePicker>
-  )
-}
+const CalendarOnlyExample = () => (
+  <DateRangePicker.Root
+    defaultValue={{ end: "2026-11-14", start: "2026-11-03" }}
+    name="sprint"
+  >
+    <DateRangePicker.Header>
+      <DateRangePicker.Label>Sprint</DateRangePicker.Label>
+    </DateRangePicker.Header>
+    <DateRangePicker.Trigger size="base" />
+    <DateRangePicker.Portal>
+      <DateRangePicker.Positioner>
+        <DateRangePicker.Popup>
+          <DateRangePicker.Calendar />
+        </DateRangePicker.Popup>
+      </DateRangePicker.Positioner>
+    </DateRangePicker.Portal>
+  </DateRangePicker.Root>
+);
+
+export default CalendarOnlyExample;

@@ -91,4 +91,10 @@ function FrameCaption({
   )
 }
 
-export { Frame, FrameCaption, FrameContent }
+const FrameNamespace = Object.assign(Frame, {
+  Root: Frame,
+  Caption: FrameCaption,
+  Content: FrameContent,
+})
+
+export { FrameNamespace as Frame, FrameCaption, FrameContent }

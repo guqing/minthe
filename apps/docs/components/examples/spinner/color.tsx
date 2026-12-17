@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Spinner } from "@minthe/ui/spinner";
 

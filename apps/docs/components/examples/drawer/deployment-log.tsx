@@ -1,20 +1,7 @@
 "use client"
 
-import { Button } from "@minthe/ui/button"
-import {
-  Drawer,
-  DrawerBackdrop,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerPopup,
-  DrawerPortal,
-  DrawerTitle,
-  DrawerTrigger,
-  DrawerViewport,
-} from "@minthe/ui/drawer"
+import { Button } from "@minthe/ui/button";
+import { Drawer } from "@minthe/ui/drawer";
 
 const STEPS = [
   "Cloning the repository",
@@ -31,28 +18,28 @@ const STEPS = [
   "Updating llms.txt",
   "Purging the cache",
   "Deployment live",
-]
+];
 
-const DrawerDeploymentLogExample = () => (
-  <Drawer>
-    <DrawerTrigger
+const DeploymentLogExample = () => (
+  <Drawer.Root>
+    <Drawer.Trigger
       render={
         <Button size="base" variant="secondary">
           View deployment
         </Button>
       }
     />
-    <DrawerPortal>
-      <DrawerBackdrop />
-      <DrawerViewport>
-        <DrawerPopup>
-          <DrawerHeader>
-            <DrawerTitle>Deployment #1482</DrawerTitle>
-            <DrawerDescription>
+    <Drawer.Portal>
+      <Drawer.Backdrop />
+      <Drawer.Viewport>
+        <Drawer.Popup>
+          <Drawer.Header>
+            <Drawer.Title>Deployment #1482</Drawer.Title>
+            <Drawer.Description>
               Triggered by a push to main 4 minutes ago.
-            </DrawerDescription>
-          </DrawerHeader>
-          <DrawerContent>
+            </Drawer.Description>
+          </Drawer.Header>
+          <Drawer.Content>
             <ol className="flex flex-col gap-3">
               {STEPS.map((step, index) => (
                 <li className="flex gap-3 text-14-regular" key={step}>
@@ -63,20 +50,20 @@ const DrawerDeploymentLogExample = () => (
                 </li>
               ))}
             </ol>
-          </DrawerContent>
-          <DrawerFooter>
-            <DrawerClose
+          </Drawer.Content>
+          <Drawer.Footer>
+            <Drawer.Close
               render={
                 <Button size="base" variant="secondary">
                   Close
                 </Button>
               }
             />
-          </DrawerFooter>
-        </DrawerPopup>
-      </DrawerViewport>
-    </DrawerPortal>
-  </Drawer>
-)
+          </Drawer.Footer>
+        </Drawer.Popup>
+      </Drawer.Viewport>
+    </Drawer.Portal>
+  </Drawer.Root>
+);
 
-export default DrawerDeploymentLogExample
+export default DeploymentLogExample;

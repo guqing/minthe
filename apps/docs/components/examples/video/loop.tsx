@@ -1,14 +1,6 @@
-"use client"
+"use client";
 
-import {
-  VideoLoop,
-  VideoLoopCaption,
-  VideoLoopLabel,
-  VideoLoopMedia,
-  VideoLoopPlayer,
-  VideoLoopShow,
-  VideoLoopToggle,
-} from "@minthe/ui/video"
+import { VideoLoop } from "@minthe/ui/video";
 
 const PlayLargeIcon = () => (
   <svg
@@ -23,7 +15,7 @@ const PlayLargeIcon = () => (
       fill="currentColor"
     />
   </svg>
-)
+);
 
 const PauseLargeIcon = () => (
   <svg
@@ -43,32 +35,32 @@ const PauseLargeIcon = () => (
       y="2.5"
     />
   </svg>
-)
+);
 
-export function VideoLoopDemo() {
-  return (
-    <VideoLoop className="w-full max-w-160">
-      <VideoLoopPlayer>
-        <VideoLoopMedia
-          aria-label="Light moving across a mint leaf"
-          poster="/video/mint-poster.jpg"
-          src="/video/mint.mp4"
-        />
-        <VideoLoopToggle>
-          <VideoLoopShow when="playing">
-            <PauseLargeIcon />
-            <VideoLoopLabel>Pause animation</VideoLoopLabel>
-          </VideoLoopShow>
-          <VideoLoopShow when="paused">
-            <PlayLargeIcon />
-            <VideoLoopLabel>Play animation</VideoLoopLabel>
-          </VideoLoopShow>
-        </VideoLoopToggle>
-      </VideoLoopPlayer>
-      <VideoLoopCaption>
-        Plays muted on a loop once it is on screen, unless the system asks for
-        less motion.
-      </VideoLoopCaption>
-    </VideoLoop>
-  )
-}
+const LoopExample = () => (
+  <VideoLoop.Root className="w-full max-w-160">
+    <VideoLoop.Player>
+      <VideoLoop.Media
+        aria-label="Light moving across a mint leaf"
+        poster="/video/mint-poster.jpg"
+        src="/video/mint.mp4"
+      />
+      <VideoLoop.Toggle>
+        <VideoLoop.Show when="playing">
+          <PauseLargeIcon />
+          <VideoLoop.Label>Pause animation</VideoLoop.Label>
+        </VideoLoop.Show>
+        <VideoLoop.Show when="paused">
+          <PlayLargeIcon />
+          <VideoLoop.Label>Play animation</VideoLoop.Label>
+        </VideoLoop.Show>
+      </VideoLoop.Toggle>
+    </VideoLoop.Player>
+    <VideoLoop.Caption>
+      Plays muted on a loop once it is on screen, unless the system asks for
+      less motion.
+    </VideoLoop.Caption>
+  </VideoLoop.Root>
+);
+
+export default LoopExample;

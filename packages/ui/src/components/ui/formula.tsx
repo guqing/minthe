@@ -123,7 +123,15 @@ function FormulaText({
   )
 }
 
+const Formula = {
+  Inline: FormulaInline,
+  Block: FormulaBlock,
+  Error: FormulaError,
+  Label: FormulaLabel,
+}
+
 export {
+  Formula,
   FormulaBlock,
   FormulaError,
   FormulaInline,

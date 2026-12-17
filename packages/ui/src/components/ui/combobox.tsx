@@ -716,8 +716,38 @@ function ComboboxContent({
 const useFilter = ComboboxPrimitive.useFilter
 const useFilteredItems = ComboboxPrimitive.useFilteredItems
 
+const ComboboxNamespace = Object.assign(Combobox, {
+  Root: Combobox,
+  Chip: ComboboxChip,
+  ChipLabel: ComboboxChipLabel,
+  ChipRemove: ComboboxChipRemove,
+  Chips: ComboboxChips,
+  Clear: ComboboxClear,
+  Collection: ComboboxCollection,
+  Description: ComboboxDescription,
+  Empty: ComboboxEmpty,
+  Error: ComboboxError,
+  Field: ComboboxField,
+  Group: ComboboxGroup,
+  GroupLabel: ComboboxGroupLabel,
+  Header: ComboboxHeader,
+  Input: ComboboxInput,
+  InputGroup: ComboboxInputGroup,
+  Item: ComboboxItem,
+  ItemIndicator: ComboboxItemIndicator,
+  ItemText: ComboboxItemText,
+  Label: ComboboxLabel,
+  List: ComboboxList,
+  Popup: ComboboxPopup,
+  Portal: ComboboxPortal,
+  Positioner: ComboboxPositioner,
+  Separator: ComboboxSeparator,
+  Trigger: ComboboxTrigger,
+  Value: ComboboxValue,
+})
+
 export {
-  Combobox,
+  ComboboxNamespace as Combobox,
   ComboboxBackdrop,
   ComboboxChip,
   ComboboxChipLabel,

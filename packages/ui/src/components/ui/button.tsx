@@ -211,4 +211,8 @@ function Button({
   )
 }
 
-export { Button }
+const ButtonNamespace = Object.assign(Button, {
+  Root: Button,
+})
+
+export { ButtonNamespace as Button }

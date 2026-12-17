@@ -170,8 +170,16 @@ function TabsContent({
   return <TabsPanel data-slot="tabs-content" className={className} {...props} />
 }
 
+const TabsNamespace = Object.assign(Tabs, {
+  Root: Tabs,
+  Indicator: TabsIndicator,
+  List: TabsList,
+  Panel: TabsPanel,
+  Tab: TabsTab,
+})
+
 export {
-  Tabs,
+  TabsNamespace as Tabs,
   TabsContent,
   TabsIndicator,
   TabsList,

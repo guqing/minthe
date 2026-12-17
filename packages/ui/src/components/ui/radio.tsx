@@ -306,8 +306,22 @@ function RadioGroupItem(props: RadioPrimitive.Root.Props) {
   )
 }
 
+const RadioNamespace = Object.assign(Radio, {
+  Root: Radio,
+  Content: RadioContent,
+  Description: RadioDescription,
+  Field: RadioField,
+  Group: RadioGroup,
+  Header: RadioHeader,
+  Hint: RadioHint,
+  Indicator: RadioIndicator,
+  Label: RadioLabel,
+  Legend: RadioLegend,
+  Option: RadioOption,
+})
+
 export {
-  Radio,
+  RadioNamespace as Radio,
   RadioContent,
   RadioDescription,
   RadioField,

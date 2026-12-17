@@ -1,8 +1,8 @@
 import { TablePlayground } from "@/components/playgrounds/table"
-import { TableSortableDemo } from "@/components/examples/table/sortable"
-import { TableSelectionAndActionsDemo } from "@/components/examples/table/selection-and-actions"
-import { TableSelectCellDemo } from "@/components/examples/table/select-cell"
-import { TablePagesDemo } from "@/components/examples/table/pages"
+import TableSortableDemo from "@/components/examples/table/sortable"
+import TableSelectionAndActionsDemo from "@/components/examples/table/selection-and-actions"
+import TableSelectCellDemo from "@/components/examples/table/select-cell"
+import TablePagesDemo from "@/components/examples/table/pages"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

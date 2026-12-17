@@ -517,8 +517,14 @@ const ImageLightbox = Object.assign(ImageLightboxRoot, {
   Close: ImageLightboxClose,
 })
 
+const ImageNamespace = Object.assign(Image, {
+  Root: Image,
+  Caption: ImageCaption,
+  Media: ImageMedia,
+})
+
 export {
-  Image,
+  ImageNamespace as Image,
   ImageCaption,
   ImageLightbox,
   ImageLightboxActions,

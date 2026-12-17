@@ -1,56 +1,48 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  Popover,
-  PopoverHeader,
-  PopoverPopup,
-  PopoverPortal,
-  PopoverPositioner,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@minthe/ui/popover"
-import { Switch, SwitchContent, SwitchField, SwitchHeader, SwitchLabel, SwitchThumb } from "@minthe/ui/switch"
+import { Button } from "@minthe/ui/button";
+import { Popover } from "@minthe/ui/popover";
+import { Switch } from "@minthe/ui/switch";
 
-const PopoverSettingsExample = () => (
-  <Popover>
-    <PopoverTrigger
+const SettingsExample = () => (
+  <Popover.Root>
+    <Popover.Trigger
       render={
         <Button size="base" variant="secondary">
           Page settings
         </Button>
       }
     />
-    <PopoverPortal>
-      <PopoverPositioner align="start">
-        <PopoverPopup className="w-72">
-          <PopoverHeader>
-            <PopoverTitle>Page settings</PopoverTitle>
-          </PopoverHeader>
-          <SwitchField side="end">
-            <Switch defaultChecked size="small">
-              <SwitchThumb />
-            </Switch>
-            <SwitchContent>
-              <SwitchHeader>
-                <SwitchLabel>Show in navigation</SwitchLabel>
-              </SwitchHeader>
-            </SwitchContent>
-          </SwitchField>
-          <SwitchField side="end">
-            <Switch size="small">
-              <SwitchThumb />
-            </Switch>
-            <SwitchContent>
-              <SwitchHeader>
-                <SwitchLabel>Hide from search</SwitchLabel>
-              </SwitchHeader>
-            </SwitchContent>
-          </SwitchField>
-        </PopoverPopup>
-      </PopoverPositioner>
-    </PopoverPortal>
-  </Popover>
-)
+    <Popover.Portal>
+      <Popover.Positioner align="start">
+        <Popover.Popup className="w-72">
+          <Popover.Header>
+            <Popover.Title>Page settings</Popover.Title>
+          </Popover.Header>
+          <Switch.Field side="end">
+            <Switch.Root defaultChecked size="small">
+              <Switch.Thumb />
+            </Switch.Root>
+            <Switch.Content>
+              <Switch.Header>
+                <Switch.Label>Show in navigation</Switch.Label>
+              </Switch.Header>
+            </Switch.Content>
+          </Switch.Field>
+          <Switch.Field side="end">
+            <Switch.Root size="small">
+              <Switch.Thumb />
+            </Switch.Root>
+            <Switch.Content>
+              <Switch.Header>
+                <Switch.Label>Hide from search</Switch.Label>
+              </Switch.Header>
+            </Switch.Content>
+          </Switch.Field>
+        </Popover.Popup>
+      </Popover.Positioner>
+    </Popover.Portal>
+  </Popover.Root>
+);
 
-export default PopoverSettingsExample
+export default SettingsExample;

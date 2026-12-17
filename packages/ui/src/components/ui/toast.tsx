@@ -779,8 +779,21 @@ function useManager(): ToastManager {
   )
 }
 
+const ToastNamespace = Object.assign(Toast, {
+  Root: ToastRoot,
+  Action: ToastAction,
+  Close: ToastClose,
+  Content: ToastContent,
+  Description: ToastDescription,
+  List: ToastList,
+  Portal: ToastPortal,
+  Provider: ToastProvider,
+  Title: ToastTitle,
+  Viewport: ToastViewport,
+})
+
 export {
-  Toast,
+  ToastNamespace as Toast,
   ToastAction,
   ToastClose,
   ToastContent,

@@ -62,8 +62,16 @@ function FieldControl({ className, ...props }: FieldPrimitive.Control.Props) {
   )
 }
 
+const FieldNamespace = Object.assign(Field, {
+  Root: Field,
+  Control: FieldControl,
+  Description: FieldDescription,
+  Error: FieldError,
+  Label: FieldLabel,
+})
+
 export {
-  Field,
+  FieldNamespace as Field,
   FieldControl,
   FieldDescription,
   FieldError,

@@ -1,31 +1,10 @@
-"use client"
+"use client";
 
-import { Fragment } from "react"
-import {
-  Combobox,
-  ComboboxClear,
-  ComboboxCollection,
-  ComboboxEmpty,
-  ComboboxField,
-  ComboboxGroup,
-  ComboboxGroupLabel,
-  ComboboxHeader,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxItemText,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPortal,
-  ComboboxPositioner,
-  ComboboxSeparator,
-  ComboboxTrigger,
-} from "@minthe/ui/combobox"
+import { Combobox } from "@minthe/ui/combobox";
+import { Fragment } from "react";
 
-type Region = { label: string; value: string }
-type RegionGroup = { items: Region[]; value: string }
+type Region = { label: string; value: string };
+type RegionGroup = { items: Region[]; value: string };
 
 const GROUPS: RegionGroup[] = [
   {
@@ -44,52 +23,52 @@ const GROUPS: RegionGroup[] = [
     ],
     value: "North America",
   },
-]
+];
 
-const UNAVAILABLE = new Set(["cle1"])
+const UNAVAILABLE = new Set(["cle1"]);
 
-export function ComboboxGroupsDemo() {
-  return (
-    <ComboboxField className="w-60" name="region">
-      <ComboboxHeader>
-        <ComboboxLabel>Region</ComboboxLabel>
-      </ComboboxHeader>
-      <Combobox items={GROUPS}>
-        <ComboboxInputGroup size="base">
-          <ComboboxInput placeholder="Search regions" />
-          <ComboboxClear />
-          <ComboboxTrigger />
-        </ComboboxInputGroup>
-        <ComboboxPortal>
-          <ComboboxPositioner>
-            <ComboboxPopup>
-              <ComboboxEmpty>No region found.</ComboboxEmpty>
-              <ComboboxList>
-                {(group: RegionGroup, index: number) => (
-                  <Fragment key={group.value}>
-                    {index > 0 ? <ComboboxSeparator /> : null}
-                    <ComboboxGroup items={group.items}>
-                      <ComboboxGroupLabel>{group.value}</ComboboxGroupLabel>
-                      <ComboboxCollection>
-                        {(region: Region) => (
-                          <ComboboxItem
-                            disabled={UNAVAILABLE.has(region.value)}
-                            key={region.value}
-                            value={region}
-                          >
-                            <ComboboxItemIndicator />
-                            <ComboboxItemText>{region.label}</ComboboxItemText>
-                          </ComboboxItem>
-                        )}
-                      </ComboboxCollection>
-                    </ComboboxGroup>
-                  </Fragment>
-                )}
-              </ComboboxList>
-            </ComboboxPopup>
-          </ComboboxPositioner>
-        </ComboboxPortal>
-      </Combobox>
-    </ComboboxField>
-  )
-}
+const GroupsExample = () => (
+  <Combobox.Field className="w-60" name="region">
+    <Combobox.Header>
+      <Combobox.Label>Region</Combobox.Label>
+    </Combobox.Header>
+    <Combobox.Root items={GROUPS}>
+      <Combobox.InputGroup size="base">
+        <Combobox.Input placeholder="Search regions" />
+        <Combobox.Clear />
+        <Combobox.Trigger />
+      </Combobox.InputGroup>
+      <Combobox.Portal>
+        <Combobox.Positioner>
+          <Combobox.Popup>
+            <Combobox.Empty>No region found.</Combobox.Empty>
+            <Combobox.List>
+              {(group: RegionGroup, index: number) => (
+                <Fragment key={group.value}>
+                  {index > 0 ? <Combobox.Separator /> : null}
+                  <Combobox.Group items={group.items}>
+                    <Combobox.GroupLabel>{group.value}</Combobox.GroupLabel>
+                    <Combobox.Collection>
+                      {(region: Region) => (
+                        <Combobox.Item
+                          disabled={UNAVAILABLE.has(region.value)}
+                          key={region.value}
+                          value={region}
+                        >
+                          <Combobox.ItemIndicator />
+                          <Combobox.ItemText>{region.label}</Combobox.ItemText>
+                        </Combobox.Item>
+                      )}
+                    </Combobox.Collection>
+                  </Combobox.Group>
+                </Fragment>
+              )}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
+    </Combobox.Root>
+  </Combobox.Field>
+);
+
+export default GroupsExample;

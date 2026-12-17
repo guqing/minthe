@@ -1,30 +1,22 @@
-"use client"
+"use client";
 
-import {
-  TextareaControl,
-  TextareaDescription,
-  TextareaGroup,
-  TextareaHeader,
-  TextareaLabel,
-  TextareaOptional,
-  TextareaRoot,
-} from "@minthe/ui/textarea"
-import { TooltipInfo } from "@minthe/ui/tooltip"
+import { Textarea } from "@minthe/ui/textarea";
+import { Tooltip } from "@minthe/ui/tooltip";
 
-export function TextareaLabeledDemo() {
-  return (
-    <TextareaRoot className="w-60" name="description">
-      <TextareaHeader>
-        <TextareaLabel>
-          Page description
-          <TextareaOptional>(Optional)</TextareaOptional>
-        </TextareaLabel>
-        <TooltipInfo>Search engines show this under the page title</TooltipInfo>
-      </TextareaHeader>
-      <TextareaGroup>
-        <TextareaControl placeholder="What this page covers" />
-      </TextareaGroup>
-      <TextareaDescription>Keep it under 160 characters.</TextareaDescription>
-    </TextareaRoot>
-  )
-}
+const LabeledExample = () => (
+  <Textarea.Root className="w-60" name="description">
+    <Textarea.Header>
+      <Textarea.Label>
+        Page description
+        <Textarea.Optional>(Optional)</Textarea.Optional>
+      </Textarea.Label>
+      <Tooltip.Info>Search engines show this under the page title</Tooltip.Info>
+    </Textarea.Header>
+    <Textarea.Group>
+      <Textarea.Control placeholder="What this page covers" />
+    </Textarea.Group>
+    <Textarea.Description>Keep it under 160 characters.</Textarea.Description>
+  </Textarea.Root>
+);
+
+export default LabeledExample;

@@ -673,8 +673,33 @@ function PromptExpand({
   );
 }
 
+const PromptNamespace = Object.assign(Prompt, {
+  Root: Prompt,
+  Actions: PromptActions,
+  Body: PromptBody,
+  CollapseIcon: PromptCollapseIcon,
+  CollapseLabel: PromptCollapseLabel,
+  Copied: PromptCopied,
+  CopiedIcon: PromptCopiedIcon,
+  Copy: PromptCopy,
+  CopyIcon: PromptCopyIcon,
+  CopyLabel: PromptCopyLabel,
+  Expand: PromptExpand,
+  ExpandDetail: PromptExpandDetail,
+  ExpandIcon: PromptExpandIcon,
+  ExpandLabel: PromptExpandLabel,
+  Group: PromptGroup,
+  Header: PromptHeader,
+  LineCount: PromptLineCount,
+  Menu: PromptMenu,
+  MenuLabel: PromptMenuLabel,
+  MenuTrigger: PromptMenuTrigger,
+  OpenIn: PromptOpenIn,
+  Title: PromptTitle,
+})
+
 export {
-  Prompt,
+  PromptNamespace as Prompt,
   PromptActions,
   PromptBody,
   PromptCollapseIcon,

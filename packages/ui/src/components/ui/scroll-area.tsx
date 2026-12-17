@@ -145,8 +145,17 @@ function ScrollArea({
 
 const ScrollBar = ScrollAreaScrollbar
 
+const ScrollAreaNamespace = Object.assign(ScrollArea, {
+  Root: ScrollArea,
+  Content: ScrollAreaContent,
+  Corner: ScrollAreaCorner,
+  Scrollbar: ScrollAreaScrollbar,
+  Thumb: ScrollAreaThumb,
+  Viewport: ScrollAreaViewport,
+})
+
 export {
-  ScrollArea,
+  ScrollAreaNamespace as ScrollArea,
   ScrollAreaContent,
   ScrollAreaCorner,
   ScrollAreaScrollbar,

@@ -244,8 +244,20 @@ function AccordionContent({
   )
 }
 
+const AccordionNamespace = Object.assign(Accordion, {
+  Root: Accordion,
+  CollapseIcon: AccordionCollapseIcon,
+  ExpandIcon: AccordionExpandIcon,
+  Header: AccordionHeader,
+  Indicator: AccordionIndicator,
+  Item: AccordionItem,
+  Panel: AccordionPanel,
+  Title: AccordionTitle,
+  Trigger: AccordionTrigger,
+})
+
 export {
-  Accordion,
+  AccordionNamespace as Accordion,
   AccordionCollapseIcon,
   AccordionContent,
   AccordionExpandIcon,

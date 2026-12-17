@@ -1,7 +1,7 @@
 import { TreePlayground } from "@/components/playgrounds/tree"
-import { TreeHighlightDemo } from "@/components/examples/tree/highlight"
-import { TreeNavigationDemo } from "@/components/examples/tree/navigation"
-import { TreeCheckboxesDemo } from "@/components/examples/tree/checkboxes"
+import TreeHighlightDemo from "@/components/examples/tree/highlight"
+import TreeNavigationDemo from "@/components/examples/tree/navigation"
+import TreeCheckboxesDemo from "@/components/examples/tree/checkboxes"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

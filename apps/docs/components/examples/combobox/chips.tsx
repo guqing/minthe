@@ -1,30 +1,8 @@
-"use client"
+"use client";
 
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChipLabel,
-  ComboboxChipRemove,
-  ComboboxChips,
-  ComboboxClear,
-  ComboboxEmpty,
-  ComboboxField,
-  ComboboxHeader,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxItemText,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPortal,
-  ComboboxPositioner,
-  ComboboxTrigger,
-  ComboboxValue,
-} from "@minthe/ui/combobox"
+import { Combobox } from "@minthe/ui/combobox";
 
-type Language = { label: string; value: string }
+type Language = { label: string; value: string };
 
 const LANGUAGES: Language[] = [
   { label: "TypeScript", value: "typescript" },
@@ -33,63 +11,63 @@ const LANGUAGES: Language[] = [
   { label: "Rust", value: "rust" },
   { label: "Python", value: "python" },
   { label: "Ruby", value: "ruby" },
-]
+];
 
-export function ComboboxChipsDemo() {
-  return (
-    <ComboboxField className="w-full max-w-80" name="languages">
-      <ComboboxHeader>
-        <ComboboxLabel>Languages</ComboboxLabel>
-      </ComboboxHeader>
-      <Combobox
-        defaultValue={[LANGUAGES[0], LANGUAGES[2]]}
-        items={LANGUAGES}
-        multiple
-      >
-        <ComboboxInputGroup size="base">
-          <ComboboxChips>
-            <ComboboxValue>
-              {(value: Language[]) => (
-                <>
-                  {value.map((language) => (
-                    <ComboboxChip
-                      aria-label={language.label}
-                      key={language.value}
-                    >
-                      <ComboboxChipLabel>
-                        <span>{language.label}</span>
-                      </ComboboxChipLabel>
-                      <ComboboxChipRemove
-                        aria-label={`Remove ${language.label}`}
-                      />
-                    </ComboboxChip>
-                  ))}
-                  <ComboboxInput
-                    placeholder={value.length > 0 ? "" : "Add a language"}
-                  />
-                </>
+const ChipsExample = () => (
+  <Combobox.Field className="w-full max-w-80" name="languages">
+    <Combobox.Header>
+      <Combobox.Label>Languages</Combobox.Label>
+    </Combobox.Header>
+    <Combobox.Root
+      defaultValue={[LANGUAGES[0], LANGUAGES[2]]}
+      items={LANGUAGES}
+      multiple
+    >
+      <Combobox.InputGroup size="base">
+        <Combobox.Chips>
+          <Combobox.Value>
+            {(value: Language[]) => (
+              <>
+                {value.map((language) => (
+                  <Combobox.Chip
+                    aria-label={language.label}
+                    key={language.value}
+                  >
+                    <Combobox.ChipLabel>
+                      <span>{language.label}</span>
+                    </Combobox.ChipLabel>
+                    <Combobox.ChipRemove
+                      aria-label={`Remove ${language.label}`}
+                    />
+                  </Combobox.Chip>
+                ))}
+                <Combobox.Input
+                  placeholder={value.length > 0 ? "" : "Add a language"}
+                />
+              </>
+            )}
+          </Combobox.Value>
+        </Combobox.Chips>
+        <Combobox.Clear />
+        <Combobox.Trigger />
+      </Combobox.InputGroup>
+      <Combobox.Portal>
+        <Combobox.Positioner>
+          <Combobox.Popup>
+            <Combobox.Empty>No language found.</Combobox.Empty>
+            <Combobox.List>
+              {(language: Language) => (
+                <Combobox.Item key={language.value} value={language}>
+                  <Combobox.ItemIndicator />
+                  <Combobox.ItemText>{language.label}</Combobox.ItemText>
+                </Combobox.Item>
               )}
-            </ComboboxValue>
-          </ComboboxChips>
-          <ComboboxClear />
-          <ComboboxTrigger />
-        </ComboboxInputGroup>
-        <ComboboxPortal>
-          <ComboboxPositioner>
-            <ComboboxPopup>
-              <ComboboxEmpty>No language found.</ComboboxEmpty>
-              <ComboboxList>
-                {(language: Language) => (
-                  <ComboboxItem key={language.value} value={language}>
-                    <ComboboxItemIndicator />
-                    <ComboboxItemText>{language.label}</ComboboxItemText>
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxPopup>
-          </ComboboxPositioner>
-        </ComboboxPortal>
-      </Combobox>
-    </ComboboxField>
-  )
-}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
+    </Combobox.Root>
+  </Combobox.Field>
+);
+
+export default ChipsExample;

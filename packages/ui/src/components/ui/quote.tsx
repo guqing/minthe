@@ -103,4 +103,11 @@ function QuoteMark({
   )
 }
 
-export { Quote, QuoteAttribution, QuoteMark, QuoteText }
+const QuoteNamespace = Object.assign(Quote, {
+  Root: Quote,
+  Attribution: QuoteAttribution,
+  Mark: QuoteMark,
+  Text: QuoteText,
+})
+
+export { QuoteNamespace as Quote, QuoteAttribution, QuoteMark, QuoteText }

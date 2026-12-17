@@ -1,7 +1,7 @@
 import { ContextMenuPlayground } from "@/components/playgrounds/context-menu"
-import { ContextMenuPageCardDemo } from "@/components/examples/context-menu/page-card"
-import { ContextMenuOptionsDemo } from "@/components/examples/context-menu/options"
-import { ContextMenuSubmenuDemo } from "@/components/examples/context-menu/submenu"
+import ContextMenuPageCardDemo from "@/components/examples/context-menu/page-card"
+import ContextMenuOptionsDemo from "@/components/examples/context-menu/options"
+import ContextMenuSubmenuDemo from "@/components/examples/context-menu/submenu"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

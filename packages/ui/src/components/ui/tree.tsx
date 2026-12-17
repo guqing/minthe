@@ -1115,8 +1115,21 @@ function Tree(props: TreeProps) {
 
 export type TreeItem = TreeItemData
 
+const TreeNamespace = Object.assign(Tree, {
+  Root: TreeRoot,
+  Checkbox: TreeCheckbox,
+  Chevron: TreeChevron,
+  End: TreeEnd,
+  FileIcon: TreeFileIcon,
+  FolderIcon: TreeFolderIcon,
+  Group: TreeGroup,
+  Item: TreeItem,
+  Label: TreeLabel,
+  Row: TreeRow,
+})
+
 export {
-  Tree,
+  TreeNamespace as Tree,
   TreeCheckbox,
   TreeChevron,
   TreeEnd,

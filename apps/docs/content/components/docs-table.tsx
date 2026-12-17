@@ -1,7 +1,7 @@
 import { DocsTablePlayground } from "@/components/playgrounds/docs-table"
-import { DocsTablePlansDemo } from "@/components/examples/docs-table/plans"
-import { DocsTableGridDemo } from "@/components/examples/docs-table/grid"
-import { DocsTablePaginationDemo } from "@/components/examples/docs-table/pagination"
+import DocsTablePlansDemo from "@/components/examples/docs-table/plans"
+import DocsTableGridDemo from "@/components/examples/docs-table/grid"
+import DocsTablePaginationDemo from "@/components/examples/docs-table/pagination"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

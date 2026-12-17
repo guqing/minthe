@@ -1,13 +1,13 @@
-"use client"
+"use client";
 
-import { List, ListItem } from "@minthe/ui/list"
+import { List } from "@minthe/ui/list";
 
-export function ListBoxedDemo() {
-  return (
-    <List className="w-fit max-w-60" marker="box" start={4}>
-      <ListItem>Add a custom domain</ListItem>
-      <ListItem>Point the CNAME record</ListItem>
-      <ListItem>Invite your team</ListItem>
-    </List>
-  )
-}
+const BoxedExample = () => (
+  <List.Root className="w-fit max-w-60" marker="box" start={4}>
+    <List.Item>Add a custom domain</List.Item>
+    <List.Item>Point the CNAME record</List.Item>
+    <List.Item>Invite your team</List.Item>
+  </List.Root>
+);
+
+export default BoxedExample;

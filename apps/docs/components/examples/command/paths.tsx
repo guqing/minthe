@@ -1,26 +1,9 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  CommandBackdrop,
-  CommandContent,
-  CommandDialog,
-  CommandEmpty,
-  CommandFooter,
-  CommandInput,
-  CommandItem,
-  CommandItemPath,
-  CommandItemText,
-  CommandList,
-  CommandPopup,
-  CommandPortal,
-  CommandRoot,
-  CommandTitle,
-  CommandTrigger,
-  CommandViewport,
-} from "@minthe/ui/command"
+import { Button } from "@minthe/ui/button";
+import { Command } from "@minthe/ui/command";
 
-type IconProps = { children: React.ReactNode; className?: string }
+type IconProps = { children: React.ReactNode; className?: string };
 
 const Icon = ({ children, className }: IconProps) => (
   <svg
@@ -37,7 +20,7 @@ const Icon = ({ children, className }: IconProps) => (
   >
     {children}
   </svg>
-)
+);
 
 const Globe = () => (
   <Icon>
@@ -45,7 +28,7 @@ const Globe = () => (
     <path d="M8 14.33C6.53 14.33 5.33 11.5 5.33 8C5.33 4.5 6.53 1.67 8 1.67C9.47 1.67 10.67 4.5 10.67 8C10.67 11.5 9.47 14.33 8 14.33Z" />
     <path d="M14 8H2" />
   </Icon>
-)
+);
 
 const Lock = () => (
   <Icon>
@@ -53,7 +36,7 @@ const Lock = () => (
     <path d="M10.83 6.5V4.83C10.83 3.27 9.56 2 8 2C6.44 2 5.17 3.27 5.17 4.83V6.5" />
     <path d="M8 9.33V11.33" />
   </Icon>
-)
+);
 
 const Users = () => (
   <Icon>
@@ -62,14 +45,14 @@ const Users = () => (
     <path d="M10.75 3.5a2.25 2.25 0 0 1 0 4.5" />
     <path d="M14.25 13a4.25 4.25 0 0 0-2.5-3.9" />
   </Icon>
-)
+);
 
 type Setting = {
-  icon: React.ComponentType
-  label: string
-  path: string[]
-  value: string
-}
+  icon: () => React.JSX.Element;
+  label: string;
+  path: string[];
+  value: string;
+};
 
 const SETTINGS: Setting[] = [
   {
@@ -90,45 +73,45 @@ const SETTINGS: Setting[] = [
     path: ["Settings", "Workspace", "Members"],
     value: "members",
   },
-]
+];
 
-export function CommandPathsDemo() {
-  return (
-    <CommandDialog>
-      <CommandTrigger
-        render={
-          <Button size="base" variant="secondary">
-            Find setting
-          </Button>
-        }
-      />
-      <CommandPortal>
-        <CommandBackdrop />
-        <CommandViewport>
-          <CommandPopup>
-            <CommandTitle>Settings</CommandTitle>
-            <CommandRoot items={SETTINGS}>
-              <CommandInput
-                aria-label="Search settings"
-                placeholder="Search settings…"
-              />
-              <CommandContent>
-                <CommandEmpty />
-                <CommandList>
-                  {(item: Setting) => (
-                    <CommandItem key={item.value} value={item}>
-                      <item.icon />
-                      <CommandItemText>{item.label}</CommandItemText>
-                      <CommandItemPath segments={item.path} />
-                    </CommandItem>
-                  )}
-                </CommandList>
-              </CommandContent>
-              <CommandFooter />
-            </CommandRoot>
-          </CommandPopup>
-        </CommandViewport>
-      </CommandPortal>
-    </CommandDialog>
-  )
-}
+const PathsExample = () => (
+  <Command.Dialog>
+    <Command.Trigger
+      render={
+        <Button size="base" variant="secondary">
+          Find setting
+        </Button>
+      }
+    />
+    <Command.Portal>
+      <Command.Backdrop />
+      <Command.Viewport>
+        <Command.Popup>
+          <Command.Title>Settings</Command.Title>
+          <Command.Root items={SETTINGS}>
+            <Command.Input
+              aria-label="Search settings"
+              placeholder="Search settings…"
+            />
+            <Command.Content>
+              <Command.Empty />
+              <Command.List>
+                {(item: Setting) => (
+                  <Command.Item key={item.value} value={item}>
+                    <item.icon />
+                    <Command.ItemText>{item.label}</Command.ItemText>
+                    <Command.ItemPath segments={item.path} />
+                  </Command.Item>
+                )}
+              </Command.List>
+            </Command.Content>
+            <Command.Footer />
+          </Command.Root>
+        </Command.Popup>
+      </Command.Viewport>
+    </Command.Portal>
+  </Command.Dialog>
+);
+
+export default PathsExample;

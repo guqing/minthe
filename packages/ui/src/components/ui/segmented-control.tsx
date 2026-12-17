@@ -202,4 +202,9 @@ function SegmentedControlItem({
   )
 }
 
-export { SegmentedControl, SegmentedControlItem }
+const SegmentedControlNamespace = Object.assign(SegmentedControl, {
+  Root: SegmentedControl,
+  Item: SegmentedControlItem,
+})
+
+export { SegmentedControlNamespace as SegmentedControl, SegmentedControlItem }

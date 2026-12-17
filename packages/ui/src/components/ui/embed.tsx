@@ -208,8 +208,21 @@ function EmbedIcon({ className, ...props }: React.ComponentProps<"span">) {
 
 const EmbedAction = EmbedIcon
 
+const EmbedNamespace = Object.assign(Embed, {
+  Root: Embed,
+  Content: EmbedContent,
+  Description: EmbedDescription,
+  Icon: EmbedIcon,
+  Kind: EmbedKind,
+  Link: EmbedLink,
+  Meta: EmbedMeta,
+  Thumbnail: EmbedThumbnail,
+  Tile: EmbedTile,
+  Title: EmbedTitle,
+})
+
 export {
-  Embed,
+  EmbedNamespace as Embed,
   EmbedAction,
   EmbedContent,
   EmbedDescription,

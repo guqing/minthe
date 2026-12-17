@@ -1,18 +1,6 @@
-"use client"
+"use client";
 
-import {
-  Radio,
-  RadioContent,
-  RadioDescription,
-  RadioField,
-  RadioGroup,
-  RadioHeader,
-  RadioHint,
-  RadioIndicator,
-  RadioLabel,
-  RadioLegend,
-  RadioOption,
-} from "@minthe/ui/radio"
+import { Radio } from "@minthe/ui/radio";
 
 const PLANS = [
   {
@@ -31,30 +19,30 @@ const PLANS = [
     label: "Enterprise",
     value: "enterprise",
   },
-]
+];
 
-export function RadioLabeledDemo() {
-  return (
-    <RadioField className="w-fit max-w-80" name="plan">
-      <RadioGroup defaultValue="hobby">
-        <RadioLegend>Plan</RadioLegend>
-        {PLANS.map((plan) => (
-          <RadioOption key={plan.value}>
-            <Radio value={plan.value}>
-              <RadioIndicator />
-            </Radio>
-            <RadioContent>
-              <RadioHeader>
-                <RadioLabel>{plan.label}</RadioLabel>
-                {plan.hint === undefined ? null : (
-                  <RadioHint>{plan.hint}</RadioHint>
-                )}
-              </RadioHeader>
-              <RadioDescription>{plan.description}</RadioDescription>
-            </RadioContent>
-          </RadioOption>
-        ))}
-      </RadioGroup>
-    </RadioField>
-  )
-}
+const LabeledExample = () => (
+  <Radio.Field className="w-fit max-w-80" name="plan">
+    <Radio.Group defaultValue="hobby">
+      <Radio.Legend>Plan</Radio.Legend>
+      {PLANS.map((plan) => (
+        <Radio.Option key={plan.value}>
+          <Radio.Root value={plan.value}>
+            <Radio.Indicator />
+          </Radio.Root>
+          <Radio.Content>
+            <Radio.Header>
+              <Radio.Label>{plan.label}</Radio.Label>
+              {plan.hint === undefined ? null : (
+                <Radio.Hint>{plan.hint}</Radio.Hint>
+              )}
+            </Radio.Header>
+            <Radio.Description>{plan.description}</Radio.Description>
+          </Radio.Content>
+        </Radio.Option>
+      ))}
+    </Radio.Group>
+  </Radio.Field>
+);
+
+export default LabeledExample;

@@ -1,6 +1,6 @@
 import { TabsPlayground } from "@/components/playgrounds/tabs"
-import { TabsSegmentedDemo } from "@/components/examples/tabs/segmented"
-import { TabsWithIconsDemo } from "@/components/examples/tabs/with-icons"
+import TabsSegmentedDemo from "@/components/examples/tabs/segmented"
+import TabsWithIconsDemo from "@/components/examples/tabs/with-icons"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

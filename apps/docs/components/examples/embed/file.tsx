@@ -1,15 +1,6 @@
 "use client"
 
-import {
-  Embed,
-  EmbedContent,
-  EmbedIcon,
-  EmbedKind,
-  EmbedLink,
-  EmbedMeta,
-  EmbedTile,
-  EmbedTitle,
-} from "@minthe/ui/embed"
+import { Embed } from "@minthe/ui/embed";
 
 const Download = () => (
   <svg
@@ -27,26 +18,26 @@ const Download = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
-export function EmbedFileDemo() {
-  return (
-    <Embed className="w-full max-w-120">
-      <EmbedTile />
-      <EmbedContent>
-        <EmbedTitle>
-          <EmbedLink download href="/changelog/mint-leaves.jpg">
-            mint-leaves.jpg
-          </EmbedLink>
-        </EmbedTitle>
-        <EmbedMeta>
-          <EmbedKind>JPEG image</EmbedKind>
-          130 KB
-        </EmbedMeta>
-      </EmbedContent>
-      <EmbedIcon>
-        <Download />
-      </EmbedIcon>
-    </Embed>
-  )
-}
+const FileExample = () => (
+  <Embed.Root className="w-full max-w-120">
+    <Embed.Tile />
+    <Embed.Content>
+      <Embed.Title>
+        <Embed.Link download href="/changelog/mint-leaves.jpg">
+          mint-leaves.jpg
+        </Embed.Link>
+      </Embed.Title>
+      <Embed.Meta>
+        <Embed.Kind>JPEG image</Embed.Kind>
+        130 KB
+      </Embed.Meta>
+    </Embed.Content>
+    <Embed.Icon>
+      <Download />
+    </Embed.Icon>
+  </Embed.Root>
+);
+
+export default FileExample;

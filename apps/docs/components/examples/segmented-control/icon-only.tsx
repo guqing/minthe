@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import { SegmentedControl, SegmentedControlItem } from "@minthe/ui/segmented-control";
+import { SegmentedControl } from "@minthe/ui/segmented-control";
 
 type IconProps = { children: React.ReactNode; className?: string };
 
@@ -42,19 +42,19 @@ const Sun = () => (
 );
 
 const IconOnlyExample = () => (
-  <SegmentedControl aria-label="Theme" defaultValue="system">
-    <SegmentedControlItem
+  <SegmentedControl.Root aria-label="Theme" defaultValue="system">
+    <SegmentedControl.Item
       aria-label="Light"
       iconLeft={<Sun />}
       value="light"
     />
-    <SegmentedControlItem aria-label="Dark" iconLeft={<Moon />} value="dark" />
-    <SegmentedControlItem
+    <SegmentedControl.Item aria-label="Dark" iconLeft={<Moon />} value="dark" />
+    <SegmentedControl.Item
       aria-label="System"
       iconLeft={<Monitor />}
       value="system"
     />
-  </SegmentedControl>
+  </SegmentedControl.Root>
 );
 
 export default IconOnlyExample;

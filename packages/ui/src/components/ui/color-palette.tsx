@@ -219,8 +219,16 @@ function ColorPaletteTitle({
   )
 }
 
+const ColorPaletteNamespace = Object.assign(ColorPalette, {
+  Root: ColorPalette,
+  Item: ColorPaletteItem,
+  Items: ColorPaletteItems,
+  Name: ColorPaletteName,
+  Value: ColorPaletteValue,
+})
+
 export {
-  ColorPalette,
+  ColorPaletteNamespace as ColorPalette,
   ColorPaletteItems,
   ColorPaletteItem,
   ColorPaletteName,

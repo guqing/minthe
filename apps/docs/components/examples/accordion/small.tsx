@@ -1,14 +1,6 @@
 "use client"
 
-import {
-  Accordion,
-  AccordionHeader,
-  AccordionIndicator,
-  AccordionItem,
-  AccordionPanel,
-  AccordionTitle,
-  AccordionTrigger,
-} from "@minthe/ui/accordion"
+import { Accordion } from "@minthe/ui/accordion";
 
 const ChevronRight = () => (
   <svg
@@ -26,7 +18,7 @@ const ChevronRight = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const QUESTIONS = [
   {
@@ -44,28 +36,28 @@ const QUESTIONS = [
     question: "Can I use my own domain?",
     value: "domain",
   },
-]
+];
 
-export function AccordionSmallDemo() {
-  return (
-    <Accordion
-      className="w-full max-w-120"
-      defaultValue={["git"]}
-      variant="simple"
-    >
-      {QUESTIONS.map((item) => (
-        <AccordionItem key={item.value} value={item.value}>
-          <AccordionHeader>
-            <AccordionTrigger>
-              <AccordionIndicator>
-                <ChevronRight />
-              </AccordionIndicator>
-              <AccordionTitle>{item.question}</AccordionTitle>
-            </AccordionTrigger>
-          </AccordionHeader>
-          <AccordionPanel>{item.answer}</AccordionPanel>
-        </AccordionItem>
-      ))}
-    </Accordion>
-  )
-}
+const SmallExample = () => (
+  <Accordion.Root
+    className="w-full max-w-120"
+    defaultValue={["git"]}
+    variant="simple"
+  >
+    {QUESTIONS.map((item) => (
+      <Accordion.Item key={item.value} value={item.value}>
+        <Accordion.Header>
+          <Accordion.Trigger>
+            <Accordion.Indicator>
+              <ChevronRight />
+            </Accordion.Indicator>
+            <Accordion.Title>{item.question}</Accordion.Title>
+          </Accordion.Trigger>
+        </Accordion.Header>
+        <Accordion.Panel>{item.answer}</Accordion.Panel>
+      </Accordion.Item>
+    ))}
+  </Accordion.Root>
+);
+
+export default SmallExample;

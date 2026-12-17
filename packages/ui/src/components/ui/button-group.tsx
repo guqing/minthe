@@ -18,4 +18,8 @@ function ButtonGroup({ className, ...props }: ButtonGroupProps) {
   )
 }
 
-export { ButtonGroup }
+const ButtonGroupNamespace = Object.assign(ButtonGroup, {
+  Root: ButtonGroup,
+})
+
+export { ButtonGroupNamespace as ButtonGroup }

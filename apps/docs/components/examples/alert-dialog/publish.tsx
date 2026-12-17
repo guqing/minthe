@@ -1,59 +1,47 @@
 "use client"
 
-import {
-  AlertDialog,
-  AlertDialogBackdrop,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogPopup,
-  AlertDialogPortal,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-  AlertDialogViewport,
-} from "@minthe/ui/alert-dialog"
-import { Button } from "@minthe/ui/button"
+import { AlertDialog } from "@minthe/ui/alert-dialog";
+import { Button } from "@minthe/ui/button";
 
-const AlertDialogPublishExample = () => (
-  <AlertDialog>
-    <AlertDialogTrigger
+const PublishExample = () => (
+  <AlertDialog.Root>
+    <AlertDialog.Trigger
       render={
         <Button size="base" variant="primary">
           Publish
         </Button>
       }
     />
-    <AlertDialogPortal>
-      <AlertDialogBackdrop />
-      <AlertDialogViewport>
-        <AlertDialogPopup>
-          <AlertDialogContent>
-            <AlertDialogTitle>Publish 12 changes?</AlertDialogTitle>
-            <AlertDialogDescription>
+    <AlertDialog.Portal>
+      <AlertDialog.Backdrop />
+      <AlertDialog.Viewport>
+        <AlertDialog.Popup>
+          <AlertDialog.Content>
+            <AlertDialog.Title>Publish 12 changes?</AlertDialog.Title>
+            <AlertDialog.Description>
               Readers see the new pages within a minute.
-            </AlertDialogDescription>
-          </AlertDialogContent>
-          <AlertDialogFooter>
-            <AlertDialogClose
+            </AlertDialog.Description>
+          </AlertDialog.Content>
+          <AlertDialog.Footer>
+            <AlertDialog.Close
               render={
                 <Button size="base" variant="secondary">
                   Cancel
                 </Button>
               }
             />
-            <AlertDialogClose
+            <AlertDialog.Close
               render={
                 <Button size="base" variant="primary">
                   Publish
                 </Button>
               }
             />
-          </AlertDialogFooter>
-        </AlertDialogPopup>
-      </AlertDialogViewport>
-    </AlertDialogPortal>
-  </AlertDialog>
-)
+          </AlertDialog.Footer>
+        </AlertDialog.Popup>
+      </AlertDialog.Viewport>
+    </AlertDialog.Portal>
+  </AlertDialog.Root>
+);
 
-export default AlertDialogPublishExample
+export default PublishExample;

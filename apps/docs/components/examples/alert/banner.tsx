@@ -1,44 +1,44 @@
-"use client"
+"use client";
 
-import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertTitle } from "@minthe/ui/alert"
-import { useState } from "react"
+import { Alert } from "@minthe/ui/alert";
+import { useState } from "react";
 
-const AlertBannerExample = () => {
-  const [open, setOpen] = useState(true)
-  const [retrying, setRetrying] = useState(false)
+const BannerExample = () => {
+  const [open, setOpen] = useState(true);
+  const [retrying, setRetrying] = useState(false);
 
   if (!open) {
-    return null
+    return null;
   }
 
   return (
-    <Alert layout="banner" variant="destructive">
-      <AlertContent>
-        <AlertTitle variant="destructive">Deploy failed</AlertTitle>
-      </AlertContent>
-      <AlertActions>
-        <AlertAction
+    <Alert.Root layout="banner" variant="destructive">
+      <Alert.Content>
+        <Alert.Title variant="destructive">Deploy failed</Alert.Title>
+      </Alert.Content>
+      <Alert.Actions>
+        <Alert.Action
           loading={retrying}
           onClick={() => {
-            setRetrying(true)
+            setRetrying(true);
             setTimeout(() => {
-              setRetrying(false)
-            }, 1500)
+              setRetrying(false);
+            }, 1500);
           }}
           variant="primary"
         >
           Retry
-        </AlertAction>
-        <AlertClose
+        </Alert.Action>
+        <Alert.Close
           onClick={() => {
-            setOpen(false)
+            setOpen(false);
           }}
         >
           Dismiss
-        </AlertClose>
-      </AlertActions>
-    </Alert>
-  )
-}
+        </Alert.Close>
+      </Alert.Actions>
+    </Alert.Root>
+  );
+};
 
-export default AlertBannerExample
+export default BannerExample;

@@ -1,8 +1,8 @@
 import { ListPlayground } from "@/components/playgrounds/list"
-import { ListBulletedDemo } from "@/components/examples/list/bulleted"
-import { ListNumberedDemo } from "@/components/examples/list/numbered"
-import { ListBoxedDemo } from "@/components/examples/list/boxed"
-import { ListChecklistDemo } from "@/components/examples/list/checklist"
+import ListBulletedDemo from "@/components/examples/list/bulleted"
+import ListNumberedDemo from "@/components/examples/list/numbered"
+import ListBoxedDemo from "@/components/examples/list/boxed"
+import ListChecklistDemo from "@/components/examples/list/checklist"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

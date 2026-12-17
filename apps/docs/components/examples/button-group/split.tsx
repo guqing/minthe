@@ -2,12 +2,7 @@
 
 import { Button } from "@minthe/ui/button";
 import { ButtonGroup } from "@minthe/ui/button-group";
-import {
-  Menu,
-  MenuContent,
-  MenuItem,
-  MenuTrigger,
-} from "@minthe/ui/menu";
+import { Menu } from "@minthe/ui/menu";
 
 type IconProps = { children: React.ReactNode; className?: string };
 
@@ -40,8 +35,8 @@ const SplitExample = () => (
     <Button size="base" variant="primary">
       Publish
     </Button>
-    <Menu>
-      <MenuTrigger
+    <Menu.Root>
+      <Menu.Trigger
         render={
           <Button
             aria-label="More publish options"
@@ -53,12 +48,16 @@ const SplitExample = () => (
           </Button>
         }
       />
-      <MenuContent align="end">
-        <MenuItem>Publish and notify</MenuItem>
-        <MenuItem>Schedule</MenuItem>
-        <MenuItem>Save as draft</MenuItem>
-      </MenuContent>
-    </Menu>
+      <Menu.Portal>
+        <Menu.Positioner align="end">
+          <Menu.Popup>
+            <Menu.Item>Publish and notify</Menu.Item>
+            <Menu.Item>Schedule</Menu.Item>
+            <Menu.Item>Save as draft</Menu.Item>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.Root>
   </ButtonGroup>
 );
 

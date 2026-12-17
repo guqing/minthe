@@ -1,14 +1,6 @@
-"use client"
+"use client";
 
-import {
-  VideoEmbed,
-  VideoEmbedCaption,
-  VideoEmbedError,
-  VideoEmbedLabel,
-  VideoEmbedPlay,
-  VideoEmbedPlayer,
-  VideoEmbedPoster,
-} from "@minthe/ui/video"
+import { VideoEmbed } from "@minthe/ui/video";
 
 const PlayLargeIcon = () => (
   <svg
@@ -23,27 +15,27 @@ const PlayLargeIcon = () => (
       fill="currentColor"
     />
   </svg>
-)
+);
 
-export function VideoYoutubeDemo() {
-  return (
-    <VideoEmbed className="w-full max-w-160">
-      <VideoEmbedPlayer
-        src="https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-        title="Big Buck Bunny on YouTube"
-      >
-        <VideoEmbedPoster />
-        <VideoEmbedPlay>
-          <PlayLargeIcon />
-          <VideoEmbedLabel>Play</VideoEmbedLabel>
-        </VideoEmbedPlay>
-        <VideoEmbedError>
-          This link is not a YouTube, Vimeo, or Loom video.
-        </VideoEmbedError>
-      </VideoEmbedPlayer>
-      <VideoEmbedCaption>
-        Loads from YouTube when you press play.
-      </VideoEmbedCaption>
-    </VideoEmbed>
-  )
-}
+const YoutubeExample = () => (
+  <VideoEmbed.Root className="w-full max-w-160">
+    <VideoEmbed.Player
+      src="https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+      title="Big Buck Bunny on YouTube"
+    >
+      <VideoEmbed.Poster />
+      <VideoEmbed.Play>
+        <PlayLargeIcon />
+        <VideoEmbed.Label>Play</VideoEmbed.Label>
+      </VideoEmbed.Play>
+      <VideoEmbed.Error>
+        This link is not a YouTube, Vimeo, or Loom video.
+      </VideoEmbed.Error>
+    </VideoEmbed.Player>
+    <VideoEmbed.Caption>
+      Loads from YouTube when you press play.
+    </VideoEmbed.Caption>
+  </VideoEmbed.Root>
+);
+
+export default YoutubeExample;

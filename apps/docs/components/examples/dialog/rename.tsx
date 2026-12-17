@@ -1,61 +1,45 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogPortal,
-  DialogTitle,
-  DialogTrigger,
-  DialogViewport,
-} from "@minthe/ui/dialog"
-import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
-import { useState } from "react"
+import { Button } from "@minthe/ui/button";
+import { Dialog } from "@minthe/ui/dialog";
+import { Input } from "@minthe/ui/input";
+import { useState } from "react";
 
-const DialogRenameExample = () => {
-  const [open, setOpen] = useState(false)
-  const [title, setTitle] = useState("Getting started")
+const RenameExample = () => {
+  const [open, setOpen] = useState(false);
+  const [title, setTitle] = useState("Getting started");
 
   return (
-    <Dialog onOpenChange={setOpen} open={open}>
-      <DialogTrigger
+    <Dialog.Root onOpenChange={setOpen} open={open}>
+      <Dialog.Trigger
         render={
           <Button size="base" variant="secondary">
             Rename page
           </Button>
         }
       />
-      <DialogPortal>
-        <DialogBackdrop />
-        <DialogViewport>
-          <DialogPopup>
-            <DialogHeader>
-              <DialogTitle>Rename page</DialogTitle>
-              <DialogDescription>
+      <Dialog.Portal>
+        <Dialog.Backdrop />
+        <Dialog.Viewport>
+          <Dialog.Popup>
+            <Dialog.Header>
+              <Dialog.Title>Rename page</Dialog.Title>
+              <Dialog.Description>
                 Links to the old URL redirect to the new one.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogContent>
-              <InputRoot name="title">
-                <InputHeader>
-                  <InputLabel>Title</InputLabel>
-                </InputHeader>
-                <InputGroup size="base">
-                  <InputControl
-                    onChange={(event) => setTitle(event.target.value)}
-                    value={title}
-                  />
-                </InputGroup>
-              </InputRoot>
-            </DialogContent>
-            <DialogFooter>
-              <DialogClose
+              </Dialog.Description>
+            </Dialog.Header>
+            <Dialog.Content>
+              <Input.Root name="title">
+                <Input.Header>
+                  <Input.Label>Title</Input.Label>
+                </Input.Header>
+                <Input.Group size="base">
+                  <Input.Control onValueChange={setTitle} value={title} />
+                </Input.Group>
+              </Input.Root>
+            </Dialog.Content>
+            <Dialog.Footer>
+              <Dialog.Close
                 render={
                   <Button size="base" variant="secondary">
                     Cancel
@@ -65,19 +49,19 @@ const DialogRenameExample = () => {
               <Button
                 disabled={title.trim() === ""}
                 onClick={() => {
-                  setOpen(false)
+                  setOpen(false);
                 }}
                 size="base"
                 variant="primary"
               >
                 Rename
               </Button>
-            </DialogFooter>
-          </DialogPopup>
-        </DialogViewport>
-      </DialogPortal>
-    </Dialog>
-  )
-}
+            </Dialog.Footer>
+          </Dialog.Popup>
+        </Dialog.Viewport>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+};
 
-export default DialogRenameExample
+export default RenameExample;

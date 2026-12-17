@@ -1533,8 +1533,54 @@ function VideoEmbedCaption({
   )
 }
 
+const VideoNamespace = Object.assign(Video, {
+  Root: Video,
+  Caption: VideoCaption,
+  Captions: VideoCaptions,
+  Controls: VideoControls,
+  Fill: VideoFill,
+  Fullscreen: VideoFullscreen,
+  Label: VideoLabel,
+  Media: VideoMedia,
+  Mute: VideoMute,
+  Overlay: VideoOverlay,
+  Play: VideoPlay,
+  Player: VideoPlayer,
+  Pointer: VideoPointer,
+  Show: VideoShow,
+  Thumb: VideoThumb,
+  Time: VideoTime,
+  Timeline: VideoTimeline,
+  Track: VideoTrack,
+  ValueText: VideoValueText,
+  Viewport: VideoViewport,
+  Volume: VideoVolume,
+  VolumeGroup: VideoVolumeGroup,
+  VolumePopup: VideoVolumePopup,
+})
+
+const VideoEmbedNamespace = Object.assign(VideoEmbed, {
+  Root: VideoEmbed,
+  Caption: VideoEmbedCaption,
+  Error: VideoEmbedError,
+  Label: VideoEmbedLabel,
+  Play: VideoEmbedPlay,
+  Player: VideoEmbedPlayer,
+  Poster: VideoEmbedPoster,
+})
+
+const VideoLoopNamespace = Object.assign(VideoLoop, {
+  Root: VideoLoop,
+  Caption: VideoLoopCaption,
+  Label: VideoLoopLabel,
+  Media: VideoLoopMedia,
+  Player: VideoLoopPlayer,
+  Show: VideoLoopShow,
+  Toggle: VideoLoopToggle,
+})
+
 export {
-  Video,
+  VideoNamespace as Video,
   VideoCaption,
   VideoCaptions,
   VideoControls,
@@ -1542,7 +1588,7 @@ export {
   VideoFill,
   VideoFullscreen,
   VideoLabel,
-  VideoLoop,
+  VideoLoopNamespace as VideoLoop,
   VideoLoopCaption,
   VideoLoopLabel,
   VideoLoopMedia,
@@ -1565,7 +1611,7 @@ export {
   VideoVolume,
   VideoVolumeGroup,
   VideoVolumePopup,
-  VideoEmbed,
+  VideoEmbedNamespace as VideoEmbed,
   VideoEmbedCaption,
   VideoEmbedError,
   VideoEmbedLabel,

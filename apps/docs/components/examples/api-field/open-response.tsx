@@ -1,70 +1,54 @@
 "use client"
 
-import {
-  ApiField,
-  ApiFieldCard,
-  ApiFieldClose,
-  ApiFieldContent,
-  ApiFieldDescription,
-  ApiFieldHeader,
-  ApiFieldList,
-  ApiFieldName,
-  ApiFieldNames,
-  ApiFieldPanel,
-  ApiFieldSummary,
-  ApiFieldTrigger,
-  ApiFieldType,
-} from "@minthe/ui/api-field"
+import { ApiField } from "@minthe/ui/api-field";
 
-export function ApiFieldOpenResponseDemo() {
-  return (
-    <ApiFieldList className="w-full max-w-160">
-      <ApiField defaultOpen>
-        <ApiFieldCard>
-          <ApiFieldContent>
-            <ApiFieldHeader>
-              <ApiFieldName>deployment</ApiFieldName>
-              <ApiFieldType>object</ApiFieldType>
-            </ApiFieldHeader>
-            <ApiFieldDescription>The latest deployment.</ApiFieldDescription>
-          </ApiFieldContent>
-          <ApiFieldSummary>
-            <ApiFieldNames>id, status</ApiFieldNames>
-            <ApiFieldTrigger>Show 2 children</ApiFieldTrigger>
-          </ApiFieldSummary>
-        </ApiFieldCard>
-        <ApiFieldPanel aria-label="Children of deployment">
-          <ApiFieldList>
-            <ApiField>
-              <ApiFieldCard>
-                <ApiFieldContent>
-                  <ApiFieldHeader>
-                    <ApiFieldName>id</ApiFieldName>
-                    <ApiFieldType>string</ApiFieldType>
-                  </ApiFieldHeader>
-                  <ApiFieldDescription>
-                    The deployment ID.
-                  </ApiFieldDescription>
-                </ApiFieldContent>
-              </ApiFieldCard>
-            </ApiField>
-            <ApiField>
-              <ApiFieldCard>
-                <ApiFieldContent>
-                  <ApiFieldHeader>
-                    <ApiFieldName>status</ApiFieldName>
-                    <ApiFieldType>enum&lt;string&gt;</ApiFieldType>
-                  </ApiFieldHeader>
-                  <ApiFieldDescription>
-                    Queued, building, ready, or failed.
-                  </ApiFieldDescription>
-                </ApiFieldContent>
-              </ApiFieldCard>
-            </ApiField>
-          </ApiFieldList>
-          <ApiFieldClose>Hide deployment</ApiFieldClose>
-        </ApiFieldPanel>
-      </ApiField>
-    </ApiFieldList>
-  )
-}
+const OpenResponseExample = () => (
+  <ApiField.List className="w-full max-w-160">
+    <ApiField.Root defaultOpen>
+      <ApiField.Card>
+        <ApiField.Content>
+          <ApiField.Header>
+            <ApiField.Name>deployment</ApiField.Name>
+            <ApiField.Type>object</ApiField.Type>
+          </ApiField.Header>
+          <ApiField.Description>The latest deployment.</ApiField.Description>
+        </ApiField.Content>
+        <ApiField.Summary>
+          <ApiField.Names>id, status</ApiField.Names>
+          <ApiField.Trigger>Show 2 children</ApiField.Trigger>
+        </ApiField.Summary>
+      </ApiField.Card>
+      <ApiField.Panel aria-label="Children of deployment">
+        <ApiField.List>
+          <ApiField.Root>
+            <ApiField.Card>
+              <ApiField.Content>
+                <ApiField.Header>
+                  <ApiField.Name>id</ApiField.Name>
+                  <ApiField.Type>string</ApiField.Type>
+                </ApiField.Header>
+                <ApiField.Description>The deployment ID.</ApiField.Description>
+              </ApiField.Content>
+            </ApiField.Card>
+          </ApiField.Root>
+          <ApiField.Root>
+            <ApiField.Card>
+              <ApiField.Content>
+                <ApiField.Header>
+                  <ApiField.Name>status</ApiField.Name>
+                  <ApiField.Type>enum&lt;string&gt;</ApiField.Type>
+                </ApiField.Header>
+                <ApiField.Description>
+                  Queued, building, ready, or failed.
+                </ApiField.Description>
+              </ApiField.Content>
+            </ApiField.Card>
+          </ApiField.Root>
+        </ApiField.List>
+        <ApiField.Close>Hide deployment</ApiField.Close>
+      </ApiField.Panel>
+    </ApiField.Root>
+  </ApiField.List>
+);
+
+export default OpenResponseExample;

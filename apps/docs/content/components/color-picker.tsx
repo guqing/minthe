@@ -1,5 +1,5 @@
-import { ColorPickerLabeledDemo } from "@/components/examples/color-picker/labeled"
-import { ColorPickerOpacityDemo } from "@/components/examples/color-picker/opacity"
+import ColorPickerLabeledDemo from "@/components/examples/color-picker/labeled"
+import ColorPickerOpacityDemo from "@/components/examples/color-picker/opacity"
 import { ColorPickerPlayground } from "@/components/playgrounds/color-picker"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"

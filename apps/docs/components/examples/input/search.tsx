@@ -1,27 +1,22 @@
-"use client"
+"use client";
 
-import {
-  InputControl,
-  InputGroup,
-  InputRoot,
-  InputShortcut,
-} from "@minthe/ui/input"
-import { Kbd } from "@minthe/ui/kbd"
+import { Input } from "@minthe/ui/input";
+import { Kbd } from "@minthe/ui/kbd";
 
-export function InputSearchDemo() {
-  return (
-    <InputRoot className="w-full max-w-60" name="search">
-      <InputGroup size="base">
-        <InputControl
-          aria-keyshortcuts="Meta+K"
-          aria-label="Search docs"
-          placeholder="Search…"
-          type="search"
-        />
-        <InputShortcut>
-          <Kbd meta>K</Kbd>
-        </InputShortcut>
-      </InputGroup>
-    </InputRoot>
-  )
-}
+const SearchExample = () => (
+  <Input.Root className="w-full max-w-60" name="search">
+    <Input.Group size="base">
+      <Input.Control
+        aria-keyshortcuts="Meta+K"
+        aria-label="Search docs"
+        placeholder="Search…"
+        type="search"
+      />
+      <Input.Shortcut>
+        <Kbd meta>K</Kbd>
+      </Input.Shortcut>
+    </Input.Group>
+  </Input.Root>
+);
+
+export default SearchExample;

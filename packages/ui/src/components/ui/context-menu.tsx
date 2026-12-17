@@ -518,8 +518,27 @@ function ContextMenuItemShortcut({
 
 const ContextMenuSubmenu = ContextMenuSubmenuRoot
 
+const ContextMenuNamespace = Object.assign(ContextMenu, {
+  Root: ContextMenu,
+  CheckboxItem: ContextMenuCheckboxItem,
+  CheckboxItemIndicator: ContextMenuCheckboxItemIndicator,
+  Group: ContextMenuGroup,
+  GroupLabel: ContextMenuLabel,
+  Item: ContextMenuItem,
+  Popup: ContextMenuPopup,
+  Portal: ContextMenuPortal,
+  Positioner: ContextMenuPositioner,
+  RadioGroup: ContextMenuRadioGroup,
+  RadioItem: ContextMenuRadioItem,
+  RadioItemIndicator: ContextMenuRadioItemIndicator,
+  Separator: ContextMenuSeparator,
+  SubmenuRoot: ContextMenuSubmenuRoot,
+  SubmenuTrigger: ContextMenuSubmenuTrigger,
+  Trigger: ContextMenuTrigger,
+})
+
 export {
-  ContextMenu,
+  ContextMenuNamespace as ContextMenu,
   ContextMenuCheckboxItem,
   ContextMenuCheckboxItemIndicator,
   ContextMenuCheckboxItemSwitch,

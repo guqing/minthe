@@ -1,59 +1,47 @@
 "use client"
 
-import {
-  AlertDialog,
-  AlertDialogBackdrop,
-  AlertDialogClose,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogPopup,
-  AlertDialogPortal,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-  AlertDialogViewport,
-} from "@minthe/ui/alert-dialog"
-import { Button } from "@minthe/ui/button"
+import { AlertDialog } from "@minthe/ui/alert-dialog";
+import { Button } from "@minthe/ui/button";
 
-const AlertDialogDeleteProjectExample = () => (
-  <AlertDialog>
-    <AlertDialogTrigger
+const DeleteProjectExample = () => (
+  <AlertDialog.Root>
+    <AlertDialog.Trigger
       render={
         <Button size="base" variant="destructive">
           Delete project
         </Button>
       }
     />
-    <AlertDialogPortal>
-      <AlertDialogBackdrop />
-      <AlertDialogViewport>
-        <AlertDialogPopup>
-          <AlertDialogContent>
-            <AlertDialogTitle>Delete project?</AlertDialogTitle>
-            <AlertDialogDescription>
+    <AlertDialog.Portal>
+      <AlertDialog.Backdrop />
+      <AlertDialog.Viewport>
+        <AlertDialog.Popup>
+          <AlertDialog.Content>
+            <AlertDialog.Title>Delete project?</AlertDialog.Title>
+            <AlertDialog.Description>
               The site goes offline. This cannot be undone.
-            </AlertDialogDescription>
-          </AlertDialogContent>
-          <AlertDialogFooter>
-            <AlertDialogClose
+            </AlertDialog.Description>
+          </AlertDialog.Content>
+          <AlertDialog.Footer>
+            <AlertDialog.Close
               render={
                 <Button size="base" variant="secondary">
                   Cancel
                 </Button>
               }
             />
-            <AlertDialogClose
+            <AlertDialog.Close
               render={
                 <Button size="base" variant="destructive">
                   Delete
                 </Button>
               }
             />
-          </AlertDialogFooter>
-        </AlertDialogPopup>
-      </AlertDialogViewport>
-    </AlertDialogPortal>
-  </AlertDialog>
-)
+          </AlertDialog.Footer>
+        </AlertDialog.Popup>
+      </AlertDialog.Viewport>
+    </AlertDialog.Portal>
+  </AlertDialog.Root>
+);
 
-export default AlertDialogDeleteProjectExample
+export default DeleteProjectExample;

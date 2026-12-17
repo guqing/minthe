@@ -1,27 +1,21 @@
-"use client"
+"use client";
 
-import {
-  TextareaControl,
-  TextareaGroup,
-  TextareaHeader,
-  TextareaLabel,
-  TextareaRoot,
-} from "@minthe/ui/textarea"
+import { Textarea } from "@minthe/ui/textarea";
 
-export function TextareaAutosizeDemo() {
-  return (
-    <TextareaRoot className="w-60" name="message">
-      <TextareaHeader>
-        <TextareaLabel>Message</TextareaLabel>
-      </TextareaHeader>
-      <TextareaGroup>
-        <TextareaControl
-          autosize
-          maxRows={6}
-          minRows={2}
-          placeholder="Ask the assistant"
-        />
-      </TextareaGroup>
-    </TextareaRoot>
-  )
-}
+const AutosizeExample = () => (
+  <Textarea.Root className="w-60" name="message">
+    <Textarea.Header>
+      <Textarea.Label>Message</Textarea.Label>
+    </Textarea.Header>
+    <Textarea.Group>
+      <Textarea.Control
+        autosize
+        maxRows={6}
+        minRows={2}
+        placeholder="Ask the assistant"
+      />
+    </Textarea.Group>
+  </Textarea.Root>
+);
+
+export default AutosizeExample;

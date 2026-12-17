@@ -181,8 +181,17 @@ function StepsDescription({
 
 const StepsIndicator = StepsMarker
 
+const StepsNamespace = Object.assign(Steps, {
+  Root: Steps,
+  Content: StepsContent,
+  Description: StepsDescription,
+  Item: StepsItem,
+  Marker: StepsMarker,
+  Title: StepsTitle,
+})
+
 export {
-  Steps,
+  StepsNamespace as Steps,
   StepsContent,
   StepsDescription,
   StepsIndicator,

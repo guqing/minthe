@@ -1,16 +1,6 @@
 "use client"
 
-import {
-  Accordion,
-  AccordionCollapseIcon,
-  AccordionExpandIcon,
-  AccordionHeader,
-  AccordionIndicator,
-  AccordionItem,
-  AccordionPanel,
-  AccordionTitle,
-  AccordionTrigger,
-} from "@minthe/ui/accordion"
+import { Accordion } from "@minthe/ui/accordion";
 
 const Plus = () => (
   <svg
@@ -27,7 +17,7 @@ const Plus = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const Minus = () => (
   <svg
@@ -44,7 +34,7 @@ const Minus = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const QUESTIONS = [
   {
@@ -62,36 +52,36 @@ const QUESTIONS = [
     question: "Can I use my own domain?",
     value: "domain",
   },
-]
+];
 
-export function AccordionJoinedDemo() {
-  return (
-    <Accordion
-      className="w-full max-w-120"
-      defaultValue={["previews"]}
-      multiple
-      side="end"
-      size="base"
-      variant="joined"
-    >
-      {QUESTIONS.map((item) => (
-        <AccordionItem key={item.value} value={item.value}>
-          <AccordionHeader>
-            <AccordionTrigger>
-              <AccordionIndicator>
-                <AccordionExpandIcon>
-                  <Plus />
-                </AccordionExpandIcon>
-                <AccordionCollapseIcon>
-                  <Minus />
-                </AccordionCollapseIcon>
-              </AccordionIndicator>
-              <AccordionTitle>{item.question}</AccordionTitle>
-            </AccordionTrigger>
-          </AccordionHeader>
-          <AccordionPanel>{item.answer}</AccordionPanel>
-        </AccordionItem>
-      ))}
-    </Accordion>
-  )
-}
+const JoinedExample = () => (
+  <Accordion.Root
+    className="w-full max-w-120"
+    defaultValue={["previews"]}
+    multiple
+    side="end"
+    size="base"
+    variant="joined"
+  >
+    {QUESTIONS.map((item) => (
+      <Accordion.Item key={item.value} value={item.value}>
+        <Accordion.Header>
+          <Accordion.Trigger>
+            <Accordion.Indicator>
+              <Accordion.ExpandIcon>
+                <Plus />
+              </Accordion.ExpandIcon>
+              <Accordion.CollapseIcon>
+                <Minus />
+              </Accordion.CollapseIcon>
+            </Accordion.Indicator>
+            <Accordion.Title>{item.question}</Accordion.Title>
+          </Accordion.Trigger>
+        </Accordion.Header>
+        <Accordion.Panel>{item.answer}</Accordion.Panel>
+      </Accordion.Item>
+    ))}
+  </Accordion.Root>
+);
+
+export default JoinedExample;

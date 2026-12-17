@@ -1,21 +1,7 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  DocsTable,
-  DocsTableBody,
-  DocsTableCell,
-  DocsTableContent,
-  DocsTableHeader,
-  DocsTableHeaderCell,
-  DocsTablePagination,
-  DocsTablePaginationControls,
-  DocsTablePaginationNext,
-  DocsTablePaginationPage,
-  DocsTablePaginationPrevious,
-  DocsTablePaginationStatus,
-  DocsTableRow,
-} from "@minthe/ui/docs-table"
+import { Table } from "@minthe/ui/docs-table";
+import { useState } from "react";
 
 const ChevronLeft = () => (
   <svg
@@ -33,7 +19,7 @@ const ChevronLeft = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const ChevronRight = () => (
   <svg
@@ -51,9 +37,9 @@ const ChevronRight = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
-const PAGE_SIZE = 4
+const PAGE_SIZE = 4;
 
 const EVENTS = [
   { name: "page.viewed", retention: 30 },
@@ -66,60 +52,62 @@ const EVENTS = [
   { name: "video.played", retention: 135 },
   { name: "api.requested", retention: 150 },
   { name: "page.printed", retention: 165 },
-]
+];
 
-export function DocsTablePaginationDemo() {
-  const [page, setPage] = useState(0)
-  const pages = Math.ceil(EVENTS.length / PAGE_SIZE)
-  const start = page * PAGE_SIZE
-  const visible = EVENTS.slice(start, start + PAGE_SIZE)
+const PaginationExample = () => {
+  const [page, setPage] = useState(0);
+  const pages = Math.ceil(EVENTS.length / PAGE_SIZE);
+  const start = page * PAGE_SIZE;
+  const visible = EVENTS.slice(start, start + PAGE_SIZE);
   return (
-    <DocsTable className="w-full" variant="grid">
-      <DocsTableContent aria-label="Events" aria-rowcount={EVENTS.length + 1}>
-        <DocsTableHeader>
-          <DocsTableRow aria-rowindex={1}>
-            <DocsTableHeaderCell>Event</DocsTableHeaderCell>
-            <DocsTableHeaderCell align="end">Retention</DocsTableHeaderCell>
-          </DocsTableRow>
-        </DocsTableHeader>
-        <DocsTableBody>
+    <Table.Root className="w-full" variant="grid">
+      <Table.Content aria-label="Events" aria-rowcount={EVENTS.length + 1}>
+        <Table.Header>
+          <Table.Row aria-rowindex={1}>
+            <Table.HeaderCell>Event</Table.HeaderCell>
+            <Table.HeaderCell align="end">Retention</Table.HeaderCell>
+          </Table.Row>
+        </Table.Header>
+        <Table.Body>
           {visible.map((event, index) => (
-            <DocsTableRow aria-rowindex={start + index + 2} key={event.name}>
-              <DocsTableCell variant="strong">{event.name}</DocsTableCell>
-              <DocsTableCell align="end">{event.retention} days</DocsTableCell>
-            </DocsTableRow>
+            <Table.Row aria-rowindex={start + index + 2} key={event.name}>
+              <Table.Cell variant="strong">{event.name}</Table.Cell>
+              <Table.Cell align="end">{event.retention} days</Table.Cell>
+            </Table.Row>
           ))}
-        </DocsTableBody>
-      </DocsTableContent>
-      <DocsTablePagination>
-        <DocsTablePaginationStatus>
+        </Table.Body>
+      </Table.Content>
+      <Table.Pagination>
+        <Table.PaginationStatus>
           Showing {start + 1} to {start + visible.length} of {EVENTS.length}{" "}
           rows
-        </DocsTablePaginationStatus>
-        <DocsTablePaginationControls>
-          <DocsTablePaginationPrevious
+        </Table.PaginationStatus>
+        <Table.PaginationControls>
+          <Table.PaginationPrevious
             aria-label="Previous page"
             disabled={page === 0}
             onClick={() => {
-              setPage(page - 1)
+              setPage(page - 1);
             }}
           >
             <ChevronLeft />
-          </DocsTablePaginationPrevious>
-          <DocsTablePaginationPage>
+          </Table.PaginationPrevious>
+          <Table.PaginationPage>
             {page + 1} / {pages}
-          </DocsTablePaginationPage>
-          <DocsTablePaginationNext
+          </Table.PaginationPage>
+          <Table.PaginationNext
             aria-label="Next page"
             disabled={page === pages - 1}
             onClick={() => {
-              setPage(page + 1)
+              setPage(page + 1);
             }}
           >
             <ChevronRight />
-          </DocsTablePaginationNext>
-        </DocsTablePaginationControls>
-      </DocsTablePagination>
-    </DocsTable>
-  )
-}
+          </Table.PaginationNext>
+        </Table.PaginationControls>
+      </Table.Pagination>
+    </Table.Root>
+  );
+};
+
+export default PaginationExample;

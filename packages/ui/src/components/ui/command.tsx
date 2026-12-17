@@ -823,8 +823,38 @@ function CommandSelectHint({
 const useFilter = AutocompletePrimitive.useFilter
 const useFilteredItems = AutocompletePrimitive.useFilteredItems
 
+const CommandNamespace = Object.assign(Command, {
+  Root: CommandRoot,
+  Backdrop: CommandBackdrop,
+  CloseHint: CommandCloseHint,
+  Collection: CommandCollection,
+  Content: CommandContent,
+  Dialog: CommandDialog,
+  Empty: CommandEmpty,
+  EmptyDescription: CommandEmptyDescription,
+  EmptyTitle: CommandEmptyTitle,
+  Footer: CommandFooter,
+  Group: CommandGroup,
+  GroupLabel: CommandGroupLabel,
+  Input: CommandInput,
+  Item: CommandItem,
+  ItemPath: CommandItemPath,
+  ItemText: CommandItemText,
+  List: CommandList,
+  Loading: CommandLoading,
+  NavigateHint: CommandNavigateHint,
+  Popup: CommandPopup,
+  Portal: CommandPortal,
+  Query: CommandQuery,
+  SelectHint: CommandSelectHint,
+  Separator: CommandSeparator,
+  Title: CommandTitle,
+  Trigger: CommandTrigger,
+  Viewport: CommandViewport,
+})
+
 export {
-  Command,
+  CommandNamespace as Command,
   CommandBackdrop,
   CommandClose,
   CommandCloseHint,

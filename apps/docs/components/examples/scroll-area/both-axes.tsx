@@ -1,13 +1,6 @@
-"use client"
+"use client";
 
-import {
-  ScrollArea,
-  ScrollAreaContent,
-  ScrollAreaCorner,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-  ScrollAreaViewport,
-} from "@minthe/ui/scroll-area"
+import { ScrollArea } from "@minthe/ui/scroll-area";
 
 const LOG = [
   "GET /v1/projects/acme-docs/deployments 200",
@@ -18,33 +11,33 @@ const LOG = [
   "GET /v1/projects/acme-docs/analytics 200",
   "DELETE /v1/projects/acme-docs/previews/search 204",
   "GET /v1/projects/acme-docs/domains 200",
-]
+];
 
-export function ScrollAreaBothAxesDemo() {
-  return (
-    <ScrollArea className="h-40 w-60 max-w-full rounded-box-6 bg-surface-main-surface-1 after:shadow-weak">
-      <ScrollAreaViewport
-        aria-label="Request log"
-        className="focus-visible:rounded-box-6"
-      >
-        <ScrollAreaContent className="w-max gap-1 p-3">
-          {LOG.map((line) => (
-            <code
-              className="text-13-mono whitespace-pre text-text-main-base"
-              key={line}
-            >
-              {line}
-            </code>
-          ))}
-        </ScrollAreaContent>
-      </ScrollAreaViewport>
-      <ScrollAreaScrollbar>
-        <ScrollAreaThumb />
-      </ScrollAreaScrollbar>
-      <ScrollAreaScrollbar orientation="horizontal">
-        <ScrollAreaThumb />
-      </ScrollAreaScrollbar>
-      <ScrollAreaCorner />
-    </ScrollArea>
-  )
-}
+const BothAxesExample = () => (
+  <ScrollArea.Root className="h-40 w-60 max-w-full rounded-box-6 bg-surface-main-surface-1 after:shadow-weak">
+    <ScrollArea.Viewport
+      aria-label="Request log"
+      className="focus-visible:rounded-box-6"
+    >
+      <ScrollArea.Content className="w-max gap-1 p-3">
+        {LOG.map((line) => (
+          <code
+            className="text-13-mono whitespace-pre text-text-main-base"
+            key={line}
+          >
+            {line}
+          </code>
+        ))}
+      </ScrollArea.Content>
+    </ScrollArea.Viewport>
+    <ScrollArea.Scrollbar>
+      <ScrollArea.Thumb />
+    </ScrollArea.Scrollbar>
+    <ScrollArea.Scrollbar orientation="horizontal">
+      <ScrollArea.Thumb />
+    </ScrollArea.Scrollbar>
+    <ScrollArea.Corner />
+  </ScrollArea.Root>
+);
+
+export default BothAxesExample;

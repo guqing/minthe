@@ -1,38 +1,40 @@
-"use client"
+"use client";
 
-import { DatePicker, DatePickerCalendar, DatePickerDescription, DatePickerHeader, DatePickerLabel, DatePickerOptional, DatePickerPortal, DatePickerPositioner, DatePickerPopup, DatePickerTrigger } from "@minthe/ui/date-picker"
-import { useState } from "react"
+import { DatePicker } from "@minthe/ui/date-picker";
+import { useState } from "react";
 
-export function DatePickerFutureDemo() {
-  const [expires, setExpires] = useState<string | null>(null)
+const FutureExample = () => {
+  const [expires, setExpires] = useState<string | null>(null);
 
   return (
-    <DatePicker
+    <DatePicker.Root
       className="w-60"
       max="2099-12-31"
       name="expires"
       onValueChange={setExpires}
       value={expires}
     >
-      <DatePickerHeader>
-        <DatePickerLabel>
+      <DatePicker.Header>
+        <DatePicker.Label>
           Expires on
-          <DatePickerOptional>(Optional)</DatePickerOptional>
-        </DatePickerLabel>
-      </DatePickerHeader>
-      <DatePickerTrigger size="base" />
-      <DatePickerDescription>
+          <DatePicker.Optional>(Optional)</DatePicker.Optional>
+        </DatePicker.Label>
+      </DatePicker.Header>
+      <DatePicker.Trigger size="base" />
+      <DatePicker.Description>
         {expires === null
           ? "The key never expires."
           : `Stops working on ${expires}.`}
-      </DatePickerDescription>
-      <DatePickerPortal>
-        <DatePickerPositioner>
-          <DatePickerPopup>
-            <DatePickerCalendar />
-          </DatePickerPopup>
-        </DatePickerPositioner>
-      </DatePickerPortal>
-    </DatePicker>
-  )
-}
+      </DatePicker.Description>
+      <DatePicker.Portal>
+        <DatePicker.Positioner>
+          <DatePicker.Popup>
+            <DatePicker.Calendar />
+          </DatePicker.Popup>
+        </DatePicker.Positioner>
+      </DatePicker.Portal>
+    </DatePicker.Root>
+  );
+};
+
+export default FutureExample;

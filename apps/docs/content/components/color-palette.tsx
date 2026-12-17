@@ -1,4 +1,4 @@
-import { ColorPaletteLightFillsDemo } from "@/components/examples/color-palette/light-fills"
+import ColorPaletteLightFillsDemo from "@/components/examples/color-palette/light-fills"
 import { ColorPalettePlayground } from "@/components/playgrounds/color-palette"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"

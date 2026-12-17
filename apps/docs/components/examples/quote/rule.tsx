@@ -1,12 +1,12 @@
-"use client"
+"use client";
 
-import { Quote, QuoteAttribution, QuoteText } from "@minthe/ui/quote"
+import { Quote } from "@minthe/ui/quote";
 
-export function QuoteRuleDemo() {
-  return (
-    <Quote className="w-full max-w-120">
-      <QuoteText>Write the docs you wish you had on day one.</QuoteText>
-      <QuoteAttribution>Maya Chen, Acme</QuoteAttribution>
-    </Quote>
-  )
-}
+const RuleExample = () => (
+  <Quote.Root className="w-full max-w-120">
+    <Quote.Text>Write the docs you wish you had on day one.</Quote.Text>
+    <Quote.Attribution>Maya Chen, Acme</Quote.Attribution>
+  </Quote.Root>
+);
+
+export default RuleExample;

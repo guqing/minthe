@@ -2070,13 +2070,13 @@ function DataTable<Row extends { id: TableRowId }>({
 export type TableDataProps<Row extends { id: TableRowId } = { id: TableRowId }> =
   TableRootProps<Row>
 
-export function Table<Row extends { id: TableRowId }>(
+function Table<Row extends { id: TableRowId }>(
   props: TableRootProps<Row>
 ): React.JSX.Element
-export function Table(
+function Table(
   props: React.ComponentProps<"table">
 ): React.JSX.Element
-export function Table(props: any) {
+function Table(props: any) {
   if (Array.isArray(props.columns)) {
     return <DataTable {...props} />
   }
@@ -2085,7 +2085,19 @@ export function Table(props: any) {
 
 const TableRoot = DataTable
 
+const TableNamespace = Object.assign(Table, {
+  Root: TableRoot,
+  Header: TableHeader,
+  Body: TableBody,
+  Row: TableRow,
+  Head: TableHead,
+  Cell: TableCell,
+  Caption: TableCaption,
+  Footer: TableFooter,
+})
+
 export {
+  TableNamespace as Table,
   LegacyTable,
   TableBody,
   TableCaption,

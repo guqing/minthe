@@ -1,46 +1,37 @@
 "use client"
 
-import {
-  Checkbox,
-  CheckboxContent,
-  CheckboxDescription,
-  CheckboxField,
-  CheckboxHeader,
-  CheckboxHint,
-  CheckboxIndicator,
-  CheckboxLabel,
-} from "@minthe/ui/checkbox"
+import { Checkbox } from "@minthe/ui/checkbox";
 
-export function CheckboxLabeledDemo() {
-  return (
-    <div className="flex w-fit max-w-80 flex-col gap-3">
-      <CheckboxField name="updates">
-        <Checkbox defaultChecked>
-          <CheckboxIndicator />
-        </Checkbox>
-        <CheckboxContent>
-          <CheckboxHeader>
-            <CheckboxLabel>Product updates</CheckboxLabel>
-            <CheckboxHint>(Optional)</CheckboxHint>
-          </CheckboxHeader>
-          <CheckboxDescription>
-            A monthly email about new features.
-          </CheckboxDescription>
-        </CheckboxContent>
-      </CheckboxField>
-      <CheckboxField disabled name="billing">
-        <Checkbox defaultChecked>
-          <CheckboxIndicator />
-        </Checkbox>
-        <CheckboxContent>
-          <CheckboxHeader>
-            <CheckboxLabel>Billing receipts</CheckboxLabel>
-          </CheckboxHeader>
-          <CheckboxDescription>
-            Only owners can change this.
-          </CheckboxDescription>
-        </CheckboxContent>
-      </CheckboxField>
-    </div>
-  )
-}
+const LabeledExample = () => (
+  <div className="flex w-fit max-w-80 flex-col gap-3">
+    <Checkbox.Field name="updates">
+      <Checkbox.Root defaultChecked>
+        <Checkbox.Indicator />
+      </Checkbox.Root>
+      <Checkbox.Content>
+        <Checkbox.Header>
+          <Checkbox.Label>Product updates</Checkbox.Label>
+          <Checkbox.Hint>(Optional)</Checkbox.Hint>
+        </Checkbox.Header>
+        <Checkbox.Description>
+          A monthly email about new features.
+        </Checkbox.Description>
+      </Checkbox.Content>
+    </Checkbox.Field>
+    <Checkbox.Field disabled name="billing">
+      <Checkbox.Root defaultChecked>
+        <Checkbox.Indicator />
+      </Checkbox.Root>
+      <Checkbox.Content>
+        <Checkbox.Header>
+          <Checkbox.Label>Billing receipts</Checkbox.Label>
+        </Checkbox.Header>
+        <Checkbox.Description>
+          Only owners can change this.
+        </Checkbox.Description>
+      </Checkbox.Content>
+    </Checkbox.Field>
+  </div>
+);
+
+export default LabeledExample;

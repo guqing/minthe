@@ -1,17 +1,17 @@
 "use client"
 
-import { Alert, AlertContent, AlertDescription, AlertTitle } from "@minthe/ui/alert"
-import { Spinner } from "@minthe/ui/spinner"
+import { Alert } from "@minthe/ui/alert";
+import { Spinner } from "@minthe/ui/spinner";
 
-const AlertProgressExample = () => (
-  <Alert>
-    <AlertContent>
-      <AlertTitle icon={<Spinner />}>Importing 12 pages…</AlertTitle>
-      <AlertDescription>
+const ProgressExample = () => (
+  <Alert.Root>
+    <Alert.Content>
+      <Alert.Title icon={<Spinner />}>Importing 12 pages…</Alert.Title>
+      <Alert.Description>
         New pages appear in the sidebar as they finish.
-      </AlertDescription>
-    </AlertContent>
-  </Alert>
-)
+      </Alert.Description>
+    </Alert.Content>
+  </Alert.Root>
+);
 
-export default AlertProgressExample
+export default ProgressExample;

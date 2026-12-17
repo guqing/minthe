@@ -1,14 +1,6 @@
 "use client"
 
-import {
-  Checkbox,
-  CheckboxContent,
-  CheckboxDescription,
-  CheckboxField,
-  CheckboxHeader,
-  CheckboxIndicator,
-  CheckboxLabel,
-} from "@minthe/ui/checkbox"
+import { Checkbox } from "@minthe/ui/checkbox";
 
 const ENVIRONMENTS = [
   {
@@ -23,30 +15,28 @@ const ENVIRONMENTS = [
     label: "Staging",
     value: "staging",
   },
-]
+];
 
-export function CheckboxCardsDemo() {
-  return (
-    <div className="flex w-full max-w-80 flex-col gap-2">
-      {ENVIRONMENTS.map((environment) => (
-        <CheckboxField
-          key={environment.value}
-          name={environment.value}
-          variant="card"
-        >
-          <Checkbox defaultChecked={environment.checked}>
-            <CheckboxIndicator />
-          </Checkbox>
-          <CheckboxContent>
-            <CheckboxHeader>
-              <CheckboxLabel>{environment.label}</CheckboxLabel>
-            </CheckboxHeader>
-            <CheckboxDescription>
-              {environment.description}
-            </CheckboxDescription>
-          </CheckboxContent>
-        </CheckboxField>
-      ))}
-    </div>
-  )
-}
+const CardsExample = () => (
+  <div className="flex w-full max-w-80 flex-col gap-2">
+    {ENVIRONMENTS.map((environment) => (
+      <Checkbox.Field
+        key={environment.value}
+        name={environment.value}
+        variant="card"
+      >
+        <Checkbox.Root defaultChecked={environment.checked}>
+          <Checkbox.Indicator />
+        </Checkbox.Root>
+        <Checkbox.Content>
+          <Checkbox.Header>
+            <Checkbox.Label>{environment.label}</Checkbox.Label>
+          </Checkbox.Header>
+          <Checkbox.Description>{environment.description}</Checkbox.Description>
+        </Checkbox.Content>
+      </Checkbox.Field>
+    ))}
+  </div>
+);
+
+export default CardsExample;

@@ -286,4 +286,8 @@ function Badge({
   )
 }
 
-export { Badge }
+const BadgeNamespace = Object.assign(Badge, {
+  Root: Badge,
+})
+
+export { BadgeNamespace as Badge }

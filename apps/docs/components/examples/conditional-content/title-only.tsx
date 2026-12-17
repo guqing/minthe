@@ -1,24 +1,19 @@
 "use client"
 
-import {
-  ConditionalContent,
-  ConditionalContentContent,
-  ConditionalContentHeader,
-  ConditionalContentTitle,
-} from "@minthe/ui/conditional-content"
+import { ConditionalContent } from "@minthe/ui/conditional-content";
 
-export function ConditionalContentTitleOnlyDemo() {
-  return (
-    <ConditionalContent
-      aria-labelledby="admins"
-      className="w-full max-w-120"
-    >
-      <ConditionalContentHeader>
-        <ConditionalContentTitle id="admins">Admins</ConditionalContentTitle>
-      </ConditionalContentHeader>
-      <ConditionalContentContent>
-        Download invoices from the Billing page.
-      </ConditionalContentContent>
-    </ConditionalContent>
-  )
-}
+const TitleOnlyExample = () => (
+  <ConditionalContent.Root
+    aria-labelledby="admins"
+    className="w-full max-w-120"
+  >
+    <ConditionalContent.Header>
+      <ConditionalContent.Title id="admins">Admins</ConditionalContent.Title>
+    </ConditionalContent.Header>
+    <ConditionalContent.Content>
+      Download invoices from the Billing page.
+    </ConditionalContent.Content>
+  </ConditionalContent.Root>
+);
+
+export default TitleOnlyExample;

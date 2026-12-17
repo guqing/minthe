@@ -265,8 +265,23 @@ function DrawerOverlay(props: DrawerPrimitive.Backdrop.Props) {
   return <DrawerBackdrop {...props} />
 }
 
+const DrawerNamespace = Object.assign(Drawer, {
+  Root: Drawer,
+  Backdrop: DrawerBackdrop,
+  Close: DrawerClose,
+  Content: DrawerContent,
+  Description: DrawerDescription,
+  Footer: DrawerFooter,
+  Header: DrawerHeader,
+  Popup: DrawerPopup,
+  Portal: DrawerPortal,
+  Title: DrawerTitle,
+  Trigger: DrawerTrigger,
+  Viewport: DrawerViewport,
+})
+
 export {
-  Drawer,
+  DrawerNamespace as Drawer,
   DrawerBackdrop,
   DrawerClose,
   DrawerContent,

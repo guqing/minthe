@@ -1,8 +1,8 @@
 import { SelectPlayground } from "@/components/playgrounds/select"
-import { SelectLabeledDemo } from "@/components/examples/select/labeled"
-import { SelectInvalidDemo } from "@/components/examples/select/invalid"
-import { SelectMultipleDemo } from "@/components/examples/select/multiple"
-import { SelectGroupsDemo } from "@/components/examples/select/groups"
+import SelectLabeledDemo from "@/components/examples/select/labeled"
+import SelectInvalidDemo from "@/components/examples/select/invalid"
+import SelectMultipleDemo from "@/components/examples/select/multiple"
+import SelectGroupsDemo from "@/components/examples/select/groups"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

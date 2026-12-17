@@ -1,60 +1,45 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import {
-  Collapsible,
-  CollapsiblePanel,
-} from "@minthe/ui/collapsible"
-import {
-  InputControl,
-  InputGroup,
-  InputHeader,
-  InputLabel,
-  InputRoot,
-} from "@minthe/ui/input"
-import {
-  SwitchContent,
-  SwitchDescription,
-  SwitchField,
-  SwitchHeader,
-  SwitchLabel,
-  SwitchThumb,
-  Switch,
-} from "@minthe/ui/switch"
+import { Collapsible } from "@minthe/ui/collapsible";
+import { Input } from "@minthe/ui/input";
+import { Switch } from "@minthe/ui/switch";
+import { useState } from "react";
 
-export function CollapsibleSwitchDemo() {
-  const [enabled, setEnabled] = useState(true)
+const SwitchExample = () => {
+  const [enabled, setEnabled] = useState(true);
 
   return (
-    <Collapsible
+    <Collapsible.Root
       className="w-full max-w-90 overflow-hidden rounded-box-6 bg-surface-main-surface-1 shadow-weak forced-colors:border"
       open={enabled}
     >
-      <SwitchField className="px-4 py-3" side="end">
-        <Switch checked={enabled} onCheckedChange={setEnabled} size="base">
-          <SwitchThumb />
-        </Switch>
-        <SwitchContent>
-          <SwitchHeader>
-            <SwitchLabel>Password protection</SwitchLabel>
-          </SwitchHeader>
-          <SwitchDescription>
+      <Switch.Field className="px-4 py-3" side="end">
+        <Switch.Root checked={enabled} onCheckedChange={setEnabled} size="base">
+          <Switch.Thumb />
+        </Switch.Root>
+        <Switch.Content>
+          <Switch.Header>
+            <Switch.Label>Password protection</Switch.Label>
+          </Switch.Header>
+          <Switch.Description>
             Readers need a password to view pages.
-          </SwitchDescription>
-        </SwitchContent>
-      </SwitchField>
-      <CollapsiblePanel>
+          </Switch.Description>
+        </Switch.Content>
+      </Switch.Field>
+      <Collapsible.Panel>
         <div className="px-4 pb-4">
-          <InputRoot name="password">
-            <InputHeader>
-              <InputLabel>Password</InputLabel>
-            </InputHeader>
-            <InputGroup size="base" surface={2}>
-              <InputControl type="password" />
-            </InputGroup>
-          </InputRoot>
+          <Input.Root name="password">
+            <Input.Header>
+              <Input.Label>Password</Input.Label>
+            </Input.Header>
+            <Input.Group size="base" surface={2}>
+              <Input.Control type="password" />
+            </Input.Group>
+          </Input.Root>
         </div>
-      </CollapsiblePanel>
-    </Collapsible>
-  )
-}
+      </Collapsible.Panel>
+    </Collapsible.Root>
+  );
+};
+
+export default SwitchExample;

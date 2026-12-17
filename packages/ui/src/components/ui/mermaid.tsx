@@ -997,11 +997,38 @@ function MermaidDialogReset({
   )
 }
 
+const MermaidNamespace = Object.assign(Mermaid, {
+  Root: Mermaid,
+  Actions: MermaidActions,
+  Canvas: MermaidCanvas,
+  Error: MermaidError,
+  ErrorMessage: MermaidErrorMessage,
+  Expand: MermaidExpand,
+  Header: MermaidHeader,
+  Label: MermaidLabel,
+  Title: MermaidTitle,
+  ZoomIn: MermaidZoomIn,
+  ZoomOut: MermaidZoomOut,
+})
+
+const MermaidDialogNamespace = Object.assign(MermaidDialogRoot, {
+  Root: MermaidDialogRoot,
+  Canvas: MermaidDialogCanvas,
+  Close: MermaidDialogClose,
+  Header: MermaidDialogHeader,
+  Reset: MermaidDialogReset,
+  ResetIcon: MermaidDialogResetIcon,
+  Title: MermaidDialogTitle,
+  Toolbar: MermaidDialogToolbar,
+  Zoom: MermaidDialogZoom,
+  ZoomLevel: MermaidDialogZoomLevel,
+})
+
 export {
-  Mermaid,
+  MermaidNamespace as Mermaid,
   MermaidActions,
   MermaidCanvas,
-  MermaidDialog,
+  MermaidDialogNamespace as MermaidDialog,
   MermaidDialogCanvas,
   MermaidDialogClose,
   MermaidDialogHeader,

@@ -1,30 +1,6 @@
-"use client"
+"use client";
 
-import {
-  Video,
-  VideoCaption,
-  VideoCaptions,
-  VideoControls,
-  VideoFill,
-  VideoFullscreen,
-  VideoLabel,
-  VideoMedia,
-  VideoMute,
-  VideoOverlay,
-  VideoPlay,
-  VideoPlayer,
-  VideoPointer,
-  VideoShow,
-  VideoThumb,
-  VideoTime,
-  VideoTimeline,
-  VideoTrack,
-  VideoValueText,
-  VideoViewport,
-  VideoVolume,
-  VideoVolumeGroup,
-  VideoVolumePopup,
-} from "@minthe/ui/video"
+import { Video } from "@minthe/ui/video";
 
 const PlayIcon = () => (
   <svg
@@ -39,7 +15,7 @@ const PlayIcon = () => (
       fill="currentColor"
     />
   </svg>
-)
+);
 
 const PlayLargeIcon = () => (
   <svg
@@ -54,7 +30,7 @@ const PlayLargeIcon = () => (
       fill="currentColor"
     />
   </svg>
-)
+);
 
 const PauseIcon = () => (
   <svg
@@ -81,7 +57,7 @@ const PauseIcon = () => (
       y="2"
     />
   </svg>
-)
+);
 
 const VolumeIcon = () => (
   <svg
@@ -113,7 +89,7 @@ const VolumeIcon = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const MutedIcon = () => (
   <svg
@@ -138,7 +114,7 @@ const MutedIcon = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const FullscreenIcon = () => (
   <svg
@@ -156,7 +132,7 @@ const FullscreenIcon = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const ExitFullscreenIcon = () => (
   <svg
@@ -174,7 +150,7 @@ const ExitFullscreenIcon = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
 const CaptionsIcon = () => (
   <svg
@@ -200,89 +176,89 @@ const CaptionsIcon = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
-export function VideoPlayerDemo() {
-  return (
-    <Video className="w-full max-w-160">
-      <VideoPlayer aria-label="Big Buck Bunny">
-        <VideoViewport>
-          <VideoMedia poster="/video/bunny-poster.jpg">
-            <source src="/video/bunny.mp4" type="video/mp4" />
-            <track
-              kind="captions"
-              label="Español"
-              src="/video/bunny.es.vtt"
-              srcLang="es"
-            />
-          </VideoMedia>
-          <VideoOverlay>
-            <PlayLargeIcon />
-            <VideoLabel>Play</VideoLabel>
-          </VideoOverlay>
-        </VideoViewport>
-        <VideoControls>
-          <VideoPlay>
-            <VideoShow when="paused">
-              <PlayIcon />
-              <VideoLabel>Play</VideoLabel>
-            </VideoShow>
-            <VideoShow when="playing">
-              <PauseIcon />
-              <VideoLabel>Pause</VideoLabel>
-            </VideoShow>
-          </VideoPlay>
-          <VideoTime />
-          <VideoTimeline>
-            <VideoTrack>
-              <VideoPointer />
-              <VideoFill />
-            </VideoTrack>
-            <VideoThumb>Position</VideoThumb>
-            <VideoValueText>
-              <VideoTime spoken /> of <VideoTime spoken type="duration" />
-            </VideoValueText>
-          </VideoTimeline>
-          <VideoTime type="duration" />
-          <VideoCaptions>
-            <CaptionsIcon />
-            <VideoLabel>Captions</VideoLabel>
-          </VideoCaptions>
-          <VideoVolumeGroup>
-            <VideoMute>
-              <VideoShow when="unmuted">
-                <VolumeIcon />
-                <VideoLabel>Mute</VideoLabel>
-              </VideoShow>
-              <VideoShow when="muted">
-                <MutedIcon />
-                <VideoLabel>Unmute</VideoLabel>
-              </VideoShow>
-            </VideoMute>
-            <VideoVolumePopup>
-              <VideoVolume orientation="vertical">
-                <VideoTrack>
-                  <VideoFill />
-                </VideoTrack>
-                <VideoThumb>Volume</VideoThumb>
-              </VideoVolume>
-            </VideoVolumePopup>
-          </VideoVolumeGroup>
-          <VideoFullscreen>
-            <VideoShow when="windowed">
-              <FullscreenIcon />
-              <VideoLabel>Full screen</VideoLabel>
-            </VideoShow>
-            <VideoShow when="fullscreen">
-              <ExitFullscreenIcon />
-              <VideoLabel>Exit full screen</VideoLabel>
-            </VideoShow>
-          </VideoFullscreen>
-        </VideoControls>
-      </VideoPlayer>
-      <VideoCaption>
-        Big Buck Bunny by Blender Foundation, CC BY 3.0.
-      </VideoCaption>
-    </Video>
-  )
-}
+const PlayerExample = () => (
+  <Video.Root className="w-full max-w-160">
+    <Video.Player aria-label="Big Buck Bunny">
+      <Video.Viewport>
+        <Video.Media poster="/video/bunny-poster.jpg">
+          <source src="/video/bunny.mp4" type="video/mp4" />
+          <track
+            kind="captions"
+            label="Español"
+            src="/video/bunny.es.vtt"
+            srcLang="es"
+          />
+        </Video.Media>
+        <Video.Overlay>
+          <PlayLargeIcon />
+          <Video.Label>Play</Video.Label>
+        </Video.Overlay>
+      </Video.Viewport>
+      <Video.Controls>
+        <Video.Play>
+          <Video.Show when="paused">
+            <PlayIcon />
+            <Video.Label>Play</Video.Label>
+          </Video.Show>
+          <Video.Show when="playing">
+            <PauseIcon />
+            <Video.Label>Pause</Video.Label>
+          </Video.Show>
+        </Video.Play>
+        <Video.Time />
+        <Video.Timeline>
+          <Video.Track>
+            <Video.Pointer />
+            <Video.Fill />
+          </Video.Track>
+          <Video.Thumb>Position</Video.Thumb>
+          <Video.ValueText>
+            <Video.Time spoken /> of <Video.Time spoken type="duration" />
+          </Video.ValueText>
+        </Video.Timeline>
+        <Video.Time type="duration" />
+        <Video.Captions>
+          <CaptionsIcon />
+          <Video.Label>Captions</Video.Label>
+        </Video.Captions>
+        <Video.VolumeGroup>
+          <Video.Mute>
+            <Video.Show when="unmuted">
+              <VolumeIcon />
+              <Video.Label>Mute</Video.Label>
+            </Video.Show>
+            <Video.Show when="muted">
+              <MutedIcon />
+              <Video.Label>Unmute</Video.Label>
+            </Video.Show>
+          </Video.Mute>
+          <Video.VolumePopup>
+            <Video.Volume orientation="vertical">
+              <Video.Track>
+                <Video.Fill />
+              </Video.Track>
+              <Video.Thumb>Volume</Video.Thumb>
+            </Video.Volume>
+          </Video.VolumePopup>
+        </Video.VolumeGroup>
+        <Video.Fullscreen>
+          <Video.Show when="windowed">
+            <FullscreenIcon />
+            <Video.Label>Full screen</Video.Label>
+          </Video.Show>
+          <Video.Show when="fullscreen">
+            <ExitFullscreenIcon />
+            <Video.Label>Exit full screen</Video.Label>
+          </Video.Show>
+        </Video.Fullscreen>
+      </Video.Controls>
+    </Video.Player>
+    <Video.Caption>
+      Big Buck Bunny by Blender Foundation, CC BY 3.0.
+    </Video.Caption>
+  </Video.Root>
+);
+
+export default PlayerExample;

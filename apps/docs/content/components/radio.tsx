@@ -1,7 +1,7 @@
 import { RadioPlayground } from "@/components/playgrounds/radio"
-import { RadioLabeledDemo } from "@/components/examples/radio/labeled"
-import { RadioCardsDemo } from "@/components/examples/radio/cards"
-import { RadioHorizontalDemo } from "@/components/examples/radio/horizontal"
+import RadioLabeledDemo from "@/components/examples/radio/labeled"
+import RadioCardsDemo from "@/components/examples/radio/cards"
+import RadioHorizontalDemo from "@/components/examples/radio/horizontal"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

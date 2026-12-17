@@ -40,4 +40,8 @@ function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
   )
 }
 
-export { Spinner }
+const SpinnerNamespace = Object.assign(Spinner, {
+  Root: Spinner,
+})
+
+export { SpinnerNamespace as Spinner }

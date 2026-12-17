@@ -320,8 +320,19 @@ function OTPInputSeparator({
   );
 }
 
+const OTPInputNamespace = Object.assign(OTPInput, {
+  Root: OTPInput,
+  Description: OTPInputDescription,
+  Error: OTPInputError,
+  Group: OTPInputGroup,
+  Header: OTPInputHeader,
+  Label: OTPInputLabel,
+  Separator: OTPInputSeparator,
+  Slot: OTPInputSlot,
+})
+
 export {
-  OTPInput,
+  OTPInputNamespace as OTPInput,
   OTPInputDescription,
   OTPInputError,
   OTPInputGroup,

@@ -1,27 +1,27 @@
-"use client"
+"use client";
 
-import { OTPInput, OTPInputDescription, OTPInputGroup, OTPInputHeader, OTPInputLabel, OTPInputSeparator, OTPInputSlot } from "@minthe/ui/otp-input"
-import { TooltipInfo } from "@minthe/ui/tooltip"
+import { OTPInput } from "@minthe/ui/otp-input";
+import { Tooltip } from "@minthe/ui/tooltip";
 
-export function OTPInputLabeledDemo() {
-  return (
-    <OTPInput length={6} name="code">
-      <OTPInputHeader>
-        <OTPInputLabel>Verification code</OTPInputLabel>
-        <TooltipInfo>Codes expire after 10 minutes</TooltipInfo>
-      </OTPInputHeader>
-      <OTPInputGroup size="base">
-        <OTPInputSlot />
-        <OTPInputSlot />
-        <OTPInputSlot />
-        <OTPInputSeparator />
-        <OTPInputSlot />
-        <OTPInputSlot />
-        <OTPInputSlot />
-      </OTPInputGroup>
-      <OTPInputDescription>
-        Enter the 6-digit code we emailed you.
-      </OTPInputDescription>
-    </OTPInput>
-  )
-}
+const LabeledExample = () => (
+  <OTPInput.Root length={6} name="code">
+    <OTPInput.Header>
+      <OTPInput.Label>Verification code</OTPInput.Label>
+      <Tooltip.Info>Codes expire after 10 minutes</Tooltip.Info>
+    </OTPInput.Header>
+    <OTPInput.Group size="base">
+      <OTPInput.Slot />
+      <OTPInput.Slot />
+      <OTPInput.Slot />
+      <OTPInput.Separator />
+      <OTPInput.Slot />
+      <OTPInput.Slot />
+      <OTPInput.Slot />
+    </OTPInput.Group>
+    <OTPInput.Description>
+      Enter the 6-digit code we emailed you.
+    </OTPInput.Description>
+  </OTPInput.Root>
+);
+
+export default LabeledExample;

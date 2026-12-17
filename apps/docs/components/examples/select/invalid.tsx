@@ -1,58 +1,41 @@
-"use client"
+"use client";
 
-import {
-  Select,
-  SelectDescription,
-  SelectError,
-  SelectField,
-  SelectHeader,
-  SelectIcon,
-  SelectItem,
-  SelectItemIndicator,
-  SelectItemText,
-  SelectLabel,
-  SelectList,
-  SelectPopup,
-  SelectPortal,
-  SelectPositioner,
-  SelectTrigger,
-  SelectValue,
-} from "@minthe/ui/select"
+import { Select } from "@minthe/ui/select";
 
 const PLANS = [
   { label: "Hobby", value: "hobby" },
   { label: "Pro", value: "pro" },
   { label: "Enterprise", value: "enterprise" },
-]
+];
 
-export function SelectInvalidDemo() {
-  return (
-    <SelectField className="w-full max-w-60" invalid name="plan">
-      <SelectHeader>
-        <SelectLabel>Plan</SelectLabel>
-      </SelectHeader>
-      <Select items={PLANS}>
-        <SelectTrigger size="base">
-          <SelectValue placeholder="Select a plan" />
-          <SelectIcon />
-        </SelectTrigger>
-        <SelectPortal>
-          <SelectPositioner alignItemWithTrigger>
-            <SelectPopup>
-              <SelectList>
-                {PLANS.map((plan) => (
-                  <SelectItem key={plan.value} value={plan.value}>
-                    <SelectItemIndicator />
-                    <SelectItemText>{plan.label}</SelectItemText>
-                  </SelectItem>
-                ))}
-              </SelectList>
-            </SelectPopup>
-          </SelectPositioner>
-        </SelectPortal>
-      </Select>
-      <SelectDescription>Billed monthly.</SelectDescription>
-      <SelectError match>Choose a plan to continue.</SelectError>
-    </SelectField>
-  )
-}
+const InvalidExample = () => (
+  <Select.Field className="w-full max-w-60" invalid name="plan">
+    <Select.Header>
+      <Select.Label>Plan</Select.Label>
+    </Select.Header>
+    <Select.Root items={PLANS}>
+      <Select.Trigger size="base">
+        <Select.Value placeholder="Select a plan" />
+        <Select.Icon />
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner alignItemWithTrigger>
+          <Select.Popup>
+            <Select.List>
+              {PLANS.map((plan) => (
+                <Select.Item key={plan.value} value={plan.value}>
+                  <Select.ItemIndicator />
+                  <Select.ItemText>{plan.label}</Select.ItemText>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
+    <Select.Description>Billed monthly.</Select.Description>
+    <Select.Error match>Choose a plan to continue.</Select.Error>
+  </Select.Field>
+);
+
+export default InvalidExample;

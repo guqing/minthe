@@ -1,15 +1,15 @@
-"use client"
+"use client";
 
-import { SegmentedControl, SegmentedControlItem } from "@minthe/ui/segmented-control";
+import { SegmentedControl } from "@minthe/ui/segmented-control";
 
 const BasicExample = () => (
-  <SegmentedControl aria-label="Density" defaultValue="comfortable">
-    <SegmentedControlItem value="compact">Compact</SegmentedControlItem>
-    <SegmentedControlItem value="comfortable">
+  <SegmentedControl.Root aria-label="Density" defaultValue="comfortable">
+    <SegmentedControl.Item value="compact">Compact</SegmentedControl.Item>
+    <SegmentedControl.Item value="comfortable">
       Comfortable
-    </SegmentedControlItem>
-    <SegmentedControlItem value="spacious">Spacious</SegmentedControlItem>
-  </SegmentedControl>
+    </SegmentedControl.Item>
+    <SegmentedControl.Item value="spacious">Spacious</SegmentedControl.Item>
+  </SegmentedControl.Root>
 );
 
 export default BasicExample;

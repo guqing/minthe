@@ -1,13 +1,6 @@
 "use client"
 
-import {
-  Embed,
-  EmbedContent,
-  EmbedDescription,
-  EmbedLink,
-  EmbedThumbnail,
-  EmbedTitle,
-} from "@minthe/ui/embed"
+import { Embed } from "@minthe/ui/embed";
 
 const LinkIcon = () => (
   <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">
@@ -18,37 +11,37 @@ const LinkIcon = () => (
       strokeWidth="1.5"
     />
   </svg>
-)
+);
 
-export function EmbedLinkDemo() {
-  return (
-    <div className="flex w-full max-w-120 flex-col gap-3">
-      <Embed>
-        <EmbedContent>
-          <EmbedTitle>
-            <EmbedLink href="https://mintlify.com/docs/settings/global">
-              Global settings
-            </EmbedLink>
-          </EmbedTitle>
-          <EmbedDescription>
-            mintlify.com/docs/settings/global
-          </EmbedDescription>
-        </EmbedContent>
-        <EmbedThumbnail>
-          <img alt="" loading="lazy" src="/dialog/announcement.jpg" />
-        </EmbedThumbnail>
-      </Embed>
-      <Embed>
-        <EmbedContent>
-          <EmbedTitle>
-            <EmbedLink href="https://mintlify.com/blog">Mintlify blog</EmbedLink>
-          </EmbedTitle>
-          <EmbedDescription>mintlify.com/blog</EmbedDescription>
-        </EmbedContent>
-        <EmbedThumbnail>
-          <LinkIcon />
-        </EmbedThumbnail>
-      </Embed>
-    </div>
-  )
-}
+const LinkExample = () => (
+  <div className="flex w-full max-w-120 flex-col gap-3">
+    <Embed.Root>
+      <Embed.Content>
+        <Embed.Title>
+          <Embed.Link href="https://mintlify.com/docs/settings/global">
+            Global settings
+          </Embed.Link>
+        </Embed.Title>
+        <Embed.Description>mintlify.com/docs/settings/global</Embed.Description>
+      </Embed.Content>
+      <Embed.Thumbnail>
+        <img alt="" loading="lazy" src="/dialog/announcement.jpg" />
+      </Embed.Thumbnail>
+    </Embed.Root>
+    <Embed.Root>
+      <Embed.Content>
+        <Embed.Title>
+          <Embed.Link href="https://mintlify.com/blog">
+            Mintlify blog
+          </Embed.Link>
+        </Embed.Title>
+        <Embed.Description>mintlify.com/blog</Embed.Description>
+      </Embed.Content>
+      <Embed.Thumbnail>
+        <LinkIcon />
+      </Embed.Thumbnail>
+    </Embed.Root>
+  </div>
+);
+
+export default LinkExample;

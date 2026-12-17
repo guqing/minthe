@@ -165,8 +165,21 @@ function PopoverContent({
   )
 }
 
+const PopoverNamespace = Object.assign(Popover, {
+  Root: Popover,
+  Close: PopoverClose,
+  Description: PopoverDescription,
+  Footer: PopoverFooter,
+  Header: PopoverHeader,
+  Popup: PopoverPopup,
+  Portal: PopoverPortal,
+  Positioner: PopoverPositioner,
+  Title: PopoverTitle,
+  Trigger: PopoverTrigger,
+})
+
 export {
-  Popover,
+  PopoverNamespace as Popover,
   PopoverBackdrop,
   PopoverClose,
   PopoverContent,

@@ -153,4 +153,10 @@ function ListMarker({ className, ...props }: ListMarkerProps) {
   )
 }
 
-export { List, ListItem, ListMarker }
+const ListNamespace = Object.assign(List, {
+  Root: List,
+  Item: ListItem,
+  Marker: ListMarker,
+})
+
+export { ListNamespace as List, ListItem, ListMarker }

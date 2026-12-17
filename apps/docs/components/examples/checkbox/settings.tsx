@@ -1,44 +1,36 @@
 "use client"
 
-import {
-  Checkbox,
-  CheckboxContent,
-  CheckboxDescription,
-  CheckboxField,
-  CheckboxHeader,
-  CheckboxIndicator,
-  CheckboxLabel,
-} from "@minthe/ui/checkbox"
+import { Checkbox } from "@minthe/ui/checkbox";
 
-export function CheckboxSettingsDemo() {
-  return (
-    <div className="flex w-full max-w-90 flex-col gap-4">
-      <CheckboxField name="comments" side="end" size="base">
-        <Checkbox defaultChecked>
-          <CheckboxIndicator />
-        </Checkbox>
-        <CheckboxContent>
-          <CheckboxHeader>
-            <CheckboxLabel>Comment emails</CheckboxLabel>
-          </CheckboxHeader>
-          <CheckboxDescription>
-            Replies and mentions on your pages.
-          </CheckboxDescription>
-        </CheckboxContent>
-      </CheckboxField>
-      <CheckboxField name="index" side="end" size="base">
-        <Checkbox>
-          <CheckboxIndicator />
-        </Checkbox>
-        <CheckboxContent>
-          <CheckboxHeader>
-            <CheckboxLabel>Search indexing</CheckboxLabel>
-          </CheckboxHeader>
-          <CheckboxDescription>
-            Let search engines list this page.
-          </CheckboxDescription>
-        </CheckboxContent>
-      </CheckboxField>
-    </div>
-  )
-}
+const SettingsExample = () => (
+  <div className="flex w-full max-w-90 flex-col gap-4">
+    <Checkbox.Field name="comments" side="end" size="base">
+      <Checkbox.Root defaultChecked>
+        <Checkbox.Indicator />
+      </Checkbox.Root>
+      <Checkbox.Content>
+        <Checkbox.Header>
+          <Checkbox.Label>Comment emails</Checkbox.Label>
+        </Checkbox.Header>
+        <Checkbox.Description>
+          Replies and mentions on your pages.
+        </Checkbox.Description>
+      </Checkbox.Content>
+    </Checkbox.Field>
+    <Checkbox.Field name="index" side="end" size="base">
+      <Checkbox.Root>
+        <Checkbox.Indicator />
+      </Checkbox.Root>
+      <Checkbox.Content>
+        <Checkbox.Header>
+          <Checkbox.Label>Search indexing</Checkbox.Label>
+        </Checkbox.Header>
+        <Checkbox.Description>
+          Let search engines list this page.
+        </Checkbox.Description>
+      </Checkbox.Content>
+    </Checkbox.Field>
+  </div>
+);
+
+export default SettingsExample;

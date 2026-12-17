@@ -1,61 +1,50 @@
-"use client"
+"use client";
 
-import {
-  Radio,
-  RadioContent,
-  RadioDescription,
-  RadioField,
-  RadioGroup,
-  RadioHeader,
-  RadioIndicator,
-  RadioLabel,
-  RadioLegend,
-  RadioOption,
-} from "@minthe/ui/radio"
+import { Radio } from "@minthe/ui/radio";
 
-export function RadioCardsDemo() {
-  return (
-    <RadioField className="w-full max-w-80" name="region">
-      <RadioGroup defaultValue="us">
-        <RadioLegend>Hosting region</RadioLegend>
-        <RadioOption variant="card">
-          <Radio value="us">
-            <RadioIndicator />
-          </Radio>
-          <RadioContent>
-            <RadioHeader>
-              <RadioLabel>United States</RadioLabel>
-            </RadioHeader>
-            <RadioDescription>
-              Served from Virginia and Oregon.
-            </RadioDescription>
-          </RadioContent>
-        </RadioOption>
-        <RadioOption variant="card">
-          <Radio value="eu">
-            <RadioIndicator />
-          </Radio>
-          <RadioContent>
-            <RadioHeader>
-              <RadioLabel>European Union</RadioLabel>
-            </RadioHeader>
-            <RadioDescription>
-              Served from Frankfurt and Dublin.
-            </RadioDescription>
-          </RadioContent>
-        </RadioOption>
-        <RadioOption disabled variant="card">
-          <Radio value="edge">
-            <RadioIndicator />
-          </Radio>
-          <RadioContent>
-            <RadioHeader>
-              <RadioLabel>Edge</RadioLabel>
-            </RadioHeader>
-            <RadioDescription>Not available on this plan.</RadioDescription>
-          </RadioContent>
-        </RadioOption>
-      </RadioGroup>
-    </RadioField>
-  )
-}
+const CardsExample = () => (
+  <Radio.Field className="w-full max-w-80" name="region">
+    <Radio.Group defaultValue="us">
+      <Radio.Legend>Hosting region</Radio.Legend>
+      <Radio.Option variant="card">
+        <Radio.Root value="us">
+          <Radio.Indicator />
+        </Radio.Root>
+        <Radio.Content>
+          <Radio.Header>
+            <Radio.Label>United States</Radio.Label>
+          </Radio.Header>
+          <Radio.Description>
+            Served from Virginia and Oregon.
+          </Radio.Description>
+        </Radio.Content>
+      </Radio.Option>
+      <Radio.Option variant="card">
+        <Radio.Root value="eu">
+          <Radio.Indicator />
+        </Radio.Root>
+        <Radio.Content>
+          <Radio.Header>
+            <Radio.Label>European Union</Radio.Label>
+          </Radio.Header>
+          <Radio.Description>
+            Served from Frankfurt and Dublin.
+          </Radio.Description>
+        </Radio.Content>
+      </Radio.Option>
+      <Radio.Option disabled variant="card">
+        <Radio.Root value="edge">
+          <Radio.Indicator />
+        </Radio.Root>
+        <Radio.Content>
+          <Radio.Header>
+            <Radio.Label>Edge</Radio.Label>
+          </Radio.Header>
+          <Radio.Description>Not available on this plan.</Radio.Description>
+        </Radio.Content>
+      </Radio.Option>
+    </Radio.Group>
+  </Radio.Field>
+);
+
+export default CardsExample;

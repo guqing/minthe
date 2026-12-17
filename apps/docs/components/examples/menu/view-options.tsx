@@ -1,51 +1,41 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  Menu,
-  MenuCheckboxItem,
-  MenuCheckboxItemIndicator,
-  MenuCheckboxItemSwitch,
-  MenuPopup,
-  MenuPortal,
-  MenuPositioner,
-  MenuSeparator,
-  MenuTrigger,
-} from "@minthe/ui/menu"
+import { Button } from "@minthe/ui/button";
+import { Menu } from "@minthe/ui/menu";
 
-const MenuViewOptionsExample = () => (
-  <Menu>
-    <MenuTrigger
+const ViewOptionsExample = () => (
+  <Menu.Root>
+    <Menu.Trigger
       render={
         <Button size="base" variant="secondary">
           View
         </Button>
       }
     />
-    <MenuPortal>
-      <MenuPositioner align="start">
-        <MenuPopup>
-          <MenuCheckboxItem defaultChecked>
+    <Menu.Portal>
+      <Menu.Positioner align="start">
+        <Menu.Popup>
+          <Menu.CheckboxItem defaultChecked>
             Line numbers
-            <MenuCheckboxItemSwitch />
-          </MenuCheckboxItem>
-          <MenuCheckboxItem>
+            <Menu.CheckboxItemSwitch />
+          </Menu.CheckboxItem>
+          <Menu.CheckboxItem>
             Word wrap
-            <MenuCheckboxItemSwitch />
-          </MenuCheckboxItem>
-          <MenuSeparator />
-          <MenuCheckboxItem defaultChecked>
+            <Menu.CheckboxItemSwitch />
+          </Menu.CheckboxItem>
+          <Menu.Separator />
+          <Menu.CheckboxItem defaultChecked>
             Navigation
-            <MenuCheckboxItemIndicator side="end" />
-          </MenuCheckboxItem>
-          <MenuCheckboxItem>
+            <Menu.CheckboxItemIndicator side="end" />
+          </Menu.CheckboxItem>
+          <Menu.CheckboxItem>
             Page history
-            <MenuCheckboxItemIndicator side="end" />
-          </MenuCheckboxItem>
-        </MenuPopup>
-      </MenuPositioner>
-    </MenuPortal>
-  </Menu>
-)
+            <Menu.CheckboxItemIndicator side="end" />
+          </Menu.CheckboxItem>
+        </Menu.Popup>
+      </Menu.Positioner>
+    </Menu.Portal>
+  </Menu.Root>
+);
 
-export default MenuViewOptionsExample
+export default ViewOptionsExample;

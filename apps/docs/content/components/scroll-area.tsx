@@ -1,6 +1,6 @@
 import { ScrollAreaPlayground } from "@/components/playgrounds/scroll-area"
-import { ScrollAreaHorizontalDemo } from "@/components/examples/scroll-area/horizontal"
-import { ScrollAreaBothAxesDemo } from "@/components/examples/scroll-area/both-axes"
+import ScrollAreaHorizontalDemo from "@/components/examples/scroll-area/horizontal"
+import ScrollAreaBothAxesDemo from "@/components/examples/scroll-area/both-axes"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 

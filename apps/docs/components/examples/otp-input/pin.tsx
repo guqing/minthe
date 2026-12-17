@@ -1,22 +1,22 @@
-"use client"
+"use client";
 
-import { OTPInput, OTPInputDescription, OTPInputGroup, OTPInputHeader, OTPInputLabel, OTPInputSlot } from "@minthe/ui/otp-input"
+import { OTPInput } from "@minthe/ui/otp-input";
 
-export function OTPInputPinDemo() {
-  return (
-    <OTPInput length={4} mask name="pin">
-      <OTPInputHeader>
-        <OTPInputLabel>Preview PIN</OTPInputLabel>
-      </OTPInputHeader>
-      <OTPInputGroup size="base">
-        <OTPInputSlot />
-        <OTPInputSlot />
-        <OTPInputSlot />
-        <OTPInputSlot />
-      </OTPInputGroup>
-      <OTPInputDescription>
-        Visitors enter it to open password-protected previews.
-      </OTPInputDescription>
-    </OTPInput>
-  )
-}
+const PinExample = () => (
+  <OTPInput.Root length={4} mask name="pin">
+    <OTPInput.Header>
+      <OTPInput.Label>Preview PIN</OTPInput.Label>
+    </OTPInput.Header>
+    <OTPInput.Group size="base">
+      <OTPInput.Slot />
+      <OTPInput.Slot />
+      <OTPInput.Slot />
+      <OTPInput.Slot />
+    </OTPInput.Group>
+    <OTPInput.Description>
+      Visitors enter it to open password-protected previews.
+    </OTPInput.Description>
+  </OTPInput.Root>
+);
+
+export default PinExample;

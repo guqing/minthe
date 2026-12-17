@@ -1,21 +1,6 @@
-"use client"
+"use client";
 
-import {
-  Select,
-  SelectField,
-  SelectHeader,
-  SelectIcon,
-  SelectItem,
-  SelectItemIndicator,
-  SelectItemText,
-  SelectLabel,
-  SelectList,
-  SelectPopup,
-  SelectPortal,
-  SelectPositioner,
-  SelectTrigger,
-  SelectValue,
-} from "@minthe/ui/select"
+import { Select } from "@minthe/ui/select";
 
 const LANGUAGES = {
   go: "Go",
@@ -24,9 +9,9 @@ const LANGUAGES = {
   rust: "Rust",
   swift: "Swift",
   typescript: "TypeScript",
-} as const
+} as const;
 
-type Language = keyof typeof LANGUAGES
+type Language = keyof typeof LANGUAGES;
 
 const LANGUAGE_VALUES: Language[] = [
   "typescript",
@@ -35,44 +20,44 @@ const LANGUAGE_VALUES: Language[] = [
   "rust",
   "python",
   "swift",
-]
+];
 
 const renderLanguages = (value: Language[]) => {
   if (value.length === 0) {
-    return "Select languages"
+    return "Select languages";
   }
   if (value.length === 1) {
-    return LANGUAGES[value[0]]
+    return LANGUAGES[value[0]];
   }
-  return `${LANGUAGES[value[0]]} (+${value.length - 1} more)`
-}
+  return `${LANGUAGES[value[0]]} (+${value.length - 1} more)`;
+};
 
-export function SelectMultipleDemo() {
-  return (
-    <SelectField className="w-full max-w-60" name="languages">
-      <SelectHeader>
-        <SelectLabel>Languages</SelectLabel>
-      </SelectHeader>
-      <Select defaultValue={["typescript", "go"]} multiple>
-        <SelectTrigger size="base">
-          <SelectValue>{renderLanguages}</SelectValue>
-          <SelectIcon />
-        </SelectTrigger>
-        <SelectPortal>
-          <SelectPositioner>
-            <SelectPopup>
-              <SelectList>
-                {LANGUAGE_VALUES.map((value) => (
-                  <SelectItem key={value} value={value}>
-                    <SelectItemIndicator />
-                    <SelectItemText>{LANGUAGES[value]}</SelectItemText>
-                  </SelectItem>
-                ))}
-              </SelectList>
-            </SelectPopup>
-          </SelectPositioner>
-        </SelectPortal>
-      </Select>
-    </SelectField>
-  )
-}
+const MultipleExample = () => (
+  <Select.Field className="w-full max-w-60" name="languages">
+    <Select.Header>
+      <Select.Label>Languages</Select.Label>
+    </Select.Header>
+    <Select.Root defaultValue={["typescript", "go"]} multiple>
+      <Select.Trigger size="base">
+        <Select.Value>{renderLanguages}</Select.Value>
+        <Select.Icon />
+      </Select.Trigger>
+      <Select.Portal>
+        <Select.Positioner>
+          <Select.Popup>
+            <Select.List>
+              {LANGUAGE_VALUES.map((value) => (
+                <Select.Item key={value} value={value}>
+                  <Select.ItemIndicator />
+                  <Select.ItemText>{LANGUAGES[value]}</Select.ItemText>
+                </Select.Item>
+              ))}
+            </Select.List>
+          </Select.Popup>
+        </Select.Positioner>
+      </Select.Portal>
+    </Select.Root>
+  </Select.Field>
+);
+
+export default MultipleExample;

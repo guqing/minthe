@@ -1,29 +1,29 @@
-"use client"
+"use client";
 
-import { NumberInput, NumberInputControl, NumberInputDecrement, NumberInputDescription, NumberInputError, NumberInputGroup, NumberInputHeader, NumberInputIncrement, NumberInputLabel } from "@minthe/ui/number-input"
+import { NumberInput } from "@minthe/ui/number-input";
 
-export function NumberInputInvalidDemo() {
-  return (
-    <NumberInput
-      allowOutOfRange
-      className="w-44"
-      defaultValue={0}
-      invalid
-      min={1}
-      name="retries"
-    >
-      <NumberInputHeader>
-        <NumberInputLabel>Webhook retries</NumberInputLabel>
-      </NumberInputHeader>
-      <NumberInputGroup size="base">
-        <NumberInputDecrement />
-        <NumberInputControl />
-        <NumberInputIncrement />
-      </NumberInputGroup>
-      <NumberInputDescription>
-        How often to retry a failed delivery.
-      </NumberInputDescription>
-      <NumberInputError match>Retry at least once.</NumberInputError>
-    </NumberInput>
-  )
-}
+const InvalidExample = () => (
+  <NumberInput.Root
+    allowOutOfRange
+    className="w-44"
+    defaultValue={0}
+    invalid
+    min={1}
+    name="retries"
+  >
+    <NumberInput.Header>
+      <NumberInput.Label>Webhook retries</NumberInput.Label>
+    </NumberInput.Header>
+    <NumberInput.Group size="base">
+      <NumberInput.Decrement />
+      <NumberInput.Control />
+      <NumberInput.Increment />
+    </NumberInput.Group>
+    <NumberInput.Description>
+      How often to retry a failed delivery.
+    </NumberInput.Description>
+    <NumberInput.Error match>Retry at least once.</NumberInput.Error>
+  </NumberInput.Root>
+);
+
+export default InvalidExample;

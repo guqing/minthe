@@ -664,8 +664,22 @@ function DateRangePickerPreset({
   );
 }
 
+const DateRangePickerNamespace = Object.assign(DateRangePicker, {
+  Root: DateRangePicker,
+  Calendar: DateRangePickerCalendar,
+  Description: DateRangePickerDescription,
+  Header: DateRangePickerHeader,
+  Label: DateRangePickerLabel,
+  Popup: DateRangePickerPopup,
+  Portal: DateRangePickerPortal,
+  Positioner: DateRangePickerPositioner,
+  Preset: DateRangePickerPreset,
+  Presets: DateRangePickerPresets,
+  Trigger: DateRangePickerTrigger,
+})
+
 export {
-  DateRangePicker,
+  DateRangePickerNamespace as DateRangePicker,
   DateRangePickerCalendar,
   DateRangePickerDescription,
   DateRangePickerError,

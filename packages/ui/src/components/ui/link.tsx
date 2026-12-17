@@ -236,4 +236,8 @@ function Link({
   )
 }
 
-export { Link }
+const LinkNamespace = Object.assign(Link, {
+  Root: Link,
+})
+
+export { LinkNamespace as Link }

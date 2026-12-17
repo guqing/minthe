@@ -1,46 +1,46 @@
-"use client"
+"use client";
 
-import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertDescription, AlertTitle } from "@minthe/ui/alert"
-import { Button } from "@minthe/ui/button"
-import { useState } from "react"
+import { Alert } from "@minthe/ui/alert";
+import { Button } from "@minthe/ui/button";
+import { useState } from "react";
 
-const AlertDismissableExample = () => {
-  const [open, setOpen] = useState(true)
+const DismissableExample = () => {
+  const [open, setOpen] = useState(true);
 
   if (!open) {
     return (
       <Button
         onClick={() => {
-          setOpen(true)
+          setOpen(true);
         }}
         size="base"
         variant="secondary"
       >
         Show alert
       </Button>
-    )
+    );
   }
 
   return (
-    <Alert variant="warning">
-      <AlertContent>
-        <AlertTitle variant="warning">API key expires soon</AlertTitle>
-        <AlertDescription>
+    <Alert.Root variant="warning">
+      <Alert.Content>
+        <Alert.Title variant="warning">API key expires soon</Alert.Title>
+        <Alert.Description>
           Rotate it before requests start failing.
-        </AlertDescription>
-      </AlertContent>
-      <AlertActions>
-        <AlertClose
+        </Alert.Description>
+      </Alert.Content>
+      <Alert.Actions>
+        <Alert.Close
           onClick={() => {
-            setOpen(false)
+            setOpen(false);
           }}
         >
           Dismiss
-        </AlertClose>
-        <AlertAction>Rotate key</AlertAction>
-      </AlertActions>
-    </Alert>
-  )
-}
+        </Alert.Close>
+        <Alert.Action>Rotate key</Alert.Action>
+      </Alert.Actions>
+    </Alert.Root>
+  );
+};
 
-export default AlertDismissableExample
+export default DismissableExample;

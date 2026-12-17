@@ -1,38 +1,31 @@
-"use client"
+"use client";
 
-import {
-  Steps,
-  StepsContent,
-  StepsDescription,
-  StepsItem,
-  StepsMarker,
-  StepsTitle,
-} from "@minthe/ui/steps"
+import { Steps } from "@minthe/ui/steps";
 
-export function StepsDividedDemo() {
-  return (
-    <Steps background className="w-full max-w-80" variant="divided">
-      <StepsItem>
-        <StepsMarker />
-        <StepsContent>
-          <StepsTitle>Install the CLI</StepsTitle>
-          <StepsDescription>Run npm i -g mint.</StepsDescription>
-        </StepsContent>
-      </StepsItem>
-      <StepsItem>
-        <StepsMarker />
-        <StepsContent>
-          <StepsTitle>Create a project</StepsTitle>
-          <StepsDescription>Start from the template.</StepsDescription>
-        </StepsContent>
-      </StepsItem>
-      <StepsItem>
-        <StepsMarker />
-        <StepsContent>
-          <StepsTitle>Deploy</StepsTitle>
-          <StepsDescription>Push to main to go live.</StepsDescription>
-        </StepsContent>
-      </StepsItem>
-    </Steps>
-  )
-}
+const DividedExample = () => (
+  <Steps.Root background className="w-full max-w-80" variant="divided">
+    <Steps.Item>
+      <Steps.Marker />
+      <Steps.Content>
+        <Steps.Title>Install the CLI</Steps.Title>
+        <Steps.Description>Run npm i -g mint.</Steps.Description>
+      </Steps.Content>
+    </Steps.Item>
+    <Steps.Item>
+      <Steps.Marker />
+      <Steps.Content>
+        <Steps.Title>Create a project</Steps.Title>
+        <Steps.Description>Start from the template.</Steps.Description>
+      </Steps.Content>
+    </Steps.Item>
+    <Steps.Item>
+      <Steps.Marker />
+      <Steps.Content>
+        <Steps.Title>Deploy</Steps.Title>
+        <Steps.Description>Push to main to go live.</Steps.Description>
+      </Steps.Content>
+    </Steps.Item>
+  </Steps.Root>
+);
+
+export default DividedExample;

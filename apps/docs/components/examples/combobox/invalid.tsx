@@ -1,65 +1,46 @@
-"use client"
+"use client";
 
-import {
-  Combobox,
-  ComboboxClear,
-  ComboboxDescription,
-  ComboboxEmpty,
-  ComboboxError,
-  ComboboxField,
-  ComboboxHeader,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxItemIndicator,
-  ComboboxItemText,
-  ComboboxLabel,
-  ComboboxList,
-  ComboboxPopup,
-  ComboboxPortal,
-  ComboboxPositioner,
-  ComboboxTrigger,
-} from "@minthe/ui/combobox"
+import { Combobox } from "@minthe/ui/combobox";
 
-type Member = { label: string; value: string }
+type Member = { label: string; value: string };
 
 const MEMBERS: Member[] = [
   { label: "Ada Rowan", value: "ada" },
   { label: "Bram Holt", value: "bram" },
   { label: "Cleo Varga", value: "cleo" },
   { label: "Dev Anand", value: "dev" },
-]
+];
 
-export function ComboboxInvalidDemo() {
-  return (
-    <ComboboxField className="w-60" invalid name="reviewer">
-      <ComboboxHeader>
-        <ComboboxLabel>Reviewer</ComboboxLabel>
-      </ComboboxHeader>
-      <Combobox items={MEMBERS}>
-        <ComboboxInputGroup size="small">
-          <ComboboxInput placeholder="Search members" />
-          <ComboboxClear />
-          <ComboboxTrigger />
-        </ComboboxInputGroup>
-        <ComboboxPortal>
-          <ComboboxPositioner>
-            <ComboboxPopup>
-              <ComboboxEmpty>No one found.</ComboboxEmpty>
-              <ComboboxList>
-                {(member: Member) => (
-                  <ComboboxItem key={member.value} value={member}>
-                    <ComboboxItemIndicator />
-                    <ComboboxItemText>{member.label}</ComboboxItemText>
-                  </ComboboxItem>
-                )}
-              </ComboboxList>
-            </ComboboxPopup>
-          </ComboboxPositioner>
-        </ComboboxPortal>
-      </Combobox>
-      <ComboboxDescription>We email them a request.</ComboboxDescription>
-      <ComboboxError match>Pick a reviewer.</ComboboxError>
-    </ComboboxField>
-  )
-}
+const InvalidExample = () => (
+  <Combobox.Field className="w-60" invalid name="reviewer">
+    <Combobox.Header>
+      <Combobox.Label>Reviewer</Combobox.Label>
+    </Combobox.Header>
+    <Combobox.Root items={MEMBERS}>
+      <Combobox.InputGroup size="small">
+        <Combobox.Input placeholder="Search members" />
+        <Combobox.Clear />
+        <Combobox.Trigger />
+      </Combobox.InputGroup>
+      <Combobox.Portal>
+        <Combobox.Positioner>
+          <Combobox.Popup>
+            <Combobox.Empty>No one found.</Combobox.Empty>
+            <Combobox.List>
+              {(member: Member) => (
+                <Combobox.Item key={member.value} value={member}>
+                  <Combobox.ItemIndicator />
+                  <Combobox.ItemText>{member.label}</Combobox.ItemText>
+                </Combobox.Item>
+              )}
+            </Combobox.List>
+          </Combobox.Popup>
+        </Combobox.Positioner>
+      </Combobox.Portal>
+    </Combobox.Root>
+    <Combobox.Description>We email them a request.</Combobox.Description>
+    <Combobox.Error match>Pick a reviewer.</Combobox.Error>
+  </Combobox.Field>
+);
+
+export default InvalidExample;

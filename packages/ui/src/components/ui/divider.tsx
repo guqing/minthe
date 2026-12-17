@@ -126,4 +126,8 @@ function Divider({
   )
 }
 
-export { Divider }
+const DividerNamespace = Object.assign(Divider, {
+  Root: Divider,
+})
+
+export { DividerNamespace as Divider }

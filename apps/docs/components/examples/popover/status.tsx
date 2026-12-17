@@ -1,16 +1,9 @@
-"use client"
+"use client";
 
-import { Button } from "@minthe/ui/button"
-import {
-  Popover,
-  PopoverDescription,
-  PopoverPopup,
-  PopoverPortal,
-  PopoverPositioner,
-  PopoverTrigger,
-} from "@minthe/ui/popover"
+import { Button } from "@minthe/ui/button";
+import { Popover } from "@minthe/ui/popover";
 
-type IconProps = { children: React.ReactNode; className?: string }
+type IconProps = { children: React.ReactNode; className?: string };
 
 const Icon = ({ children, className }: IconProps) => (
   <svg
@@ -27,7 +20,7 @@ const Icon = ({ children, className }: IconProps) => (
   >
     {children}
   </svg>
-)
+);
 
 const Info = () => (
   <Icon>
@@ -39,11 +32,11 @@ const Info = () => (
       stroke="none"
     />
   </Icon>
-)
+);
 
-const PopoverStatusExample = () => (
-  <Popover>
-    <PopoverTrigger
+const StatusExample = () => (
+  <Popover.Root>
+    <Popover.Trigger
       render={
         <Button
           aria-label="Site status"
@@ -54,16 +47,16 @@ const PopoverStatusExample = () => (
         />
       }
     />
-    <PopoverPortal>
-      <PopoverPositioner side="inline-end">
-        <PopoverPopup aria-label="Site status" className="w-64">
-          <PopoverDescription>
+    <Popover.Portal>
+      <Popover.Positioner side="inline-end">
+        <Popover.Popup aria-label="Site status" className="w-64">
+          <Popover.Description>
             Last deployed 4 minutes ago from main.
-          </PopoverDescription>
-        </PopoverPopup>
-      </PopoverPositioner>
-    </PopoverPortal>
-  </Popover>
-)
+          </Popover.Description>
+        </Popover.Popup>
+      </Popover.Positioner>
+    </Popover.Portal>
+  </Popover.Root>
+);
 
-export default PopoverStatusExample
+export default StatusExample;

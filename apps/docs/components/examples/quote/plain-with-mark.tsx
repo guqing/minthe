@@ -1,9 +1,15 @@
-"use client"
+"use client";
 
-import { Quote, QuoteAttribution, QuoteMark, QuoteText } from "@minthe/ui/quote"
+import { Quote } from "@minthe/ui/quote";
 
-const QuoteMarkIcon = () => (
-  <svg aria-hidden="true" fill="none" height="20" viewBox="0 0 20 20" width="20">
+const QuoteMark = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="20"
+    viewBox="0 0 20 20"
+    width="20"
+  >
     <path
       d="M14.59 15.83C16.64 15.83 18.33 14.21 18.33 12.17C18.33 10.13 16.64 8.51 14.59 8.51C13.81 8.51 13.08 8.74 12.48 9.15C12.65 8.7 12.86 8.31 13.12 7.95C13.85 6.95 14.93 6.19 16.27 5.32C16.56 5.13 16.64 4.74 16.45 4.45C16.26 4.16 15.88 4.08 15.59 4.27C14.26 5.13 12.99 6 12.11 7.22C11.21 8.46 10.74 10.02 10.85 12.19C10.86 14.22 12.55 15.83 14.59 15.83Z"
       fill="currentColor"
@@ -13,16 +19,16 @@ const QuoteMarkIcon = () => (
       fill="currentColor"
     />
   </svg>
-)
+);
 
-export function QuotePlainWithMarkDemo() {
-  return (
-    <Quote className="w-full max-w-120" variant="plain">
-      <QuoteMark>
-        <QuoteMarkIcon />
-      </QuoteMark>
-      <QuoteText>Ship the smallest thing that answers the question.</QuoteText>
-      <QuoteAttribution>Maya Chen, Acme</QuoteAttribution>
-    </Quote>
-  )
-}
+const PlainWithMarkExample = () => (
+  <Quote.Root className="w-full max-w-120" variant="plain">
+    <Quote.Mark>
+      <QuoteMark />
+    </Quote.Mark>
+    <Quote.Text>Ship the smallest thing that answers the question.</Quote.Text>
+    <Quote.Attribution>Maya Chen, Acme</Quote.Attribution>
+  </Quote.Root>
+);
+
+export default PlainWithMarkExample;

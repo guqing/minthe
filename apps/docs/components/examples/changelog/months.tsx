@@ -1,18 +1,8 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge"
-import {
-  Changelog,
-  ChangelogBody,
-  ChangelogDate,
-  ChangelogEntry,
-  ChangelogHeader,
-  ChangelogMarker,
-  ChangelogMonth,
-  ChangelogMonthTitle,
-  ChangelogTitle,
-} from "@minthe/ui/changelog"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@minthe/ui/tooltip"
+import { Badge } from "@minthe/ui/badge";
+import { Changelog } from "@minthe/ui/changelog";
+import { Tooltip } from "@minthe/ui/tooltip";
 
 const MONTHS = [
   {
@@ -50,45 +40,53 @@ const MONTHS = [
       },
     ],
   },
-]
+];
 
-export function ChangelogMonthsDemo() {
-  return (
-    <div className="folium w-full">
-      <Changelog>
-        {MONTHS.map((month) => (
-          <ChangelogMonth key={month.title}>
-            <ChangelogMonthTitle>
-              <h2>{month.title}</h2>
-            </ChangelogMonthTitle>
-            <ChangelogMarker>
-              <Tooltip>
-                <TooltipTrigger
-                  render={<Badge size="inline" type="color" />}
-                >
-                  {month.count}
-                </TooltipTrigger>
-                <TooltipContent>{month.label}</TooltipContent>
-              </Tooltip>
-            </ChangelogMarker>
-            {month.updates.map((update) => (
-              <ChangelogEntry id={update.id} key={update.id}>
-                <ChangelogHeader>
-                  <ChangelogTitle>
-                    <h3>{update.title}</h3>
-                  </ChangelogTitle>
-                </ChangelogHeader>
-                <ChangelogDate dateTime={update.dateTime}>
-                  {update.date}
-                </ChangelogDate>
-                <ChangelogBody>
-                  <p>{update.description}</p>
-                </ChangelogBody>
-              </ChangelogEntry>
-            ))}
-          </ChangelogMonth>
-        ))}
-      </Changelog>
-    </div>
-  )
-}
+const MonthsExample = () => (
+  <div className="folium w-full">
+    <Changelog.Root>
+      {MONTHS.map((month) => (
+        <Changelog.Month key={month.title}>
+          <Changelog.MonthTitle>
+            <h2>{month.title}</h2>
+          </Changelog.MonthTitle>
+          <Changelog.Marker>
+            <Tooltip.Root>
+              <Tooltip.Trigger
+                render={
+                  <Badge size="inline" type="color">
+                    {month.count}
+                  </Badge>
+                }
+              />
+              <Tooltip.Portal>
+                <Tooltip.Positioner>
+                  <Tooltip.Popup>
+                    <Tooltip.Description>{month.label}</Tooltip.Description>
+                  </Tooltip.Popup>
+                </Tooltip.Positioner>
+              </Tooltip.Portal>
+            </Tooltip.Root>
+          </Changelog.Marker>
+          {month.updates.map((update) => (
+            <Changelog.Entry id={update.id} key={update.id}>
+              <Changelog.Header>
+                <Changelog.Title>
+                  <h3>{update.title}</h3>
+                </Changelog.Title>
+              </Changelog.Header>
+              <Changelog.Date dateTime={update.dateTime}>
+                {update.date}
+              </Changelog.Date>
+              <Changelog.Body>
+                <p>{update.description}</p>
+              </Changelog.Body>
+            </Changelog.Entry>
+          ))}
+        </Changelog.Month>
+      ))}
+    </Changelog.Root>
+  </div>
+);
+
+export default MonthsExample;
