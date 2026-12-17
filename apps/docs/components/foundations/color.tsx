@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type CSSProperties, type ReactNode } from "react"
 import {
   CircleAlert,
   CircleCheck,
@@ -8,120 +8,77 @@ import {
   TriangleAlert,
 } from "lucide-react"
 import { Alert, AlertTitle } from "@minthe/ui/alert"
-import { Button } from "@minthe/ui/button"
 import { Checkbox } from "@minthe/ui/checkbox"
-import { cn } from "@minthe/ui/cn"
-import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@minthe/ui/segmented-control"
 import { Switch } from "@minthe/ui/switch"
+import { cn } from "@minthe/ui/cn"
+import { Heading } from "@/components/docs-heading"
 import { brandThemeCode } from "@/content/get-started-content"
 import {
-  FoundationSection,
+  FoundationContent,
+  FoundationStage,
   InlineCode,
-  PreviewStage,
   Prose,
   ProseCodeBlock,
-  ProseTable,
-  SubHeading,
+  Swatch,
+  TextTable,
 } from "@/components/foundations/foundation-primitives"
+import { FoundationPlayground } from "@/components/foundations/foundation-playground"
 
 const surfaceOptions = [
-  { value: "card", label: "card", className: "bg-card" },
-  { value: "background", label: "background", className: "bg-background" },
-  { value: "secondary", label: "secondary", className: "bg-secondary" },
-  { value: "muted", label: "muted", className: "bg-muted" },
-  { value: "raised", label: "surface-raised", className: "bg-surface-raised" },
-  { value: "sunken", label: "surface-sunken", className: "bg-surface-sunken" },
+  { value: "sunken-2", label: "sunken-2", className: "bg-surface-main-surface-sunken-2" },
+  { value: "sunken-1", label: "sunken-1", className: "bg-surface-main-surface-sunken-1" },
+  { value: "0", label: "0", className: "bg-surface-main-surface-0" },
+  { value: "1", label: "1", className: "bg-surface-main-surface-1" },
+  { value: "2", label: "2", className: "bg-surface-main-surface-2" },
+  { value: "3", label: "3", className: "bg-surface-main-surface-3" },
 ] as const
 
 const textOptions = [
-  { value: "foreground", label: "foreground", className: "text-foreground" },
-  {
-    value: "muted-foreground",
-    label: "muted-foreground",
-    className: "text-muted-foreground",
-  },
-  { value: "weak", label: "weak", className: "text-weak" },
-  { value: "icon", label: "icon", className: "text-icon" },
+  { value: "weak", label: "weak", className: "text-text-main-weak" },
+  { value: "base", label: "base", className: "text-text-main-base" },
+  { value: "strong", label: "strong", className: "text-text-main-strong" },
 ] as const
 
-const strokeOptions = [
-  { value: "border", label: "border", className: "border-border" },
-  {
-    value: "stroke-strong",
-    label: "stroke-strong",
-    className: "border-stroke-strong",
-  },
-  { value: "brand", label: "brand", className: "border-brand" },
-] as const
+const strokeOptions = ["weak", "base", "strong", "stronger"] as const
 
-const groups = [
+const scaleGroups = [
   { label: "backgrounds", span: 2 },
   { label: "interactive", span: 3 },
   { label: "borders", span: 3 },
   { label: "solid", span: 2 },
   { label: "text", span: 2 },
-]
-
-const graySteps = {
-  light: [0.988, 0.976, 0.949, 0.918, 0.878, 0.851, 0.808, 0.745, 0.628, 0.533, 0.375, 0.196],
-  dark: [0.13, 0.16, 0.2, 0.24, 0.28, 0.33, 0.38, 0.45, 0.55, 0.62, 0.74, 0.93],
-}
-
-const brandSteps = {
-  light: {
-    l: [0.985, 0.97, 0.94, 0.91, 0.88, 0.84, 0.77, 0.68, 0.65, 0.73, 0.52, 0.34],
-    c: [0.01, 0.02, 0.04, 0.06, 0.08, 0.09, 0.1, 0.11, 0.13, 0.12, 0.1, 0.07],
-  },
-  dark: {
-    l: [0.18, 0.23, 0.28, 0.34, 0.4, 0.47, 0.55, 0.63, 0.72, 0.78, 0.82, 0.88],
-    c: [0.03, 0.04, 0.05, 0.07, 0.08, 0.1, 0.11, 0.12, 0.13, 0.12, 0.1, 0.07],
-  },
-}
+] as const
 
 const otherHues = [
-  { name: "red", hue: 25 },
-  { name: "orange", hue: 55 },
-  { name: "green", hue: 145 },
-  { name: "teal", hue: 175 },
-  { name: "sky", hue: 215 },
-  { name: "blue", hue: 260 },
-  { name: "violet", hue: 300 },
-  { name: "plum", hue: 330 },
-  { name: "crimson", hue: 350 },
-]
+  "red",
+  "orange",
+  "green",
+  "teal",
+  "sky",
+  "blue",
+  "violet",
+  "plum",
+  "crimson",
+] as const
 
-function hueColor(hue: number, step: number, mode: "light" | "dark") {
-  const lightL = [0.98, 0.96, 0.93, 0.9, 0.86, 0.82, 0.75, 0.67, 0.58, 0.62, 0.49, 0.32]
-  const darkL = [0.2, 0.25, 0.31, 0.37, 0.43, 0.5, 0.58, 0.66, 0.74, 0.7, 0.78, 0.9]
-  const c = [0.02, 0.03, 0.05, 0.07, 0.09, 0.11, 0.13, 0.15, 0.17, 0.16, 0.14, 0.1]
-  const l = mode === "light" ? lightL[step] : darkL[step]
-  return `oklch(${l} ${c[step]} ${hue})`
-}
-
-function ScaleRow({
-  name,
-  mode,
-  colors,
-}: {
-  name: string
-  mode: "light" | "dark"
-  colors: string[]
-}) {
+function ScaleRow({ name }: { name: "gray" | "brand" }) {
   return (
-    <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] items-center gap-2">
-      <span className="font-mono text-meta-sm text-weak">{name}</span>
-      <ul className="grid grid-cols-12 gap-1">
-        {colors.map((color, index) => (
-          <li
-            key={index}
-            title={`${name}-${index + 1}`}
-            className="aspect-square rounded-sm border border-border"
-            style={{ backgroundColor: color }}
-          >
-            <span className="sr-only">{`${name} ${index + 1} ${mode}`}</span>
+    <div className="flex items-start">
+      <div className="flex h-11 w-14 shrink-0 items-center">
+        <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+          {name}
+        </span>
+      </div>
+      <ul className="grid min-w-0 flex-1 grid-cols-12 gap-2">
+        {Array.from({ length: 12 }, (_, index) => (
+          <li key={index} className="flex flex-col items-center gap-2">
+            <span
+              className="aspect-square w-full rounded-6 shadow-weak-no-inset"
+              style={{ background: `var(--${name}-${index + 1})` }}
+            />
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              {index + 1}
+            </span>
           </li>
         ))}
       </ul>
@@ -129,473 +86,368 @@ function ScaleRow({
   )
 }
 
-function SwatchCell({
-  className,
-  label,
+function AlertRow({
+  variant,
+  icon,
+  children,
 }: {
-  className: string
-  label?: string
+  variant: "destructive" | "success" | "warning" | "info"
+  icon: ReactNode
+  children: ReactNode
 }) {
   return (
-    <span className="flex items-center gap-2">
-      <span
-        aria-hidden="true"
-        className={cn(
-          "inline-block size-4 shrink-0 rounded-sm border border-border",
-          className
-        )}
-      />
-      <span className="font-mono text-code-sm text-foreground">
-        {label ?? className}
-      </span>
-    </span>
+    <Alert
+      variant={variant}
+      className="grid min-h-0 grid-cols-[1.25rem_1fr] items-start gap-2.5 rounded-box-6 border-0 px-3 py-2.5 [&>svg]:size-5"
+    >
+      {icon}
+      <AlertTitle className="text-15-bold">{children}</AlertTitle>
+    </Alert>
   )
 }
 
 export function ColorFoundation() {
-  const [surface, setSurface] = useState("card")
-  const [text, setText] = useState("foreground")
-  const [stroke, setStroke] = useState("border")
-  const [showBorder, setShowBorder] = useState(true)
-  const [mode, setMode] = useState<"light" | "dark">("light")
+  const [surface, setSurface] = useState("2")
+  const [text, setText] = useState("base")
+  const [stroke, setStroke] = useState("base")
 
   const surfaceOption =
-    surfaceOptions.find((option) => option.value === surface) ?? surfaceOptions[0]
+    surfaceOptions.find((option) => option.value === surface) ?? surfaceOptions[4]
   const textOption =
-    textOptions.find((option) => option.value === text) ?? textOptions[0]
-  const strokeOption =
-    strokeOptions.find((option) => option.value === stroke) ?? strokeOptions[0]
-
-  const grayColors = graySteps[mode].map((l) => `oklch(${l} 0 0)`)
-  const brandColors = brandSteps[mode].l.map((l, index) =>
-    `oklch(${l} ${brandSteps[mode].c[index]} 175)`
-  )
+    textOptions.find((option) => option.value === text) ?? textOptions[1]
 
   return (
-    <>
-      <FoundationSection id="preview" title="Preview">
-        <PreviewStage label="Color token preview" className="items-stretch">
-          <div className="flex w-full max-w-md flex-col gap-4">
-            <div className="flex justify-center py-4">
-              <div
-                className={cn(
-                  "flex w-full flex-col gap-1 rounded-lg border p-5 shadow-weak",
-                  surfaceOption.className,
-                  textOption.className,
-                  showBorder ? strokeOption.className : "border-transparent"
-                )}
-              >
-                <p className="text-body-lg-strong">Your site is live</p>
-                <p className="text-body">
-                  Builds take about a minute.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-col overflow-hidden rounded-md bg-card shadow-weak">
-              <div className="flex min-h-11 items-center justify-between gap-4 px-4 py-1.5">
-                <span className="text-label text-foreground">surface</span>
-                <SegmentedControl
-                  value={[surface]}
-                  onValueChange={(values) => {
-                    if (values[0]) setSurface(values[0])
-                  }}
-                  aria-label="Preview surface"
-                  className="flex-wrap"
-                >
-                  {surfaceOptions.map((option) => (
-                    <SegmentedControlItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SegmentedControlItem>
-                  ))}
-                </SegmentedControl>
-              </div>
-              <div className="flex min-h-11 items-center justify-between gap-4 border-t border-border px-4 py-1.5">
-                <span className="text-label text-foreground">text</span>
-                <SegmentedControl
-                  value={[text]}
-                  onValueChange={(values) => {
-                    if (values[0]) setText(values[0])
-                  }}
-                  aria-label="Preview text color"
-                  className="flex-wrap"
-                >
-                  {textOptions.map((option) => (
-                    <SegmentedControlItem key={option.value} value={option.value}>
-                      {option.label}
-                    </SegmentedControlItem>
-                  ))}
-                </SegmentedControl>
-              </div>
-              <div className="flex min-h-11 items-center justify-between gap-4 border-t border-border px-4 py-1.5">
-                <span className="text-label text-foreground">stroke</span>
-                <div className="flex items-center gap-3">
-                  <Switch
-                    checked={showBorder}
-                    onCheckedChange={setShowBorder}
-                    aria-label="Show border"
-                  />
-                  <SegmentedControl
-                    value={[stroke]}
-                    onValueChange={(values) => {
-                      if (values[0]) setStroke(values[0])
-                    }}
-                    aria-label="Preview stroke color"
-                  >
-                    {strokeOptions.map((option) => (
-                      <SegmentedControlItem
-                        key={option.value}
-                        value={option.value}
-                      >
-                        {option.label}
-                      </SegmentedControlItem>
-                    ))}
-                  </SegmentedControl>
-                </div>
-              </div>
-            </div>
-          </div>
-        </PreviewStage>
-      </FoundationSection>
+    <FoundationContent>
+      <FoundationPlayground
+        label="Color playground preview"
+        minHeight="min-h-60"
+        controls={[
+          {
+            type: "select",
+            label: "surface",
+            value: surface,
+            options: surfaceOptions.map(({ label, value }) => ({ label, value })),
+            onChange: setSurface,
+          },
+          {
+            type: "select",
+            label: "text",
+            value: text,
+            options: textOptions.map(({ label, value }) => ({ label, value })),
+            onChange: setText,
+          },
+          {
+            type: "select",
+            label: "stroke",
+            value: stroke,
+            options: strokeOptions.map((value) => ({ label: value, value })),
+            onChange: setStroke,
+          },
+        ]}
+      >
+        <div
+          className={cn(
+            "flex w-90 max-w-full flex-col gap-0.5 rounded-box-10 p-5 shadow-[var(--shadow-part-inset),0_0_0_1px_var(--ring),var(--shadow-part-layer-1)]",
+            surfaceOption.className,
+            textOption.className
+          )}
+          style={
+            { "--ring": `var(--stroke-main-${stroke})` } as CSSProperties
+          }
+        >
+          <p className="text-15-bold">Your site is live</p>
+          <p className="text-14-regular">Builds take about a minute.</p>
+        </div>
+      </FoundationPlayground>
 
-      <FoundationSection id="surfaces" title="Surfaces">
-        <Prose>
-          A field sits one step above its ground, the surface behind it. If a
-          field and its ground match, move the ground down, not the field.
-        </Prose>
-        <PreviewStage label="Surfaces nested from page to field" className="min-h-[300px]">
-          <div className="flex w-full max-w-md flex-col gap-3 rounded-xl bg-background p-4 shadow-weak">
-            <span className="font-mono text-meta-sm text-weak">
-              background · page
+      <Heading as="h2" id="surfaces">Surfaces</Heading>
+      <Prose>
+        A field sits one step above its ground, the surface behind it. If a
+        field and its ground match, move the ground down, not the field.
+      </Prose>
+      <FoundationStage
+        label="Surfaces nested from page to field"
+        minHeight="min-h-75"
+      >
+        <div className="flex w-120 max-w-full flex-col gap-3 rounded-box-10 bg-surface-main-surface-0 p-4 shadow-weak-no-inset">
+          <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+            surface-0 page
+          </span>
+          <div className="flex flex-col gap-2.5 rounded-box-10 bg-surface-main-surface-1 px-4 pt-3.5 pb-4 shadow-weak-no-inset">
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              surface-1 card
             </span>
-            <div className="flex flex-col gap-2.5 rounded-xl bg-card px-4 pt-3.5 pb-4 shadow-weak">
-              <span className="font-mono text-meta-sm text-weak">
-                card · card
+            <div className="flex h-8 items-center rounded-6 bg-surface-main-surface-2 px-2.5 shadow-weak">
+              <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+                surface-2 field
               </span>
-              <div className="flex h-8 items-center rounded-md bg-surface-raised px-2.5 shadow-weak">
-                <span className="font-mono text-meta-sm text-weak">
-                  surface-raised · field
-                </span>
-              </div>
-              <div className="flex h-8 items-center rounded-md bg-muted px-2.5">
-                <span className="font-mono text-meta-sm text-weak">
-                  muted · well
-                </span>
-              </div>
-              <div className="flex h-8 items-center rounded-md bg-surface-sunken px-2.5">
-                <span className="font-mono text-meta-sm text-weak">
-                  surface-sunken · deepest well
-                </span>
-              </div>
+            </div>
+            <div className="flex h-8 items-center rounded-6 bg-surface-main-surface-sunken-1 px-2.5">
+              <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+                sunken-1 well
+              </span>
             </div>
           </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            [
-              <SwatchCell key="sunken" className="bg-surface-sunken" label="bg-surface-sunken" />,
-              "The deepest well: frames around code, images, and video",
-            ],
-            [
-              <SwatchCell key="muted" className="bg-muted" label="bg-muted" />,
-              "Wells, tracks, and disabled fields",
-            ],
-            [
-              <SwatchCell key="background" className="bg-background" label="bg-background" />,
-              "The page",
-            ],
-            [
-              <SwatchCell key="card" className="bg-card" label="bg-card" />,
-              "Cards, and fields on the page",
-            ],
-            [
-              <SwatchCell key="secondary" className="bg-secondary" label="bg-secondary" />,
-              "Fields on a card and secondary buttons",
-            ],
-            [
-              <SwatchCell key="popover" className="bg-popover" label="bg-popover" />,
-              "Tooltips and toasts",
-            ],
-            [
-              <SwatchCell key="primary" className="bg-primary" label="bg-primary" />,
-              "Primary buttons",
-            ],
-          ]}
-        />
-      </FoundationSection>
+        </div>
+      </FoundationStage>
+      <TextTable
+        head={["Class", "Use"]}
+        rows={[
+          [<><Swatch token="surface-main-surface-sunken-2" /><code>bg-surface-main-surface-sunken-2</code></>, "The deepest well: frames around code, images, and video"],
+          [<><Swatch token="surface-main-surface-sunken-1" /><code>bg-surface-main-surface-sunken-1</code></>, "Wells, tracks, and disabled fields"],
+          [<><Swatch token="surface-main-surface-0" /><code>bg-surface-main-surface-0</code></>, "The page"],
+          [<><Swatch token="surface-main-surface-1" /><code>bg-surface-main-surface-1</code></>, "Cards, and fields on the page"],
+          [<><Swatch token="surface-main-surface-2" /><code>bg-surface-main-surface-2</code></>, "Fields on a card and secondary buttons"],
+          [<><Swatch token="surface-main-surface-3" /><code>bg-surface-main-surface-3</code></>, "Tooltips and toasts"],
+          [<><Swatch token="surface-main-inverse" /><code>bg-surface-main-inverse</code></>, "Primary buttons"],
+        ]}
+      />
 
-      <FoundationSection id="text-and-icons" title="Text and icons">
-        <Prose>
-          Text on surfaces uses three inks, from weak to strong, plus one ink
-          for each solid fill. Icons have their own ladder, so never put a text
-          token on an icon or an icon token on text.
-        </Prose>
-        <PreviewStage label="Text tokens">
-          <div className="flex flex-col gap-1">
-            <p className="text-subheading text-foreground">Your site is live</p>
-            <p className="text-body-lg text-muted-foreground">
-              Pushes to main go live in about a minute.
-            </p>
-            <p className="text-meta-sm text-weak">Updated 2 min ago</p>
-          </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["text-foreground", "Headings and values"],
-            ["text-muted-foreground", "Body copy"],
-            ["text-weak", "Meta, hints, and captions"],
-            ["text-brand-foreground", "Text on a brand fill"],
-            ["text-primary-foreground", "Text on an inverse fill"],
-          ]}
-        />
-        <PreviewStage label="Icon tokens" className="min-h-[100px]">
-          <div className="flex items-center gap-6">
-            <Info aria-hidden="true" className="size-5 text-icon" />
-            <Info aria-hidden="true" className="size-5 text-icon-muted" />
-            <Info aria-hidden="true" className="size-5 text-icon-subtle" />
-          </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["text-icon", "Icons that carry meaning"],
-            ["text-icon-muted", "Quiet icons next to a label"],
-            ["text-icon-subtle", "Decorative icons only"],
-          ]}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="text-and-icons">Text and icons</Heading>
+      <Prose>
+        Text on surfaces uses three inks, from weak to strong, plus one ink for
+        each solid fill. Icons have their own ladder, so never put a text token
+        on an icon or an icon token on text.
+      </Prose>
+      <FoundationStage label="Text tokens" minHeight="min-h-50">
+        <div className="flex flex-col gap-1">
+          <p className="text-h3 text-text-main-strong">Your site is live</p>
+          <p className="text-15-regular text-text-main-base">
+            Pushes to main go live in about a minute.
+          </p>
+          <p className="text-13-regular text-text-main-weak">
+            Updated 2 min ago
+          </p>
+        </div>
+      </FoundationStage>
+      <TextTable
+        caption="Text"
+        head={["Class", "Use"]}
+        rows={[
+          [<><Swatch token="text-main-strong" /><code>text-text-main-strong</code></>, "Headings and values"],
+          [<><Swatch token="text-main-base" /><code>text-text-main-base</code></>, "Body copy"],
+          [<><Swatch token="text-main-weak" /><code>text-text-main-weak</code></>, "Meta, hints, and captions"],
+          [<><Swatch token="text-main-on-brand" /><code>text-text-main-on-brand</code></>, "Text on a brand fill"],
+          [<><Swatch token="text-main-on-inverse" /><code>text-text-main-on-inverse</code></>, "Text on an inverse fill"],
+        ]}
+      />
+      <TextTable
+        caption="Icons"
+        head={["Class", "Use"]}
+        rows={[
+          [<><Swatch token="icon-main-base" /><code>text-icon-main-base</code></>, "Icons that carry meaning"],
+          [<><Swatch token="icon-main-weak" /><code>text-icon-main-weak</code></>, "Quiet icons next to a label"],
+          [<><Swatch token="icon-main-weaker" /><code>text-icon-main-weaker</code></>, "Decorative icons only"],
+        ]}
+      />
 
-      <FoundationSection id="strokes" title="Strokes">
-        <Prose>
-          Four strokes run from barely visible to full ink. Most rules use{" "}
-          <InlineCode>border-border</InlineCode>.
-        </Prose>
-        <PreviewStage label="Stroke tokens">
-          <ul className="flex flex-wrap justify-center gap-7">
-            {[
-              { label: "weak", className: "border-border/40" },
-              { label: "base", className: "border-border" },
-              { label: "strong", className: "border-stroke-strong" },
-              { label: "stronger", className: "border-stroke-stronger" },
-            ].map((stroke) => (
-              <li key={stroke.label} className="flex w-16 flex-col items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "size-14 rounded-md border bg-surface-raised",
-                    stroke.className
-                  )}
-                />
-                <span className="font-mono text-meta-sm text-weak">
-                  {stroke.label}
-                </span>
-              </li>
-            ))}
-          </ul>
-        </PreviewStage>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["border-border/40", "Nearly invisible, decorative only"],
-            ["border-border", "Dividers and table rules"],
-            ["border-stroke-strong", "Link underlines"],
-            ["border-stroke-stronger", "The active tab indicator"],
-          ]}
-        />
-      </FoundationSection>
-
-      <FoundationSection id="brand-and-alerts" title="Brand and alerts">
-        <Prose>
-          The brand shows up as a fill, as the focus ring, and as the text of a
-          selected item. Each alert kind has its own tint, line, icon, and text.
-        </Prose>
-        <PreviewStage label="Brand fills and the focus ring">
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <div className="flex h-8 w-56 items-center rounded-md bg-surface-raised px-2.5 text-body text-foreground shadow-focus-ring">
-              docs.acme.com
-            </div>
-            <label className="flex items-center gap-2 text-body text-foreground">
-              <Checkbox defaultChecked aria-label="Force HTTPS" />
-              Force HTTPS
-            </label>
-            <Button variant="brand" size="base">
-              Upgrade
-            </Button>
-            <span className="text-body text-brand">Selected item</span>
-          </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["bg-brand", "Brand buttons and checked controls"],
-            ["shadow-focus-ring", "The focus ring: a 1px ring inside a 2px halo"],
-          ]}
-        />
-        <SubHeading id="alerts">Alerts</SubHeading>
-        <Prose>
-          One set per kind: destructive, success, warning, and info.
-        </Prose>
-        <PreviewStage label="Alert colors" className="min-h-[260px]">
-          <div className="flex w-full max-w-xl flex-col gap-2">
-            <Alert variant="destructive">
-              <CircleAlert />
-              <AlertTitle>The domain could not be verified.</AlertTitle>
-            </Alert>
-            <Alert variant="success">
-              <CircleCheck />
-              <AlertTitle>Your domain is verified.</AlertTitle>
-            </Alert>
-            <Alert variant="warning">
-              <TriangleAlert />
-              <AlertTitle>Your plan renews in 3 days.</AlertTitle>
-            </Alert>
-            <Alert variant="info">
-              <Info />
-              <AlertTitle>Preview deployments are enabled.</AlertTitle>
-            </Alert>
-          </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["bg-destructive-surface", "The tint behind a destructive message"],
-            ["text-destructive", "The message"],
-            ["text-destructive-icon", "The icon"],
-            ["border-destructive-border", "The hairline around the tint"],
-          ]}
-        />
-        <Prose>
-          The same four-part set exists for{" "}
-          <InlineCode>success</InlineCode>, <InlineCode>warning</InlineCode>, and{" "}
-          <InlineCode>info</InlineCode>.
-        </Prose>
-      </FoundationSection>
-
-      <FoundationSection id="scales" title="Scales">
-        <Prose>
-          Under every token sits a step of a scale. Each scale has 12 solid
-          steps, such as gray-1 to gray-12, and a step number does the same job
-          in every hue. The default brand scale is Minthe green.
-        </Prose>
-        <PreviewStage
-          label="Gray and brand scales"
-          className="min-h-[240px] items-stretch"
-        >
-          <div className="flex w-full max-w-2xl flex-col gap-4">
-            <SegmentedControl
-              value={[mode]}
-              onValueChange={(values) => {
-                if (values[0]) setMode(values[0] as "light" | "dark")
-              }}
-              aria-label="Scale mode"
-              className="self-start"
+      <Heading as="h2" id="strokes">Strokes</Heading>
+      <Prose>
+        Four strokes run from barely visible to full ink. Most rules use{" "}
+        <InlineCode>base</InlineCode>.
+      </Prose>
+      <FoundationStage label="Stroke tokens" minHeight="min-h-50">
+        <ul className="flex flex-wrap justify-center gap-7">
+          {strokeOptions.map((name) => (
+            <li
+              key={name}
+              className="flex w-16 flex-col items-center gap-2.5"
             >
-              <SegmentedControlItem value="light">Light</SegmentedControlItem>
-              <SegmentedControlItem value="dark">Dark</SegmentedControlItem>
-            </SegmentedControl>
-            <div className="flex flex-col gap-2">
-              <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-2">
-                <span />
-                <div className="grid grid-cols-12 gap-1 text-center font-mono text-[0.65rem] text-weak">
-                  {Array.from({ length: 12 }, (_, index) => (
-                    <span key={index}>{index + 1}</span>
-                  ))}
-                </div>
-              </div>
-              <div className="grid grid-cols-[3.5rem_minmax(0,1fr)] gap-2">
-                <span />
-                <div className="hidden grid-cols-12 gap-1 font-mono text-[0.65rem] text-weak sm:grid">
-                  {groups.map((group) => (
-                    <span
-                      key={group.label}
-                      style={{
-                        gridColumn: `span ${group.span} / span ${group.span}`,
-                      }}
-                      className="truncate"
-                    >
-                      {group.label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <ScaleRow name="gray" mode={mode} colors={grayColors} />
-              <ScaleRow name="brand" mode={mode} colors={brandColors} />
-            </div>
-          </div>
-        </PreviewStage>
-        <SubHeading id="other-hues">Other hues</SubHeading>
-        <Prose>
-          The same 12 steps exist for red, orange, green, teal, sky, blue,
-          violet, plum, and crimson.
-        </Prose>
-        <PreviewStage
-          label="Other hues"
-          className="min-h-[200px] items-stretch"
-        >
-          <div className="grid w-full grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
-            {otherHues.map((hue) => (
-              <div key={hue.name} className="flex flex-col gap-1.5">
-                <span className="font-mono text-meta-sm text-weak">
-                  {hue.name}
+              <span
+                className="size-14 rounded-6 bg-surface-main-surface-2 shadow-[inset_0_0_0_1px_var(--ring)]"
+                style={
+                  { "--ring": `var(--stroke-main-${name})` } as CSSProperties
+                }
+              />
+              <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+                {name}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </FoundationStage>
+      <TextTable
+        head={["Class", "Use"]}
+        rows={[
+          ["border-stroke-main-weak", "Nearly invisible, decorative only"],
+          ["border-stroke-main-base", "Dividers and table rules"],
+          ["border-stroke-main-strong", "Link underlines"],
+          ["border-stroke-main-stronger", "The active tab indicator"],
+        ]}
+      />
+
+      <Heading as="h2" id="brand-and-alerts">Brand and alerts</Heading>
+      <Prose>
+        The brand shows up as a fill, as the focus ring, and as the text of a
+        selected item. Each alert kind has its own tint, line, icon, and text.
+      </Prose>
+      <FoundationStage
+        label="Brand fills and the focus ring"
+        minHeight="min-h-50"
+      >
+        <div className="flex flex-wrap items-center justify-center gap-8">
+          <input
+            aria-label="Domain"
+            readOnly
+            value="docs.acme.com"
+            className="flex h-8 w-60 items-center rounded-6 border-0 bg-surface-main-surface-2 px-2.5 text-14-regular text-text-main-strong shadow-weak-focus outline-none"
+          />
+          <label className="flex items-center gap-2 text-13-bold text-text-main-strong">
+            <Checkbox
+              defaultChecked
+              aria-label="Force HTTPS"
+              className="size-3.75 rounded-check border-0 bg-surface-main-surface-2 shadow-weak data-checked:bg-surface-brand-base data-checked:shadow-weak-brand"
+            />
+            Force HTTPS
+          </label>
+          <label className="flex items-center gap-2.5 text-13-bold text-text-main-strong">
+            <Switch
+              size="sm"
+              defaultChecked
+              aria-label="Preview deployments"
+              className="h-5 w-7 rounded-3 bg-surface-main-surface-sunken-1 shadow-[var(--shadow-part-border-inverse),var(--shadow-part-layer-1)] data-checked:bg-surface-brand-base"
+            />
+            Preview deployments
+          </label>
+        </div>
+      </FoundationStage>
+      <TextTable
+        head={["Class", "Use"]}
+        rows={[
+          ["bg-surface-brand-base", "Brand buttons and checked controls"],
+          ["shadow-focus-ring", "The focus ring: a 1px stroke-brand-focus line inside a 2px halo"],
+        ]}
+      />
+
+      <Heading as="h3" id="alerts">Alerts</Heading>
+      <Prose>
+        One set per kind: <InlineCode>destructive</InlineCode>,{" "}
+        <InlineCode>success</InlineCode>, <InlineCode>warning</InlineCode>, and{" "}
+        <InlineCode>info</InlineCode>.
+      </Prose>
+      <FoundationStage label="Alert colors" minHeight="min-h-70">
+        <div className="flex w-105 max-w-full flex-col gap-2">
+          <AlertRow variant="destructive" icon={<CircleAlert />}>
+            The domain could not be verified.
+          </AlertRow>
+          <AlertRow variant="success" icon={<CircleCheck />}>
+            Your domain is verified.
+          </AlertRow>
+          <AlertRow variant="warning" icon={<TriangleAlert />}>
+            Your plan renews in 3 days.
+          </AlertRow>
+          <AlertRow variant="info" icon={<Info />}>
+            Preview deployments are enabled.
+          </AlertRow>
+        </div>
+      </FoundationStage>
+      <TextTable
+        head={["Class", "Use"]}
+        rows={[
+          ["bg-surface-alert-*", "The tint behind the message"],
+          ["text-text-alert-*", "The message"],
+          ["text-icon-alert-*", "The icon"],
+          ["border-stroke-alert-*", "The hairline around the tint"],
+        ]}
+      />
+
+      <Heading as="h2" id="scales">Scales</Heading>
+      <Prose>
+        Under every token sits a step of a scale. Each scale has 12 solid steps,
+        such as <InlineCode>gray-1</InlineCode> to{" "}
+        <InlineCode>gray-12</InlineCode>, and a step number does the same job in
+        every hue. The brand and color scales also have 12 alpha steps. The
+        default brand scale is Minthe green.
+      </Prose>
+      <FoundationStage
+        label="Gray and brand scales"
+        minHeight="min-h-67.5"
+      >
+        <div className="flex w-full max-w-2xl flex-col gap-3.5">
+          <div className="grid grid-cols-12 gap-2 ps-14">
+            {scaleGroups.map((group) => (
+              <div
+                key={group.label}
+                className="flex pb-1.5 shadow-[inset_0_calc(var(--hairline)*-1)_0_var(--stroke-main-strong)]"
+                style={{
+                  gridColumn: `span ${group.span} / span ${group.span}`,
+                }}
+              >
+                <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+                  {group.label}
                 </span>
-                <ul className="grid grid-cols-12 gap-0.5">
-                  {Array.from({ length: 12 }, (_, step) => (
+              </div>
+            ))}
+          </div>
+          <ScaleRow name="gray" />
+          <ScaleRow name="brand" />
+        </div>
+      </FoundationStage>
+      <Heading as="h3" id="other-hues">Other hues</Heading>
+      <Prose>
+        The same 12 steps exist for <InlineCode>red</InlineCode>,{" "}
+        <InlineCode>orange</InlineCode>, <InlineCode>green</InlineCode>,{" "}
+        <InlineCode>teal</InlineCode>, <InlineCode>sky</InlineCode>,{" "}
+        <InlineCode>blue</InlineCode>, <InlineCode>violet</InlineCode>,{" "}
+        <InlineCode>plum</InlineCode>, and <InlineCode>crimson</InlineCode>,
+        plus <InlineCode>white-a1</InlineCode> to{" "}
+        <InlineCode>white-a16</InlineCode> and{" "}
+        <InlineCode>black-a1</InlineCode> to{" "}
+        <InlineCode>black-a16</InlineCode>.
+      </Prose>
+      <FoundationStage label="Other hues" minHeight="min-h-50">
+        <div className="@container w-180.75 max-w-full">
+          <div className="grid grid-cols-1 gap-x-6 gap-y-4.5 @min-[26rem]:grid-cols-2 @min-[40rem]:grid-cols-3">
+            {otherHues.map((hue) => (
+              <div key={hue} className="flex flex-col gap-1.5">
+                <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+                  {hue}
+                </span>
+                <ul className="grid grid-cols-12 gap-0.75">
+                  {Array.from({ length: 12 }, (_, index) => (
                     <li
-                      key={step}
-                      title={`${hue.name}-${step + 1}`}
-                      className="aspect-square rounded-sm border border-border"
-                      style={{ backgroundColor: hueColor(hue.hue, step, mode) }}
-                    >
-                      <span className="sr-only">{`${hue.name} ${step + 1}`}</span>
-                    </li>
+                      key={index}
+                      className="aspect-square rounded-4 shadow-weak-no-inset"
+                      style={{ background: `var(--${hue}-${index + 1})` }}
+                    />
                   ))}
                 </ul>
               </div>
             ))}
           </div>
-        </PreviewStage>
-      </FoundationSection>
+        </div>
+      </FoundationStage>
 
-      <FoundationSection id="your-brand" title="Your brand">
-        <Prose>
-          Pass one color to <InlineCode>createTheme</InlineCode> and load the CSS
-          that <InlineCode>themeToCss</InlineCode> returns. The brand fill keeps
-          your exact color. Text tokens move until they reach 4.5:1 on the
-          surfaces they sit on, and icon tokens and the focus ring until they
-          reach 3:1.
-        </Prose>
-        <ProseCodeBlock code={brandThemeCode} language="tsx" title="theme.ts" />
-        <SubHeading id="text-selection">Text selection</SubHeading>
-        <Prose>
-          The theme entry defines <InlineCode>--selection</InlineCode>, a tint
-          of the brand mixed into the page. Selected text sits on that tint in{" "}
-          <InlineCode>--foreground</InlineCode>. These are CSS variables only;
-          there is no Tailwind utility.
-        </Prose>
-        <PreviewStage label="Text selection" className="min-h-[100px]">
-          <p className="max-w-md text-body-lg text-muted-foreground">
-            Selected text{" "}
-            <span className="rounded-sm bg-selection px-0.5 text-foreground">
-              sits on --selection
-            </span>
-            , a tint of the brand mixed into the page.
-          </p>
-        </PreviewStage>
-        <ul className="flex max-w-[680px] list-disc flex-col gap-2 pl-5 text-body-lg text-muted-foreground marker:text-icon">
-          <li>Highlight, Badge, Alert, and OTP input keep their own selection colors.</li>
-          <li>
-            Code block takes the same band and text color. Its syntax colors
-            give way while the text is selected.
-          </li>
-          <li>Images, video, and SVG get the band at 35% opacity.</li>
-          <li>
-            To change the colors for part of a page, set both variables on that
-            element. Only the generated values are checked for contrast, so
-            your own pair has to reach 4.5:1 itself.
-          </li>
-        </ul>
-      </FoundationSection>
-    </>
+      <Heading as="h2" id="your-brand">Your brand</Heading>
+      <Prose>
+        Pass one color to <InlineCode>createTheme</InlineCode> and load the CSS
+        that <InlineCode>themeToCss</InlineCode> returns. The brand fill keeps
+        your exact color. The text on a brand fill and the focus ring are
+        adjusted until they reach 4.5:1 and 3:1 against the Minthe surfaces.
+      </Prose>
+      <ProseCodeBlock code={brandThemeCode} language="tsx" title="theme.ts" />
+
+      <Heading as="h3" id="text-selection">Text selection</Heading>
+      <Prose>
+        <InlineCode>createTheme</InlineCode> also derives{" "}
+        <InlineCode>--selection</InlineCode>, a tint of the brand mixed into the
+        page. <InlineCode>theme.css</InlineCode> applies it in{" "}
+        <InlineCode>::selection</InlineCode> with{" "}
+        <InlineCode>--text-selection</InlineCode>, and exposes the{" "}
+        <InlineCode>bg-selection</InlineCode> and{" "}
+        <InlineCode>text-selection</InlineCode> utilities.
+      </Prose>
+      <Prose>
+        The generated selection text keeps its contrast on the tint. The theme
+        does not retune the <InlineCode>text-main-*</InlineCode>,{" "}
+        <InlineCode>icon-main-*</InlineCode>, or{" "}
+        <InlineCode>stroke-main-*</InlineCode> ladders.
+      </Prose>
+      <Prose>
+        To change the colors for part of a page, set{" "}
+        <InlineCode>--selection</InlineCode> and{" "}
+        <InlineCode>--text-selection</InlineCode> on that element.
+      </Prose>
+    </FoundationContent>
   )
 }

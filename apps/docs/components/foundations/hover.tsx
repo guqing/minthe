@@ -1,137 +1,133 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { Button, type ButtonVariant } from "@minthe/ui/button"
+import { Heading } from "@/components/docs-heading"
 import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@minthe/ui/segmented-control"
-import {
-  FoundationSection,
-  PreviewStage,
+  FoundationContent,
+  FoundationStage,
   Prose,
   ProseCodeBlock,
-  ProseTable,
+  TextTable,
 } from "@/components/foundations/foundation-primitives"
+import { FoundationPlayground } from "@/components/foundations/foundation-playground"
 
-const variantOptions = ["secondary", "primary", "brand", "ghost"] as const
-type HoverVariant = (typeof variantOptions)[number]
+const variantOptions = ["primary", "secondary", "ghost", "brand"] as const
 
-const guardCode = "not-data-disabled:not-aria-busy:hover:bg-accent"
+const hoverClass: Record<(typeof variantOptions)[number], string> = {
+  primary:
+    "bg-hover-inverse-weak-surface-main-inverse text-text-main-on-inverse shadow-weak",
+  secondary:
+    "bg-hover-base-surface-main-surface-2 text-text-main-strong shadow-weak",
+  ghost: "bg-surface-hover-base text-text-main-base",
+  brand: "bg-brand/90 text-brand-foreground shadow-weak",
+}
+
+const guardCode = `not-data-disabled:not-aria-busy:hover:bg-surface-hover-base`
 
 export function HoverFoundation() {
-  const [variant, setVariant] = useState<string>("secondary")
-  const activeVariant = (
-    variantOptions.includes(variant as HoverVariant) ? variant : "secondary"
-  ) as HoverVariant
+  const [variant, setVariant] =
+    useState<(typeof variantOptions)[number]>("secondary")
 
   return (
-    <>
-      <FoundationSection id="preview" title="Preview">
-        <PreviewStage label="Hover preview" className="min-h-[180px]">
-          <div className="flex w-full max-w-md flex-col items-center gap-5">
-            <Button variant={activeVariant} size="base">
-              Deploy
-            </Button>
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-meta-sm text-weak">variant</span>
-              <SegmentedControl
-                value={[activeVariant]}
-                onValueChange={(values) => {
-                  if (values[0]) setVariant(values[0])
-                }}
-                aria-label="Button variant"
-              >
-                {variantOptions.map((option) => (
-                  <SegmentedControlItem key={option} value={option}>
-                    {option}
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
-            </div>
-            <span className="text-meta-sm text-weak">
-              Hover or focus the button to see its state.
-            </span>
-          </div>
-        </PreviewStage>
-      </FoundationSection>
+    <FoundationContent>
+      <FoundationPlayground
+        label="Hover playground preview"
+        minHeight="min-h-55"
+        controls={[
+          {
+            type: "select",
+            label: "variant",
+            value: variant,
+            options: variantOptions.map((value) => ({ label: value, value })),
+            onChange: (value) =>
+              setVariant(value as (typeof variantOptions)[number]),
+          },
+        ]}
+      >
+        <Button variant={variant as ButtonVariant} size="base" className="cursor-interactive">
+          Deploy
+        </Button>
+      </FoundationPlayground>
 
-      <FoundationSection id="two-kinds" title="Two kinds">
-        <Prose>
-          A filled part mixes a little ink into its own color. A transparent
-          part gets a flat overlay.
-        </Prose>
-        <PreviewStage label="Hover variants" className="min-h-[200px]">
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            {(
-              [
-                { label: "primary", variant: "primary" },
-                { label: "brand", variant: "brand" },
-                { label: "secondary", variant: "secondary" },
-                { label: "tertiary", variant: "tertiary" },
-                { label: "ghost", variant: "ghost" },
-              ] as const
-            ).map((item) => (
-              <div key={item.variant} className="flex flex-col items-center gap-2">
-                <Button variant={item.variant} size="base">
+      <Heading as="h2" id="two-kinds">Two kinds</Heading>
+      <Prose>
+        A filled part mixes a little ink into its own color. A transparent part
+        gets a flat overlay.
+      </Prose>
+      <FoundationStage
+        label="Buttons at rest and on hover"
+        minHeight="min-h-50"
+      >
+        <div className="flex flex-wrap items-start justify-center gap-x-10 gap-y-6">
+          {(["primary", "secondary", "ghost"] as const).map((name) => (
+            <div key={name} className="flex flex-col items-center gap-3">
+              <div className="flex gap-2.5">
+                <Button
+                  variant={name}
+                  size="base"
+                  className="cursor-interactive"
+                >
                   Save
                 </Button>
-                <span className="font-mono text-meta-sm text-weak">
-                  {item.label}
+                <span
+                  aria-hidden="true"
+                  className={`inline-flex h-8 items-center justify-center gap-0.5 rounded-6 px-2.5 py-1.5 text-14-bold whitespace-nowrap select-none ${hoverClass[name]}`}
+                >
+                  <span className="px-1">Save</span>
                 </span>
               </div>
-            ))}
-          </div>
-        </PreviewStage>
-        <Prose>Mix into the fill</Prose>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["hover:bg-card-hover", "Cards and fields, 2%"],
-            ["hover:bg-secondary-hover", "Secondary buttons, 5%"],
-            ["hover:bg-primary-hover", "Primary fill, 8%"],
-            ["hover:bg-brand/90", "Brand fill, 10%"],
-          ]}
-        />
-        <Prose>Flat overlay</Prose>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["hover:bg-accent", "Ghost buttons and list rows, 2% in light and 8% in dark"],
-            ["hover:text-foreground", "Raises muted text on hover"],
-          ]}
-        />
-      </FoundationSection>
+              <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+                {name}
+              </span>
+            </div>
+          ))}
+        </div>
+      </FoundationStage>
+      <TextTable
+        caption="Mix into the fill"
+        head={["Class", "Use"]}
+        rows={[
+          ["bg-hover-base-*", "Secondary buttons and fields, 2%"],
+          ["bg-hover-base-strong-*", "4%"],
+          ["bg-hover-inverse-weak-*", "Primary and brand fills, 8%"],
+          ["bg-hover-inverse-*", "32%"],
+        ]}
+      />
+      <TextTable
+        caption="Flat overlay"
+        head={["Class", "Use"]}
+        rows={[
+          ["bg-surface-hover-base", "Ghost buttons and list rows, 2%"],
+          ["bg-surface-hover-base-strong", "A stronger overlay, 5% in light and 4% in dark"],
+        ]}
+      />
 
-      <FoundationSection id="guard-every-hover" title="Guard every hover">
-        <Prose>
-          A hover must not fire on a disabled part. Put the guard in front of
-          every hover class.
-        </Prose>
-        <ProseCodeBlock code={guardCode} language="tsx" />
-        <ProseTable
-          head={["Variant", "Use"]}
-          rows={[
-            ["not-data-disabled:", "Required on every hover"],
-            ["not-aria-busy:", "Also for parts that load"],
-            ["not-data-active:", "Also for parts that can be selected"],
-          ]}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="guard-every-hover">Guard every hover</Heading>
+      <Prose>
+        A hover must not fire on a disabled part. Put the guard in front of
+        every hover class.
+      </Prose>
+      <ProseCodeBlock code={guardCode} language="tsx" title="row.tsx" />
+      <TextTable
+        head={["Variant", "Use"]}
+        rows={[
+          ["not-data-disabled:", "Required on every hover"],
+          ["not-aria-busy:", "Also for parts that load"],
+          ["not-data-active:", "Also for parts that can be selected"],
+        ]}
+      />
 
-      <FoundationSection id="timing" title="Timing">
-        <Prose>
-          Hover starts at once. Only tooltips have an open delay.
-        </Prose>
-        <ProseTable
-          head={["Time", "Use"]}
-          rows={[
-            ["0ms", "Button fills change instantly"],
-            ["150ms", "Other color changes, and the tooltip delay"],
-            ["400ms", "After one tooltip closes, the next opens with no delay within this window"],
-          ]}
-        />
-      </FoundationSection>
-    </>
+      <Heading as="h2" id="timing">Timing</Heading>
+      <Prose>Hover starts at once. Only tooltips have an open delay.</Prose>
+      <TextTable
+        head={["Time", "Use"]}
+        rows={[
+          ["0ms", "Button fills change instantly"],
+          ["150ms", "Other color changes, and the tooltip delay"],
+          ["400ms", "After one tooltip closes, the next opens with no delay within this window"],
+        ]}
+      />
+    </FoundationContent>
   )
 }

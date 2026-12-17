@@ -1,5 +1,5 @@
 export const introductionDescription =
-  "Minthe is the Mintlify Mentha design system for shadcn: the React components, tokens, and guidelines that power Minthe apps and docs."
+  "Minthe is a Mintlify-style design system for shadcn: the React components, tokens, and guidelines that power its apps and docs."
 
 export const installDescription =
   "The shadcn registry, one CSS import, and a few lines in your root layout."
@@ -8,10 +8,10 @@ export const howItWorksDescription =
   "Layout stays yours, the brand comes from a theme, agents follow the same rules, and you ship only what you import."
 
 export const componentsIndexDescription =
-  "按分类浏览全部 Minthe 组件。每个组件页都有交互 playground、示例、Props 卡片和 className 合同。"
+  "Every component, with its playground, examples, props, and className contract."
 
 export const forAgentsDescription =
-  "Minthe provides repository rules, a lint preset, and plain-Markdown docs, so an agent builds UI by the same rules you do."
+  "Minthe provides repository rules, a lint plugin, and plain-Markdown docs, so an agent builds UI by the same rules you do."
 
 export const changelogDescription =
   "Minthe 从 Phase 0 到 Phase 4 和 docs platform 的阶段里程碑：token 基础、核心控件、浮层与选择器、内容与媒体组件、registry 与工具链、agent 文档。"
@@ -25,43 +25,43 @@ export type AgentLintRule = {
 }
 
 export const agentsFileRules = [
-  "组件源码在 packages/ui/src/components/ui，组合块在 packages/ui/src/components/blocks；不要在其他目录手写组件副本。",
-  "只在 packages/ui 里 import @base-ui/react；apps/docs 和消费方只通过 @minthe/ui/* 使用组件。",
-  "颜色、圆角、阴影、字号只使用 packages/theme/src/theme.css 暴露的语义 token；不要写 hex，也不要直接引用 --surface-main-*、--text-main-*、--icon-main-*、--stroke-main-*。",
-  "复合组件用 shadcn 扁平导出（Dialog、DialogTrigger、DialogContent、DialogTitle、DialogClose），不暴露 .Root / .Item。",
-  "换元素用 Base UI 的 render prop，不用 asChild；render 不是 <button> 时加 nativeButton={false}。",
-  "每个 part 带 data-slot；需要组件级选择器时加 data-component，不要覆盖 data-slot。",
-  "className 只接受布局类（宽度、margin、position、grid、scroll-mt-*、cursor-*）。视觉重设必须走 variant / size / surface 等 prop。",
-  "新增组件前先读 DESIGN.md 的 token 和 API 约定；新增 token 先改 tokens.css，再加语义别名。",
-  "每个组件都要有 registry item、docs 页、交互测试和 axe 检查；参考 DESIGN.md 的 Definition of Done。",
-  "不引入 Radix、@ui-sdk/react 或第二套 headless 库。ui-sdk 只作为未来评估。",
+  "Component source lives in packages/ui/src/components/ui and blocks in packages/ui/src/components/blocks. Do not hand-write copies elsewhere.",
+  "Only packages/ui imports @base-ui/react. The docs app and consumers use components through @minthe/ui/*.",
+  "Use only the semantic tokens exposed by packages/theme/src/theme.css for color, radius, shadow, and type. Do not write hex values or reference --surface-main-*, --text-main-*, --icon-main-*, or --stroke-main-* directly.",
+  "Compose components with flat shadcn exports (Dialog, DialogTrigger, DialogContent, DialogTitle, DialogClose); do not expose .Root or .Item.",
+  "Change the rendered element with Base UI's render prop, not asChild. Add nativeButton={false} when render is not a <button>.",
+  "Give every part a data-slot. Add data-component when a component-level selector is needed; do not override data-slot.",
+  "className accepts layout classes only (width, margin, position, grid, scroll-mt-*, cursor-*). Visual changes go through variant, size, surface, and the other props.",
+  "Read the token and API rules in DESIGN.md before adding a component. Add a token to tokens.css first, then add its semantic alias.",
+  "Every component needs a registry item, docs page, interaction tests, and an axe check. Follow the Definition of Done in DESIGN.md.",
+  "Do not add Radix, @ui-sdk/react, or a second headless library. ui-sdk is only a future evaluation.",
 ]
 
 export const agentLintRules: AgentLintRule[] = [
   {
     name: "minthe/no-restyle",
     catches:
-      "Minthe 组件的 className 只允许布局类；颜色、圆角、阴影、字号等视觉样式走 variant / size / surface / shape 等 prop。可用 allow 选项放行少量例外。",
+      "Minthe components accept layout classes only in className. Visual styles such as color, radius, shadow, and type go through variant, size, surface, and shape props. The allow option permits a few exceptions.",
   },
   {
     name: "minthe/icon-button-needs-label",
     catches:
-      "只有图标、没有文字的 Button 必须提供 aria-label 或 aria-labelledby。",
+      "An icon-only Button must provide aria-label or aria-labelledby.",
   },
   {
     name: "minthe/no-onclick-navigation",
     catches:
-      "Button 的 onClick 只做 router.push / router.replace / location / navigate 导航时，应改用 render 渲染链接并传 nativeButton={false}。",
+      "A Button whose onClick only navigates with router.push, router.replace, location, or navigate should render as a link with render and nativeButton={false}.",
   },
   {
     name: "minthe/no-loading-and-disabled",
     catches:
-      "不要在同一个 Button 上同时传 loading 和 disabled；loading 已经阻止点击并保留焦点。",
+      "Do not pass loading and disabled to the same Button. loading already blocks the click and keeps focus.",
   },
   {
     name: "minthe/no-list-child-spacing",
     catches:
-      "不要在 MenuItem、SelectItem、ComboboxItem、ContextMenuItem、AlertDialogAction、AlertDialogCancel 的子元素上加 margin；会破坏行对齐。",
+      "Do not put a margin on children of MenuItem, SelectItem, ComboboxItem, ContextMenuItem, AlertDialogAction, or AlertDialogCancel; it breaks row alignment.",
   },
 ]
 

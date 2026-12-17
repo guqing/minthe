@@ -1,194 +1,232 @@
 "use client"
 
 import { useState } from "react"
-import { Play, RotateCcw } from "lucide-react"
-import { Button } from "@minthe/ui/button"
-import { Spinner } from "@minthe/ui/spinner"
+import { Heading } from "@/components/docs-heading"
 import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@minthe/ui/segmented-control"
-import {
-  FoundationSection,
-  PreviewStage,
+  FoundationContent,
+  FoundationStage,
   Prose,
   ProseCodeBlock,
-  ProseTable,
+  TextTable,
 } from "@/components/foundations/foundation-primitives"
+import { FoundationPlayground } from "@/components/foundations/foundation-playground"
 
-const motions = {
-  popup: {
-    label: "popup",
-    duration: 250,
-    easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-  },
-  sheet: {
-    label: "sheet",
-    duration: 400,
-    easing: "cubic-bezier(0.32, 0.72, 0, 1)",
-  },
-  height: {
-    label: "height",
-    duration: 200,
-    easing: "cubic-bezier(0.165, 0.84, 0.44, 1)",
-  },
-} as const
+const roleOptions = ["hover", "popup", "indicator", "drawer", "height"] as const
 
-type MotionKey = keyof typeof motions
+type CurveName = "ease-out" | "ease" | "linear"
 
-const reducedMotionCode =
-  "animate-spin motion-reduce:animate-[spin_3s_linear_infinite]"
+const curves: Record<CurveName, [number, number, number, number]> = {
+  "ease-out": [0, 0, 0.2, 1],
+  ease: [0.4, 0, 0.2, 1],
+  linear: [0, 0, 1, 1],
+}
 
-export function MotionFoundation() {
-  const [mode, setMode] = useState<MotionKey>("popup")
-  const [open, setOpen] = useState(true)
-  const active = motions[mode]
+const roleCurve: Record<(typeof roleOptions)[number], CurveName> = {
+  hover: "ease",
+  popup: "ease-out",
+  indicator: "ease-out",
+  drawer: "ease-out",
+  height: "ease-out",
+}
+
+const reducedMotionCode = `@media (prefers-reduced-motion: reduce) {
+  [data-slot="skeleton"] { animation: none; }
+  [data-slot="spinner"] { animation: none; }
+}`
+
+function CurveChart({
+  curve,
+  width = 160,
+  height = 160,
+}: {
+  curve: CurveName
+  width?: number
+  height?: number
+}) {
+  const [x1, y1, x2, y2] = curves[curve]
+  const bottom = height - 0.5
+  const top = 0.5
+  const start = 0.5
+  const end = width - 0.5
+  const control1x = start + x1 * (end - start)
+  const control1y = bottom - y1 * (bottom - top)
+  const control2x = start + x2 * (end - start)
+  const control2y = bottom - y2 * (bottom - top)
 
   return (
-    <>
-      <FoundationSection id="preview" title="Preview">
-        <PreviewStage label="Motion preview" className="min-h-[240px]">
-          <div className="flex w-full max-w-md flex-col items-center gap-5">
-            <div className="flex h-28 w-full items-center justify-center overflow-hidden rounded-lg bg-background">
-              <div
-                aria-hidden="true"
-                className="rounded-lg border border-border bg-card shadow-strong motion-reduce:transition-none"
-                style={
-                  mode === "height"
-                    ? {
-                        width: "220px",
-                        height: open ? "72px" : "0px",
-                        opacity: open ? 1 : 0,
-                        overflow: "hidden",
-                        transitionProperty: "height, opacity",
-                        transitionDuration: `${active.duration}ms`,
-                        transitionTimingFunction: active.easing,
-                      }
-                    : mode === "sheet"
-                      ? {
-                          width: "220px",
-                          height: "64px",
-                          opacity: open ? 1 : 0,
-                          transform: open ? "translateX(0)" : "translateX(32px)",
-                          transitionProperty: "transform, opacity",
-                          transitionDuration: `${active.duration}ms`,
-                          transitionTimingFunction: active.easing,
-                        }
-                      : {
-                          width: "220px",
-                          height: "64px",
-                          opacity: open ? 1 : 0,
-                          transform: open
-                            ? "translateY(0) scale(1)"
-                            : "translateY(8px) scale(0.96)",
-                          transitionProperty: "transform, opacity",
-                          transitionDuration: `${active.duration}ms`,
-                          transitionTimingFunction: active.easing,
-                        }
-                }
-              />
+    <svg
+      aria-hidden="true"
+      className="shrink-0 overflow-visible"
+      fill="none"
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      width={width}
+    >
+      <rect
+        className="fill-surface-main-surface-0"
+        height={height - 1}
+        rx="2"
+        width={width - 1}
+        x="0.5"
+        y="0.5"
+      />
+      <path
+        className="stroke-stroke-main-weak"
+        d={`M${width * 0.25 + 0.5} 0V${height}M0 ${height * 0.25 + 0.5}H${width}`}
+      />
+      <path
+        className="stroke-stroke-main-weak"
+        d={`M${width * 0.5 + 0.5} 0V${height}M0 ${height * 0.5 + 0.5}H${width}`}
+      />
+      <path
+        className="stroke-stroke-main-weak"
+        d={`M${width * 0.75 + 0.5} 0V${height}M0 ${height * 0.75 + 0.5}H${width}`}
+      />
+      <rect
+        className="stroke-stroke-main-base"
+        height={height - 1}
+        rx="2"
+        width={width - 1}
+        x="0.5"
+        y="0.5"
+      />
+      <path
+        className="stroke-icon-main-weaker"
+        d={`M${start} ${bottom}L${control1x} ${control1y}M${end} ${top}L${control2x} ${control2y}`}
+        strokeLinecap="round"
+      />
+      <path
+        className="stroke-text-main-strong"
+        d={`M${start} ${bottom}C${control1x} ${control1y} ${control2x} ${control2y} ${end} ${top}`}
+        strokeLinecap="round"
+        strokeWidth="2"
+      />
+      <circle
+        className="fill-surface-main-surface-1 stroke-icon-main-weak"
+        cx={control1x}
+        cy={control1y}
+        r="3"
+        strokeWidth="1.25"
+      />
+      <circle
+        className="fill-surface-main-surface-1 stroke-icon-main-weak"
+        cx={control2x}
+        cy={control2y}
+        r="3"
+        strokeWidth="1.25"
+      />
+      <circle className="fill-text-main-strong" cx={start} cy={bottom} r="2.5" />
+      <circle className="fill-text-main-strong" cx={end} cy={top} r="2.5" />
+    </svg>
+  )
+}
+
+export function MotionFoundation() {
+  const [role, setRole] = useState<(typeof roleOptions)[number]>("popup")
+
+  return (
+    <FoundationContent>
+      <FoundationPlayground
+        label="Motion playground preview"
+        minHeight="min-h-75"
+        controls={[
+          {
+            type: "select",
+            label: "role",
+            value: role,
+            options: roleOptions.map((value) => ({ label: value, value })),
+            onChange: (value) =>
+              setRole(value as (typeof roleOptions)[number]),
+          },
+        ]}
+      >
+        <div className="flex flex-col items-center gap-3">
+          <CurveChart curve={roleCurve[role]} width={176} height={176} />
+          <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+            {role}
+          </span>
+        </div>
+      </FoundationPlayground>
+
+      <Heading as="h2" id="curves">Curves</Heading>
+      <Prose>
+        Three curves cover everything that moves. Components use Tailwind&apos;s
+        default timing function unless they set one.
+      </Prose>
+      <FoundationStage
+        label="Timing curves"
+        minHeight="min-h-70"
+      >
+        <div className="flex flex-wrap items-start justify-center gap-x-14 gap-y-6">
+          {(["ease-out", "ease", "linear"] as const).map((name) => (
+            <div key={name} className="flex flex-col items-center gap-3">
+              <CurveChart curve={name} />
+              <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+                {name}
+              </span>
             </div>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <SegmentedControl
-                value={[mode]}
-                onValueChange={(values) => {
-                  if (values[0]) {
-                    setMode(values[0] as MotionKey)
-                    setOpen(true)
-                  }
-                }}
-                aria-label="Motion sample"
-              >
-                {(Object.keys(motions) as MotionKey[]).map((key) => (
-                  <SegmentedControlItem key={key} value={key}>
-                    {motions[key].label}
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
-              <Button
-                variant="secondary"
-                size="small"
-                onClick={() => {
-                  if (open) {
-                    setOpen(false)
-                  } else {
-                    setOpen(true)
-                  }
-                }}
-              >
-                {open ? <RotateCcw /> : <Play />}
-                {open ? "Reset" : "Play"}
-              </Button>
-            </div>
-            <span className="font-mono text-meta-sm text-weak">
-              {active.duration}ms · {active.easing}
-            </span>
-          </div>
-        </PreviewStage>
-      </FoundationSection>
+          ))}
+        </div>
+      </FoundationStage>
+      <TextTable
+        head={["Curve", "Use"]}
+        rows={[
+          ["cubic-bezier(0,0,0.2,1)", "Toasts, drawers, and accordion or collapsible height changes"],
+          ["cubic-bezier(0.4,0,0.2,1)", "Buttons, fields, switches, and other color and transform transitions"],
+          ["linear", "Spinner rotation and the skeleton pulse"],
+        ]}
+      />
 
-      <FoundationSection id="curves" title="Curves">
-        <Prose>
-          Three curves cover almost everything. All of them start fast and
-          settle slowly.
-        </Prose>
-        <ProseTable
-          head={["Curve", "Use"]}
-          rows={[
-            ["cubic-bezier(0.22, 1, 0.36, 1)", "Dialogs, segmented tabs, the segmented control, and toasts"],
-            ["cubic-bezier(0.32, 0.72, 0, 1)", "Drawers and bottom sheets"],
-            ["cubic-bezier(0.165, 0.84, 0.44, 1)", "Accordions, collapsibles, and other height changes"],
-          ]}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="durations">Durations</Heading>
+      <Prose>
+        Minthe has no duration tokens. These values are set by the components.
+      </Prose>
+      <TextTable
+        head={["Duration", "Use"]}
+        rows={[
+          ["100ms", "Dialog and alert dialog backdrops"],
+          ["150ms", "Buttons, fields, switches, checkboxes, and other color changes"],
+          ["200ms", "Toasts, drawer backdrops, accordion and collapsible height, and disclosure icons"],
+          ["300ms", "The drawer slide"],
+          ["2s", "The skeleton pulse, Tailwind's animate-pulse"],
+        ]}
+      />
 
-      <FoundationSection id="durations" title="Durations">
-        <Prose>
-          Minthe has no duration tokens. These values recur across the
-          components.
-        </Prose>
-        <ProseTable
-          head={["Duration", "Use"]}
-          rows={[
-            ["150ms ease-out", "Color and state changes, underline tabs, and most exits"],
-            ["200ms", "Height changes"],
-            ["250ms", "Dialogs, segmented tabs, and the segmented control"],
-            ["400ms", "The toast stack, and a side drawer opening"],
-            ["450ms", "A bottom sheet"],
-          ]}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="what-stays-still">What stays still</Heading>
+      <Prose>
+        Menus, selects, popovers, and tooltips swap instantly. Dialog content
+        has no enter animation; only its backdrop fades.
+      </Prose>
+      <TextTable
+        head={["Variant", "Use"]}
+        rows={[
+          ["Button", "Its fill changes over 150ms with Tailwind's default easing"],
+          ["Dialog", "The backdrop fades for 100ms; the panel appears at once"],
+          ["Toast", "Slides and fades for 200ms ease-out"],
+        ]}
+      />
 
-      <FoundationSection id="what-stays-still" title="What stays still">
-        <Prose>
-          Menus, selects, and tooltips open with no animation on desktop.
-          Button fills change instantly.
-        </Prose>
-        <ProseTable
-          head={["Variant", "Use"]}
-          rows={[
-            ["max-sm:", "A menu animates only as a bottom sheet"],
-            ["data-[starting-style]: / data-[ending-style]:", "Enter and exit states, set by Base UI"],
-          ]}
-        />
-      </FoundationSection>
-
-      <FoundationSection id="reduced-motion" title="Reduced motion">
-        <Prose>
-          Every transition in Minthe turns off when the system asks for less
-          motion. The spinner slows down instead of stopping, because a frozen
-          spinner reads as a hung page. The skeleton shimmer stops. The toast
-          countdown bar keeps running, so the toast still shows when it will
-          close.
-        </Prose>
-        <ProseCodeBlock code={reducedMotionCode} language="tsx" />
-        <PreviewStage label="Reduced motion spinner" className="min-h-[120px]">
-          <div className="flex items-center gap-3 text-body text-muted-foreground">
-            <Spinner />
-            <span>Loading respects prefers-reduced-motion.</span>
-          </div>
-        </PreviewStage>
-      </FoundationSection>
-    </>
+      <Heading as="h2" id="reduced-motion">Reduced motion</Heading>
+      <Prose>
+        Minthe does not ship a reduced-motion mode yet. Skeletons keep pulsing,
+        spinners keep spinning, and toasts and drawers keep their transitions
+        when the system asks for less motion. The docs shell turns off its own
+        transitions, but the component library does not.
+      </Prose>
+      <Prose>
+        If your app must respect the setting, add the overrides yourself and
+        replace a spinner with static text when the wait is long.
+      </Prose>
+      <ProseCodeBlock
+        code={reducedMotionCode}
+        language="css"
+        title="globals.css"
+      />
+      <Prose>
+        Disable the skeleton and spinner animations at minimum. The toast and
+        drawer still announce their state through text, so their transitions are
+        safe to leave on.
+      </Prose>
+    </FoundationContent>
   )
 }

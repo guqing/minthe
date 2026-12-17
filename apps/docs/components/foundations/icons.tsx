@@ -1,8 +1,10 @@
+"use client"
+
 import {
-  Bell,
-  CircleCheck,
-  Copy,
-  Globe,
+  ArrowRight,
+  ChevronRight,
+  CircleHelp,
+  Folder,
   Pencil,
   Plus,
   Search,
@@ -10,178 +12,166 @@ import {
   Trash2,
 } from "lucide-react"
 import { Alert, AlertTitle } from "@minthe/ui/alert"
-import { Badge } from "@minthe/ui/badge"
 import { Button } from "@minthe/ui/button"
-import { Input } from "@minthe/ui/input"
-import { Link } from "@minthe/ui/link"
+import { Heading } from "@/components/docs-heading"
 import {
-  FoundationSection,
+  FoundationContent,
+  FoundationStage,
   InlineCode,
-  PreviewStage,
   Prose,
   ProseCodeBlock,
-  ProseTable,
+  TextTable,
 } from "@/components/foundations/foundation-primitives"
 
-const buttonWithIconCode = `<Button aria-label="Settings" variant="ghost" size="base" shape="square">
+const iconCode = `<Button aria-label="Settings" variant="ghost" size="base" shape="square">
   <Settings />
 </Button>`
 
+const setIcons = [
+  Search,
+  Settings,
+  Folder,
+  Trash2,
+  Pencil,
+  ArrowRight,
+  ChevronRight,
+  CircleHelp,
+]
+
 export function IconsFoundation() {
   return (
-    <>
-      <FoundationSection id="preview" title="Preview">
-        <PreviewStage label="Icon preview" className="min-h-[160px]">
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <Button variant="primary" size="base">
-              <Plus />
-              New page
-            </Button>
-            <Button variant="secondary" size="base">
-              <Copy />
-              Copy link
-            </Button>
-            <Button
-              variant="ghost"
-              size="base"
-              shape="square"
-              aria-label="Settings"
-            >
-              <Settings />
-            </Button>
-          </div>
-        </PreviewStage>
-      </FoundationSection>
-
-      <FoundationSection id="the-set" title="The set">
-        <Prose>
-          Minthe does not export an icon set. Components accept any{" "}
-          <InlineCode>currentColor</InlineCode> SVG, and the docs and built-in
-          glyphs use <InlineCode>lucide-react</InlineCode>. Stay on one set so
-          stroke weights match within a row.
-        </Prose>
-        <PreviewStage label="Icon set sample" className="min-h-[120px]">
-          <div className="flex flex-wrap items-center justify-center gap-5 text-icon">
-            <Bell aria-hidden="true" className="size-5" />
-            <Search aria-hidden="true" className="size-5" />
-            <Pencil aria-hidden="true" className="size-5" />
-            <Trash2 aria-hidden="true" className="size-5" />
-            <Globe aria-hidden="true" className="size-5" />
-            <CircleCheck aria-hidden="true" className="size-5" />
-          </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Name", "Use"]}
-          rows={[
-            ["lucide-react", "The icon set used by Minthe components and docs examples"],
-            ["@central-icons-react/round-outlined-radius-2-stroke-2", "Optional alternative; stay on one set per row"],
-            ["inline SVG", "Any currentColor SVG sized and colored by the host slot"],
-          ]}
-        />
-      </FoundationSection>
-
-      <FoundationSection id="slots" title="Slots">
-        <Prose>
-          Components size and color the icons you pass. Inside a slot, add no
-          classes.
-        </Prose>
-        <PreviewStage label="Icon slots" className="min-h-[200px]">
-          <div className="flex w-full max-w-xl flex-col items-center gap-4">
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Button variant="secondary" size="base">
-                <Pencil />
-                Edit
-              </Button>
-              <Badge variant="secondary">
-                <CircleCheck />
-                Draft saved
-              </Badge>
-              <Link href="#slots" iconLeft={<Search />}>
-                Search docs
-              </Link>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Input aria-label="Search field" placeholder="Search" className="w-48" />
-              <Alert className="w-auto py-2">
-                <CircleCheck />
-                <AlertTitle>Draft saved</AlertTitle>
-              </Alert>
-            </div>
-          </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Prop", "Use"]}
-          rows={[
-            ["Button children, Link iconLeft / iconRight", "16px, sized by the host slot"],
-            ["Badge children", "12px, sized by the badge"],
-            ["CardHeader icon", "16px inside the icon tile"],
-            ["Alert variant icon", "16px, built in; pass your own SVG as the first child to replace it"],
-            ["Menu, Select, Combobox rows", "16px, with an 8px gap to the label"],
-          ]}
-        />
-      </FoundationSection>
-
-      <FoundationSection id="color" title="Color">
-        <Prose>
-          Outside a slot, size the icon with <InlineCode>size-4</InlineCode> and
-          color it with an icon token.
-        </Prose>
-        <PreviewStage label="Icon colors" className="min-h-[120px]">
-          <div className="flex items-center gap-8">
-            <div className="flex flex-col items-center gap-2">
-              <Settings aria-hidden="true" className="size-4 text-icon" />
-              <span className="font-mono text-meta-sm text-weak">base</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <Settings aria-hidden="true" className="size-4 text-icon-muted" />
-              <span className="font-mono text-meta-sm text-weak">weak</span>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <Settings aria-hidden="true" className="size-4 text-icon-subtle" />
-              <span className="font-mono text-meta-sm text-weak">weaker</span>
-            </div>
-          </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["text-icon", "Icons that carry meaning"],
-            ["text-icon-muted", "Quiet icons next to a label"],
-            ["text-icon-subtle", "Decorative only"],
-          ]}
-        />
-      </FoundationSection>
-
-      <FoundationSection id="meaning" title="Meaning">
-        <Prose>
-          Lucide icons render <InlineCode>aria-hidden=&quot;true&quot;</InlineCode>{" "}
-          by default. Name the control, not the icon.
-        </Prose>
-        <PreviewStage label="Icon button labeling" className="min-h-[120px]">
+    <FoundationContent>
+      <FoundationStage
+        label="Icons in a button and an icon-only button"
+        minHeight="min-h-50"
+      >
+        <div className="flex items-center gap-3">
+          <Button variant="secondary" size="base" className="cursor-interactive">
+            <Plus aria-hidden="true" />
+            New page
+          </Button>
           <Button
+            aria-label="Settings"
             variant="ghost"
             size="base"
             shape="square"
-            aria-label="Settings"
+            className="cursor-interactive"
           >
-            <Settings />
+            <Settings aria-hidden="true" />
           </Button>
-        </PreviewStage>
-        <ProseCodeBlock code={buttonWithIconCode} language="tsx" />
-        <ProseTable
-          head={["Name", "Use"]}
-          rows={[
-            ["aria-label", "Required on an icon-only button and checked by the minthe/icon-button-needs-label rule"],
-            ["rtl:rotate-180", "Arrows and chevrons on right-to-left (RTL) pages"],
-          ]}
-        />
-        <Prose>
-          For keyboard glyphs use <InlineCode>Kbd</InlineCode>, not arrow or
-          command icons placed inline. A standalone meaningful icon takes{" "}
-          <InlineCode>aria-hidden=&quot;false&quot;</InlineCode> and{" "}
-          <InlineCode>role=&quot;img&quot;</InlineCode> with a label.
-        </Prose>
-      </FoundationSection>
-    </>
+        </div>
+      </FoundationStage>
+
+      <Heading as="h2" id="the-set">The set</Heading>
+      <Prose>
+        Minthe does not export an icon set. Components accept any{" "}
+        <InlineCode>currentColor</InlineCode> SVG, and these docs use{" "}
+        <InlineCode>lucide-react</InlineCode>. Stay on one set so stroke weights
+        match within a row.
+      </Prose>
+      <FoundationStage label="Icons in a row" minHeight="min-h-40">
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          {setIcons.map((Icon, index) => (
+            <Icon
+              key={index}
+              aria-hidden="true"
+              className="size-5 text-icon-main-base"
+            />
+          ))}
+        </div>
+      </FoundationStage>
+      <TextTable
+        head={["Name", "Use"]}
+        rows={[
+          ["lucide-react", "The icon set used by the docs and examples"],
+          ["inline SVG", "Any currentColor SVG, sized and colored by its slot"],
+        ]}
+      />
+
+      <Heading as="h2" id="slots">Slots</Heading>
+      <Prose>
+        Components size and color the icons you pass. Inside a slot, add no
+        classes.
+      </Prose>
+      <FoundationStage
+        label="Icon sizes in a button, a field, and an alert"
+        minHeight="min-h-50"
+      >
+        <div className="flex flex-wrap items-center justify-center gap-8">
+          <div className="flex flex-col items-center gap-3">
+            <Button variant="secondary" size="base" className="cursor-interactive">
+              <Pencil aria-hidden="true" />
+              Edit
+            </Button>
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              16 in a button
+            </span>
+          </div>
+          <div className="flex flex-col items-center gap-3">
+            <span className="flex h-8 w-40 items-center gap-1.5 rounded-6 bg-surface-main-surface-2 px-2.5 text-14-regular text-text-main-weak shadow-weak">
+              <Search aria-hidden="true" className="size-4 shrink-0 text-icon-main-weak" />
+              Search
+            </span>
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              16 in a field
+            </span>
+          </div>
+          <div className="flex flex-col items-center gap-3">
+            <div className="w-60">
+              <Alert variant="info" className="border-0 px-3 py-2.5">
+                <CircleHelp />
+                <AlertTitle className="text-15-bold">Draft saved</AlertTitle>
+              </Alert>
+            </div>
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              16 in an alert
+            </span>
+          </div>
+        </div>
+      </FoundationStage>
+      <TextTable
+        head={["Prop", "Use"]}
+        rows={[
+          ["Button children, SegmentedControl.Item children", "16px, sized by the host slot"],
+          ["Badge children", "12px, sized by the badge"],
+          ["Menu, Select, Combobox rows", "16px, with an 8px gap to the label"],
+          ["Alert first SVG child", "16px, sized by the alert"],
+        ]}
+      />
+
+      <Heading as="h2" id="color">Color</Heading>
+      <Prose>
+        Outside a slot, size the icon with <InlineCode>size-4</InlineCode> and
+        color it with an icon token.
+      </Prose>
+      <TextTable
+        head={["Class", "Use"]}
+        rows={[
+          ["text-icon-main-base", "Icons that carry meaning"],
+          ["text-icon-main-weak", "Quiet icons next to a label"],
+          ["text-icon-main-weaker", "Decorative only"],
+        ]}
+      />
+
+      <Heading as="h2" id="meaning">Meaning</Heading>
+      <Prose>
+        Lucide icons render <InlineCode>aria-hidden=&quot;true&quot;</InlineCode>{" "}
+        by default. Name the control, not the icon.
+      </Prose>
+      <ProseCodeBlock code={iconCode} language="tsx" title="toolbar.tsx" />
+      <TextTable
+        head={["Name", "Use"]}
+        rows={[
+          ["aria-label", "Required on an icon-only button and checked by the minthe/icon-button-needs-label rule"],
+          ["rtl:rotate-180", "Arrows and chevrons on right-to-left (RTL) pages"],
+        ]}
+      />
+      <Prose>
+        For keyboard glyphs use <InlineCode>Kbd</InlineCode>, not arrow or
+        command icons placed inline. A standalone meaningful icon takes{" "}
+        <InlineCode>aria-hidden=&quot;false&quot;</InlineCode> and{" "}
+        <InlineCode>role=&quot;img&quot;</InlineCode> with a label.
+      </Prose>
+    </FoundationContent>
   )
 }

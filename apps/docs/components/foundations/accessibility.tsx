@@ -1,140 +1,143 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
 import { Checkbox } from "@minthe/ui/checkbox"
+import { Heading } from "@/components/docs-heading"
 import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@minthe/ui/segmented-control"
-import {
-  FoundationSection,
+  FoundationContent,
   InlineCode,
-  PreviewStage,
   Prose,
   ProseCodeBlock,
-  ProseTable,
+  TextTable,
 } from "@/components/foundations/foundation-primitives"
-import { agentLintRules, eslintFlatConfig } from "@/content/reference-content"
+import { FoundationPlayground } from "@/components/foundations/foundation-playground"
 
-const lintConfigCode = eslintFlatConfig
+const hitAreaOptions = [
+  { value: "hidden", label: "hidden" },
+  { value: "shown", label: "shown" },
+] as const
+
+const lintRows: [string, string][] = [
+  ["minthe/no-restyle", "A visual class the part does not accept (the message names the classes it does accept)"],
+  ["minthe/icon-button-needs-label", "An icon-only Button without aria-label or aria-labelledby"],
+  ["minthe/no-onclick-navigation", "A Button whose onClick only navigates, which should render as a link"],
+  ["minthe/no-loading-and-disabled", "loading and disabled on the same Button, or fed by the same flag"],
+  ["minthe/no-list-child-spacing", "A margin on a child of a Menu, Context menu, Select, or Combobox row or trigger, which breaks the columns"],
+]
+
+const lintConfig = `import minthe from "@minthe/eslint-plugin"
+
+export default [
+  {
+    files: ["**/*.{js,jsx,ts,tsx}"],
+    plugins: { minthe },
+    rules: {
+      "minthe/no-restyle": "error",
+      "minthe/icon-button-needs-label": "error",
+      "minthe/no-onclick-navigation": "error",
+      "minthe/no-loading-and-disabled": "error",
+      "minthe/no-list-child-spacing": "error",
+    },
+  },
+]`
 
 export function AccessibilityFoundation() {
-  const [showHitArea, setShowHitArea] = useState(true)
-  const [pressed, setPressed] = useState(false)
+  const [hitArea, setHitArea] =
+    useState<(typeof hitAreaOptions)[number]["value"]>("shown")
 
   return (
-    <>
-      <FoundationSection id="preview" title="Preview">
-        <PreviewStage label="Hit area preview" className="min-h-[180px]">
-          <div className="flex w-full max-w-md flex-col items-center gap-5">
-            <label className="flex items-center gap-3 text-body text-foreground">
-              <span className="relative inline-flex size-6 items-center justify-center">
-                <Checkbox defaultChecked aria-label="Keep old links" />
-                {showHitArea ? (
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 rounded-md border border-dashed border-stroke-strong"
-                  />
-                ) : null}
-              </span>
-              Keep old links
-            </label>
-            <SegmentedControl
-              value={[showHitArea ? "shown" : "hidden"]}
-              onValueChange={(values) => {
-                if (values[0]) setShowHitArea(values[0] === "shown")
-              }}
-              aria-label="Hit area"
-            >
-              <SegmentedControlItem value="hidden">hidden</SegmentedControlItem>
-              <SegmentedControlItem value="shown">shown</SegmentedControlItem>
-            </SegmentedControl>
-            <span className="text-meta-sm text-weak">
-              Small controls pad their hit area to at least 24px.
-            </span>
-          </div>
-        </PreviewStage>
-      </FoundationSection>
+    <FoundationContent>
+      <FoundationPlayground
+        label="Accessibility playground preview"
+        minHeight="min-h-50"
+        controls={[
+          {
+            type: "segmented",
+            label: "hit area",
+            value: hitArea,
+            options: hitAreaOptions.map((option) => ({
+              label: option.label,
+              value: option.value,
+            })),
+            onChange: (value) =>
+              setHitArea(value as (typeof hitAreaOptions)[number]["value"]),
+          },
+        ]}
+      >
+        <div className="flex items-center gap-2">
+          <span className="relative flex">
+            <Checkbox
+              defaultChecked
+              aria-label="Keep old links"
+              className="size-3.75 rounded-check border-0 bg-surface-main-surface-1 shadow-weak data-checked:bg-surface-brand-base data-checked:shadow-weak-brand"
+            />
+            {hitArea === "shown" ? (
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1.25 rounded-4 outline-1 outline-brand-a8 outline-dashed"
+              />
+            ) : null}
+          </span>
+          <span className="text-14-regular text-text-main-strong">
+            Keep old links
+          </span>
+        </div>
+      </FoundationPlayground>
 
-      <FoundationSection id="built-in" title="Built in">
-        <Prose>
-          Interactive components are built on Base UI, so keyboard, focus, and
-          screen reader behavior come with them. Minthe adds the visual side.
-        </Prose>
-        <ProseTable
-          head={["Name", "What it does"]}
-          rows={[
-            ["4.5:1 / 3:1", "Contrast targets for text, and for icons and rings, in both themes. createTheme solves a brand theme to meet them."],
-            ["24px", "The smallest target size. A hit area pads parts that draw smaller."],
-            ["rem", "Text and spacing scale with the browser font size."],
-            ["320×256", "In a window this small, dialogs and popups scroll inside, so their actions stay on screen."],
-            ["forced-colors:", "High contrast mode gets borders and outlines where shadows and fills disappear."],
-          ]}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="built-in">Built in</Heading>
+      <Prose>
+        Interactive components are built on Base UI, so keyboard, focus, and
+        screen reader behavior come with them. Minthe adds the visual side.
+      </Prose>
+      <TextTable
+        head={["Name", "What it does"]}
+        rows={[
+          ["4.5:1 / 3:1", "Contrast targets for text, and for icons and rings. createTheme solves the brand foreground and the focus ring to meet them."],
+          ["24px", "The smallest target size. A hit area pads parts that draw smaller."],
+          ["rem", "Text and spacing scale with the browser font size."],
+          ["forced-colors:", "High contrast mode gets borders and outlines where shadows and fills disappear."],
+        ]}
+      />
 
-      <FoundationSection id="tests" title="Tests">
-        <Prose>
-          Every component example is checked with axe against WCAG 2.0 A through
-          2.2 AA, plus axe&apos;s best practices, in light and dark mode. A
-          violation fails the check. The docs smoke suite repeats the scan on
-          component pages.
-        </Prose>
-        <ProseTable
-          head={["Name", "What it does"]}
-          rows={[
-            ["wcag2a / wcag2aa", "The axe rule tags run by the Playwright checks"],
-            ["serious / critical", "Violation impact levels that fail a test"],
-            ["docs-smoke / parity", "The Playwright projects that scan docs pages and parity routes"],
-            ["vitest", "Component interaction tests for keyboard, focus, and state"],
-          ]}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="tests">Tests</Heading>
+      <Prose>
+        The Playwright suite runs axe with the WCAG 2.0 A and AA rule tags. It
+        scans the parity routes in light mode, the editor in dark mode, and the
+        Button and Select docs pages. Only serious and critical violations fail
+        a test. The component tests cover keyboard, focus, and state in Vitest.
+      </Prose>
+      <TextTable
+        head={["Name", "What it does"]}
+        rows={[
+          ["wcag2a / wcag2aa", "The axe rule tags the Playwright checks run"],
+          ["serious / critical", "Violation impact levels that fail a test"],
+          ["parity / docs-smoke", "The Playwright specs that scan the parity routes and the two docs pages"],
+          ["vitest", "Component interaction tests for keyboard, focus, and state"],
+        ]}
+      />
 
-      <FoundationSection id="lint" title="Lint">
-        <Prose>
-          The <InlineCode>@minthe/eslint-plugin</InlineCode> preset catches
-          mistakes a screen reader or a keyboard user would hit.
-        </Prose>
-        <ProseCodeBlock
-          code={lintConfigCode}
-          language="ts"
-          title="eslint.config.mjs"
-        />
-        <ProseTable
-          head={["Rule", "What it catches"]}
-          rows={agentLintRules.map((rule) => [rule.name, rule.catches])}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="lint">Lint</Heading>
+      <Prose>
+        The <InlineCode>@minthe/eslint-plugin</InlineCode> rules catch mistakes
+        a screen reader or a keyboard user would hit.
+      </Prose>
+      <ProseCodeBlock code={lintConfig} language="ts" title="eslint.config.mjs" />
+      <TextTable
+        head={["Rule", "What it catches"]}
+        rows={lintRows}
+      />
 
-      <FoundationSection id="patterns" title="Patterns">
-        <Prose>You still add these yourself.</Prose>
-        <ProseTable
-          head={["Name", "Use"]}
-          rows={[
-            ["aria-pressed", "Toggles, with a label that does not change with the state"],
-            ["aria-busy", "Your own loading parts, with a polite live region. Button and Alert.Action announce their own loading."],
-            ["aria-label", "Tooltip text on the trigger, since screen readers and touch never show a default tooltip"],
-            ["aria-keyshortcuts", "Shortcuts, since the key hints are decorative"],
-          ]}
-        />
-        <PreviewStage label="aria-pressed toggle" className="min-h-[140px]">
-          <div className="flex flex-col items-center gap-3">
-            <Button
-              variant={pressed ? "primary" : "secondary"}
-              size="base"
-              aria-pressed={pressed}
-              onClick={() => setPressed((value) => !value)}
-            >
-              Show archived pages
-            </Button>
-            <span className="font-mono text-meta-sm text-weak">
-              aria-pressed={String(pressed)}
-            </span>
-          </div>
-        </PreviewStage>
-      </FoundationSection>
-    </>
+      <Heading as="h2" id="patterns">Patterns</Heading>
+      <Prose>You still add these yourself.</Prose>
+      <TextTable
+        head={["Name", "Use"]}
+        rows={[
+          ["aria-pressed", "Toggles, with a label that does not change with the state"],
+          ["aria-busy", "Your own loading parts, with a polite live region. Button and Alert.Action announce their own loading."],
+          ["aria-label", "Tooltip text on the trigger, since screen readers and touch never show a default tooltip"],
+          ["aria-keyshortcuts", "Shortcuts, since the key hints are decorative"],
+        ]}
+      />
+    </FoundationContent>
   )
 }

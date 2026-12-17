@@ -1,128 +1,125 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
-import { Input } from "@minthe/ui/input"
+import { Settings } from "lucide-react"
+import { Heading } from "@/components/docs-heading"
 import {
-  SegmentedControl,
-  SegmentedControlItem,
-} from "@minthe/ui/segmented-control"
-import {
-  FoundationSection,
+  FoundationContent,
+  FoundationStage,
   InlineCode,
-  PreviewStage,
   Prose,
-  ProseTable,
+  TextTable,
 } from "@/components/foundations/foundation-primitives"
+import { FoundationPlayground } from "@/components/foundations/foundation-playground"
+
+const stateOptions = ["rest", "focus", "invalid"] as const
+
+const stateClass: Record<(typeof stateOptions)[number], string> = {
+  rest: "shadow-weak",
+  focus: "shadow-weak-focus",
+  invalid: "shadow-weak-destructive",
+}
 
 export function FocusFoundation() {
-  const [showRing, setShowRing] = useState(true)
+  const [state, setState] = useState<(typeof stateOptions)[number]>("focus")
 
   return (
-    <>
-      <FoundationSection id="preview" title="Preview">
-        <PreviewStage label="Focus preview" className="min-h-[200px]">
-          <div className="flex w-full max-w-md flex-col items-center gap-5">
-            <div className="flex flex-wrap items-center justify-center gap-4">
-              <Button variant="primary" size="base">
-                Deploy
-              </Button>
-              <Input
-                aria-label="Focus preview field"
-                defaultValue="acme-docs"
-                className="w-44"
-              />
-            </div>
-            <SegmentedControl
-              value={[showRing ? "focus" : "rest"]}
-              onValueChange={(values) => {
-                if (values[0]) setShowRing(values[0] === "focus")
-              }}
-              aria-label="Focus state"
-            >
-              <SegmentedControlItem value="rest">rest</SegmentedControlItem>
-              <SegmentedControlItem value="focus">focus</SegmentedControlItem>
-            </SegmentedControl>
-            <span className="text-meta-sm text-weak">
-              Tab to the button or field to see the live ring.
+    <FoundationContent>
+      <FoundationPlayground
+        label="Focus playground preview"
+        minHeight="min-h-55"
+        controls={[
+          {
+            type: "select",
+            label: "state",
+            value: state,
+            options: stateOptions.map((value) => ({ label: value, value })),
+            onChange: (value) =>
+              setState(value as (typeof stateOptions)[number]),
+          },
+        ]}
+      >
+        <span
+          className={`flex h-8 items-center rounded-6 bg-surface-main-surface-2 px-2.5 text-14-bold text-text-main-strong ${stateClass[state]}`}
+        >
+          Deploy
+        </span>
+      </FoundationPlayground>
+
+      <Heading as="h2" id="the-ring">The ring</Heading>
+      <Prose>
+        A 1px brand line sits inside a 2px halo. On a raised control it replaces
+        the hairline, so the part keeps its lift.
+      </Prose>
+      <FoundationStage
+        label="The focus ring on a button, a field, and a ghost button"
+        minHeight="min-h-50"
+      >
+        <div className="flex flex-wrap items-center justify-center gap-10">
+          <div className="flex flex-col items-center gap-3">
+            <span className="flex h-8 items-center rounded-6 bg-surface-main-surface-2 px-2.5 text-14-bold text-text-main-strong shadow-weak-focus">
+              Save
+            </span>
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              button
             </span>
           </div>
-        </PreviewStage>
-      </FoundationSection>
-
-      <FoundationSection id="the-ring" title="The ring">
-        <Prose>
-          A 1px brand line sits inside a 2px halo. On a raised control it
-          replaces the hairline, so the part keeps its lift.
-        </Prose>
-        <PreviewStage label="Focus ring examples" className="min-h-[200px]">
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <div
-              className={
-                "flex h-8 items-center rounded-md border border-transparent bg-primary px-2.5 text-label text-primary-foreground " +
-                (showRing ? "shadow-weak-focus" : "shadow-weak")
-              }
-            >
-              Save
-            </div>
-            <div
-              className={
-                "flex h-8 items-center rounded-md bg-transparent px-2.5 text-label text-foreground " +
-                (showRing ? "shadow-focus-ring" : "")
-              }
-            >
-              Ghost action
-            </div>
-            <div
-              className={
-                "flex h-8 w-44 items-center rounded-md border border-input bg-surface-raised px-2.5 text-body text-foreground " +
-                (showRing ? "shadow-weak-focus" : "shadow-weak")
-              }
-            >
+          <div className="flex flex-col items-center gap-3">
+            <span className="flex h-8 w-42.5 items-center rounded-6 bg-surface-main-surface-2 px-2.5 text-14-regular text-text-main-strong shadow-weak-focus">
               acme-docs
-            </div>
+            </span>
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              field
+            </span>
           </div>
-        </PreviewStage>
-        <ProseTable
-          head={["Name", "Use"]}
-          rows={[
-            ["--shadow-part-focus-ring", "The 1px line, in the ring color"],
-            ["--shadow-part-focus-halo", "The 2px halo around the line"],
-            ["shadow-focus-ring", "Flat parts such as links and ghost buttons"],
-            ["shadow-weak-focus", "Raised controls such as buttons and fields"],
-          ]}
-        />
-      </FoundationSection>
+          <div className="flex flex-col items-center gap-3">
+            <span className="flex size-8 items-center justify-center rounded-6 shadow-focus-ring">
+              <Settings aria-hidden="true" className="size-4 text-icon-main-base" />
+            </span>
+            <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
+              ghost
+            </span>
+          </div>
+        </div>
+      </FoundationStage>
+      <TextTable
+        head={["Name", "Use"]}
+        rows={[
+          ["--shadow-part-focus-ring", "The 1px line, in stroke-brand-focus"],
+          ["--shadow-part-select-ring", "The 2px halo, in stroke-brand-base"],
+          ["shadow-focus-ring", "The ring alone, used by every component on focus"],
+          ["shadow-weak-focus", "The ring plus the weak lift; the color picker uses it for a selected swatch"],
+        ]}
+      />
 
-      <FoundationSection id="when-it-shows" title="When it shows">
-        <Prose>
-          Buttons, tabs, switches, and links show the ring only for keyboard
-          focus. Text fields show it on any focus, because typing goes there.
-        </Prose>
-        <ProseTable
-          head={["Variant", "Use"]}
-          rows={[
-            ["focus-visible:", "Buttons, tabs, switches, and links"],
-            ["focus:", "Text fields"],
-            ["aria-invalid:", "Invalid fields keep a destructive ring, focused or not"],
-          ]}
-        />
-      </FoundationSection>
+      <Heading as="h2" id="when-it-shows">When it shows</Heading>
+      <Prose>
+        Components show the ring for keyboard focus. Inputs and selects follow
+        the same rule; add a plain <InlineCode>focus:</InlineCode> class only
+        when a field should also show the ring after a click.
+      </Prose>
+      <TextTable
+        head={["Variant", "Use"]}
+        rows={[
+          ["focus-visible:", "Buttons, tabs, switches, links, inputs, and selects"],
+          ["focus:", "Add it yourself when pointer focus should show the ring too"],
+          ["aria-invalid:", "Invalid fields keep a destructive ring, focused or not"],
+        ]}
+      />
 
-      <FoundationSection id="outline" title="Outline">
-        <Prose>
-          Hide the outline without removing it.{" "}
-          <InlineCode>outline-hidden</InlineCode> sets a transparent 2px
-          outline, and high contrast mode paints it in a visible color.
-        </Prose>
-        <ProseTable
-          head={["Class", "Use"]}
-          rows={[
-            ["outline-hidden", "Hides the outline but keeps it for high contrast mode"],
-            ["outline-none", "Removes it for everyone, high contrast mode included"],
-          ]}
-        />
-      </FoundationSection>
-    </>
+      <Heading as="h2" id="outline">Outline</Heading>
+      <Prose>
+        Hide the outline without removing it.{" "}
+        <InlineCode>outline-hidden</InlineCode> sets a transparent 2px outline,
+        and high contrast mode paints it in a visible color.
+      </Prose>
+      <TextTable
+        head={["Class", "Use"]}
+        rows={[
+          ["outline-hidden", "Hides the outline but keeps it for high contrast mode"],
+          ["outline-none", "Removes it for everyone, high contrast mode included"],
+        ]}
+      />
+    </FoundationContent>
   )
 }

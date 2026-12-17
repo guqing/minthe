@@ -60,7 +60,7 @@ export default function ChangelogPage() {
       </section>
 
       <PrevNext
-        prev={{ title: "For agents", href: "/docs/for-agents" }}
+        prev={{ title: "For agents", href: "/docs/get-started/for-agents" }}
         next={{ title: "Registry", href: "/docs/settings/registry" }}
       />
     </DocsPageShell>

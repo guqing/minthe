@@ -5,7 +5,7 @@ export const docsHomeSections = [
 
 export const installSections = [
   { id: "overview", label: "Overview" },
-  { id: "install-the-package", label: "Install the registry" },
+  { id: "install-the-package", label: "Install the package" },
   { id: "add-the-css", label: "Add the CSS" },
   { id: "load-the-fonts", label: "Load the fonts" },
   { id: "add-the-root-layout", label: "Add the root layout" },

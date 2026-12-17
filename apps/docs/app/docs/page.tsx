@@ -10,6 +10,7 @@ import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
+import { FoundationContent } from "@/components/foundations/foundation-primitives"
 import { docsHomeSections } from "@/content/page-sections"
 import { introductionDescription } from "@/content/reference-content"
 
@@ -75,29 +76,29 @@ export default function DocsPage() {
         copyPage={{ markdownUrl: "/docs.md", pageUrl: "/docs" }}
       />
 
-      <section className="flex flex-col gap-4">
-        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+      <FoundationContent>
+        <p>
           Import a component, pass props such as <Code>variant</Code> or{" "}
-          <Code>size</Code>, and it renders with Mentha&apos;s colors, spacing,
+          <Code>size</Code>, and it renders with Minthe&apos;s colors, spacing,
           radius, and type in light and dark mode. You write no CSS for a
           button, a dialog, or a table.
         </p>
-        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+        <p>
           Base UI handles focus, keyboard, and screen readers, so a Dialog
           traps focus and closes on Esc by itself. For that behavior without
-          Mentha&apos;s look, use Base UI directly.
+          Minthe&apos;s look, use Base UI directly.
         </p>
-        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+        <p>
           The package contains:
         </p>
-        <ul className="flex max-w-[680px] list-disc flex-col gap-2 pl-5 text-body-lg text-muted-foreground marker:text-icon">
+        <ul>
           <li>Every component, installed from the shadcn registry with its own source file</li>
           <li>
             A Tailwind CSS v4 theme with the color, radius, shadow, and type
             tokens the components use, which your own layout can use too
           </li>
           <li>
-            An ESLint preset whose <Code>minthe/no-restyle</Code> rule catches
+            An ESLint plugin whose <Code>minthe/no-restyle</Code> rule catches
             restyled components
           </li>
           <li>
@@ -105,16 +106,14 @@ export default function DocsPage() {
             theme in your brand color
           </li>
         </ul>
-        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+        <p>
           <ProseLink href="/docs/get-started/how-it-works">How it works</ProseLink>{" "}
           explains how these pieces fit together.{" "}
           <ProseLink href="/docs/get-started/for-agents">For agents</ProseLink>{" "}
           covers the rules and <Code>llms.txt</Code> for coding agents, which
           come from this site, not the package.
         </p>
-      </section>
 
-      <section className="flex flex-col gap-4">
         <Heading as="h2" id="where-to-go">
           Where to go
         </Heading>
@@ -133,7 +132,7 @@ export default function DocsPage() {
           <WhereToGoCard
             href="/docs/get-started/for-agents"
             title="For agents"
-            description="The rules, the lint preset, and llms.txt."
+            description="The rules, the lint plugin, and llms.txt."
             icon={<Bot />}
             visual={
               <span className="flex items-center gap-2 font-mono text-code-sm text-foreground">
@@ -172,7 +171,7 @@ export default function DocsPage() {
             }
           />
         </div>
-      </section>
+      </FoundationContent>
 
       <PrevNext
         next={{ title: "Install", href: "/docs/get-started/install" }}

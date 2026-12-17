@@ -15,8 +15,7 @@ import {
 const install = `pnpm dlx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json
 pnpm dlx shadcn@latest add @minthe/button`
 
-const css = `@import "tailwindcss";
-@import "@minthe/theme/index.css";`
+const css = `@import "@minthe/theme/index.css";`
 
 export default function RegistryPage() {
   return (

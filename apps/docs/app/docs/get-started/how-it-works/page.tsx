@@ -3,6 +3,7 @@ import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
+import { FoundationContent } from "@/components/foundations/foundation-primitives"
 import {
   InlineCode,
   Prose,
@@ -30,7 +31,7 @@ export default function HowItWorksPage() {
         }}
       />
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="layout-is-yours">
           Layout is yours
         </Heading>
@@ -40,9 +41,9 @@ export default function HowItWorksPage() {
           <InlineCode>minthe/no-restyle</InlineCode> rule, and the error names
           exactly what that part accepts.
         </Prose>
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="your-brand-is-a-theme">
           Your brand is a theme
         </Heading>
@@ -53,9 +54,9 @@ export default function HowItWorksPage() {
           component&apos;s classes to do it.
         </Prose>
         <ProseCodeBlock code={brandThemeCode} language="tsx" title="theme.ts" />
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="agents-follow-the-same-rules">
           Agents follow the same rules
         </Heading>
@@ -65,9 +66,9 @@ export default function HowItWorksPage() {
           the result. Agents run the same lint, so their code passes the same
           checks as yours.
         </Prose>
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="import-what-you-use">
           Import what you use
         </Heading>
@@ -86,7 +87,7 @@ export default function HowItWorksPage() {
           </Link>{" "}
           for the full setup.
         </Prose>
-      </section>
+      </FoundationContent>
 
       <PrevNext
         prev={{ title: "Install", href: "/docs/get-started/install" }}

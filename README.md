@@ -47,7 +47,6 @@ pnpm dlx shadcn@latest add @minthe/accordion
 ```
 
 ```css
-@import "tailwindcss";
 @import "@minthe/theme/index.css";
 ```
 

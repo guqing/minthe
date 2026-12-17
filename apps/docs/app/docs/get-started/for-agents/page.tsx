@@ -2,6 +2,7 @@ import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
+import { FoundationContent } from "@/components/foundations/foundation-primitives"
 import { CodeBlock } from "@/components/code-block"
 import {
   InlineCode,
@@ -18,16 +19,21 @@ import {
   thisSiteRows,
 } from "@/content/get-started-content"
 import { forAgentsSections } from "@/content/page-sections"
-import {
-  agentLintRules,
-  forAgentsDescription,
-} from "@/content/reference-content"
+import { forAgentsDescription } from "@/content/reference-content"
 import {
   Steps,
   StepsContent,
   StepsIndicator,
   StepsItem,
 } from "@minthe/ui/steps"
+
+const agentLintRows: [string, string][] = [
+  ["minthe/no-restyle", "A visual class the part does not accept; the error names the classes it does accept"],
+  ["minthe/icon-button-needs-label", "An icon-only Button without aria-label or aria-labelledby"],
+  ["minthe/no-onclick-navigation", "A Button whose onClick only navigates, which should render as a link"],
+  ["minthe/no-loading-and-disabled", "loading and disabled on the same Button, or fed by the same flag"],
+  ["minthe/no-list-child-spacing", "A margin on a child of a Menu, Context menu, Select, or Combobox row or trigger, which breaks the columns"],
+]
 
 export const metadata = {
   title: "For agents — Minthe",
@@ -49,8 +55,9 @@ export default function ForAgentsPage() {
 
       <Steps>
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="add-one-line-to-agents-md">
               Add one line to AGENTS.md
             </Heading>
@@ -75,12 +82,14 @@ export default function ForAgentsPage() {
               </code>
               .
             </Prose>
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="load-the-docs">
               Load the docs
             </Heading>
@@ -95,30 +104,33 @@ export default function ForAgentsPage() {
               collapsible={false}
               lineNumbers={false}
             />
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="turn-on-the-lint">
               Turn on the lint
             </Heading>
             <Prose>
-              Add the <InlineCode>@minthe/eslint-plugin</InlineCode> preset to
-              your flat config. Each error names what the part accepts, so the
-              agent can fix its own code.
+              Add <InlineCode>@minthe/eslint-plugin</InlineCode> to your flat
+              config and turn on the five rules. Each error names what the part
+              accepts, so the agent can fix its own code.
             </Prose>
             <ProseCodeBlock
               code={agentsLintConfig}
               language="ts"
               title="eslint.config.mjs"
             />
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
       </Steps>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="how-the-docs-stay-current">
           How the docs stay current
         </Heading>
@@ -151,27 +163,27 @@ export default function ForAgentsPage() {
           head={["Agent", "Setting"]}
           rows={agentNetworkRows.map(([agent, setting]) => [agent, setting])}
         />
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="lint-rules">
           Lint rules
         </Heading>
         <Prose>
-          The preset turns on five rules. These are the ones agents hit most.
+          The plugin ships five rules. These are the ones agents hit most.
         </Prose>
         <ProseTableWithHead
           head={["Rule", "What it catches"]}
-          rows={agentLintRules.map((rule) => [
-            <code key={rule.name} className="font-mono text-code-sm">
-              {rule.name}
+          rows={agentLintRows.map(([rule, catches]) => [
+            <code key={rule} className="font-mono text-code-sm">
+              {rule}
             </code>,
-            rule.catches,
+            catches,
           ])}
         />
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="refused-classes">
           Refused classes
         </Heading>
@@ -179,6 +191,7 @@ export default function ForAgentsPage() {
           When a part refuses a class, the agent works down this list. It never
           forks or patches a component and never silences the rule.
         </Prose>
+        <div>
         <ol className="flex max-w-[680px] flex-col gap-4">
           {refusedClassSteps.map((step, index) => (
             <li key={step.id} className="flex gap-3">
@@ -199,9 +212,10 @@ export default function ForAgentsPage() {
             </li>
           ))}
         </ol>
-      </section>
+        </div>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="this-site">
           This site
         </Heading>
@@ -224,7 +238,7 @@ curl -fsSL https://<domain>/docs/components/button.md`}
           language="bash"
           title="Fetch docs"
         />
-      </section>
+      </FoundationContent>
 
       <PrevNext
         prev={{ title: "How it works", href: "/docs/get-started/how-it-works" }}

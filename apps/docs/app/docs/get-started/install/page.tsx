@@ -3,6 +3,7 @@ import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
+import { FoundationContent } from "@/components/foundations/foundation-primitives"
 import { CodeBlock } from "@/components/code-block"
 import {
   InlineCode,
@@ -52,10 +53,11 @@ export default function InstallPage() {
 
       <Steps>
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="install-the-package">
-              Install the registry
+              Install the package
             </Heading>
             <Prose>
               Minthe is distributed through a shadcn registry. Register the{" "}
@@ -79,31 +81,35 @@ export default function InstallPage() {
               collapsible={false}
               lineNumbers={false}
             />
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="add-the-css">
               Add the CSS
             </Heading>
             <Prose>
-              The JavaScript imports no CSS. Import the Minthe theme entry in
-              your global stylesheet, after Tailwind, and enable the class-based
-              dark variant.
+              The theme entry includes Tailwind and Minthe&apos;s tokens. Import it
+              once in your global stylesheet, then enable the class-based dark
+              variant.
             </Prose>
             <ProseCodeBlock
               code={installCssCode}
               language="css"
               title="globals.css"
             />
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="load-the-fonts">
               Load the fonts
             </Heading>
@@ -129,12 +135,14 @@ export default function InstallPage() {
               language="tsx"
               title="layout.tsx"
             />
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="add-the-root-layout">
               Add the root layout
             </Heading>
@@ -148,12 +156,14 @@ export default function InstallPage() {
               language="tsx"
               title="layout.tsx"
             />
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
 
         <StepsItem>
-          <StepsIndicator />
-          <StepsContent className="gap-3">
+          <StepsIndicator className="size-5 rounded-3 border-0 bg-surface-special-gray text-13-bold text-text-special-gray" />
+          <StepsContent className="gap-0">
+            <FoundationContent>
             <Heading as="h2" id="use-minthes-cn">
               Use Minthe&apos;s cn
             </Heading>
@@ -164,14 +174,15 @@ export default function InstallPage() {
               such as <InlineCode>text-body</InlineCode> for color utilities and
               drop them. The registry installs a preconfigured version in{" "}
               <InlineCode>lib/cn.ts</InlineCode>. Re-export it instead of writing
-              your own:
+              your own, so shadcn imports from the usual path:
             </Prose>
-            <ProseCodeBlock code={installCnCode} language="ts" title="lib/cn.ts" />
+            <ProseCodeBlock code={installCnCode} language="ts" title="lib/utils.ts" />
+          </FoundationContent>
           </StepsContent>
         </StepsItem>
       </Steps>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="import">
           Import
         </Heading>
@@ -185,9 +196,9 @@ export default function InstallPage() {
           language="tsx"
           title="app/page.tsx"
         />
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="pitfalls">
           Pitfalls
         </Heading>
@@ -201,15 +212,15 @@ export default function InstallPage() {
             problem,
           ])}
         />
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="root-layout-parts">
           Root layout parts
         </Heading>
         <Prose>
-          The last two rows are optional additions for RTL layouts and strict
-          CSP setups.
+          <InlineCode>DirectionProvider</InlineCode> is not in the snippet above.
+          Add it when the app supports right-to-left layouts.
         </Prose>
         <ProseTableWithHead
           head={["Part", "What it does"]}
@@ -220,9 +231,9 @@ export default function InstallPage() {
             description,
           ])}
         />
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="theme-and-direction">
           Theme and direction
         </Heading>
@@ -238,9 +249,9 @@ export default function InstallPage() {
             effect,
           ])}
         />
-      </section>
+      </FoundationContent>
 
-      <section className="flex flex-col gap-4">
+      <FoundationContent>
         <Heading as="h2" id="versioning">
           Versioning
         </Heading>
@@ -256,7 +267,7 @@ export default function InstallPage() {
           </Link>{" "}
           for the rules that keep installed code compatible.
         </Prose>
-      </section>
+      </FoundationContent>
 
       <PrevNext
         prev={{ title: "Introduction", href: "/docs" }}

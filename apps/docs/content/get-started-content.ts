@@ -52,8 +52,7 @@ export const installAddCommands = [
   },
 ] as const
 
-export const installCssCode = `@import "tailwindcss";
-@import "@minthe/theme/index.css";
+export const installCssCode = `@import "@minthe/theme/index.css";
 
 @custom-variant dark (&:is(.dark *));`
 
@@ -62,13 +61,17 @@ export const installFontCommand =
 
 export const installFontCode = `import localFont from "next/font/local";
 
-const inter = localFont({ src: "./InterVariable.woff2", variable: "--font-inter", weight: "100 900" });
-const mono = localFont({ src: "./PaperMono.woff2", variable: "--font-paper-mono", weight: "100 800" });
+const inter = localFont({
+  src: "./InterVariable.woff2", variable: "--font-inter", weight: "100 900",
+});
+const mono = localFont({
+  src: "./PaperMono.woff2", variable: "--font-paper-mono", weight: "100 800",
+  adjustFontFallback: false,
+});
 
 <html className={\`\${inter.variable} \${mono.variable}\`}>`
 
-export const installLayoutCode = `import "@minthe/theme/index.css";
-import { TooltipProvider } from "@minthe/ui/tooltip";
+export const installLayoutCode = `import { TooltipProvider } from "@minthe/ui/tooltip";
 import { Toaster, ToastProvider } from "@minthe/ui/toast";
 
 const themeScript = \`try{var t=window.localStorage.getItem("minthe-theme");if(t==="dark"){document.documentElement.classList.add("dark")}}catch(e){}\`;
@@ -89,7 +92,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   );
 }`
 
-export const installCnCode = `export { cn } from "@/lib/cn";`
+export const installCnCode = `export { cn } from "./cn";`
 
 export const installImportCode = `import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";`
@@ -104,7 +107,7 @@ const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
 export const installPitfalls: [string, string][] = [
   [
     "tokens.css imported in app CSS",
-    "Raw Mentha scale names bypass the semantic aliases. Import @minthe/theme/index.css instead.",
+    "Raw scale names bypass the semantic aliases. Import @minthe/theme/index.css instead.",
   ],
   [
     "No Preflight",
@@ -151,6 +154,10 @@ export const themeDirectionRows: [string, string][] = [
   [
     'dir="rtl"',
     "Sets right-to-left (RTL) layout. Pair it with Base UI's DirectionProvider.",
+  ],
+  [
+    "--mint-border-radius",
+    "Sets every corner. The default is 6px.",
   ],
   [
     "data-minthe-theme",

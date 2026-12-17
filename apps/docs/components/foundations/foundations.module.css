@@ -1,0 +1,255 @@
+/*
+ * Foundation page content imitates the live .folium column: one 15px/26
+ * reading size, Mintlify spacing around headings, prose, blocks, and tables.
+ * Scoped to this module so the shared docs shell stays untouched.
+ */
+.content {
+  color: var(--text-main-base);
+  font-size: 0.9375rem;
+  line-height: calc(26 / 15);
+  overflow-wrap: break-word;
+}
+
+.content > * {
+  margin: 0;
+}
+
+.content > * + * {
+  margin-block-start: 16px;
+}
+
+.content > h1,
+.content > h2,
+.content > h3,
+.content > h4 {
+  color: var(--text-main-strong);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+.content > h1 {
+  font-size: 2.13333em;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.content > h2 {
+  margin-block-start: 48px;
+  font-size: 1.6em;
+  line-height: 1.33333;
+  letter-spacing: -0.016em;
+}
+
+.content > h3 {
+  margin-block-start: 32px;
+  font-size: 1.2em;
+  line-height: 1.55556;
+  letter-spacing: -0.01em;
+}
+
+.content > h4 {
+  margin-block-start: 24px;
+  font-size: 1.06667em;
+  line-height: 1.5;
+  letter-spacing: -0.005em;
+}
+
+/* Paragraphs and lists that sit directly in the reading column. */
+.content > p {
+  text-wrap: pretty;
+}
+
+.content > h2 + *,
+.content > h3 + * {
+  margin-block-start: 12px;
+}
+
+.content > h3 + * {
+  margin-block-start: 8px;
+}
+
+.content > :where(div, table, pre, blockquote) {
+  margin-block-start: 24px;
+}
+
+.content > :where(div, table, pre, blockquote) + * {
+  margin-block-start: 24px;
+}
+
+.content > p + :where(ul, ol) {
+  margin-block-start: 8px;
+}
+
+.content > :first-child {
+  margin-block-start: 0;
+}
+
+.content :where(p, li) a[href] {
+  color: var(--text-main-strong);
+  border-block-end: 1px solid var(--stroke-main-strong);
+  text-decoration: none;
+  padding-block-end: 0.1667em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.content :where(strong, b) {
+  color: var(--text-main-strong);
+  font-weight: 600;
+}
+
+.content :where(p, li) :is(strong, b, a) code {
+  color: inherit;
+}
+
+.content code {
+  color: var(--text-main-strong);
+  border: 1px solid var(--stroke-main-weak);
+  border-radius: var(--corner-kbd);
+  background: var(--surface-main-surface-2);
+  font-family: var(--font-mono);
+  font-size: max(0.75rem, 0.866667em);
+  line-height: inherit;
+  padding: 0.1154em 0.3077em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  overflow-wrap: anywhere;
+}
+
+.content pre code {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  overflow-wrap: normal;
+}
+
+.content > ul,
+.content > ol {
+  padding-inline-start: 1.5em;
+  list-style-type: disc;
+}
+
+.content > ol {
+  padding-inline-start: 1.75em;
+  list-style-type: decimal;
+}
+
+.content > ul > li,
+.content > ol > li {
+  padding-inline-start: 0.25em;
+}
+
+.content > ul > li + li,
+.content > ol > li + li {
+  margin-block-start: 8px;
+}
+
+.content > ul > li::marker {
+  color: var(--icon-main-weak);
+}
+
+.content > ol > li::marker {
+  color: var(--text-main-base);
+}
+
+/* Foundation playgrounds and specimen stages reuse this shell. */
+.stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: safe center;
+  justify-content: safe center;
+  overflow: auto;
+  border-radius: var(--corner-6);
+  background-color: var(--surface-main-surface-0);
+  background-image: radial-gradient(
+    circle,
+    var(--gray-6) 0.75px,
+    transparent 0.75px
+  );
+  background-size: 16px 16px;
+  background-repeat: round;
+  padding: 2rem;
+  box-shadow: var(--shadow-weak-no-inset);
+}
+
+.stage::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-part-inset);
+}
+
+.stageFrame {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  border-radius: var(--corner-8);
+  background-color: var(--surface-main-surface-sunken-1);
+  padding: 0.25rem;
+}
+
+.playground {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--corner-6);
+  background-color: var(--surface-main-surface-0);
+  box-shadow: var(--shadow-weak-no-inset);
+}
+
+.playground::after {
+  pointer-events: none;
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: var(--shadow-part-inset);
+}
+
+.playgroundRow {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.375rem;
+  padding-inline-start: 1rem;
+  padding-inline-end: 0.625rem;
+}
+
+.playgroundRow + .playgroundRow {
+  box-shadow: inset 0 var(--hairline) 0 var(--stroke-main-base);
+}
+
+.playgroundLabel {
+  flex-shrink: 0;
+  color: var(--text-main-strong);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.001em;
+}
+
+.playgroundControl {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.playgroundSelect {
+  width: 10rem;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .stage {
+    padding: 1.5rem 1rem;
+  }
+}

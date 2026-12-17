@@ -66,7 +66,14 @@ export default defineComponentDoc({
         {
           name: "className",
           type: "string",
-          description: "只作用于外层元素，接受布局类，例如 mx-*、my-*、py-0。",
+          description:
+            "只作用于外层元素，接受布局类，例如 mx-*、my-*、py-0。宽度由 orientation 决定，不要用 w-* 覆盖。",
+        },
+        {
+          name: "style",
+          type: "CSSProperties",
+          description:
+            "只作用于外层元素；内部线条的颜色、粗细与虚线节奏由 variant 和 orientation 决定。",
         },
         {
           name: "...props",
@@ -100,14 +107,14 @@ export default defineComponentDoc({
   classNameContract: [
     {
       part: "Divider",
-      accepts: "width, margin, padding, placement, flex-*, self-*",
+      accepts: "margin, padding, placement, flex-*, self-*",
       guidance:
         "只改外层尺寸和布局。线条颜色、粗细与虚线节奏由 variant 和 orientation 决定；水平线内缩用 mx-*，不要用 px-*；垂直线缩短用 my-*，不要用 h-*。",
     },
   ],
   accessibility: [
     "无标签分隔线渲染为 role=\"separator\" 并带 aria-orientation。",
-    "带文字标签的水平分隔线渲染为普通 div，读屏器会按顺序读出两条线和标签文字。",
+    "带文字标签的水平分隔线不渲染 separator；两条线都是 aria-hidden，读屏器只会读出标签文字。",
     "纯装饰分隔可传 role=\"none\"；需要名称的分隔线可传 aria-label。",
   ],
   gotchas: [

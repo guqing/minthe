@@ -19,11 +19,16 @@ export default function ComponentsIndexPage() {
   const docs = allComponentDocs()
 
   return (
-    <DocsPageShell toc={[{ id: "overview", label: "Overview" }]}>
+    <DocsPageShell
+      toc={[
+        { id: "overview", label: "Overview" },
+        { id: "all-components", label: "All components" },
+      ]}
+    >
       <PageHeader
         eyebrow="Components"
         title="Components"
-        description={`${docs.length} 个组件，每个组件页都有交互 playground、示例、Props 卡片和 className 合同。`}
+        description={`${docs.length} components, each with a playground, examples, props, and a className contract.`}
         copyPage={{
           markdownUrl: "/docs/components.md",
           pageUrl: "/docs/components",
