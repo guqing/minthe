@@ -17,6 +17,7 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel"
 export function SwitchPlayground() {
   const [side, setSide] = useState<SwitchFieldSide>("start")
   const [size, setSize] = useState<SwitchSize>("small")
+  const [disabled, setDisabled] = useState(false)
 
   const fieldAttrs = [
     side === "start" ? "" : ` side="${side}"`,
@@ -47,7 +48,7 @@ export function SwitchPlayground() {
       code={code}
       preview={
         <div className="w-fit max-w-80">
-          <SwitchField side={side} size={size}>
+          <SwitchField side={side} size={size} disabled={disabled}>
             <Switch defaultChecked size="small">
               <SwitchThumb />
             </Switch>
@@ -82,6 +83,12 @@ export function SwitchPlayground() {
             { label: "base", value: "base" },
           ],
           onChange: (value) => setSize(value as SwitchSize),
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

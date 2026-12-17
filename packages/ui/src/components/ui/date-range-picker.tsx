@@ -607,7 +607,7 @@ function DateRangePickerPresets({
     >
       {children}
       <div
-        className="pointer-events-none absolute inset-y-(--hairline) -inset-e-1 w-2 shrink-0 self-stretch text-stroke-main-base max-sm:hidden"
+        className="pointer-events-none absolute inset-y-(--hairline) -end-1 w-2 shrink-0 self-stretch text-stroke-main-base max-sm:hidden"
         aria-orientation="vertical"
         data-component-item="divider"
         data-orientation="vertical"

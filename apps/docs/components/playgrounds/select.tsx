@@ -4,6 +4,7 @@ import { useState } from "react"
 import {
   SelectField,
   SelectDescription,
+  SelectError,
   SelectHeader,
   SelectIcon,
   SelectItem,
@@ -29,6 +30,8 @@ const REGIONS = [
 
 export function SelectPlayground() {
   const [size, setSize] = useState<SelectSize>("base")
+  const [invalid, setInvalid] = useState(false)
+  const [disabled, setDisabled] = useState(false)
 
   const code = [
     'import { Select, SelectDescription, SelectField, SelectHeader, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectLabel, SelectList, SelectPopup, SelectPortal, SelectPositioner, SelectTrigger, SelectValue } from "@minthe/ui/select"',
@@ -74,7 +77,7 @@ export function SelectPlayground() {
       code={code}
       preview={
         <div className="w-full max-w-60">
-          <SelectField name="region">
+          <SelectField name="region" disabled={disabled} invalid={invalid}>
             <SelectHeader>
               <SelectLabel>Region</SelectLabel>
             </SelectHeader>
@@ -101,6 +104,9 @@ export function SelectPlayground() {
             <SelectDescription>
               You can move a project later.
             </SelectDescription>
+            {invalid ? (
+              <SelectError match>Choose a region to continue.</SelectError>
+            ) : null}
           </SelectField>
         </div>
       }
@@ -114,6 +120,18 @@ export function SelectPlayground() {
             { label: "small", value: "small" },
           ],
           onChange: (value) => setSize(value as SelectSize),
+        },
+        {
+          type: "switch",
+          label: "invalid",
+          checked: invalid,
+          onChange: setInvalid,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

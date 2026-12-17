@@ -176,7 +176,7 @@ function ImageLightboxExpand({
       tabIndex={0}
       type="button"
       className={cn(
-        "inline-flex cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border forced-colors:[&_:where(svg)]:text-current focus-visible:shadow-weak-focus focus-visible:outline-hidden [a]:cursor-pointer data-disabled:cursor-not-allowed not-aria-busy:data-disabled:opacity-50 aria-busy:cursor-not-allowed [&_svg]:size-4 [&_svg]:shrink-0 h-7 py-1 bg-surface-main-surface-2 text-text-main-strong shadow-weak [&_:where(svg)]:text-icon-main-base [&_kbd]:bg-surface-main-surface-1 not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-main-surface-2 data-active:bg-hover-base-surface-main-surface-2 data-popup-open:bg-hover-base-surface-main-surface-2 w-7 px-0 absolute inset-e-2 top-2 z-10 not-focus-visible:pointer-events-none not-focus-visible:size-px not-focus-visible:overflow-hidden not-focus-visible:[clip-path:inset(50%)] in-[a]:hidden print:hidden",
+        "inline-flex cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border forced-colors:[&_:where(svg)]:text-current focus-visible:shadow-weak-focus focus-visible:outline-hidden [a]:cursor-pointer data-disabled:cursor-not-allowed not-aria-busy:data-disabled:opacity-50 aria-busy:cursor-not-allowed [&_svg]:size-4 [&_svg]:shrink-0 h-7 py-1 bg-surface-main-surface-2 text-text-main-strong shadow-weak [&_:where(svg)]:text-icon-main-base [&_kbd]:bg-surface-main-surface-1 not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-main-surface-2 data-active:bg-hover-base-surface-main-surface-2 data-popup-open:bg-hover-base-surface-main-surface-2 w-7 px-0 absolute end-2 top-2 z-10 not-focus-visible:pointer-events-none not-focus-visible:size-px not-focus-visible:overflow-hidden not-focus-visible:[clip-path:inset(50%)] in-[a]:hidden print:hidden",
         className
       )}
       onClick={(event) => {
@@ -371,7 +371,7 @@ function ImageLightboxActions({
       data-slot="image-lightbox-actions"
       data-component-item="image-lightbox-actions"
       className={cn(
-        "absolute inset-e-3 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-1 flex gap-1 opacity-100 transition-[opacity,visibility] duration-200 motion-reduce:transition-none forced-colors:rounded-6 forced-colors:bg-[Canvas]",
+        "absolute end-3 top-[calc(0.75rem+env(safe-area-inset-top,0px))] z-1 flex gap-1 opacity-100 transition-[opacity,visibility] duration-200 motion-reduce:transition-none forced-colors:rounded-6 forced-colors:bg-[Canvas]",
         className
       )}
       {...props}

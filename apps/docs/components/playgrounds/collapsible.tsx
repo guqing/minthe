@@ -42,7 +42,7 @@ export function CollapsiblePlayground() {
     <PlaygroundPanel
       language="tsx"
       code={code}
-      ariaLabel="Collapsible playground preview"
+      ariaLabel="Collapsible demo"
       preview={
         <Collapsible className="flex w-60 flex-col" defaultOpen>
           <CollapsibleTrigger

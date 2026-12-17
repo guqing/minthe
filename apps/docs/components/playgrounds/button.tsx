@@ -67,6 +67,9 @@ export function ButtonPlayground() {
   const [variant, setVariant] = useState<ButtonVariant>("primary")
   const [size, setSize] = useState<ButtonSize>("base")
   const [shape, setShape] = useState<ButtonShape>("default")
+  const [iconLeft, setIconLeft] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [disabled, setDisabled] = useState(false)
 
   const square = shape === "square"
   const code = square
@@ -94,14 +97,22 @@ export function ButtonPlayground() {
         square ? (
           <Button
             aria-label="New page"
-            iconLeft={<Plus />}
-            loading={false}
+            disabled={disabled}
+            iconLeft={iconLeft ? <Plus /> : undefined}
+            loading={loading}
             shape="square"
             size={size}
             variant={variant}
           />
         ) : (
-          <Button loading={false} shape={shape} size={size} variant={variant}>
+          <Button
+            disabled={disabled}
+            iconLeft={iconLeft ? <Plus /> : undefined}
+            loading={loading}
+            shape={shape}
+            size={size}
+            variant={variant}
+          >
             New page
           </Button>
         )
@@ -133,6 +144,24 @@ export function ButtonPlayground() {
             { label: "square", value: "square" },
           ],
           onChange: (value) => setShape(value as ButtonShape),
+        },
+        {
+          type: "switch",
+          label: "iconLeft",
+          checked: iconLeft,
+          onChange: setIconLeft,
+        },
+        {
+          type: "switch",
+          label: "loading",
+          checked: loading,
+          onChange: setLoading,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

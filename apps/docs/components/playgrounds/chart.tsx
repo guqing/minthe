@@ -65,6 +65,8 @@ const DATA = [
 export function ChartPlayground() {
   const [chart, setChart] = useState<ChartKind>("Bars")
   const [palette, setPalette] = useState<ChartPalette>("distinct")
+  const [legend, setLegend] = useState(true)
+  const [loading, setLoading] = useState(false)
   const Plot = chartComponents[chart]
 
   return (
@@ -73,12 +75,18 @@ export function ChartPlayground() {
       language="tsx"
       code={code}
       preview={
-        <Chart className="w-full" data={DATA} series={SERIES} palette={palette}>
+        <Chart
+          className="w-full"
+          data={DATA}
+          loading={loading}
+          palette={palette}
+          series={SERIES}
+        >
           <ChartHeader>
             <ChartTitle>Requests</ChartTitle>
           </ChartHeader>
           <Plot />
-          <ChartLegend />
+          {legend ? <ChartLegend /> : null}
         </Chart>
       }
       controls={[
@@ -102,6 +110,18 @@ export function ChartPlayground() {
             { label: "related", value: "related" },
           ],
           onChange: (value) => setPalette(value as ChartPalette),
+        },
+        {
+          type: "switch",
+          label: "legend",
+          checked: legend,
+          onChange: setLegend,
+        },
+        {
+          type: "switch",
+          label: "loading",
+          checked: loading,
+          onChange: setLoading,
         },
       ]}
     />

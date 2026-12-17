@@ -50,10 +50,23 @@ type Thumbnail = "image" | "icon"
 function EmbedPreview({
   type,
   thumbnail,
+  broken,
 }: {
   type: EmbedType
   thumbnail: Thumbnail
+  broken: boolean
 }) {
+  if (broken) {
+    return (
+      <Embed broken className="w-full max-w-120">
+        <EmbedTile />
+        <EmbedContent>
+          <EmbedTitle>File unavailable</EmbedTitle>
+          <EmbedMeta>This file was moved or deleted</EmbedMeta>
+        </EmbedContent>
+      </Embed>
+    )
+  }
   if (type === "file") {
     return (
       <Embed className="w-full max-w-120">
@@ -190,13 +203,16 @@ const Download = () => (
 export function EmbedPlayground() {
   const [type, setType] = useState<EmbedType>("link")
   const [thumbnail, setThumbnail] = useState<Thumbnail>("image")
+  const [broken, setBroken] = useState(false)
 
   return (
     <PlaygroundPanel
       ariaLabel="Embed playground preview"
       language="tsx"
       code={type === "file" ? fileCode : linkCode(thumbnail)}
-      preview={<EmbedPreview type={type} thumbnail={thumbnail} />}
+      preview={
+        <EmbedPreview broken={broken} thumbnail={thumbnail} type={type} />
+      }
       controls={[
         {
           type: "segmented",
@@ -217,6 +233,12 @@ export function EmbedPlayground() {
             { label: "icon", value: "icon" },
           ],
           onChange: (value) => setThumbnail(value as Thumbnail),
+        },
+        {
+          type: "switch",
+          label: "broken",
+          checked: broken,
+          onChange: setBroken,
         },
       ]}
     />

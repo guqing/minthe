@@ -150,6 +150,18 @@
     text-wrap: pretty;
   }
 
+  .folium [data-folium-flow] {
+    --_folium-s: 1em;
+  }
+
+  .folium [data-folium-flow] > * {
+    margin-block: 0;
+  }
+
+  .folium [data-folium-flow] > * + * {
+    margin-block-start: var(--_folium-mt, calc(var(--_folium-s) * 1.6));
+  }
+
   .folium :is(h1, h2, h3, h4, h5, h6) {
     color: var(--folium-heading, var(--text-main-strong));
     font-family: var(--folium-heading-font, inherit);
@@ -477,54 +489,6 @@
   color: var(--text-main-strong);
   background-color: var(--surface-main-surface-2);
   box-shadow: var(--shadow-weak);
-}
-
-[data-slot="playground-controls"] [data-slot="switch"] {
-  width: 1.75rem;
-  height: 0.9375rem;
-  margin: 0;
-  padding: 1px;
-  border-width: 0;
-  border-radius: var(--corner-3);
-  background-color: var(--surface-main-surface-sunken-1);
-  box-shadow: var(--shadow-part-border-inverse), var(--shadow-part-layer-1);
-  align-items: flex-start;
-  justify-content: flex-start;
-  transition: background-color 150ms ease-out;
-}
-
-[data-slot="playground-controls"] [data-slot="switch"]:hover {
-  background-color: color-mix(
-    in srgb,
-    rgb(from var(--surface-hover-base-strong) r g b / 1) 4%,
-    var(--surface-main-surface-sunken-1)
-  );
-}
-
-[data-slot="playground-controls"] [data-slot="switch"][data-checked] {
-  background-color: var(--surface-brand-base);
-}
-
-[data-slot="playground-controls"] [data-slot="switch-thumb"] {
-  width: 0.75rem;
-  height: 0.8125rem;
-  margin: 0;
-  border-radius: var(--corner-2);
-  background-color: var(--text-main-on-color);
-  box-shadow: var(--shadow-weak);
-  transform: none;
-  translate: none;
-  transition:
-    margin-inline-start 150ms ease-out,
-    background-color 150ms ease-out;
-}
-
-[data-slot="playground-controls"] [data-slot="switch"][data-checked] [data-slot="switch-thumb"] {
-  margin-inline-start: calc(100% - 0.75rem);
-  background-color: var(--text-main-on-brand);
-  box-shadow: var(--shadow-weak-no-inset);
-  transform: none;
-  translate: none;
 }
 
 /* Code block overlay scrollbars: show on hover or while scrolling. */

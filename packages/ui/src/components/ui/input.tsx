@@ -208,8 +208,8 @@ function InputAddon({
       className={cn(
         "relative my-(--inset-hairline) flex cursor-text items-center gap-1 self-stretch bg-surface-main-surface-0 text-14-regular text-text-main-base [--inset-hairline:max(var(--dp,0px),round(var(--hairline,0.5px),var(--dp,0.015625px)))] [print-color-adjust:exact] [unicode-bidi:plaintext] [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-icon-main-weak after:absolute after:inset-y-0 after:w-(--inset-hairline) after:bg-stroke-main-base forced-colors:after:bg-[CanvasText] px-2 group-data-disabled/field:cursor-not-allowed",
         side === "start"
-          ? "ms-(--inset-hairline) rounded-s-[calc(var(--corner-6)-var(--inset-hairline))] after:inset-e-0"
-          : "me-(--inset-hairline) rounded-e-[calc(var(--corner-6)-var(--inset-hairline))] after:inset-s-0",
+          ? "ms-(--inset-hairline) rounded-s-[calc(var(--corner-6)-var(--inset-hairline))] after:end-0"
+          : "me-(--inset-hairline) rounded-e-[calc(var(--corner-6)-var(--inset-hairline))] after:start-0",
         className
       )}
       {...props}

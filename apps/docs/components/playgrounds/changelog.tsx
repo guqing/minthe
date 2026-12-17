@@ -59,7 +59,7 @@ const code = `import {
 export function ChangelogPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Changelog playground preview"
+      ariaLabel="Changelog demo"
       language="tsx"
       code={code}
       preview={

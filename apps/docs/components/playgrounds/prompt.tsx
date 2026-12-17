@@ -124,7 +124,7 @@ const code = [
 export function PromptPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Prompt playground preview"
+      ariaLabel="Prompt demo"
       code={code}
       preview={
         <Prompt className="w-full max-w-120" value={PROMPT}>

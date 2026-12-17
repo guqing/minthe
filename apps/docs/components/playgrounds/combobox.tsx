@@ -33,6 +33,8 @@ const REGIONS: Region[] = [
 
 export function ComboboxPlayground() {
   const [size, setSize] = useState<ComboboxSize>("base")
+  const [invalid, setInvalid] = useState(false)
+  const [disabled, setDisabled] = useState(false)
 
   const code = [
     'import { Combobox, ComboboxClear, ComboboxDescription, ComboboxEmpty, ComboboxField, ComboboxHeader, ComboboxInput, ComboboxInputGroup, ComboboxItem, ComboboxItemIndicator, ComboboxItemText, ComboboxLabel, ComboboxList, ComboboxPopup, ComboboxPortal, ComboboxPositioner, ComboboxTrigger } from "@minthe/ui/combobox"',
@@ -82,7 +84,11 @@ export function ComboboxPlayground() {
       code={code}
       preview={
         <div className="w-60">
-          <ComboboxField name="region">
+          <ComboboxField
+            disabled={disabled}
+            invalid={invalid}
+            name="region"
+          >
             <ComboboxHeader>
               <ComboboxLabel>Region</ComboboxLabel>
             </ComboboxHeader>
@@ -124,6 +130,18 @@ export function ComboboxPlayground() {
             { label: "small", value: "small" },
           ],
           onChange: (value) => setSize(value as ComboboxSize),
+        },
+        {
+          type: "switch",
+          label: "invalid",
+          checked: invalid,
+          onChange: setInvalid,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

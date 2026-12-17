@@ -2,8 +2,10 @@
 
 import { useState } from "react"
 import { Button } from "@minthe/ui/button"
+import { Kbd } from "@minthe/ui/kbd"
 import {
   Tooltip,
+  TooltipDescription,
   TooltipPopup,
   TooltipPortal,
   TooltipPositioner,
@@ -103,6 +105,8 @@ const Pencil = () => (
 
 export function TooltipPlayground() {
   const [side, setSide] = useState("top")
+  const [description, setDescription] = useState(false)
+  const [shortcut, setShortcut] = useState(false)
 
   return (
     <PlaygroundPanel
@@ -114,6 +118,7 @@ export function TooltipPlayground() {
           <TooltipTrigger
             render={
               <Button
+                aria-keyshortcuts={shortcut ? "Meta+E" : undefined}
                 aria-label="Edit page"
                 shape="square"
                 size="base"
@@ -136,7 +141,16 @@ export function TooltipPlayground() {
               }
             >
               <TooltipPopup>
-                <TooltipTitle>Edit page</TooltipTitle>
+                <TooltipTitle
+                  shortcut={shortcut ? <Kbd meta>E</Kbd> : undefined}
+                >
+                  Edit page
+                </TooltipTitle>
+                {description ? (
+                  <TooltipDescription>
+                    Opens this page in the editor.
+                  </TooltipDescription>
+                ) : null}
               </TooltipPopup>
             </TooltipPositioner>
           </TooltipPortal>
@@ -149,6 +163,18 @@ export function TooltipPlayground() {
           value: side,
           options: sideOptions,
           onChange: setSide,
+        },
+        {
+          type: "switch",
+          label: "description",
+          checked: description,
+          onChange: setDescription,
+        },
+        {
+          type: "switch",
+          label: "shortcut",
+          checked: shortcut,
+          onChange: setShortcut,
         },
       ]}
     />

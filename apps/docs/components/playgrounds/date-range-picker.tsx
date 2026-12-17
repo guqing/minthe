@@ -15,6 +15,8 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function DateRangePickerPlayground() {
   const [size, setSize] = useState<"base" | "small">("base");
+  const [invalid, setInvalid] = useState(false);
+  const [disabled, setDisabled] = useState(false);
 
   const code = [
     'import { DateRangePicker } from "@minthe/ui/date-range-picker"',
@@ -45,6 +47,8 @@ export function DateRangePickerPlayground() {
         <DateRangePicker
           className="w-full max-w-60"
           defaultValue={{ end: "2026-11-14", start: "2026-11-03" }}
+          disabled={disabled}
+          invalid={invalid}
           name="sprint"
         >
           <DateRangePickerHeader>
@@ -70,6 +74,18 @@ export function DateRangePickerPlayground() {
             { label: "small", value: "small" },
           ],
           onChange: (value) => setSize(value as "base" | "small"),
+        },
+        {
+          type: "switch",
+          label: "invalid",
+          checked: invalid,
+          onChange: setInvalid,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

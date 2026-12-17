@@ -50,7 +50,7 @@ const SOURCE = \`flowchart LR
 export function MermaidPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Mermaid playground preview"
+      ariaLabel="Mermaid demo"
       language="tsx"
       code={code}
       preview={

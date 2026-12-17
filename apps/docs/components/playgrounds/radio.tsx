@@ -23,6 +23,7 @@ export function RadioPlayground() {
     useState<RadioOptionVariant>("default")
   const [side, setSide] = useState<RadioOptionSide>("start")
   const [size, setSize] = useState<RadioOptionSize>("small")
+  const [disabled, setDisabled] = useState(false)
 
   const optionAttrs = [
     variant === "default" ? "" : ` variant="${variant}"`,
@@ -68,7 +69,7 @@ export function RadioPlayground() {
       code={code}
       preview={
         <div className="w-fit max-w-80">
-          <RadioField name="deploys">
+          <RadioField name="deploys" disabled={disabled}>
             <RadioGroup defaultValue="auto">
               <RadioLegend>Deploys</RadioLegend>
               <RadioOption variant={variant} side={side} size={size}>
@@ -131,6 +132,12 @@ export function RadioPlayground() {
             { label: "base", value: "base" },
           ],
           onChange: (value) => setSize(value as RadioOptionSize),
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

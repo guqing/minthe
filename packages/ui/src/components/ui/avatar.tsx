@@ -52,7 +52,7 @@ const ROOT_STATES =
   "[&:has(>[data-loading])]:bg-surface-special-gray *:data-fallback:transition-opacity *:data-fallback:duration-150 *:data-fallback:ease-out *:data-seed:transition-opacity *:data-seed:duration-150 *:data-seed:ease-out motion-reduce:*:data-fallback:transition-none motion-reduce:*:data-seed:transition-none [&:has(>[data-loading])>[data-fallback]]:opacity-0 [&:has(>[data-loading])>[data-seed]]:opacity-0"
 
 const SHIMMER_BASE =
-  "pointer-events-none absolute inset-y-0 inset-s-0 w-[300%] skeleton-shine bg-size-[16.667%_100%] bg-position-[40%_0] bg-no-repeat transition-opacity duration-150 ease-out motion-reduce:hidden motion-reduce:transition-none rtl:bg-position-[60%_0]"
+  "pointer-events-none absolute inset-y-0 start-0 w-[300%] skeleton-shine bg-size-[16.667%_100%] bg-position-[40%_0] bg-no-repeat transition-opacity duration-150 ease-out motion-reduce:hidden motion-reduce:transition-none rtl:bg-position-[60%_0]"
 
 function hashSeed(seed: string) {
   let hash = 2166136261

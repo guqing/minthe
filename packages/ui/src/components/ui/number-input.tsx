@@ -350,7 +350,7 @@ function NumberInputControl({
 }
 
 const stepperClass =
-  "relative my-(--inset-hairline) flex w-8 cursor-interactive touch-manipulation items-center justify-center self-stretch text-text-main-base outline-hidden first:ms-(--inset-hairline) first:rounded-s-[calc(var(--corner-6)-var(--inset-hairline))] last:me-(--inset-hairline) last:rounded-e-[calc(var(--corner-6)-var(--inset-hairline))] in-data-[size=small]:w-7 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&_svg]:text-icon-main-base first:after:absolute first:after:inset-y-0 first:after:inset-e-0 first:after:w-(--inset-hairline) first:after:bg-stroke-main-base forced-colors:first:after:bg-[CanvasText] last:before:absolute last:before:inset-y-0 last:before:inset-s-0 last:before:w-(--inset-hairline) last:before:bg-stroke-main-base forced-colors:last:before:bg-[CanvasText] not-data-disabled:hover:bg-surface-hover-base data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
+  "relative my-(--inset-hairline) flex w-8 cursor-interactive touch-manipulation items-center justify-center self-stretch text-text-main-base outline-hidden first:ms-(--inset-hairline) first:rounded-s-[calc(var(--corner-6)-var(--inset-hairline))] last:me-(--inset-hairline) last:rounded-e-[calc(var(--corner-6)-var(--inset-hairline))] in-data-[size=small]:w-7 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&_svg]:text-icon-main-base first:after:absolute first:after:inset-y-0 first:after:end-0 first:after:w-(--inset-hairline) first:after:bg-stroke-main-base forced-colors:first:after:bg-[CanvasText] last:before:absolute last:before:inset-y-0 last:before:start-0 last:before:w-(--inset-hairline) last:before:bg-stroke-main-base forced-colors:last:before:bg-[CanvasText] not-data-disabled:hover:bg-surface-hover-base data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0";
 
 function NumberInputIncrement({
   className,
@@ -398,7 +398,7 @@ const scrubSuffixClass =
   "relative flex cursor-scrub items-center gap-1 self-stretch select-none [print-color-adjust:exact] ps-1 pe-1.5 text-icon-main-weak [&_svg]:size-4 [&_svg]:shrink-0 group-not-data-disabled/field:not-data-readonly:hover:text-icon-main-base data-scrubbing:text-icon-main-base group-data-disabled/field:cursor-not-allowed data-readonly:cursor-auto";
 
 const scrubAddonClass =
-  "relative flex cursor-scrub items-center gap-1 self-stretch select-none [print-color-adjust:exact] my-(--inset-hairline) me-(--inset-hairline) rounded-e-[calc(var(--corner-6)-var(--inset-hairline))] bg-surface-main-surface-0 px-2 text-14-regular text-text-main-base after:absolute after:inset-y-0 after:inset-s-0 after:w-(--inset-hairline) after:bg-stroke-main-base forced-colors:after:bg-[CanvasText] group-not-data-disabled/field:not-data-readonly:hover:text-text-main-strong data-scrubbing:text-text-main-strong group-data-disabled/field:cursor-not-allowed data-readonly:cursor-auto";
+  "relative flex cursor-scrub items-center gap-1 self-stretch select-none [print-color-adjust:exact] my-(--inset-hairline) me-(--inset-hairline) rounded-e-[calc(var(--corner-6)-var(--inset-hairline))] bg-surface-main-surface-0 px-2 text-14-regular text-text-main-base after:absolute after:inset-y-0 after:start-0 after:w-(--inset-hairline) after:bg-stroke-main-base forced-colors:after:bg-[CanvasText] group-not-data-disabled/field:not-data-readonly:hover:text-text-main-strong data-scrubbing:text-text-main-strong group-data-disabled/field:cursor-not-allowed data-readonly:cursor-auto";
 
 export type NumberInputScrubAreaProps = React.ComponentProps<
   typeof NumberField.ScrubArea
@@ -426,7 +426,7 @@ function NumberInputScrubArea({
       {children}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute inset-s-(--scrub-x) top-(--scrub-y) z-1 hidden -translate-1/2 drop-shadow-[0_1px_1px_rgb(0_0_0/0.5)] in-data-locked:block rtl:translate-x-1/2 [&>svg]:size-auto!"
+        className="pointer-events-none absolute start-(--scrub-x) top-(--scrub-y) z-1 hidden -translate-1/2 drop-shadow-[0_1px_1px_rgb(0_0_0/0.5)] in-data-locked:block rtl:translate-x-1/2 [&>svg]:size-auto!"
       >
         <ScrubCursorSvg idPrefix={id} />
       </span>

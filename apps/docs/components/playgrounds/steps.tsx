@@ -33,6 +33,7 @@ const markerOptions: StepsMarkerVariant[] = ["box", "circle", "number", "dot"]
 export function StepsPlayground() {
   const [variant, setVariant] = useState<StepsVariant>("timeline")
   const [marker, setMarker] = useState<StepsMarkerVariant>("box")
+  const [dashed, setDashed] = useState(false)
 
   const attrs = [
     variant === "timeline" ? "" : ` variant="${variant}"`,
@@ -74,6 +75,7 @@ export function StepsPlayground() {
         <Steps
           key={`${variant}-${marker}`}
           className="w-fit max-w-80"
+          line={dashed ? "dashed" : "solid"}
           marker={variant === "timeline" ? marker : "box"}
           variant={variant}
         >
@@ -108,6 +110,12 @@ export function StepsPlayground() {
             value: item,
           })),
           onChange: (value) => setMarker(value as StepsMarkerVariant),
+        },
+        {
+          type: "switch",
+          label: "dashed",
+          checked: dashed,
+          onChange: setDashed,
         },
       ]}
     />

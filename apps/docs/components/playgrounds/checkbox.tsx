@@ -20,6 +20,8 @@ export function CheckboxPlayground() {
     useState<CheckboxFieldVariant>("default")
   const [side, setSide] = useState<CheckboxFieldSide>("start")
   const [size, setSize] = useState<CheckboxFieldSize>("small")
+  const [indeterminate, setIndeterminate] = useState(false)
+  const [disabled, setDisabled] = useState(false)
 
   const fieldAttrs = [
     variant === "default" ? "" : ` variant="${variant}"`,
@@ -51,8 +53,17 @@ export function CheckboxPlayground() {
       code={code}
       preview={
         <div className="w-fit max-w-80">
-          <CheckboxField variant={variant} side={side} size={size}>
-            <Checkbox defaultChecked>
+          <CheckboxField
+            disabled={disabled}
+            side={side}
+            size={size}
+            variant={variant}
+          >
+            <Checkbox
+              defaultChecked
+              disabled={disabled}
+              indeterminate={indeterminate}
+            >
               <CheckboxIndicator />
             </Checkbox>
             <CheckboxContent>
@@ -96,6 +107,18 @@ export function CheckboxPlayground() {
             { label: "base", value: "base" },
           ],
           onChange: (value) => setSize(value as CheckboxFieldSize),
+        },
+        {
+          type: "switch",
+          label: "indeterminate",
+          checked: indeterminate,
+          onChange: setIndeterminate,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

@@ -748,7 +748,7 @@ function CodeBlockContent({
         data-orientation="vertical"
         data-overflow={overflow.y ? "" : undefined}
         data-scrolling={scrolling ? "" : undefined}
-        className="group/scrollbar-y pointer-events-none absolute inset-y-2 inset-e-px z-2 flex w-2 cursor-interactive flex-col items-center opacity-0 transition-opacity duration-150 motion-reduce:transition-none print:hidden group-hover/code:data-overflow:pointer-events-auto group-hover/code:data-overflow:opacity-100 data-overflow:data-scrolling:opacity-100"
+        className="group/scrollbar-y pointer-events-none absolute inset-y-2 end-px z-2 flex w-2 cursor-interactive flex-col items-center opacity-0 transition-opacity duration-150 motion-reduce:transition-none print:hidden group-hover/code:data-overflow:pointer-events-auto group-hover/code:data-overflow:opacity-100 data-overflow:data-scrolling:opacity-100"
       >
         <div
           data-component-item="code-block-scrollbar-thumb"

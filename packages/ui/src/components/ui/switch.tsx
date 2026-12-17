@@ -12,7 +12,7 @@ const switchRootClass =
   "group/switch inline-flex h-5 w-7 shrink-0 cursor-interactive touch-manipulation items-start bg-transparent focus-visible:outline-hidden data-disabled:cursor-not-allowed data-disabled:opacity-50 group-data-[control-side=end]/switch-field:order-last"
 
 const switchTrackCommonClass =
-  "in-data-switch-field:mt-[round(0.15625rem,var(--dp,0.015625px))] in-data-switch-field:h-[round(0.9375rem,var(--dp,0.015625px))] in-data-switch-field:[--switch-thumb-max:0.8125rem] group-data-[control-side=start]/switch-field:group-data-[text-size=base]/switch-field:mt-[round(0.28125rem,var(--dp,0.015625px))] flex w-[round(1.75rem,var(--dp,0.015625px))] shrink-0 items-start rounded-3 bg-surface-main-surface-sunken-1 p-(--switch-inset) shadow-[var(--shadow-part-border-inverse),var(--shadow-part-layer-1)] transition-colors duration-150 ease-out [--switch-inset:round(up,calc(1px-0.01px),var(--dp,0.015625px))] [print-color-adjust:exact] motion-reduce:transition-none forced-colors:border forced-colors:p-0 group-data-checked/switch:bg-surface-brand-base forced-colors:group-data-checked/switch:bg-[Highlight] forced-colors:group-not-data-disabled/switch:group-hover/switch:group-data-checked/switch:bg-[Highlight] forced-colors:group-not-data-disabled/switch:[:where([class~='group/switch-field']):has(label:hover)_&]:group-data-checked/switch:bg-[Highlight] group-not-data-disabled/switch:group-hover/switch:bg-hover-base-strong-surface-main-surface-sunken-1 group-not-data-disabled/switch:group-hover/switch:group-data-checked/switch:bg-hover-inverse-surface-brand-base group-not-data-disabled/switch:[:where([class~='group/switch-field']):has(label:hover)_&]:bg-hover-base-strong-surface-main-surface-sunken-1 group-not-data-disabled/switch:[:where([class~='group/switch-field']):has(label:hover)_&]:group-data-checked/switch:bg-hover-inverse-surface-brand-base group-focus-visible/switch:shadow-focus-ring"
+  "mt-[round(0.15625rem,var(--dp,0.015625px))] h-[round(0.9375rem,var(--dp,0.015625px))] [--switch-thumb-max:0.8125rem] in-data-switch-field:mt-[round(0.15625rem,var(--dp,0.015625px))] in-data-switch-field:h-[round(0.9375rem,var(--dp,0.015625px))] in-data-switch-field:[--switch-thumb-max:0.8125rem] group-data-[control-side=start]/switch-field:group-data-[text-size=base]/switch-field:mt-[round(0.28125rem,var(--dp,0.015625px))] flex w-[round(1.75rem,var(--dp,0.015625px))] shrink-0 items-start rounded-3 bg-surface-main-surface-sunken-1 p-(--switch-inset) shadow-[var(--shadow-part-border-inverse),var(--shadow-part-layer-1)] transition-colors duration-150 ease-out [--switch-inset:round(up,calc(1px-0.01px),var(--dp,0.015625px))] [print-color-adjust:exact] motion-reduce:transition-none forced-colors:border forced-colors:p-0 group-data-checked/switch:bg-surface-brand-base forced-colors:group-data-checked/switch:bg-[Highlight] forced-colors:group-not-data-disabled/switch:group-hover/switch:group-data-checked/switch:bg-[Highlight] forced-colors:group-not-data-disabled/switch:[:where([class~='group/switch-field']):has(label:hover)_&]:group-data-checked/switch:bg-[Highlight] group-not-data-disabled/switch:group-hover/switch:bg-hover-base-strong-surface-main-surface-sunken-1 group-not-data-disabled/switch:group-hover/switch:group-data-checked/switch:bg-hover-inverse-surface-brand-base group-not-data-disabled/switch:[:where([class~='group/switch-field']):has(label:hover)_&]:bg-hover-base-strong-surface-main-surface-sunken-1 group-not-data-disabled/switch:[:where([class~='group/switch-field']):has(label:hover)_&]:group-data-checked/switch:bg-hover-inverse-surface-brand-base group-focus-visible/switch:shadow-focus-ring"
 
 const switchThumbClass =
   "h-full w-(--switch-thumb-w) rounded-2 bg-text-main-on-color shadow-weak transition-[margin-inline-start,background-color] duration-150 ease-out [--switch-thumb-w:round(clamp(0.75rem,calc(var(--corner-2)*2+4px),var(--switch-thumb-max,1rem)),var(--dp,0.015625px))] data-checked:ms-[calc(100%-var(--switch-thumb-w))] data-checked:bg-text-main-on-brand data-checked:shadow-weak-no-inset motion-reduce:transition-none forced-colors:bg-[ButtonText] forced-colors:group-data-checked/switch:bg-[HighlightText]"
@@ -34,7 +34,6 @@ function SwitchThumb({
 function Switch({
   className,
   children,
-  size = "base",
   ...props
 }: SwitchPrimitive.Root.Props & { size?: SwitchSize }) {
   return (
@@ -48,12 +47,7 @@ function Switch({
         data-slot="switch-track"
         data-component-item="switch-track"
         style={{ ["--dp" as string]: "1px" }}
-        className={cn(
-          size === "base"
-            ? "mt-[round(0.0625rem,var(--dp,0.015625px))] h-[round(1.125rem,var(--dp,0.015625px))]"
-            : "mt-[round(0.15625rem,var(--dp,0.015625px))] h-[round(0.9375rem,var(--dp,0.015625px))] [--switch-thumb-max:0.8125rem]",
-          switchTrackCommonClass
-        )}
+        className={switchTrackCommonClass}
       >
         {children ?? <SwitchThumb />}
       </span>

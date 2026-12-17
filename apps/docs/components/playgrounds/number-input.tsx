@@ -14,6 +14,8 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function NumberInputPlayground() {
   const [size, setSize] = useState<"base" | "small">("base");
+  const [steppers, setSteppers] = useState(true);
+  const [disabled, setDisabled] = useState(false);
 
   const code = [
     'import { NumberInput } from "@minthe/ui/number-input"',
@@ -38,6 +40,7 @@ export function NumberInputPlayground() {
         <NumberInput
           className="w-36"
           defaultValue={3}
+          disabled={disabled}
           max={50}
           min={1}
           name="seats"
@@ -46,9 +49,9 @@ export function NumberInputPlayground() {
             <NumberInputLabel>Editor seats</NumberInputLabel>
           </NumberInputHeader>
           <NumberInputGroup size={size}>
-            <NumberInputDecrement />
+            {steppers ? <NumberInputDecrement /> : null}
             <NumberInputControl />
-            <NumberInputIncrement />
+            {steppers ? <NumberInputIncrement /> : null}
           </NumberInputGroup>
         </NumberInput>
       }
@@ -62,6 +65,18 @@ export function NumberInputPlayground() {
             { label: "small", value: "small" },
           ],
           onChange: (value) => setSize(value as "base" | "small"),
+        },
+        {
+          type: "switch",
+          label: "steppers",
+          checked: steppers,
+          onChange: setSteppers,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

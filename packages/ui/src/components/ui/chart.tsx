@@ -1020,8 +1020,8 @@ function ChartLegend({ className, ...props }: React.ComponentProps<"div">) {
         className={cn(
           "relative m-0 grid list-none grid-cols-1 p-0",
           columns === 2
-            ? "@[30rem]:grid-cols-2 after:absolute after:inset-s-[round(50%,1px)] after:-top-(--hairline) after:bottom-(--hairline) after:hidden after:w-(--hairline) after:bg-stroke-main-base after:content-[''] @[30rem]:after:block print:after:w-px forced-colors:after:bg-[CanvasText]"
-            : "@2xl:grid-cols-3 before:absolute before:inset-s-[round(33.3333%,1px)] before:-top-(--hairline) before:bottom-(--hairline) before:z-1 before:hidden before:w-(--hairline) before:bg-stroke-main-base before:content-[''] @2xl:before:block print:before:w-px forced-colors:before:bg-[CanvasText] after:absolute after:inset-s-[round(66.6667%,1px)] after:-top-(--hairline) after:bottom-(--hairline) after:z-1 after:hidden after:w-(--hairline) after:bg-stroke-main-base after:content-[''] @2xl:after:block print:after:w-px forced-colors:after:bg-[CanvasText]"
+            ? "@[30rem]:grid-cols-2 after:absolute after:start-[round(50%,1px)] after:-top-(--hairline) after:bottom-(--hairline) after:hidden after:w-(--hairline) after:bg-stroke-main-base after:content-[''] @[30rem]:after:block print:after:w-px forced-colors:after:bg-[CanvasText]"
+            : "@2xl:grid-cols-3 before:absolute before:start-[round(33.3333%,1px)] before:-top-(--hairline) before:bottom-(--hairline) before:z-1 before:hidden before:w-(--hairline) before:bg-stroke-main-base before:content-[''] @2xl:before:block print:before:w-px forced-colors:before:bg-[CanvasText] after:absolute after:start-[round(66.6667%,1px)] after:-top-(--hairline) after:bottom-(--hairline) after:z-1 after:hidden after:w-(--hairline) after:bg-stroke-main-base after:content-[''] @2xl:after:block print:after:w-px forced-colors:after:bg-[CanvasText]"
         )}
       >
         {ctx.ranked.map((item, index) => (
@@ -1302,7 +1302,7 @@ function ChartFunnel({
           className={cn(
             "relative m-0 grid list-none grid-cols-1 p-0",
             stages.length === 3 &&
-              "@2xl:grid-cols-3 before:absolute before:inset-s-[round(33.3333%,1px)] before:-top-(--hairline) before:bottom-(--hairline) before:z-1 before:hidden before:w-(--hairline) before:bg-stroke-main-base before:content-[''] @2xl:before:block print:before:w-px forced-colors:before:bg-[CanvasText] after:absolute after:inset-s-[round(66.6667%,1px)] after:-top-(--hairline) after:bottom-(--hairline) after:z-1 after:hidden after:w-(--hairline) after:bg-stroke-main-base after:content-[''] @2xl:after:block print:after:w-px forced-colors:after:bg-[CanvasText]",
+              "@2xl:grid-cols-3 before:absolute before:start-[round(33.3333%,1px)] before:-top-(--hairline) before:bottom-(--hairline) before:z-1 before:hidden before:w-(--hairline) before:bg-stroke-main-base before:content-[''] @2xl:before:block print:before:w-px forced-colors:before:bg-[CanvasText] after:absolute after:start-[round(66.6667%,1px)] after:-top-(--hairline) after:bottom-(--hairline) after:z-1 after:hidden after:w-(--hairline) after:bg-stroke-main-base after:content-[''] @2xl:after:block print:after:w-px forced-colors:after:bg-[CanvasText]",
             stages.length === 2 && "@[30rem]:grid-cols-2"
           )}
         >

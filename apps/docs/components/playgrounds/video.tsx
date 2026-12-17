@@ -389,7 +389,7 @@ const ExitFullscreenIcon = () => (
 export function VideoPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Video playground preview"
+      ariaLabel="Video demo"
       language="tsx"
       code={code}
       preview={

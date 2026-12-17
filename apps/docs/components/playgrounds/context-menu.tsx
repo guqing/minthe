@@ -137,7 +137,7 @@ const Trash = () => (
 export function ContextMenuPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Context menu playground preview"
+      ariaLabel="Context menu demo"
       language="tsx"
       code={code}
       preview={

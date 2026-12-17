@@ -9,15 +9,26 @@ export function InlineMarkdown({ text }: { text: ReactNode }) {
   if (parts.length === 1) return <>{text}</>
   return (
     <>
-      {parts.map((part, index) =>
-        part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
-          <code className={codeClass} key={index}>
-            {part.slice(1, -1)}
-          </code>
-        ) : (
-          <span key={index}>{part}</span>
-        )
-      )}
+      {parts.map((part, index) => {
+        const isCode =
+          part.startsWith("`") && part.endsWith("`") && part.length > 2
+        if (isCode) {
+          return (
+            <code className={codeClass} key={index}>
+              {part.slice(1, -1)}
+            </code>
+          )
+        }
+        const previousIsCode =
+          index > 0 &&
+          parts[index - 1].startsWith("`") &&
+          parts[index - 1].endsWith("`")
+        const value =
+          previousIsCode && /^\s+[.,;:!?)]/.test(part)
+            ? part.replace(/^\s+/, "")
+            : part
+        return <span key={index}>{value}</span>
+      })}
     </>
   )
 }

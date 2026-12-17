@@ -72,6 +72,13 @@ export function DocsTablePlayground() {
                   100
                 </DocsTableCell>
               </DocsTableRow>
+              <DocsTableRow>
+                <DocsTableCell variant="strong">Pro</DocsTableCell>
+                <DocsTableCell>Pro plan, per minute</DocsTableCell>
+                <DocsTableCell align="end" data-numeric>
+                  10,000
+                </DocsTableCell>
+              </DocsTableRow>
             </DocsTableBody>
           </DocsTableContent>
         </DocsTable>

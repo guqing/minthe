@@ -66,6 +66,8 @@ function buildCode(
 export function AlertPlayground() {
   const [variant, setVariant] = useState<AlertVariant>("warning")
   const [layout, setLayout] = useState<AlertLayout>("default")
+  const [description, setDescription] = useState(true)
+  const [showActions, setShowActions] = useState(true)
 
   const actions =
     layout === "banner" ? (
@@ -90,11 +92,13 @@ export function AlertPlayground() {
           <Alert layout={layout} variant={variant}>
             <AlertContent>
               <AlertTitle variant={variant}>Unpublished changes</AlertTitle>
-              <AlertDescription>
-                Visitors see your edits after you publish.
-              </AlertDescription>
+              {description ? (
+                <AlertDescription>
+                  Visitors see your edits after you publish.
+                </AlertDescription>
+              ) : null}
             </AlertContent>
-            <AlertActions>{actions}</AlertActions>
+            {showActions ? <AlertActions>{actions}</AlertActions> : null}
           </Alert>
         </div>
       }
@@ -112,6 +116,18 @@ export function AlertPlayground() {
           value: layout,
           options: layoutOptions,
           onChange: (value) => setLayout(value as AlertLayout),
+        },
+        {
+          type: "switch",
+          label: "description",
+          checked: description,
+          onChange: setDescription,
+        },
+        {
+          type: "switch",
+          label: "actions",
+          checked: showActions,
+          onChange: setShowActions,
         },
       ]}
     />

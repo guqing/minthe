@@ -11,13 +11,16 @@ export function hasLintContract(doc: ComponentDoc) {
   )
 }
 
-export function getComponentDocToc(doc: ComponentDoc): TocItem[] {
+export function getComponentDocToc(
+  doc: ComponentDoc,
+  hasApi = Boolean(doc.props?.length)
+): TocItem[] {
   const items: TocItem[] = [{ id: "overview", label: "Overview" }]
 
   if (doc.examples.length > 0) {
     items.push({ id: "examples", label: "Examples" })
   }
-  if (doc.props?.length) {
+  if (hasApi) {
     items.push({ id: "api", label: "API" })
   }
   if (hasLintContract(doc)) {

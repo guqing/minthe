@@ -19,6 +19,8 @@ console.log(page.title);`;
 export function CodeBlockPlayground() {
   const [layout, setLayout] = useState<"default" | "inline">("default");
   const [scheme, setScheme] = useState<"auto" | "dark">("auto");
+  const [title, setTitle] = useState(true);
+  const [lineNumbers, setLineNumbers] = useState(true);
 
   const code = [
     'import { CodeBlock } from "@minthe/ui/code-block"',
@@ -48,10 +50,15 @@ export function CodeBlockPlayground() {
       ariaLabel="Code block playground preview"
       code={code}
       preview={
-        <CodeBlock className="w-full" layout={layout} scheme={scheme}>
+        <CodeBlock
+          className="w-full"
+          layout={layout}
+          lineNumbers={lineNumbers}
+          scheme={scheme}
+        >
           {layout === "default" ? (
             <CodeBlockHeader>
-              <CodeBlockTitle>fetch.ts</CodeBlockTitle>
+              {title ? <CodeBlockTitle>fetch.ts</CodeBlockTitle> : null}
               <CodeBlockActions>
                 <CodeBlockCopy />
               </CodeBlockActions>
@@ -77,6 +84,18 @@ export function CodeBlockPlayground() {
             { label: "inline", value: "inline" },
           ],
           onChange: (value) => setLayout(value as "default" | "inline"),
+        },
+        {
+          type: "switch",
+          label: "title",
+          checked: title,
+          onChange: setTitle,
+        },
+        {
+          type: "switch",
+          label: "lineNumbers",
+          checked: lineNumbers,
+          onChange: setLineNumbers,
         },
         {
           type: "segmented",

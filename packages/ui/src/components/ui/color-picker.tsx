@@ -651,7 +651,7 @@ function ColorPickerSwatch({
       aria-describedby={context.labelId}
       type="button"
       className={cn(
-        "relative order-first flex w-8 shrink-0 cursor-interactive touch-manipulation items-center justify-start self-stretch rounded-s-[calc(var(--corner-6)-0.5px)] ps-2 outline-hidden select-none in-data-[size=small]:w-7 in-data-[size=small]:ps-1.5 before:pointer-events-none before:absolute before:inset-s-1.5 before:top-1/2 before:size-5 before:-translate-y-1/2 before:rounded-4 focus-visible:before:shadow-focus-ring in-data-[size=small]:before:inset-s-1 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 group-data-disabled/field:cursor-not-allowed data-readonly:cursor-default",
+        "relative order-first flex w-8 shrink-0 cursor-interactive touch-manipulation items-center justify-start self-stretch rounded-s-[calc(var(--corner-6)-0.5px)] ps-2 outline-hidden select-none in-data-[size=small]:w-7 in-data-[size=small]:ps-1.5 before:pointer-events-none before:absolute before:start-1.5 before:top-1/2 before:size-5 before:-translate-y-1/2 before:rounded-4 focus-visible:before:shadow-focus-ring in-data-[size=small]:before:start-1 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 group-data-disabled/field:cursor-not-allowed data-readonly:cursor-default",
         className
       )}
       {...props}

@@ -1,5 +1,6 @@
 "use client"
 
+import { useState } from "react"
 import { Button } from "@minthe/ui/button"
 import {
   CommandBackdrop,
@@ -139,6 +140,9 @@ const code = [
 ].join("\n")
 
 export function CommandPlayground() {
+  const [footer, setFooter] = useState(true)
+  const [loading, setLoading] = useState(false)
+
   return (
     <PlaygroundPanel
       language="tsx"
@@ -160,7 +164,7 @@ export function CommandPlayground() {
                 <CommandTitle>Search</CommandTitle>
                 <CommandRoot items={PAGES}>
                   <CommandInput aria-label="Search" placeholder="Search…" />
-                  <CommandContent>
+                  <CommandContent loading={loading}>
                     <CommandEmpty />
                     <CommandList>
                       {(item: Page) => (
@@ -172,13 +176,27 @@ export function CommandPlayground() {
                     </CommandList>
                     <CommandLoading />
                   </CommandContent>
-                  <CommandFooter />
+                  {footer ? <CommandFooter /> : null}
                 </CommandRoot>
               </CommandPopup>
             </CommandViewport>
           </CommandPortal>
         </CommandDialog>
       }
+      controls={[
+        {
+          type: "switch",
+          label: "footer",
+          checked: footer,
+          onChange: setFooter,
+        },
+        {
+          type: "switch",
+          label: "loading",
+          checked: loading,
+          onChange: setLoading,
+        },
+      ]}
     />
   )
 }

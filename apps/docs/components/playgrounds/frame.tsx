@@ -38,7 +38,7 @@ import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@m
 export function FramePlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Frame playground preview"
+      ariaLabel="Frame demo"
       language="tsx"
       code={code}
       preview={

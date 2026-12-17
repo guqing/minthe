@@ -70,7 +70,7 @@ function RouteCard({
           <rect fill={`url(#${patternId})`} width="100%" height="100%" />
         </svg>
         <div
-          className="absolute inset-s-4 bottom-4 flex items-center font-mono text-[min(15px,calc((100cqi-2rem)/(var(--chars)*0.61)))]/6 font-medium whitespace-pre text-text-main-weak"
+          className="absolute start-4 bottom-4 flex items-center font-mono text-[min(15px,calc((100cqi-2rem)/(var(--chars)*0.61)))]/6 font-medium whitespace-pre text-text-main-weak"
           dir="ltr"
           style={{ "--chars": chars } as CSSProperties}
         >

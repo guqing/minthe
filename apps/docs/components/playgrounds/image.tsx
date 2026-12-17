@@ -1,6 +1,7 @@
 "use client"
 
-import { Image, ImageMedia } from "@minthe/ui/image"
+import { useState } from "react"
+import { Image, ImageCaption, ImageMedia } from "@minthe/ui/image"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const code = `import { Image, ImageMedia } from "@minthe/ui/image";
@@ -18,13 +19,16 @@ const code = `import { Image, ImageMedia } from "@minthe/ui/image";
 </Image>`
 
 export function ImagePlayground() {
+  const [frame, setFrame] = useState(false)
+  const [caption, setCaption] = useState(false)
+
   return (
     <PlaygroundPanel
       ariaLabel="Image playground preview"
       language="tsx"
       code={code}
       preview={
-        <Image className="w-full max-w-100">
+        <Image className="w-full max-w-100" frame={frame}>
           <ImageMedia>
             <img
               alt="Mint leaves on a dark background"
@@ -34,8 +38,25 @@ export function ImagePlayground() {
               width={1376}
             />
           </ImageMedia>
+          {caption ? (
+            <ImageCaption>Mint leaves on a dark background.</ImageCaption>
+          ) : null}
         </Image>
       }
+      controls={[
+        {
+          type: "switch",
+          label: "frame",
+          checked: frame,
+          onChange: setFrame,
+        },
+        {
+          type: "switch",
+          label: "caption",
+          checked: caption,
+          onChange: setCaption,
+        },
+      ]}
     />
   )
 }

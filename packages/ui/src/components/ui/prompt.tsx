@@ -558,7 +558,17 @@ function PromptBody({ className, ...props }: React.ComponentProps<"div">) {
         ref={textRef}
         data-component-item="prompt-text"
         dir="auto"
-        className="wrap-anywhere whitespace-pre-wrap text-text-main-base [unicode-bidi:plaintext] not-in-[.folium]:text-15-regular in-[.not-folium]:text-15-regular group-data-clamped/prompt:not-group-data-open/prompt:line-clamp-(--prompt-collapsed-lines) group-data-overflowing/prompt:not-group-data-open/prompt:line-clamp-(--prompt-collapsed-lines) print:line-clamp-none!"
+        style={
+          context.clamped && !context.expanded
+            ? {
+                display: "-webkit-box",
+                WebkitBoxOrient: "vertical",
+                WebkitLineClamp: context.collapsedLines,
+                overflow: "hidden",
+              }
+            : undefined
+        }
+        className="wrap-anywhere whitespace-pre-wrap text-text-main-base [unicode-bidi:plaintext] not-in-[.folium]:text-15-regular in-[.not-folium]:text-15-regular print:[display:block]! print:[-webkit-line-clamp:unset]! print:overflow-visible"
       >
         {context.value}
       </div>

@@ -65,6 +65,7 @@ export function TablePlayground() {
   const [sortMode, setSortMode] = useState<SortMode>("none")
   const [rowSelectionMode, setRowSelectionMode] =
     useState<RowSelectionMode>("none")
+  const [loading, setLoading] = useState(false)
 
   return (
     <PlaygroundPanel
@@ -78,6 +79,7 @@ export function TablePlayground() {
             aria-label="Members"
             columns={COLUMNS}
             rows={ROWS}
+            loading={loading}
             rowSelectionMode={rowSelectionMode}
             sortMode={sortMode}
           />
@@ -103,6 +105,12 @@ export function TablePlayground() {
             { label: "multiple", value: "multiple" },
           ],
           onChange: (value) => setRowSelectionMode(value as RowSelectionMode),
+        },
+        {
+          type: "switch",
+          label: "loading",
+          checked: loading,
+          onChange: setLoading,
         },
       ]}
     />

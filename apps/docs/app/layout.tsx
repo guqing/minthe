@@ -29,7 +29,7 @@ export default function RootLayout({
       <body className="bg-surface-main-surface-0 font-sans text-14-regular text-text-main-base">
         <script dangerouslySetInnerHTML={{ __html: hairlineScript }} />
         <a
-          className="fixed inset-s-2 top-2 z-30 -translate-y-24 rounded-6 bg-surface-main-surface-1 px-3 py-2 text-14-bold text-text-main-strong shadow-weak transition-transform duration-150 focus-visible:translate-y-0 focus-visible:shadow-weak-focus focus-visible:outline-hidden motion-reduce:transition-none print:hidden"
+          className="fixed start-2 top-2 z-30 -translate-y-24 rounded-6 bg-surface-main-surface-1 px-3 py-2 text-14-bold text-text-main-strong shadow-weak transition-transform duration-150 focus-visible:translate-y-0 focus-visible:shadow-weak-focus focus-visible:outline-hidden motion-reduce:transition-none print:hidden"
           href="#main"
         >
           Skip to content

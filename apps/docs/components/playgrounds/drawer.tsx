@@ -71,7 +71,7 @@ import {
 export function DrawerPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Drawer playground preview"
+      ariaLabel="Drawer demo"
       language="tsx"
       code={code}
       preview={

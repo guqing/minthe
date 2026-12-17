@@ -18,6 +18,8 @@ type Addon = "none" | "start" | "end"
 export function InputPlayground() {
   const [size, setSize] = useState<InputSize>("base")
   const [addon, setAddon] = useState<Addon>("none")
+  const [invalid, setInvalid] = useState(false)
+  const [disabled, setDisabled] = useState(false)
 
   const code = [
     'import { InputControl, InputDescription, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"',
@@ -46,7 +48,11 @@ export function InputPlayground() {
       code={code}
       preview={
         <div className="w-full max-w-60">
-          <InputRoot name="subdomain">
+          <InputRoot
+            disabled={disabled}
+            invalid={invalid}
+            name="subdomain"
+          >
             <InputHeader>
               <InputLabel>Subdomain</InputLabel>
             </InputHeader>
@@ -81,11 +87,23 @@ export function InputPlayground() {
           label: "addon",
           value: addon,
           options: [
-            { label: "None", value: "none" },
+            { label: "none", value: "none" },
             { label: "Start", value: "start" },
             { label: "End", value: "end" },
           ],
           onChange: (value) => setAddon(value as Addon),
+        },
+        {
+          type: "switch",
+          label: "invalid",
+          checked: invalid,
+          onChange: setInvalid,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

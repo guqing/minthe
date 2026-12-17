@@ -357,13 +357,13 @@ const itemBaseClass =
   "relative isolate outline-hidden forced-colors:outline-0 focus-visible:*:data-tree-row:relative focus-visible:*:data-tree-row:shadow-[inset_0_0_0_1px_var(--stroke-brand-focus),inset_0_0_0_2px_var(--stroke-brand-base)] forced-colors:focus-visible:*:data-tree-row:outline-2 forced-colors:focus-visible:*:data-tree-row:-outline-offset-2 forced-colors:focus-visible:*:data-tree-row:outline-[Highlight] forced-colors:focus-visible:*:data-tree-row:outline-solid"
 
 const itemGuideClass =
-  "before:pointer-events-none before:absolute before:inset-y-0 before:inset-s-[calc(0.84375rem+(var(--tree-depth)-1)*1.25rem)] before:border-s before:border-s-(--tree-parent-guide) before:content-[''] forced-colors:before:border-s-[GrayText]"
+  "before:pointer-events-none before:absolute before:inset-y-0 before:start-[calc(0.84375rem+(var(--tree-depth)-1)*1.25rem)] before:border-s before:border-s-(--tree-parent-guide) before:content-[''] forced-colors:before:border-s-[GrayText]"
 
 const itemHighlightClassDepth =
-  "[--tree-guide:var(--brand-a5)] before:pointer-events-none before:absolute before:inset-y-0 before:inset-e-0 before:-z-1 before:bg-brand-a2 before:content-[''] [&:not(:has(+[data-active]))]:before:rounded-ee-4 [&:not([data-active]+*)]:before:rounded-se-4 forced-colors:before:border forced-colors:before:border-[Highlight] forced-colors:[&:has(+[data-active])]:before:border-b-0 forced-colors:[[data-active]+&]:before:border-t-0 before:inset-s-[calc(0.84375rem+(var(--tree-depth)-1)*1.25rem)] before:border-s before:border-s-brand-a5"
+  "[--tree-guide:var(--brand-a5)] before:pointer-events-none before:absolute before:inset-y-0 before:end-0 before:-z-1 before:bg-brand-a2 before:content-[''] [&:not(:has(+[data-active]))]:before:rounded-ee-4 [&:not([data-active]+*)]:before:rounded-se-4 forced-colors:before:border forced-colors:before:border-[Highlight] forced-colors:[&:has(+[data-active])]:before:border-b-0 forced-colors:[[data-active]+&]:before:border-t-0 before:start-[calc(0.84375rem+(var(--tree-depth)-1)*1.25rem)] before:border-s before:border-s-brand-a5"
 
 const itemHighlightClassRoot =
-  "[--tree-guide:var(--brand-a5)] before:pointer-events-none before:absolute before:inset-y-0 before:inset-e-0 before:-z-1 before:bg-brand-a2 before:content-[''] before:inset-s-0 before:border-s before:border-s-brand-a5"
+  "[--tree-guide:var(--brand-a5)] before:pointer-events-none before:absolute before:inset-y-0 before:end-0 before:-z-1 before:bg-brand-a2 before:content-[''] before:start-0 before:border-s before:border-s-brand-a5"
 
 const rowBaseClass =
   "group/tree-row flex min-h-8 min-w-0 touch-manipulation items-center gap-1.5 rounded-4 py-1.5 ps-[calc(0.375rem+var(--tree-depth)*1.25rem)] pe-3 text-14-regular text-text-main-base select-none not-data-disabled:hover:bg-surface-hover-base in-data-[component-item=frame-content]:not-data-disabled:hover:bg-black-a2 dark:in-data-[component-item=frame-content]:not-data-disabled:hover:bg-white-a3 data-disabled:*:opacity-50"

@@ -54,13 +54,15 @@ function sequenceConfig(
       messageFontFamily: "var(--font-sans)",
       noteFontSize: 13,
       noteFontFamily: "var(--font-sans)",
-      actorMargin: 40,
+      actorMargin: 18,
       width: 84,
       height: 40,
       boxMargin: { x: 10, y: 10 },
       boxTextMargin: { x: 5, y: 5 },
       noteMargin: { x: 10, y: 10 },
-      messageMargin: 24,
+      messageMargin: 33,
+      diagramMarginX: 0,
+      diagramMarginY: 0.5,
       mirrorActors: true,
       useMaxWidth: true,
     },
@@ -552,7 +554,7 @@ function MermaidStage({
       style={style}
       className={cn(
         dialog
-          ? "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none absolute inset-s-0 top-0 [&_svg]:max-w-full!"
+          ? "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none absolute start-0 top-0 [&_svg]:max-w-full!"
           : STAGE_CLASS,
         className
       )}
@@ -707,8 +709,9 @@ function MermaidErrorMessage({
     <pre
       data-slot="mermaid-error-message"
       data-component-item="mermaid-error-message"
+      title={ctx.error.message}
       className={cn(
-        "font-mono text-13-mono whitespace-pre-wrap text-text-main-base",
+        "max-h-20 overflow-auto font-mono text-13-mono whitespace-pre-wrap text-text-main-base [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className
       )}
       {...props}
@@ -908,7 +911,7 @@ function MermaidDialogToolbar({
     <div
       data-component-item="mermaid-toolbar"
       className={cn(
-        "absolute inset-s-4 top-4 z-2 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-1.5 print:hidden",
+        "absolute start-4 top-4 z-2 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-1.5 print:hidden",
         className
       )}
       {...props}

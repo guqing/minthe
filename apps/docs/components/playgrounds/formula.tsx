@@ -24,7 +24,7 @@ const PYTHAGORAS = renderToString(String.raw\`a^2 + b^2 = c^2\`, {
 export function FormulaPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Formula playground preview"
+      ariaLabel="Formula demo"
       language="tsx"
       code={code}
       preview={

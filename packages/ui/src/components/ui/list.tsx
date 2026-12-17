@@ -16,7 +16,7 @@ const markerClasses: Record<ListMarker, string> = {
 }
 
 const itemClass =
-  "relative m-0 min-h-(--list-line) min-w-0 ps-(--list-gutter,1.5rem) wrap-anywhere text-(--alert-ink,var(--text-main-base)) [--list-nested-gap:0.375rem] [counter-increment:mentha-list_var(--list-step,1)] [&>*~:is([data-component-item]:not([data-component-item=list],[data-component-item=list-marker],[data-folium-inline]),img,picture,video,iframe,figure,div,pre,blockquote,table,hr,dl,details,h1,h2,h3,h4,h5,h6)]:mt-2 [&>*:is(table,hr,dl,details,h1,h2,h3,h4,h5,h6,pre,blockquote,figure,img,[data-component-item]:not([data-component-item=list-marker],[data-folium-inline]))+p]:mt-2 [&>[data-component-item=list]:first-child]:mt-0 [&>p]:my-0 [&>p+p]:mt-1.5 before:pointer-events-none before:absolute before:inset-e-[calc(100%_-_var(--list-marker-end))] before:top-(--list-marker-top) before:box-border before:h-(--list-marker-h) before:min-w-(--list-marker-w) before:rounded-(--list-marker-radius) before:border-(length:--list-marker-border) before:border-icon-main-weak before:bg-(--list-marker-bg) before:px-(--list-marker-px) before:text-center before:font-mono before:text-13-mono before:leading-(--list-marker-h) before:whitespace-nowrap before:text-(--list-marker-color) before:shadow-[inset_0_0_0_var(--list-marker-ring)_var(--alert-ink,var(--icon-main-weak))] before:content-(--list-marker) supports-[content:''/'']:before:content-(--list-marker-content,var(--list-marker)/'') has-[>[data-component-item=list-marker]]:before:hidden has-[>[data-component-item=list-marker]_:is([data-checked],:checked)]:text-(--alert-ink,var(--text-main-weak))"
+  "relative m-0 min-h-(--list-line) min-w-0 ps-(--list-gutter,1.5rem) wrap-anywhere text-(--alert-ink,var(--text-main-base)) [--list-nested-gap:0.375rem] [counter-increment:mentha-list_var(--list-step,1)] [&>*~:is([data-component-item]:not([data-component-item=list],[data-component-item=list-marker],[data-folium-inline]),img,picture,video,iframe,figure,div,pre,blockquote,table,hr,dl,details,h1,h2,h3,h4,h5,h6)]:mt-2 [&>*:is(table,hr,dl,details,h1,h2,h3,h4,h5,h6,pre,blockquote,figure,img,[data-component-item]:not([data-component-item=list-marker],[data-folium-inline]))+p]:mt-2 data-opens-list:[&>[data-component-item=list]:first-child]:mt-0 [&>p]:my-0 [&>p+p]:mt-1.5 before:pointer-events-none before:absolute before:end-[calc(100%_-_var(--list-marker-end))] before:top-(--list-marker-top) before:box-border before:h-(--list-marker-h) before:min-w-(--list-marker-w) before:rounded-(--list-marker-radius) before:border-(length:--list-marker-border) before:border-icon-main-weak before:bg-(--list-marker-bg) before:px-(--list-marker-px) before:text-center before:font-mono before:text-13-mono before:leading-(--list-marker-h) before:whitespace-nowrap before:text-(--list-marker-color) before:shadow-[inset_0_0_0_var(--list-marker-ring)_var(--alert-ink,var(--icon-main-weak))] before:content-(--list-marker) supports-[content:''/'']:before:content-(--list-marker-content,var(--list-marker)/'') has-[>[data-component-item=list-marker]]:before:hidden has-[>[data-component-item=list-marker]_:is([data-checked],:checked)]:text-(--alert-ink,var(--text-main-weak))"
 
 function countItems(children: React.ReactNode): number {
   let count = 0
@@ -110,11 +110,17 @@ export interface ListItemProps extends React.ComponentProps<"li"> {
   value?: number
 }
 
-function ListItem({ className, style, value, ...props }: ListItemProps) {
+function ListItem({ className, style, value, children, ...props }: ListItemProps) {
+  let opensList = false
+  React.Children.forEach(children, (child, index) => {
+    if (index > 0) return
+    if (React.isValidElement(child) && child.type === List) opensList = true
+  })
   return (
     <li
       data-slot="list-item"
       data-component-item="list-item"
+      data-opens-list={opensList ? "" : undefined}
       className={cn(itemClass, className)}
       style={
         value === undefined
@@ -125,7 +131,9 @@ function ListItem({ className, style, value, ...props }: ListItemProps) {
             }
       }
       {...props}
-    />
+    >
+      {children}
+    </li>
   )
 }
 
@@ -137,7 +145,7 @@ function ListMarker({ className, ...props }: ListMarkerProps) {
       data-slot="list-marker"
       data-component-item="list-marker"
       className={cn(
-        "absolute inset-s-0 top-0 flex h-(--list-line) w-4 items-center justify-center [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-(--alert-ink,var(--icon-main-weak))",
+        "absolute start-0 top-0 flex h-(--list-line) w-4 items-center justify-center [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-(--alert-ink,var(--icon-main-weak))",
         className
       )}
       {...props}

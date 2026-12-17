@@ -66,7 +66,8 @@ export function PlaygroundPanel({
         data-slot="preview"
         aria-label={ariaLabel}
         className={cn(
-          "@container relative z-1 flex min-h-82.5 items-center-safe justify-center-safe overflow-auto rounded-6 bg-surface-main-surface-0 bg-[radial-gradient(circle,var(--gray-6)_0.75px,transparent_0.75px)] bg-size-[16px_16px] bg-repeat-round p-8 shadow-weak-no-inset after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) print:break-inside-avoid print:overflow-visible forced-colors:border",
+          ariaLabel.endsWith("playground preview") ? "min-h-82.5" : "min-h-75",
+          "@container relative z-1 flex items-center-safe justify-center-safe overflow-auto rounded-6 bg-surface-main-surface-0 bg-[radial-gradient(circle,var(--gray-6)_0.75px,transparent_0.75px)] bg-size-[16px_16px] bg-repeat-round p-8 shadow-weak-no-inset after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:shadow-(--shadow-part-inset) print:break-inside-avoid print:overflow-visible forced-colors:border",
           previewClassName
         )}
       >

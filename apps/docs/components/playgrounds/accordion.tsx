@@ -20,9 +20,21 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const ITEMS = [
   {
-    answer: "Yes. Mintlify creates a private repository for you.",
+    answer:
+      "Yes. Mintlify creates a private repository for you, and you can connect one later.",
     question: "Can I skip connecting a Git provider?",
     value: "git",
+  },
+  {
+    answer: "Yes. Every push to a branch creates a new preview deployment.",
+    question: "Do previews update on every push?",
+    value: "previews",
+  },
+  {
+    answer:
+      "Yes. Add a CNAME record and set the domain in your site settings.",
+    question: "Can I use my own domain?",
+    value: "domain",
   },
 ]
 
@@ -161,6 +173,7 @@ export function AccordionPlayground() {
   const [size, setSize] = useState<AccordionSize>("base")
   const [side, setSide] = useState<AccordionSide>("start")
   const [icon, setIcon] = useState("chevron")
+  const [multiple, setMultiple] = useState(false)
 
   const rotation: AccordionIndicatorRotation = side === "end" ? 180 : 90
 
@@ -174,6 +187,7 @@ export function AccordionPlayground() {
           key={`${variant}-${size}-${side}-${icon}`}
           className="w-full max-w-120"
           defaultValue={["git"]}
+          multiple={multiple}
           size={size}
           side={side}
           variant={variant}
@@ -247,6 +261,12 @@ export function AccordionPlayground() {
             { label: "plus and minus", value: "plus and minus" },
           ],
           onChange: setIcon,
+        },
+        {
+          type: "switch",
+          label: "multiple",
+          checked: multiple,
+          onChange: setMultiple,
         },
       ]}
     />

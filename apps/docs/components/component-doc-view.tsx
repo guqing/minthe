@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import type { ComponentDoc, PropRow } from "@/content/component-doc-types"
+import referenceText from "@/content/mintlify-page-text.json"
 import { CodeBlock } from "@/components/code-block"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
@@ -53,9 +54,12 @@ function ApiField({ prop }: { prop: PropRow }) {
   const required =
     prop.required ?? /必填|required/i.test(prop.description)
   const description = prop.description.replace(/^必填。\s*/, "")
+  const defaultValue =
+    prop.default === undefined
+      ? ""
+      : String(prop.default).replace(/^Default\s+/, "")
   const hasDefault =
-    prop.default !== undefined &&
-    prop.default !== "" &&
+    defaultValue !== "" &&
     prop.default !== "—"
 
   return (
@@ -120,7 +124,7 @@ function ApiField({ prop }: { prop: PropRow }) {
                 className="truncate px-0.5"
                 dir="auto"
               >
-                Default <code className="font-mono">{prop.default}</code>
+                Default <code className="font-mono">{defaultValue}</code>
               </span>
             </span>
           </div>
@@ -307,12 +311,66 @@ export function ComponentDocView({
   prev?: PrevNextItem
   next?: PrevNextItem
 }) {
-  const toc = getComponentDocToc(doc)
+  const reference = (
+    referenceText as unknown as Record<
+      string,
+      {
+        lead: string
+        examples: { id: string | null; title: string; description: string | null }[]
+        api: ComponentDoc["props"]
+        apiNotes?: (
+          | { type: "p"; text: string }
+          | {
+              type: "table"
+              termWidth: string
+              head: string[]
+              rows: string[][]
+            }
+        )[]
+        hasApi?: boolean
+        lint: ComponentDoc["lintContract"]
+      }
+    >
+  )[doc.slug]
+
+  const showApi = reference ? reference.hasApi : Boolean(doc.props?.length)
+
+  const viewDoc: ComponentDoc =
+    reference
+      ? {
+          ...doc,
+          description: reference.lead || doc.description,
+          examples: doc.examples.map((example, index) => {
+            const ref =
+              reference.examples.find((item) => item.id === example.id) ??
+              reference.examples[index]
+            return ref
+              ? {
+                  ...example,
+                  title: ref.title || example.title,
+                  description: ref.description ?? example.description,
+                }
+              : example
+          }),
+          props: reference.api
+            ? reference.api.map((part) => ({
+                ...part,
+                props: part.props.map((prop) => ({
+                  ...prop,
+                  default: prop.default ?? undefined,
+                })),
+              }))
+            : doc.props,
+          lintContract: reference.lint ?? doc.lintContract,
+        }
+      : doc
+
+  const toc = getComponentDocToc(viewDoc, showApi)
   const nextHeadingId = createHeadingIdFactory(toc.map((item) => item.id))
-  const exampleIds = doc.examples.map((example) =>
+  const exampleIds = viewDoc.examples.map((example) =>
     nextHeadingId(example.id || example.title)
   )
-  const partIds = (doc.props ?? []).map((part) =>
+  const partIds = (viewDoc.props ?? []).map((part) =>
     nextHeadingId(part.part)
   )
 
@@ -321,30 +379,30 @@ export function ComponentDocView({
       <PageHeader
         eyebrow={doc.group}
         title={doc.title}
-        description={doc.description}
+        description={viewDoc.description}
         copyPage={{
           markdownUrl: `/docs/components/${doc.slug}.md`,
           pageUrl: `/docs/components/${doc.slug}`,
         }}
       />
 
-      {doc.playground ? (
+      {viewDoc.playground ? (
         <section aria-labelledby="preview">
           <h2 className="sr-only select-none" id="preview">
             Preview
           </h2>
-          {doc.playground}
+          {viewDoc.playground}
         </section>
       ) : null}
 
-      {doc.examples.length > 0 ? (
+      {viewDoc.examples.length > 0 ? (
         <section aria-labelledby="examples" className="flex flex-col">
           <Heading as="h2" id="examples">
             Examples
           </Heading>
           <div className="mt-4">
             <div className="flex flex-col gap-8">
-              {doc.examples.map((example, index) => (
+              {viewDoc.examples.map((example, index) => (
                 <ExampleBody
                   key={example.id}
                   id={exampleIds[index] ?? example.id}
@@ -359,14 +417,14 @@ export function ComponentDocView({
         </section>
       ) : null}
 
-      {doc.props?.length ? (
+      {showApi ? (
         <section aria-labelledby="api" className="flex flex-col">
           <Heading as="h2" id="api">
             API
           </Heading>
           <div className="mt-4">
             <div className="flex flex-col gap-6">
-              {doc.props.map((part, partIndex) => (
+              {(viewDoc.props ?? []).map((part, partIndex) => (
                 <div key={part.part} className="flex flex-col gap-2">
                   <h3
                     id={partIds[partIndex]}
@@ -385,12 +443,66 @@ export function ComponentDocView({
                   </ul>
                 </div>
               ))}
+              {reference?.apiNotes?.map((note, noteIndex) =>
+                note.type === "p" ? (
+                  <div className="folium" key={noteIndex}>
+                    <p>
+                      <InlineMarkdown text={note.text} />
+                    </p>
+                  </div>
+                ) : (
+                  <div className="folium" key={noteIndex}>
+                    <table
+                      data-component-item="markdown-table"
+                      data-variant="text"
+                      className="block w-full text-14-regular text-text-main-base"
+                    >
+                      <thead className="sr-only select-none">
+                        <tr>
+                          {note.head.map((cell) => (
+                            <th
+                              key={cell}
+                              scope="col"
+                              className="text-start font-normal"
+                            >
+                              <InlineMarkdown text={cell} />
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody className="block">
+                        {note.rows.map((row, rowIndex) => (
+                          <tr
+                            key={rowIndex}
+                            className="flex flex-col gap-1 py-3 shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] md:grid md:items-start md:gap-x-4 md:gap-y-1.5"
+                            style={{
+                              gridTemplateColumns: `${note.termWidth} minmax(0,1fr)`,
+                            }}
+                          >
+                            <td className="block min-w-0 text-start md:row-span-2">
+                              <InlineMarkdown text={row[0] ?? ""} />
+                            </td>
+                            {row.slice(1).map((cell, cellIndex) => (
+                              <td
+                                key={cellIndex}
+                                className="block min-w-0 md:col-start-2"
+                              >
+                                <InlineMarkdown text={cell} />
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )
+              )}
             </div>
           </div>
         </section>
       ) : null}
 
-      {hasLintContract(doc) ? <LintContractTable doc={doc} /> : null}
+      {hasLintContract(viewDoc) ? <LintContractTable doc={viewDoc} /> : null}
 
       <PrevNext prev={prev} next={next} />
     </DocsPageShell>

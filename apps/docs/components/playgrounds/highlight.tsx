@@ -39,12 +39,14 @@ export function HighlightPlayground() {
       preview={
         <div className="folium max-w-120">
           <p>
+            Deploys run on every push.{" "}
             <Highlight
               color={color}
               background={background === "none" ? undefined : background}
             >
               Never commit secrets to the repository
             </Highlight>
+            .
           </p>
         </div>
       }

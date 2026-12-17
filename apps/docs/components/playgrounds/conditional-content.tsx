@@ -32,7 +32,7 @@ const code = `import {
 export function ConditionalContentPlayground() {
   return (
     <PlaygroundPanel
-      ariaLabel="Conditional content playground preview"
+      ariaLabel="Conditional content demo"
       language="tsx"
       code={code}
       preview={

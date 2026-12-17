@@ -29,6 +29,7 @@ function buildCode(variant: TabsVariant) {
 
 export function TabsPlayground() {
   const [variant, setVariant] = useState<TabsVariant>("underline")
+  const [disabled, setDisabled] = useState(false)
 
   return (
     <PlaygroundPanel
@@ -45,7 +46,9 @@ export function TabsPlayground() {
           <TabsList aria-label="Workspace sections">
             <TabsTab value="overview">Overview</TabsTab>
             <TabsTab value="projects">Projects</TabsTab>
-            <TabsTab value="settings">Settings</TabsTab>
+            <TabsTab value="settings" disabled={disabled}>
+              Settings
+            </TabsTab>
             <TabsIndicator />
           </TabsList>
           <TabsPanel value="overview">Traffic and recent edits.</TabsPanel>
@@ -63,6 +66,12 @@ export function TabsPlayground() {
             { label: "segmented", value: "segmented" },
           ],
           onChange: (value) => setVariant(value as TabsVariant),
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

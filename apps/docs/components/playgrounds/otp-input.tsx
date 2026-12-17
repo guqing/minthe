@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   OTPInput,
   OTPInputDescription,
+  OTPInputError,
   OTPInputGroup,
   OTPInputHeader,
   OTPInputLabel,
@@ -14,6 +15,9 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function OTPInputPlayground() {
   const [size, setSize] = useState<"base" | "small">("base");
+  const [separator, setSeparator] = useState(true);
+  const [invalid, setInvalid] = useState(false);
+  const [disabled, setDisabled] = useState(false);
 
   const code = [
     'import { OTPInput } from "@minthe/ui/otp-input"',
@@ -40,7 +44,7 @@ export function OTPInputPlayground() {
       ariaLabel="OTP input playground preview"
       code={code}
       preview={
-        <OTPInput length={6} name="code">
+        <OTPInput length={6} name="code" disabled={disabled} invalid={invalid}>
           <OTPInputHeader>
             <OTPInputLabel>Verification code</OTPInputLabel>
           </OTPInputHeader>
@@ -48,7 +52,7 @@ export function OTPInputPlayground() {
             <OTPInputSlot />
             <OTPInputSlot />
             <OTPInputSlot />
-            <OTPInputSeparator />
+            {separator ? <OTPInputSeparator /> : null}
             <OTPInputSlot />
             <OTPInputSlot />
             <OTPInputSlot />
@@ -56,6 +60,9 @@ export function OTPInputPlayground() {
           <OTPInputDescription>
             Enter the 6-digit code we emailed you.
           </OTPInputDescription>
+          {invalid ? (
+            <OTPInputError match>That code is wrong. Try again.</OTPInputError>
+          ) : null}
         </OTPInput>
       }
       controls={[
@@ -68,6 +75,24 @@ export function OTPInputPlayground() {
             { label: "small", value: "small" },
           ],
           onChange: (value) => setSize(value as "base" | "small"),
+        },
+        {
+          type: "switch",
+          label: "separator",
+          checked: separator,
+          onChange: setSeparator,
+        },
+        {
+          type: "switch",
+          label: "invalid",
+          checked: invalid,
+          onChange: setInvalid,
+        },
+        {
+          type: "switch",
+          label: "disabled",
+          checked: disabled,
+          onChange: setDisabled,
         },
       ]}
     />

@@ -114,7 +114,7 @@ describe("Combobox", () => {
     await user.click(await screen.findByRole("option", { name: "Apple" }))
 
     expect(onValueChange.mock.calls[0]?.[0]).toBe("Apple")
-    expect(input).toHaveValue("Banana")
+    await waitFor(() => expect(input).toHaveValue("Banana"))
   })
 
   it("clears the input with the clear action", async () => {

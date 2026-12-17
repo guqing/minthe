@@ -22,7 +22,7 @@ function Skeleton({
       className={cn(
         "relative shrink-0 overflow-hidden rounded-box-4 bg-surface-special-gray select-none [print-color-adjust:exact] forced-colors:border",
         variant === "shimmer" &&
-          "after:absolute after:inset-y-0 after:inset-s-0 after:w-[300%] after:skeleton-shine after:content-[''] after:animate-skeleton-shimmer rtl:after:animate-skeleton-shimmer-rtl motion-reduce:after:hidden motion-reduce:after:animate-none",
+          "after:absolute after:inset-y-0 after:start-0 after:w-[300%] after:skeleton-shine after:content-[''] after:animate-skeleton-shimmer rtl:after:animate-skeleton-shimmer-rtl motion-reduce:after:hidden motion-reduce:after:animate-none",
         className
       )}
       {...props}

@@ -161,7 +161,7 @@ export function PaginationPlayground() {
     <PlaygroundPanel
       language="tsx"
       code={code}
-      ariaLabel="Pagination playground preview"
+      ariaLabel="Pagination demo"
       preview={<PaginationHero />}
     />
   )

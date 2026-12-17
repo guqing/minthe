@@ -28,6 +28,51 @@ const alignOptions = [
   { label: "end", value: "end" },
 ]
 
+type IconProps = { children: React.ReactNode }
+
+const Icon = ({ children }: IconProps) => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    stroke="currentColor"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    strokeWidth="1.5"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    {children}
+  </svg>
+)
+
+const Pencil = () => (
+  <Icon>
+    <path d="M2.75 13.25l.6-2.9 7.4-7.4a1.4 1.4 0 0 1 2 0l.9.9a1.4 1.4 0 0 1 0 2l-7.4 7.4Z" />
+    <path d="M9.5 4.25l2.25 2.25" />
+  </Icon>
+)
+
+const Copy = () => (
+  <Icon>
+    <rect height="7.5" rx="2" width="7.5" x="6" y="6" />
+    <path d="M10 6V4.5a2 2 0 0 0-2-2H4.5a2 2 0 0 0-2 2V8a2 2 0 0 0 2 2H6" />
+  </Icon>
+)
+
+const ShareLink = () => (
+  <Icon>
+    <path d="M6.75 9.25a2.75 2.75 0 0 0 3.9 0l2-2a2.75 2.75 0 0 0-3.9-3.9l-.75.75" />
+    <path d="M9.25 6.75a2.75 2.75 0 0 0-3.9 0l-2 2a2.75 2.75 0 0 0 3.9 3.9l.75-.75" />
+  </Icon>
+)
+
+const Trash = () => (
+  <Icon>
+    <path d="M2.75 4.5h10.5M6.25 4.5V3h3.5v1.5M12 4.5l-.6 8.75H4.6L4 4.5" />
+  </Icon>
+)
+
 function buildCode(side: string, align: string) {
   const attrs = [
     side !== "bottom" ? ` side="${side}"` : "",
@@ -69,6 +114,7 @@ import {
 export function MenuPlayground() {
   const [side, setSide] = useState("bottom")
   const [align, setAlign] = useState("start")
+  const [icons, setIcons] = useState(false)
 
   return (
     <PlaygroundPanel
@@ -98,11 +144,23 @@ export function MenuPlayground() {
               }
             >
               <MenuPopup>
-                <MenuItem>Rename</MenuItem>
-                <MenuItem>Duplicate</MenuItem>
-                <MenuItem>Share link</MenuItem>
+                <MenuItem>
+                  {icons ? <Pencil /> : null}
+                  Rename
+                </MenuItem>
+                <MenuItem>
+                  {icons ? <Copy /> : null}
+                  Duplicate
+                </MenuItem>
+                <MenuItem>
+                  {icons ? <ShareLink /> : null}
+                  Share link
+                </MenuItem>
                 <MenuSeparator />
-                <MenuItem variant="destructive">Delete</MenuItem>
+                <MenuItem variant="destructive">
+                  {icons ? <Trash /> : null}
+                  Delete
+                </MenuItem>
               </MenuPopup>
             </MenuPositioner>
           </MenuPortal>
@@ -122,6 +180,12 @@ export function MenuPlayground() {
           value: align,
           options: alignOptions,
           onChange: setAlign,
+        },
+        {
+          type: "switch",
+          label: "icons",
+          checked: icons,
+          onChange: setIcons,
         },
       ]}
     />

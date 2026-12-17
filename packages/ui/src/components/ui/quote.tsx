@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn"
 export type QuoteVariant = "rule" | "card" | "plain"
 
 const rootVariantClasses: Record<QuoteVariant, string> = {
-  rule: "relative ps-3 before:absolute before:inset-y-0 before:inset-s-0 before:w-0.5 before:rounded-full before:bg-(--alert-stroke-strong,var(--stroke-main-strong)) forced-colors:before:bg-[CanvasText]",
+  rule: "relative ps-3 before:absolute before:inset-y-0 before:start-0 before:w-0.5 before:rounded-full before:bg-(--alert-stroke-strong,var(--stroke-main-strong)) forced-colors:before:bg-[CanvasText]",
   card: "rounded-box-8 bg-surface-main-surface-sunken-1 p-2.5 forced-colors:border [[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-sunken-2 dark:[[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-0",
   plain: "p-2.5",
 }
