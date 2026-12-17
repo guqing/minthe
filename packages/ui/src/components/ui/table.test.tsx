@@ -69,6 +69,25 @@ describe("Table", () => {
     ).toBeInTheDocument()
   })
 
+  it("supports a row header variant for scope=row cells", () => {
+    render(
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableHead scope="row" variant="row">
+              API key
+            </TableHead>
+            <TableCell>Required</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    )
+
+    const rowHeader = screen.getByRole("rowheader", { name: "API key" })
+    expect(rowHeader).toHaveAttribute("data-variant", "row")
+    expect(rowHeader).toHaveClass("text-body", "text-foreground", "whitespace-normal")
+  })
+
   it("marks the selected row with state data", () => {
     const { container } = render(
       <Table>

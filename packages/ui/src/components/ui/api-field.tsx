@@ -127,7 +127,7 @@ function ApiFieldDisclosure({
 }: React.ComponentProps<typeof Collapsible>) {
   return (
     <Collapsible
-      data-slot="api-field-disclosure"
+      data-component="api-field-disclosure"
       className={cn("flex flex-col", className)}
       {...props}
     />
@@ -141,12 +141,10 @@ function ApiFieldDisclosureTrigger({
 }: React.ComponentProps<typeof CollapsibleTrigger>) {
   return (
     <CollapsibleTrigger
-      data-slot="api-field-disclosure-trigger"
+      data-slot="button"
+      data-component="api-field-disclosure-trigger"
       render={<Button variant="ghost" size="small" />}
-      className={cn(
-        "group/api-field-trigger h-7 w-full justify-start gap-1.5 px-2 text-meta text-muted-foreground data-[panel-open]:text-foreground",
-        className
-      )}
+      className={cn("group/api-field-trigger w-full justify-start", className)}
       {...props}
     >
       <ChevronRight
@@ -166,7 +164,7 @@ function ApiFieldDisclosureContent({
 }: React.ComponentProps<typeof CollapsibleContent>) {
   return (
     <CollapsibleContent
-      data-slot="api-field-disclosure-content"
+      data-component="api-field-disclosure-content"
       className={className}
       {...props}
     >

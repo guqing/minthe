@@ -10,12 +10,18 @@ describe("Pagination", () => {
     const nav = screen.getByRole("navigation", { name: "Pagination" })
     expect(nav).toHaveAttribute("data-slot", "pagination")
     expect(screen.getByRole("status")).toHaveTextContent("Page 1 of 5")
-    expect(screen.getByRole("button", { name: "Page 1" })).toHaveAttribute(
-      "aria-current",
-      "page"
-    )
-    expect(screen.getByRole("button", { name: "Previous" })).toBeDisabled()
-    expect(screen.getByRole("button", { name: "Next" })).toBeEnabled()
+    const page1 = screen.getByRole("button", { name: "Page 1" })
+    expect(page1).toHaveAttribute("aria-current", "page")
+    expect(page1).toHaveAttribute("data-slot", "button")
+    expect(page1).toHaveAttribute("data-component", "pagination-page")
+    const previous = screen.getByRole("button", { name: "Previous" })
+    expect(previous).toHaveAttribute("data-slot", "button")
+    expect(previous).toHaveAttribute("data-component", "pagination-previous")
+    expect(previous).toBeDisabled()
+    const next = screen.getByRole("button", { name: "Next" })
+    expect(next).toHaveAttribute("data-slot", "button")
+    expect(next).toHaveAttribute("data-component", "pagination-next")
+    expect(next).toBeEnabled()
   })
 
   it("navigates with prev, next, numbered pages and updates the live count", async () => {

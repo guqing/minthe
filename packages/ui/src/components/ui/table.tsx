@@ -1,4 +1,5 @@
 import * as React from "react"
+import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/cn"
 
 function Table({
@@ -72,14 +73,31 @@ function TableRow({ className, ...props }: React.ComponentProps<"tr">) {
   )
 }
 
-function TableHead({ className, ...props }: React.ComponentProps<"th">) {
+const tableHeadVariants = cva("px-3 text-left align-middle", {
+  variants: {
+    variant: {
+      column: "h-9 text-meta whitespace-nowrap text-muted-foreground",
+      row: "h-auto py-2 text-body whitespace-normal text-foreground",
+    },
+  },
+  defaultVariants: {
+    variant: "column",
+  },
+})
+
+export type TableHeadVariants = VariantProps<typeof tableHeadVariants>
+export type TableHeadVariant = NonNullable<TableHeadVariants["variant"]>
+
+export interface TableHeadProps
+  extends React.ComponentProps<"th">,
+    TableHeadVariants {}
+
+function TableHead({ className, variant = "column", ...props }: TableHeadProps) {
   return (
     <th
       data-slot="table-head"
-      className={cn(
-        "h-9 px-3 text-left align-middle text-meta whitespace-nowrap text-muted-foreground",
-        className
-      )}
+      data-variant={variant}
+      className={cn(tableHeadVariants({ variant }), className)}
       {...props}
     />
   )
@@ -117,4 +135,5 @@ export {
   TableHead,
   TableHeader,
   TableRow,
+  tableHeadVariants,
 }

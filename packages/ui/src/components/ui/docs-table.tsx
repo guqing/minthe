@@ -114,7 +114,7 @@ function DocsTableCopyValue({
       </code>
       <Button
         type="button"
-        data-slot="docs-table-copy-button"
+        data-component="docs-table-copy-button"
         variant="ghost"
         size="small"
         shape="square"
@@ -249,9 +249,9 @@ function DocsTable({
             <TableRow>
               <TableCell
                 colSpan={Math.max(1, columns.length)}
-                className="py-6 text-center text-muted-foreground"
+                className="py-6 text-center"
               >
-                {emptyMessage}
+                <span className="text-muted-foreground">{emptyMessage}</span>
               </TableCell>
             </TableRow>
           ) : (
@@ -270,10 +270,8 @@ function DocsTable({
                       <TableHead
                         key={column.key}
                         scope="row"
-                        className={cn(
-                          "h-auto py-2 text-body whitespace-normal text-foreground",
-                          alignClassName(column.align)
-                        )}
+                        variant="row"
+                        className={alignClassName(column.align)}
                       >
                         {content}
                       </TableHead>

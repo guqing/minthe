@@ -80,11 +80,17 @@ describe("ApiField", () => {
 
     const trigger = screen.getByRole("button", { name: "Show child fields" })
     expect(trigger.tagName).toBe("BUTTON")
+    expect(trigger).toHaveAttribute("data-slot", "button")
     expect(trigger).toHaveAttribute(
-      "data-slot",
+      "data-component",
       "api-field-disclosure-trigger"
     )
     expect(trigger).toHaveAttribute("aria-expanded", "false")
+    expect(
+      container.querySelector(
+        '[data-slot="collapsible"][data-component="api-field-disclosure"]'
+      )
+    ).toBeInTheDocument()
     expect(container.querySelector('[data-slot="api-field-children"]')).not.toBeInTheDocument()
 
     await user.click(trigger)
@@ -93,8 +99,13 @@ describe("ApiField", () => {
     expect(screen.getByText("id")).toBeInTheDocument()
     expect(container.querySelector('[data-slot="api-field-children"]')).toBeInTheDocument()
     expect(
-      container.querySelector('[data-slot="api-field-disclosure-inner"]')
+      container.querySelector(
+        '[data-slot="collapsible-content"][data-component="api-field-disclosure-content"]'
+      )
     ).toBeInTheDocument()
+    expect(
+      container.querySelector('[data-slot="api-field-disclosure-inner"]')
+    ).toHaveAttribute("data-slot", "api-field-disclosure-inner")
 
     await user.click(trigger)
     expect(trigger).toHaveAttribute("aria-expanded", "false")

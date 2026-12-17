@@ -24,7 +24,7 @@ export default defineComponentDoc({
 />
 
 <MiddleTruncation
-  value="/Users/guqing/workspace/repos/github.com/guqing/minthe/packages/ui/src/components/ui/accordion.tsx"
+  value="/Users/you/project/minthe/packages/ui/src/components/ui/accordion.tsx"
   start={18}
   end={24}
 />`,
@@ -59,13 +59,13 @@ export default defineComponentDoc({
           name: "start",
           type: "number",
           default: "8",
-          description: "开头保留的字符数；负数和小数会向下取整为 0。",
+          description: "开头保留的字符数；负数按 0 处理，正小数向下取整。",
         },
         {
           name: "end",
           type: "number",
           default: "8",
-          description: "结尾保留的字符数；负数和小数会向下取整为 0。",
+          description: "结尾保留的字符数；负数按 0 处理，正小数向下取整。",
         },
         {
           name: "ellipsis",

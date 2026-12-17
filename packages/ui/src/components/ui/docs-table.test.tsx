@@ -66,7 +66,9 @@ describe("DocsTable", () => {
       screen.getByRole("table", { name: "Authentication fields" })
     ).toBeInTheDocument()
     expect(screen.getByRole("columnheader", { name: "Field" })).toBeInTheDocument()
-    expect(screen.getByRole("rowheader", { name: "API key" })).toBeInTheDocument()
+    const rowHeader = screen.getByRole("rowheader", { name: "API key" })
+    expect(rowHeader).toHaveAttribute("data-variant", "row")
+    expect(rowHeader).toHaveClass("text-body", "text-foreground")
     expect(screen.getByText("Required")).toBeInTheDocument()
     expect(screen.getByRole("link", { name: "Authentication" })).toHaveAttribute(
       "href",
@@ -74,7 +76,10 @@ describe("DocsTable", () => {
     )
     expect(screen.getByText("sk_sample_123")).toBeInTheDocument()
 
-    await user.click(screen.getByRole("button", { name: "Copy API key" }))
+    const copyButton = screen.getByRole("button", { name: "Copy API key" })
+    expect(copyButton).toHaveAttribute("data-slot", "button")
+    expect(copyButton).toHaveAttribute("data-component", "docs-table-copy-button")
+    await user.click(copyButton)
     expect(writeText).toHaveBeenCalledWith("sk_sample_123")
     expect(onCopy).toHaveBeenCalledWith("sk_sample_123")
     await waitFor(() =>

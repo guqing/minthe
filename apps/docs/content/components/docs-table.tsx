@@ -101,7 +101,8 @@ const rows = [
           name: "rowHeader",
           type: "boolean",
           default: "false",
-          description: "为 true 时第一列渲染为 th scope=\"row\"。",
+          description:
+            "为 true 时第一列渲染为 th scope=\"row\" 与 TableHead variant=\"row\"。",
         },
         {
           name: "emptyMessage",
@@ -172,7 +173,7 @@ const rows = [
     { name: 'data-slot="docs-table-cell-text"', description: "单元格 text 字段。" },
     { name: 'data-slot="docs-table-copyable"', description: "可复制值容器。" },
     { name: 'data-slot="docs-table-copyable-value"', description: "mono 代码片。" },
-    { name: 'data-slot="docs-table-copy-button"', description: "复制按钮；复制成功后 aria-label 变为 Copied。" },
+    { name: 'data-component="docs-table-copy-button"', description: "复制按钮（保留底层 Button 的 data-slot=\"button\"）；复制成功后 aria-label 变为 Copied。" },
     { name: "table data-slots", description: "内部沿用 Table 的 table-container / table / table-head / table-cell 等槽。" },
   ],
   classNameContract: [
@@ -188,7 +189,7 @@ const rows = [
     },
   ],
   accessibility: [
-    "使用原生表格语义；表头行是列标题，rowHeader 为 true 时第一列是 th scope=\"row\"。",
+    "使用原生表格语义；表头行是列标题，rowHeader 为 true 时第一列是 th scope=\"row\" 并使用 TableHead variant=\"row\"。",
     "复制按钮的可访问名称默认为 Copy <value>，复制成功后切换为 Copied，让状态可被读出。",
     "复制失败时不会错误提示成功；onCopy 只在写入剪贴板成功后触发。",
     "链接使用 Link 组件保留 href；外链沿用 external 属性与图标。",
@@ -199,7 +200,7 @@ const rows = [
     "复制依赖 navigator.clipboard.writeText，需要安全上下文（HTTPS 或 localhost）以及浏览器剪贴板权限。",
     "单元格传普通对象时会被识别为内容对象；需要渲染自定义 React 元素时直接传 ReactNode，不要用普通对象包一层。",
     "pageSize 未传、为 0 或小于 0 时不会切片也不会渲染分页器。",
-    "rowHeader 只影响第一列；行标题单元格默认覆盖为 14px 正文样式，需要 mono 名字时在单元格对象里设置 text 或用自定义 ReactNode。",
+    "rowHeader 只影响第一列；行标题单元格默认使用 TableHead variant=\"row\" 的 14px 正文样式，{ text } 会渲染成普通 span 而不是 mono。需要 mono 字段名时直接传 ReactNode，例如 <code className=\"font-mono text-code-sm\">cursor</code>。",
   ],
   patterns: [
     {

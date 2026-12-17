@@ -241,9 +241,9 @@ export default defineComponentDoc({
     { name: 'data-slot="api-field-description"', description: "字段说明。" },
     { name: 'data-slot="api-field-footer"', description: "底部信息条。" },
     { name: 'data-slot="api-field-meta"', description: "标签加值的 meta 组合。" },
-    { name: 'data-slot="api-field-disclosure"', description: "Collapsible 根元素。" },
-    { name: 'data-slot="api-field-disclosure-trigger"', description: "子字段折叠触发按钮。" },
-    { name: 'data-slot="api-field-disclosure-content"', description: "Collapsible 动画面板。" },
+    { name: 'data-component="api-field-disclosure"', description: "子字段折叠容器（保留 Collapsible 的 data-slot=\"collapsible\"）。" },
+    { name: 'data-component="api-field-disclosure-trigger"', description: "子字段折叠触发按钮（保留 Button 的 data-slot=\"button\"）。" },
+    { name: 'data-component="api-field-disclosure-content"', description: "Collapsible 动画面板（保留 data-slot=\"collapsible-content\"）。" },
     { name: 'data-slot="api-field-children"', description: "子字段列表容器。" },
     { name: "data-panel-open", description: "触发器展开状态，箭头据此旋转 90 度。" },
     { name: "--collapsible-panel-height", description: "Collapsible 面板高度动画变量。" },
@@ -277,7 +277,8 @@ export default defineComponentDoc({
     {
       part: "ApiFieldDisclosureTrigger",
       accepts: "width, justify-*, margin",
-      guidance: "按钮样式默认走 Button ghost/small；图标尺寸和旋转由组件控制。",
+      guidance:
+        "使用 Button ghost/small，高度、字号、内边距和颜色都由 Button 决定；className 只改布局，如 w-full justify-start。图标尺寸和旋转由组件控制。",
     },
     {
       part: "ApiFieldDisclosureContent / ApiFieldChildren",

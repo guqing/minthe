@@ -19,7 +19,7 @@ export function MiddleTruncationDemo() {
         <span className="text-meta text-muted-foreground">File path</span>
         <code className="font-mono text-code-sm">
           <MiddleTruncation
-            value="/Users/guqing/workspace/repos/github.com/guqing/minthe/packages/ui/src/components/ui/accordion.tsx"
+            value="/Users/you/project/minthe/packages/ui/src/components/ui/accordion.tsx"
             start={18}
             end={24}
           />

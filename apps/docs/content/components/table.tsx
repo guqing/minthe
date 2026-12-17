@@ -109,17 +109,34 @@ export default defineComponentDoc({
       ],
     },
     {
-      part: "TableHead / TableCell",
+      part: "TableHead",
       props: [
+        {
+          name: "variant",
+          type: '"column" | "row"',
+          default: '"column"',
+          description:
+            "column 为 13px meta、muted 色、不换行；row 为行标题使用 14px 正文、前景色、可换行。",
+        },
         {
           name: "scope",
           type: '"col" | "row"',
-          description: "使用行标题或列标题时由调用方补充 scope。",
+          description: "列标题用 col，行标题配合 variant=\"row\" 使用 row。",
         },
+      ],
+    },
+    {
+      part: "TableCell",
+      props: [
         {
           name: "colSpan",
           type: "number",
           description: "合并单元格时使用原生 colSpan。",
+        },
+        {
+          name: "scope",
+          type: '"col" | "row"',
+          description: "需要行标题单元格时优先改用 TableHead variant=\"row\"。",
         },
       ],
     },
@@ -145,7 +162,7 @@ export default defineComponentDoc({
     { name: 'data-slot="table-body"', description: "tbody 元素。" },
     { name: 'data-slot="table-footer"', description: "tfoot 元素，muted 底色。" },
     { name: 'data-slot="table-row"', description: "tr 元素。" },
-    { name: 'data-slot="table-head"', description: "th 元素。" },
+    { name: 'data-slot="table-head"', description: "th 元素；带 data-variant=\"column\" | \"row\"。" },
     { name: 'data-slot="table-cell"', description: "td 元素。" },
     { name: 'data-slot="table-caption"', description: "caption 元素。" },
     { name: 'data-state="selected"', description: "选中行使用 accent 底色。" },
@@ -165,7 +182,8 @@ export default defineComponentDoc({
     {
       part: "TableHead",
       accepts: "width, padding, text-left/center/right, whitespace-*",
-      guidance: "字号、字重和默认 muted 色由组件控制；行标题需要正文样式时传 text-body text-foreground。",
+      guidance:
+        "字号、字重和颜色由 variant 控制：列标题默认 column（meta/muted/不换行），行标题用 variant=\"row\"（正文/前景色/可换行），不要用 className 覆盖视觉样式。",
     },
     {
       part: "TableCell",
@@ -180,7 +198,7 @@ export default defineComponentDoc({
   ],
   accessibility: [
     "使用原生 table/thead/tbody/tfoot/tr/th/td 结构；提供 TableCaption 或 aria-label 作为表格名称。",
-    "列标题使用 TableHead（th）；需要行标题时应使用 <TableHead scope=\"row\">，不要用 td 冒充。",
+    "列标题使用 TableHead（默认 variant=\"column\"）；需要行标题时应使用 <TableHead scope=\"row\" variant=\"row\">，不要用 td 冒充或靠 className 改样式。",
     "表格容器允许横向滚动，避免在窄屏下挤压列内容；重要操作按钮仍可通过 Tab 聚焦。",
     "选中行只设置 data-state=\"selected\" 作为视觉提示，业务状态同时体现在单元格文本或 Badge 中。",
     "不要在 TableCell 里手写 div 网格破坏原生表格语义；复杂内容用 DocsTable。",
@@ -188,7 +206,7 @@ export default defineComponentDoc({
   gotchas: [
     "Table 外层容器总是带边框、圆角和卡片底色；如果只需要无边框布局，请直接使用原生 table 或调整外层容器。",
     "TableHeader/TableBody 的 hover 和最后一行去底边依赖 [&>tr] 选择器，TableRow 必须是直接子元素。",
-    "TableHead 默认 13px meta 和 muted 色；行标题覆盖成正文时用 text-body text-foreground，并保留 scope=\"row\"。",
+    "TableHead 默认 13px meta 和 muted 色；行标题用 variant=\"row\"，不要用 className 传 text-body text-foreground 覆盖视觉样式。",
     "需要 badge、链接、可复制值和分页时优先用 DocsTable，而不是在每个单元格里重复拼装。",
   ],
   patterns: [

@@ -127,7 +127,7 @@ function Pagination({
       >
         <Button
           type="button"
-          data-slot="pagination-previous"
+          data-component="pagination-previous"
           variant="ghost"
           size="small"
           disabled={disabled || currentPage <= 1}
@@ -158,7 +158,7 @@ function Pagination({
               <li key={token} data-slot="pagination-item">
                 <Button
                   type="button"
-                  data-slot="pagination-page"
+                  data-component="pagination-page"
                   variant={token === currentPage ? "secondary" : "ghost"}
                   size="small"
                   shape="square"
@@ -175,7 +175,7 @@ function Pagination({
         </ul>
         <Button
           type="button"
-          data-slot="pagination-next"
+          data-component="pagination-next"
           variant="ghost"
           size="small"
           disabled={disabled || currentPage >= totalPages}

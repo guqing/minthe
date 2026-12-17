@@ -127,9 +127,9 @@ export default defineComponentDoc({
     { name: 'data-slot="pagination-summary"', description: "aria-live 计数区。" },
     { name: 'data-slot="pagination-controls"', description: "按钮组容器。" },
     { name: 'data-slot="pagination-list"', description: "页码列表。" },
-    { name: 'data-slot="pagination-previous"', description: "上一页按钮。" },
-    { name: 'data-slot="pagination-next"', description: "下一页按钮。" },
-    { name: 'data-slot="pagination-page"', description: "页码按钮；当前页带 aria-current=\"page\"。" },
+    { name: 'data-component="pagination-previous"', description: "上一页按钮（保留底层 Button 的 data-slot=\"button\"）。" },
+    { name: 'data-component="pagination-next"', description: "下一页按钮（保留底层 Button 的 data-slot=\"button\"）。" },
+    { name: 'data-component="pagination-page"', description: "页码按钮（保留底层 Button 的 data-slot=\"button\"）；当前页带 aria-current=\"page\"。" },
     { name: 'data-slot="pagination-ellipsis"', description: "省略号占位，aria-hidden。" },
   ],
   classNameContract: [
