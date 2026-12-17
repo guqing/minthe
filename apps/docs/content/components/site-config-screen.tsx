@@ -35,7 +35,7 @@ export default defineComponentDoc({
       id: "banner",
       title: "Banner preview",
       description:
-        "打开 Show banner 后预览会显示公告条，修改 Banner message 会同步更新。",
+        "Banner 分区默认打开 Show banner，右侧预览立即显示公告条；修改 Banner message 会同步更新。",
       render: <SiteConfigBannerDemo />,
       code: exampleSources["site-config-screen/banner"],
     },
@@ -195,7 +195,7 @@ export default defineComponentDoc({
   gotchas: [
     "Source mode 打开时点击任意侧栏分区会退出源码模式并显示该分区表单。",
     "预览里的主题和默认模式显示的是配置值的小写原值（例如 luxe、system），不要和 Select 的显示 label 混淆。",
-    "Redirects 与 Variables 需要 source 与 destination 或 key 非空才可添加，重复的 source/key 会被忽略。",
+    "Redirects 需要 source 与 destination 都非空才可添加；Variables 需要 key 非空，且重复的 key 会被忽略。",
     "Navigation items 初始包含 Introduction 与 Quickstart，重复名称不会再次追加。",
     "defaultValue 只在初始化时合并，之后配置由组件内部状态管理并通过 onChange 向上同步。",
   ],
@@ -209,13 +209,15 @@ export default defineComponentDoc({
     },
     {
       title: "Open in source mode",
-      description: "直接进入源码视图便于对照原始 JSON。",
+      description:
+        "直接以源码视图打开 SEO 分区并预置站点名称与组织名，便于对照初始 docs.json。",
       render: <SiteConfigOpenSourceDemo />,
       code: exampleSources["site-config-screen/open-source"],
     },
     {
       title: "Announcement banner",
-      description: "定位到 Banner 分区并预置公告内容，右侧预览立即显示。",
+      description:
+        "预置自定义 Banner message，修改字段时 onChange 同步状态行显示当前公告内容。",
       render: <SiteConfigAnnouncementBannerDemo />,
       code: exampleSources["site-config-screen/announcement-banner"],
     },

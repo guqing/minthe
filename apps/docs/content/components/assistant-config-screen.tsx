@@ -25,7 +25,7 @@ export default defineComponentDoc({
       id: "prefilled",
       title: "Existing domains and questions",
       description:
-        "通过默认值回填已启用的搜索域名和已有 Starter question，计数徽章和列表会随之显示。",
+        "通过默认值回填 docs.example.com 和一条已有 Starter question，计数徽章和列表会随之显示。",
       render: <AssistantConfigPrefilledDemo />,
       code: exampleSources["assistant-config-screen/prefilled"],
     },
@@ -214,7 +214,8 @@ export default defineComponentDoc({
     },
     {
       title: "Preloaded domains and questions",
-      description: "用默认值模拟已有配置，便于在后台编辑存量设置。",
+      description:
+        "用 Contact form、Search Domains、自定义邮箱、CAPTCHA 和两条现有配置模拟后台编辑存量设置。",
       render: <AssistantPreloadedConfigDemo />,
       code: exampleSources["assistant-config-screen/preloaded-config"],
     },

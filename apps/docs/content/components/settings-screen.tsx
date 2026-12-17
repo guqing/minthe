@@ -195,7 +195,7 @@ export default defineComponentDoc({
       ],
     },
     {
-      part: "SettingsSwitchRow / SettingsSelectRow",
+      part: "SettingsSwitchRow",
       props: [
         {
           name: "icon / description",
@@ -204,29 +204,76 @@ export default defineComponentDoc({
         },
         {
           name: "title",
-          type: "ReactNode / string",
-          description: "可见标题，同时作为 Switch label 或 Select 的 aria-label。",
+          type: "ReactNode",
+          description: "可见标题，同时通过 label htmlFor 作为 Switch 的可访问名称。",
+        },
+        {
+          name: "id",
+          type: "string",
+          description: "Switch 的 id；省略时自动生成并关联 label。",
         },
         {
           name: "checked / defaultChecked / onCheckedChange",
           type: "Switch props",
-          description: "SettingsSwitchRow 原样透传给 Base UI Switch。",
+          description: "原样透传给 Base UI Switch。",
         },
         {
-          name: "options",
-          type: "{ label: string; value: string }[]",
-          description: "SettingsSelectRow 必填的选项列表。",
-        },
-        {
-          name: "value / defaultValue / onValueChange / placeholder",
-          type: "string | null",
-          description: "SettingsSelectRow 受控或非受控选择值、回调与占位文字。",
+          name: "name / required / readOnly",
+          type: "string / boolean / boolean",
+          description: "原样透传给表单中的 Base UI Switch。",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "禁用控件并设置 data-disabled。",
+          description: "禁用开关并设置 data-disabled。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类。",
+        },
+      ],
+    },
+    {
+      part: "SettingsSelectRow",
+      props: [
+        {
+          name: "icon / description",
+          type: "ReactNode",
+          description: "行左侧图标与辅助说明。",
+        },
+        {
+          name: "title",
+          type: "string",
+          description: "必填。可见标题，同时作为 Select 触发器的 aria-label。",
+        },
+        {
+          name: "options",
+          type: "{ label: string; value: string }[]",
+          description: "必填。选项列表。",
+        },
+        {
+          name: "value / defaultValue",
+          type: "string | null",
+          description: "受控或非受控选择值。",
+        },
+        {
+          name: "onValueChange",
+          type: "(value: string | null) => void",
+          description: "选择值变化时触发。",
+        },
+        {
+          name: "placeholder",
+          type: "string",
+          default: '"Select"',
+          description: "未选择时 SelectValue 的占位文字。",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          default: "false",
+          description: "禁用选择控件并设置 data-disabled。",
         },
         {
           name: "className",
@@ -472,7 +519,7 @@ export default defineComponentDoc({
     {
       title: "Compose a settings page",
       description:
-        "侧栏分组按 Project / Organization / Personal 组织，右侧按选中项只渲染一个分区组件；onSave 回调把保存结果写入状态行。",
+        "在 SettingsMain / SettingsContent 中用 SettingsHeader 和 SiteSection 组合单个分区，onSave 回调把保存结果写入状态行。",
       render: <SettingsComposePageDemo />,
       code: exampleSources["settings-screen/compose-page"],
     },

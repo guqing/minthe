@@ -193,8 +193,9 @@ export default defineComponentDoc({
       description: '空状态容器，role="status"。',
     },
     {
-      name: 'data-slot="inbox-list" / "inbox-item"',
-      description: "条目列表与行按钮；未读行带 data-unread。",
+      name: 'data-slot="inbox-list" / "inbox-list-row" / "inbox-item"',
+      description:
+        "条目列表、li 行容器（未读行带 data-unread）与行按钮。",
     },
     {
       name: 'data-component="inbox-screen"',
@@ -215,7 +216,7 @@ export default defineComponentDoc({
     {
       part: "InboxList",
       accepts: "gap, margin, placement",
-      guidance: "条目行样式固定，未读圆点用 data-unread 控制。",
+      guidance: "条目行样式固定，未读圆点由 li 行上的 data-unread 控制。",
     },
   ],
   accessibility: [
