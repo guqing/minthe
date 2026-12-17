@@ -1,126 +1,210 @@
-import { ImageDefaultDemo } from "@/components/examples/image/default"
-import { ImageFramedDemo } from "@/components/examples/image/framed"
-import { ImageNoZoomDemo } from "@/components/examples/image/no-zoom"
-import { ImageDocumentationFigureDemo } from "@/components/examples/image/documentation-figure"
+import { ImageCaptionDemo } from "@/components/examples/image/caption"
+import { ImageFrameDemo } from "@/components/examples/image/frame"
+import { ImageZoomDemo } from "@/components/examples/image/zoom"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { ImagePlayground } from "@/components/playgrounds/image"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "image",
   title: "Image",
   description:
-    "内容图片组件：默认圆角、可选灰色 frame、图注，以及点击后打开 Dialog 的缩放查看。默认开启 zoom，可用 zoom={false} 关闭。",
+    "A content image with Mentha corners, an optional sunken frame, an optional caption, and an optional click-to-zoom viewer.",
   group: "Components",
+  playground: <ImagePlayground />,
   examples: [
     {
-      id: "default",
-      title: "Zoomable image",
+      id: "caption",
+      title: "With a caption",
       description:
-        "点击图片会打开带关闭按钮的放大对话框，支持 Escape 关闭；悬停或聚焦时右上角显示缩放提示。",
-      render: <ImageDefaultDemo />,
-      code: exampleSources["image/default"],
+        "A plain image with Mentha corners and a caption under it.",
+      render: <ImageCaptionDemo />,
+      code: exampleSources["image/caption"],
     },
     {
-      id: "framed",
-      title: "Framed image",
-      description:
-        "frame 给图片加灰色边框和 p-2 背景，与 Frame 视觉一致，同时保留缩放能力。",
-      render: <ImageFramedDemo />,
-      code: exampleSources["image/framed"],
+      id: "frame",
+      title: "Framed",
+      description: "frame draws a sunken box around the image.",
+      render: <ImageFrameDemo />,
+      code: exampleSources["image/frame"],
     },
     {
-      id: "no-zoom",
-      title: "Zoom disabled",
+      id: "zoom",
+      title: "Click to zoom",
       description:
-        "zoom={false} 时不创建 Dialog 和触发按钮，直接渲染普通图片，适合装饰性或无需放大的图片。",
-      render: <ImageNoZoomDemo />,
-      code: exampleSources["image/no-zoom"],
+        "Click the image to open it full screen. ImageLightbox adds the viewer, and Tab reaches the expand button.",
+      render: <ImageZoomDemo />,
+      code: exampleSources["image/zoom"],
     },
   ],
-  anatomy: `<Image
-  src="/dashboard.png"
-  alt="Product dashboard illustration"
-  caption="Dashboard overview"
-  frame
-  zoom
-/>`,
+  anatomy: `<Image className="w-full max-w-120" frame>
+  <ImageMedia>
+    <ImageLightboxRoot>
+      <ImageLightboxTrigger>
+        <img
+          alt="Loops settings panel"
+          height={464}
+          src="/loops.jpg"
+          width={1086}
+        />
+      </ImageLightboxTrigger>
+      <ImageLightboxExpand aria-label="Expand image: Loops settings panel">
+        <ExpandIcon />
+      </ImageLightboxExpand>
+      <ImageLightboxPortal>
+        <ImageLightboxBackdrop />
+        <ImageLightboxContent aria-label="Loops settings panel">
+          <ImageLightboxViewport />
+          <ImageLightboxActions>
+            <ImageLightboxZoomOut aria-label="Zoom out">
+              <Minus />
+            </ImageLightboxZoomOut>
+            <ImageLightboxZoomIn aria-label="Zoom in">
+              <Plus />
+            </ImageLightboxZoomIn>
+            <ImageLightboxClose aria-label="Close">
+              <Cross />
+            </ImageLightboxClose>
+          </ImageLightboxActions>
+        </ImageLightboxContent>
+      </ImageLightboxPortal>
+    </ImageLightboxRoot>
+  </ImageMedia>
+  <ImageCaption>
+    Loops run on a schedule or in response to an event.
+  </ImageCaption>
+</Image>`,
   props: [
     {
-      part: "Image",
+      part: "Image.Root",
       props: [
-        {
-          name: "src / alt",
-          type: "string",
-          description: "必填。图片地址和替代文本。",
-        },
-        {
-          name: "caption",
-          type: "ReactNode",
-          description: "可选图注，渲染在 figcaption。",
-        },
         {
           name: "frame",
           type: "boolean",
           default: "false",
-          description: "给图片加灰色边框和 p-2 背景，与 Frame 视觉一致。",
+          description:
+            "A sunken frame with a 10px radius and 4px padding; the image radius stays 6px.",
+        },
+      ],
+    },
+    {
+      part: "ImageLightbox.Root",
+      props: [
+        {
+          name: "dir",
+          type: '"ltr" | "rtl"',
+          description:
+            'Pass "rtl" on right-to-left pages; without it, the viewer navigates the wrong way.',
         },
         {
-          name: "zoom",
-          type: "boolean",
-          default: "true",
-          description: "点击图片打开缩放 Dialog；关闭后渲染普通图片。",
+          name: "viewTransition",
+          type: "boolean | LightboxViewTransitionPreset",
+          default: '"snappy"',
+          description: "Passed to the viewer root.",
         },
         {
-          name: "zoomLabel",
+          name: "...props",
+          type: "Lightbox.Root props",
+          description:
+            "Other viewer props, such as handle, open, onOpenChange. Scrolls the trigger into view when opening completes.",
+        },
+      ],
+    },
+    {
+      part: "ImageLightbox.Expand",
+      props: [
+        {
+          name: "aria-label",
           type: "string",
-          description: "缩放按钮的 aria-label；默认是 Zoom image: {alt}。",
+          required: true,
+          description:
+            "Required in practice, not by type. The keyboard path; hidden until focused.",
+        },
+      ],
+    },
+    {
+      part: "ImageLightbox.Content",
+      props: [
+        {
+          name: "aria-label",
+          type: "string",
+          required: true,
+          description: "Names the dialog.",
+        },
+      ],
+    },
+    {
+      part: "ImageLightbox.Viewport",
+      props: [
+        {
+          name: "src, srcSet, sizes, alt",
+          type: "string",
+          description:
+            "A larger file for the viewer; without them, it shows the page image. Names the viewer from its alt or the page image's alt.",
         },
         {
-          name: "loading / width / height ...",
-          type: "img attributes",
-          description: "其余属性透传给原生 img。",
+          name: "width, height",
+          type: "number",
+          description:
+            "The larger file's size. Pass both, or the viewer uses the page image's size.",
+        },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
+        {
+          name: "aria-label",
+          type: "string",
+          required: true,
+          description:
+            "ImageLightbox.Close, ZoomIn, ZoomOut: ghost small square buttons; the zoom buttons hide below 768px.",
         },
       ],
     },
   ],
   keys: [
-    { keys: "Tab", action: "聚焦图片缩放按钮" },
-    { keys: "Enter / Space", action: "打开缩放 Dialog" },
-    { keys: "Escape", action: "关闭缩放 Dialog" },
+    { keys: "Enter Space", action: "Opens the viewer from the focused expand button" },
+    { keys: "+ -", action: "Zooms in or out" },
+    { keys: "0", action: "Resets the zoom" },
+    { keys: "↑ ↓ ← →", action: "Pans a zoomed image" },
+    { keys: "Esc", action: "Closes the viewer and returns focus to the expand button" },
   ],
-  stylingHooks: [
-    { name: 'data-slot="image"', description: "figure 根元素。" },
-    { name: 'data-frame', description: "启用 frame 时存在。" },
-    { name: 'data-slot="image-media"', description: "图片外层容器。" },
-    { name: 'data-slot="image-zoom-trigger"', description: "可点击的缩放按钮。" },
-    { name: 'data-slot="image-zoom-img"', description: "Dialog 内的放大图。" },
-    { name: 'data-slot="image-caption"', description: "figcaption 图注。" },
-  ],
-  classNameContract: [
-    {
-      part: "Image",
-      accepts: "width, max-width, margin, placement",
-      guidance: "只改布局。圆角、边框和内边距由 frame 和组件决定。",
-    },
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+    ],
+  },
   accessibility: [
-    "alt 必填且要有内容含义；图片同时是按钮内容，缩放按钮用 aria-label 给出清晰名称。",
-    "Dialog 内使用 sr-only 的 DialogTitle 提供可访问名称，并提供 Dialog 自带的 Close 按钮。",
-    "caption 使用 figcaption，与图片语义关联。",
-    "zoomed Dialog 打开后焦点在弹层内，Escape 关闭并归还焦点到触发按钮。",
+    "The viewer dialog runs the zoom viewer. A click on the page image opens it; keyboard users get Expand, which shows only while focused.",
   ],
   gotchas: [
-    "组件使用原生 img，不会自动优化图片；需要响应式 srcset 时直接传 sizes / srcSet。",
-    "默认 zoom=true 会为每张图片创建 Dialog 和一个按钮；纯装饰图片请传 zoom={false} 或用 alt=\"\"。",
-    "可点击的 Image 本身已经是按钮，不要再把它包进另一个链接或按钮里。",
-    "frame 只影响边框背景；缩放弹层始终直接展示原图。",
+    "The caption names the figure but does not replace alt. Use alt=\"\" for a decorative image.",
+    "Light and dark pairs: put both images in one ImageLightboxTrigger with dark:hidden and hidden dark:block. The viewer opens the visible one, with one expand button.",
+    "Give the page img a width and height, or the open morph has no box before the file loads and can collapse.",
+    "Inside a link the image does not zoom: the trigger ignores pointer events and the expand button is hidden.",
+    "Clicking the empty area around the image in the viewer closes it, like the backdrop.",
+    "In light mode, the caption's text-main-weak is below 4.5:1 on the frame, a known token issue.",
   ],
   patterns: [
     {
-      title: "Documentation figure",
-      description: "带图注的文档截图，允许读者点击放大查看细节，并用 loading=\"lazy\" 延后加载。",
-      render: <ImageDocumentationFigureDemo />,
-      code: exampleSources["image/documentation-figure"],
+      title: "Light and dark images",
+      description:
+        "Put both images in one trigger and use the larger file in the viewport.",
+      code: `<Image className="w-full">
+  <ImageMedia>
+    <img alt="Dashboard" className="dark:hidden" height={540} src={light} width={960} />
+    <img alt="Dashboard" className="hidden dark:block" height={540} src={dark} width={960} />
+  </ImageMedia>
+</Image>
+
+<ImageLightboxViewport height={1440} src="/dashboard@2x.png" width={2560} />`,
     },
   ],
 })

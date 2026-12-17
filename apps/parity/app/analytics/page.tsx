@@ -9,7 +9,12 @@ import {
 import { Badge } from "@minthe/ui/badge"
 import { Button } from "@minthe/ui/button"
 import { Card } from "@minthe/ui/card"
-import { Chart, ChartTimeSeries } from "@minthe/ui/chart"
+import {
+  Chart,
+  ChartHeader,
+  ChartLines,
+  ChartTitle,
+} from "@minthe/ui/chart"
 import {
   Select,
   SelectContent,
@@ -64,6 +69,44 @@ const labels = [
 
 const humans = labels.map((_, index) => (index === 23 ? 4 : 0))
 const agents = labels.map(() => 0)
+
+const chartDates = [
+  "2026-10-20",
+  "2026-10-21",
+  "2026-10-22",
+  "2026-10-23",
+  "2026-10-24",
+  "2026-10-25",
+  "2026-10-26",
+  "2026-10-27",
+  "2026-10-28",
+  "2026-10-29",
+  "2026-10-30",
+  "2026-10-31",
+  "2026-11-01",
+  "2026-11-02",
+  "2026-11-03",
+  "2026-11-04",
+  "2026-11-05",
+  "2026-11-06",
+  "2026-11-07",
+  "2026-11-08",
+  "2026-11-09",
+  "2026-11-10",
+  "2026-11-11",
+  "2026-11-12",
+  "2026-11-13",
+  "2026-11-14",
+  "2026-11-15",
+  "2026-11-16",
+  "2026-11-17",
+  "2026-11-18",
+]
+
+const chartData = chartDates.map((date, index) => ({
+  date,
+  values: { humans: humans[index] ?? 0, agents: agents[index] ?? 0 },
+}))
 
 const metrics = [
   { label: "Human visitors", value: "4", delta: "0%", tone: "flat" as const },
@@ -135,18 +178,18 @@ export default function AnalyticsPage() {
               ))}
             </div>
 
-            <Chart title="Views over time" className="gap-0 pb-0 shadow-weak">
-              <ChartTimeSeries
-                labels={labels}
-                series={[
-                  { name: "Humans", data: humans, tone: 1 },
-                  { name: "Agents", data: agents, tone: 2 },
-                ]}
-                height={260}
-                showLegend={false}
-                valueFormatter={(value) => String(Math.round(value))}
-                ariaLabel="Views over time from 20 October to 18 November: 4 human views, 0 agent views."
-              />
+            <Chart
+              className="justify-self-stretch"
+              data={chartData}
+              series={[
+                { key: "humans", label: "Humans" },
+                { key: "agents", label: "Agents" },
+              ]}
+            >
+              <ChartHeader>
+                <ChartTitle>Views over time</ChartTitle>
+              </ChartHeader>
+              <ChartLines />
               <ul className="mt-2 flex rounded-b-lg border-t border-border bg-muted">
                 <li className="flex h-10 w-1/2 items-center justify-between px-4">
                   <span className="flex items-center gap-1.5 text-meta-sm text-muted-foreground">

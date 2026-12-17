@@ -1,101 +1,117 @@
-import { FrameDefaultDemo } from "@/components/examples/frame/default"
-import { FrameUncaptionedDemo } from "@/components/examples/frame/uncaptioned"
-import { FrameFramedMediaDemo } from "@/components/examples/frame/framed-media"
-import { FrameEdgeToEdgeScreenshotDemo } from "@/components/examples/frame/edge-to-edge-screenshot"
+import { FrameImagePairDemo } from "@/components/examples/frame/image-pair"
+import { FrameImageWithCaptionDemo } from "@/components/examples/frame/image-with-caption"
+import { FrameMixedContentDemo } from "@/components/examples/frame/mixed-content"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { FramePlayground } from "@/components/playgrounds/frame"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "frame",
   title: "Frame",
   description:
-    "用灰色下沉背景包住示例、截图或视频的容器，可选图注。适合展示 UI 片段和媒体预览，与正文保持视觉间距。",
+    "A gray box around an example, a screenshot, or a video, with an optional caption inside the box below the content.",
   group: "Components",
+  playground: <FramePlayground />,
   examples: [
     {
-      id: "default",
-      title: "Captioned example",
+      id: "image-with-caption",
+      title: "Image with a caption",
       description:
-        "Frame 给内容加灰色边框、圆角和 p-2 内边距；caption 渲染在下方 figcaption 中。",
-      render: <FrameDefaultDemo />,
-      code: exampleSources["frame/default"],
+        "A single image fills the frame with no padding. The caption sits inside the box, under the image.",
+      render: <FrameImageWithCaptionDemo />,
+      code: exampleSources["frame/image-with-caption"],
     },
     {
-      id: "uncaptioned",
-      title: "Uncaptioned frame",
+      id: "mixed-content",
+      title: "Mixed content",
       description:
-        "不传 caption 时不渲染 figcaption，只保留媒体容器。",
-      render: <FrameUncaptionedDemo />,
-      code: exampleSources["frame/uncaptioned"],
+        "Text and other components keep 12px padding and stack with 16px between them.",
+      render: <FrameMixedContentDemo />,
+      code: exampleSources["frame/mixed-content"],
     },
     {
-      id: "framed-media",
-      title: "Framed media",
+      id: "image-pair",
+      title: "Several images",
       description:
-        "直接子元素 img / video 会被铺满宽度并加圆角；默认内边距让媒体与边框保持间距。",
-      render: <FrameFramedMediaDemo />,
-      code: exampleSources["frame/framed-media"],
+        "Two or more images and nothing else: each fills the width, 4px apart.",
+      render: <FrameImagePairDemo />,
+      code: exampleSources["frame/image-pair"],
     },
   ],
-  anatomy: `<Frame caption="Dashboard overview">
-  <img src="/screenshot.png" alt="Dashboard overview" />
+  anatomy: `<Frame className="w-full max-w-120">
+  <FrameContent>
+    <img
+      alt="The dashboard home page with the analytics panel open"
+      className="block h-auto w-full"
+      height={720}
+      src={screenshot}
+      width={1280}
+    />
+  </FrameContent>
+  <FrameCaption>
+    The analytics panel. The{" "}
+    <Link className="text-14-regular" href="/docs/analytics">
+      analytics guide
+    </Link>{" "}
+    explains each chart.
+  </FrameCaption>
 </Frame>`,
   props: [
     {
-      part: "Frame",
+      part: "Root",
       props: [
         {
-          name: "caption",
-          type: "ReactNode",
-          description: "可选图注，渲染在 figure 底部的 figcaption。",
+          name: "...props",
+          type: 'ComponentProps<"figure">',
+          description: "No variants.",
         },
+      ],
+    },
+    {
+      part: "Content",
+      props: [
         {
-          name: "contentClassName",
-          type: "string",
-          description: "覆盖内部灰色容器的布局类，例如截图贴边时用 p-0。",
+          name: "...props",
+          type: 'ComponentProps<"div">',
+          description: "Stacks its children 16px apart.",
         },
+      ],
+    },
+    {
+      part: "Caption",
+      props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "示例、截图、video 或 iframe。",
+          name: "...props",
+          type: 'ComponentProps<"figcaption">',
+          description:
+            'Sets dir="auto" unless you pass dir. Editor props such as contentEditable go here.',
         },
       ],
     },
   ],
-  keys: [{ keys: "—", action: "无键盘交互；内部视频或控件保留自身键盘行为" }],
-  stylingHooks: [
-    { name: 'data-slot="frame"', description: "figure 根元素。" },
-    { name: 'data-slot="frame-content"', description: "灰色边框容器。" },
-    { name: 'data-slot="frame-caption"', description: "figcaption 图注。" },
-  ],
-  classNameContract: [
-    {
-      part: "Frame",
-      accepts: "width, max-width, margin, placement",
-      guidance: "只改布局。背景、边框、圆角和内边距由组件决定。",
-    },
-    {
-      part: "Frame contentClassName",
-      accepts: "padding, height, aspect, layout",
-      guidance: "贴边媒体可传 p-0；不要改背景色或边框颜色。",
-    },
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+    ],
+  },
   accessibility: [
-    "使用原生 figure 和 figcaption，图注与媒体有语义关联。",
-    "Frame 内的图片必须提供 alt；视频提供 controls 和可访问标题。",
-    "caption 应描述图的内容或来源，不要只是重复文件名。",
+    "Only Firefox names the figure from its Caption; Chromium and WebKit read the caption as text. Pass aria-label to Root only when the figure needs a name, and alt on the image.",
   ],
   gotchas: [
-    "默认内部容器有 p-2 内边距；全幅截图或视频通常通过 contentClassName=\"p-0\" 贴边。",
-    "Frame 不提供点击放大或灯箱；需要内容图片缩放时使用 Image 组件。",
-    "直接子元素 img / video 会被样式铺满宽度并加圆角；嵌套深层 div 时需要自己控制宽高。",
-  ],
-  patterns: [
-    {
-      title: "Edge-to-edge screenshot",
-      description: "截图用 p-0 去掉内边距，图注仍保留在图外。",
-      render: <FrameEdgeToEdgeScreenshotDemo />,
-      code: exampleSources["frame/edge-to-edge-screenshot"],
-    },
+    "Put Caption last in Root: HTML allows a figcaption only as the first or last child of a figure.",
+    "Content is a one-column grid. An img with its own width and height keeps that size at the inline start; add w-full h-auto to fill the frame. Frame does not center media.",
+    "Content pads by 12px and clips to a 6px inner corner. When its only child is an img, picture, video, or iframe, the padding drops to 0: the media sits 4px inside the frame and a Caption follows 4px below. A wrapper around the media (a zoom button, a div) keeps the 12px padding.",
+    "Two or more img, picture, or video with nothing else also drop the padding: each fills the width with height: auto (small images scale up), 4px apart. A paragraph, raw text, or an iframe beside them restores the padding and leaves each media element at its own size. Raw text beside a single image keeps the padding too.",
+    "Content sets its direct children's block margins to 0, so margins you add there do nothing. Inside .folium or .prose its text follows the surrounding type (including --folium-*); elsewhere it is text-15-regular and text-main-base.",
+    "Caption is 14/20. A Link inside renders 15/24 unless you pass className=\"text-14-regular\". Do not end the caption with a period right after the link. Caption p children lose their margins and sit 8px apart, so rendered Markdown works as is.",
+    "Long words and URLs wrap. A child that must not wrap, such as a code line, needs its own overflow-x-auto scroller with tabIndex={0}.",
+    "Do not nest a Frame in a Frame: both use the same fill, so the inner box has no edge.",
+    "Set autoPlay, muted, loop and controls on the video yourself.",
   ],
 })

@@ -3,37 +3,35 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import {
   Embed,
-  EmbedAction,
   EmbedContent,
   EmbedDescription,
   EmbedIcon,
+  EmbedKind,
+  EmbedLink,
   EmbedMeta,
+  EmbedThumbnail,
+  EmbedTile,
   EmbedTitle,
 } from "./embed"
 
 describe("Embed", () => {
-  it("renders a file card with all low-level parts", () => {
-    render(
+  it("renders a file card with a tile, content, and metadata", () => {
+    const { container } = render(
       <Embed>
-        <EmbedIcon>
-          <span data-testid="file-icon" />
-        </EmbedIcon>
+        <EmbedTile />
         <EmbedContent>
           <EmbedTitle>design-system.pdf</EmbedTitle>
           <EmbedDescription>Brand guidelines, 2026 edition.</EmbedDescription>
           <EmbedMeta>2.4 MB · PDF</EmbedMeta>
         </EmbedContent>
-        <EmbedAction>↗</EmbedAction>
       </Embed>
     )
 
-    expect(document.querySelector('[data-slot="embed"]')).toHaveAttribute(
-      "data-slot",
+    expect(container.querySelector('[data-slot="embed"]')).toHaveAttribute(
+      "data-component-item",
       "embed"
     )
-    expect(document.querySelector('[data-slot="embed-icon"]')).toContainElement(
-      screen.getByTestId("file-icon")
-    )
+    expect(container.querySelector('[data-slot="embed-tile"]')).toBeInTheDocument()
     expect(screen.getByText("design-system.pdf")).toHaveAttribute(
       "data-slot",
       "embed-title"
@@ -46,33 +44,61 @@ describe("Embed", () => {
       "data-slot",
       "embed-meta"
     )
-    expect(document.querySelector('[data-slot="embed-action"]')).toHaveTextContent(
-      "↗"
-    )
   })
 
-  it("renders a link card through the render prop and handles clicks", async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn((event: React.MouseEvent) => event.preventDefault())
-
-    render(
-      <Embed
-        interactive
-        render={<a href="https://minthe.dev" />}
-        onClick={onClick}
-      >
+  it("renders an icon, kind, and thumbnail", () => {
+    const { container } = render(
+      <Embed>
+        <EmbedIcon>
+          <span data-testid="icon" />
+        </EmbedIcon>
         <EmbedContent>
-          <EmbedTitle>Minthe docs</EmbedTitle>
+          <EmbedTitle>Minthe</EmbedTitle>
+          <EmbedMeta>
+            <EmbedKind>Website</EmbedKind>
+          </EmbedMeta>
+        </EmbedContent>
+        <EmbedThumbnail>
+          <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+        </EmbedThumbnail>
+      </Embed>
+    )
+
+    expect(container.querySelector('[data-slot="embed-icon"]')).toContainElement(
+      screen.getByTestId("icon")
+    )
+    expect(screen.getByText("Website")).toHaveAttribute(
+      "data-slot",
+      "embed-kind"
+    )
+    expect(
+      container.querySelector('[data-slot="embed-thumbnail"] img')
+    ).toBeInTheDocument()
+  })
+
+  it("renders a link card and marks broken embeds", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+
+    const { container } = render(
+      <Embed broken>
+        <EmbedContent>
+          <EmbedTitle>
+            <EmbedLink href="https://minthe.dev" onClick={onClick}>
+              Minthe docs
+            </EmbedLink>
+          </EmbedTitle>
           <EmbedMeta>minthe.dev</EmbedMeta>
         </EmbedContent>
       </Embed>
     )
 
-    const link = screen.getByRole("link", { name: /Minthe docs/ })
+    expect(container.querySelector('[data-slot="embed"]')).toHaveAttribute(
+      "data-broken"
+    )
+    const link = screen.getByRole("link", { name: "Minthe docs" })
     expect(link).toHaveAttribute("href", "https://minthe.dev")
-    expect(link).toHaveAttribute("data-slot", "embed")
-    expect(link).toHaveAttribute("data-interactive", "")
-
+    expect(link).toHaveAttribute("data-slot", "embed-link")
     await user.click(link)
     expect(onClick).toHaveBeenCalledOnce()
   })

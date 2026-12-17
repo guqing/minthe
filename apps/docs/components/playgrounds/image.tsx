@@ -1,0 +1,40 @@
+"use client"
+
+import { Image, ImageMedia } from "@minthe/ui/image"
+import { PlaygroundPanel } from "@/components/playground/playground-panel"
+
+const code = `import { Image, ImageMedia } from "@minthe/ui/image";
+
+<Image className="w-full max-w-100">
+  <ImageMedia>
+    <img
+      alt="Mint leaves on a dark background"
+      height={768}
+      loading="lazy"
+      src="/changelog/mint-leaves.jpg"
+      width={1376}
+    />
+  </ImageMedia>
+</Image>`
+
+export function ImagePlayground() {
+  return (
+    <PlaygroundPanel
+      language="tsx"
+      code={code}
+      preview={
+        <Image className="w-full max-w-100">
+          <ImageMedia>
+            <img
+              alt="Mint leaves on a dark background"
+              height={768}
+              loading="lazy"
+              src="/changelog/mint-leaves.jpg"
+              width={1376}
+            />
+          </ImageMedia>
+        </Image>
+      }
+    />
+  )
+}

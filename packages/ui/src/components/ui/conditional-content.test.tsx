@@ -1,52 +1,53 @@
 import { render, screen } from "@testing-library/react"
 import { describe, expect, it } from "vitest"
-import { ConditionalContent } from "./conditional-content"
+import {
+  ConditionalContent,
+  ConditionalContentContent,
+  ConditionalContentDescription,
+  ConditionalContentHeader,
+  ConditionalContentTitle,
+} from "./conditional-content"
 
 describe("ConditionalContent", () => {
-  it("renders a striped note with default label", () => {
+  it("renders a striped group with a header and body", () => {
     const { container } = render(
-      <ConditionalContent>Only visible to beta readers.</ConditionalContent>
-    )
-
-    const root = screen.getByRole("note")
-    expect(root).toHaveAttribute("data-slot", "conditional-content")
-    expect(root.style.backgroundImage).toContain("repeating-linear-gradient")
-    expect(root.style.backgroundImage).toContain("var(--muted)")
-    expect(root.style.backgroundImage).toContain("var(--surface-sunken)")
-    expect(screen.getByText("Conditional content")).toBeInTheDocument()
-    expect(screen.getByText("Only visible to beta readers.")).toBeInTheDocument()
-    expect(
-      container.querySelector('[data-slot="conditional-content-body"]')
-    ).toBeInTheDocument()
-  })
-
-  it("renders an audience badge and custom label", () => {
-    render(
-      <ConditionalContent label="Internal only" audience="Enterprise plan">
-        Private notes.
+      <ConditionalContent>
+        <ConditionalContentHeader>
+          <ConditionalContentTitle>Internal only</ConditionalContentTitle>
+          <ConditionalContentDescription>Enterprise plan</ConditionalContentDescription>
+        </ConditionalContentHeader>
+        <ConditionalContentContent data-folium-flow="prose">
+          Private notes.
+        </ConditionalContentContent>
       </ConditionalContent>
     )
 
+    const root = screen.getByRole("group")
+    expect(root).toHaveAttribute("data-slot", "conditional-content")
+    expect(root).toHaveAttribute("data-component-item", "conditional-content")
+    expect(root.className).toContain("bg-[repeating-linear-gradient")
     expect(screen.getByText("Internal only")).toHaveAttribute(
       "data-slot",
-      "conditional-content-label"
+      "conditional-content-title"
     )
     expect(screen.getByText("Enterprise plan")).toHaveAttribute(
       "data-slot",
-      "conditional-content-audience"
+      "conditional-content-description"
     )
+    expect(
+      container.querySelector('[data-component-item="conditional-content-stroke"]')
+    ).toBeInTheDocument()
+    const body = container.querySelector(
+      '[data-slot="conditional-content-body"]'
+    )
+    expect(body).toHaveTextContent("Private notes.")
+    expect(body).toHaveAttribute("data-folium-flow", "prose")
   })
 
-  it("can hide the header when label is null", () => {
+  it("accepts a custom role", () => {
     render(
-      <ConditionalContent label={null} audience={null}>
-        Bare block.
-      </ConditionalContent>
+      <ConditionalContent role="note">Visible to beta readers.</ConditionalContent>
     )
-
-    expect(
-      document.querySelector('[data-slot="conditional-content-header"]')
-    ).not.toBeInTheDocument()
-    expect(screen.getByText("Bare block.")).toBeInTheDocument()
+    expect(screen.getByRole("note")).toBeInTheDocument()
   })
 })

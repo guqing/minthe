@@ -1,55 +1,60 @@
-import { render, screen } from "@testing-library/react"
-import { describe, expect, it } from "vitest"
+import { render, screen, waitFor } from "@testing-library/react"
+import { afterEach, describe, expect, it, vi } from "vitest"
 import { MiddleTruncation } from "./middle-truncation"
 
+const originalClientWidth = Object.getOwnPropertyDescriptor(
+  HTMLElement.prototype,
+  "clientWidth"
+)
+
+afterEach(() => {
+  vi.restoreAllMocks()
+  if (originalClientWidth) {
+    Object.defineProperty(HTMLElement.prototype, "clientWidth", originalClientWidth)
+  }
+})
+
+function mockWidth(width: number) {
+  Object.defineProperty(HTMLElement.prototype, "clientWidth", {
+    configurable: true,
+    get: () => width,
+  })
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+    font: "",
+    measureText: (text: string) => ({ width: text.length * 6 }),
+  } as unknown as CanvasRenderingContext2D)
+}
+
 describe("MiddleTruncation", () => {
-  it("leaves short strings untouched", () => {
-    render(<MiddleTruncation value="docs/intro" start={8} end={8} />)
-
-    const element = screen.getByText("docs/intro")
-    expect(element).toHaveAttribute("data-slot", "middle-truncation")
-    expect(element).not.toHaveAttribute("data-truncated")
-    expect(element).not.toHaveAttribute("title")
-  })
-
-  it("cuts the middle while keeping start and end visible", () => {
+  it("keeps the full text in the DOM and marks the root", async () => {
+    mockWidth(120)
     render(
-      <MiddleTruncation
-        value="0123456789abcdefghij"
-        start={6}
-        end={4}
-      />
+      <MiddleTruncation>docs/components/middle-truncation</MiddleTruncation>
     )
 
-    const element = screen.getByText("012345…ghij")
-    expect(element).toHaveAttribute("data-truncated", "")
-    expect(element).toHaveAttribute("title", "0123456789abcdefghij")
-    expect(element).toHaveClass("whitespace-nowrap")
+    const root = document.querySelector('[data-slot="middle-truncation"]')
+    await waitFor(() => expect(root).toHaveAttribute("data-measured"))
+    await waitFor(() => expect(root).toHaveAttribute("data-truncated"))
+    expect(root).toHaveTextContent("docs/components/middle-truncation")
+    expect(root).toHaveClass("whitespace-nowrap")
   })
 
-  it("uses the default 8/8 character budget", () => {
+  it("reports truncation changes to the parent", async () => {
+    mockWidth(120)
+    const onTruncatedChange = vi.fn()
     render(
-      <MiddleTruncation value="sk_sample_0123456789abcdefghijklmnop" />
+      <MiddleTruncation onTruncatedChange={onTruncatedChange}>
+        a-very-long-identifier-that-needs-the-middle-removed
+      </MiddleTruncation>
     )
 
-    expect(
-      screen.getByText("sk_live_…ijklmnop")
-    ).toBeInTheDocument()
+    await waitFor(() => expect(onTruncatedChange).toHaveBeenCalledWith(true))
   })
 
-  it("supports a custom ellipsis and explicit title", () => {
-    render(
-      <MiddleTruncation
-        value="https://example.com/very/long/path"
-        start={8}
-        end={8}
-        ellipsis="..."
-        title="Full URL"
-      />
+  it("renders the script helper", () => {
+    const { container } = render(
+      <MiddleTruncation>short</MiddleTruncation>
     )
-
-    expect(
-      screen.getByText("https://...ong/path")
-    ).toHaveAttribute("title", "Full URL")
+    expect(container.querySelector('[data-slot="middle-truncation"]')).toBeInTheDocument()
   })
 })

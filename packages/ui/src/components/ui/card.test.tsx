@@ -3,36 +3,43 @@ import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import {
   Card,
-  CardAction,
+  CardContent,
   CardDescription,
   CardFooter,
-  CardHeader,
+  CardGroup,
   CardIcon,
-  CardMedia,
+  CardImage,
+  CardLink,
   CardTitle,
 } from "./card"
 
 describe("Card", () => {
-  it("renders all card parts with data-slot", () => {
-    render(
-      <Card>
-        <CardHeader icon={<span data-testid="icon" />}>
+  it("renders every part with its variant and orientation", () => {
+    const { container } = render(
+      <Card variant="background" orientation="vertical">
+        <CardIcon>
+          <span data-testid="icon" />
+        </CardIcon>
+        <CardImage>
+          <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />
+        </CardImage>
+        <CardContent>
           <CardTitle>Release notes</CardTitle>
           <CardDescription>What changed this week.</CardDescription>
-          <CardAction>
-            <button type="button">More</button>
-          </CardAction>
-        </CardHeader>
+        </CardContent>
         <CardFooter>
           <button type="button">Open</button>
         </CardFooter>
       </Card>
     )
 
-    expect(document.querySelector('[data-slot="card"]')).toBeInTheDocument()
-    expect(
-      document.querySelector('[data-slot="card-header"]')
-    ).toBeInTheDocument()
+    const root = container.querySelector('[data-slot="card"]')
+    expect(root).toHaveAttribute("data-variant", "background")
+    expect(root).toHaveAttribute("data-orientation", "vertical")
+    expect(container.querySelector('[data-slot="card-icon"]')).toContainElement(
+      screen.getByTestId("icon")
+    )
+    expect(container.querySelector('[data-slot="card-image"]')).toBeInTheDocument()
     expect(screen.getByText("Release notes")).toHaveAttribute(
       "data-slot",
       "card-title"
@@ -41,65 +48,51 @@ describe("Card", () => {
       "data-slot",
       "card-description"
     )
-    expect(
-      document.querySelector('[data-slot="card-action"]')
-    ).toBeInTheDocument()
-    expect(document.querySelector('[data-slot="card-icon"]')).toContainElement(
-      screen.getByTestId("icon")
-    )
-    expect(
-      document.querySelector('[data-slot="card-footer"]')
-    ).toBeInTheDocument()
+    expect(container.querySelector('[data-slot="card-footer"]')).toBeInTheDocument()
   })
 
-  it("renders a stretched title link over the card", () => {
+  it("renders a link and stretches it over the card", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
     render(
       <Card>
-        <CardHeader>
-          <CardTitle href="/docs/changelog" stretched>
-            Changelog
+        <CardContent>
+          <CardTitle>
+            <CardLink href="/docs/changelog" onClick={onClick}>
+              Changelog
+            </CardLink>
           </CardTitle>
-        </CardHeader>
+        </CardContent>
       </Card>
     )
 
     const link = screen.getByRole("link", { name: "Changelog" })
     expect(link).toHaveAttribute("href", "/docs/changelog")
-    expect(link).toHaveAttribute("data-slot", "card-title-link")
-    expect(link).toHaveAttribute("data-stretched", "")
+    expect(link).toHaveAttribute("data-slot", "card-link")
     expect(link).toHaveClass("after:absolute", "after:inset-0")
+    await user.click(link)
+    expect(onClick).toHaveBeenCalledOnce()
   })
 
-  it("supports media, inline icon and footer CTAs", async () => {
-    const user = userEvent.setup()
-    const onClick = vi.fn()
-
+  it("renders a joined group as a list", () => {
     render(
-      <Card>
-        <CardMedia>
-          <div data-testid="media" />
-        </CardMedia>
-        <CardHeader>
-          <CardIcon data-testid="standalone-icon" />
-          <CardTitle>Card title</CardTitle>
-        </CardHeader>
-        <CardFooter>
-          <button type="button" onClick={onClick}>
-            Get started
-          </button>
-        </CardFooter>
-      </Card>
+      <CardGroup joined columns={2}>
+        <Card>
+          <CardContent>
+            <CardTitle>One</CardTitle>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardContent>
+            <CardTitle>Two</CardTitle>
+          </CardContent>
+        </Card>
+      </CardGroup>
     )
 
-    expect(screen.getByTestId("media").parentElement).toHaveAttribute(
-      "data-slot",
-      "card-media"
-    )
-    expect(screen.getByTestId("standalone-icon")).toHaveAttribute(
-      "data-slot",
-      "card-icon"
-    )
-    await user.click(screen.getByRole("button", { name: "Get started" }))
-    expect(onClick).toHaveBeenCalledOnce()
+    expect(screen.getByRole("list")).toHaveAttribute("data-slot", "card-group-grid")
+    expect(screen.getAllByRole("listitem")).toHaveLength(2)
+    expect(screen.getByText("One")).toBeInTheDocument()
+    expect(screen.getByText("Two")).toBeInTheDocument()
   })
 })

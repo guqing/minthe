@@ -1,84 +1,53 @@
-import { render, screen, waitFor } from "@testing-library/react"
-import { describe, expect, it, vi } from "vitest"
-import { Formula, FormulaBlock, FormulaInline } from "./formula"
+import { render, screen } from "@testing-library/react"
+import { describe, expect, it } from "vitest"
+import {
+  FormulaBlock,
+  FormulaError,
+  FormulaInline,
+  FormulaLabel,
+  FormulaText,
+} from "./formula"
 
 describe("Formula", () => {
-  it("renders an inline formula with KaTeX after lazy loading", async () => {
-    const { container } = render(
-      <FormulaInline ariaLabel="Pythagorean theorem">
-        {"a^2 + b^2 = c^2"}
+  it("renders an inline formula", () => {
+    render(
+      <FormulaInline>
+        <FormulaText>a² + b² = c²</FormulaText>
       </FormulaInline>
     )
 
-    await waitFor(
-      () =>
-        expect(
-          container.querySelector('[data-slot="formula"][data-state="ready"]')
-        ).toBeInTheDocument(),
-      { timeout: 10000 }
+    expect(screen.getByText("a² + b² = c²")).toHaveAttribute(
+      "data-slot",
+      "formula-text"
     )
-    expect(container.querySelector(".katex")).toBeInTheDocument()
     expect(
-      container.querySelector('[data-slot="formula-content"]')
-    ).toHaveAttribute("data-rendered", "")
-    const root = container.querySelector('[data-slot="formula"]')
-    expect(root).toHaveAttribute("role", "math")
-    expect(root).toHaveAttribute("aria-label", "Pythagorean theorem")
-    expect(container.querySelector("math")).not.toBeNull()
-    expect(container.querySelector(".katex-mathml")).toBeInTheDocument()
+      document.querySelector('[data-slot="formula-inline"]')
+    ).toHaveAttribute("data-folium-inline")
   })
 
-  it("renders a block card with a label", async () => {
-    const { container } = render(
-      <FormulaBlock label="Gaussian integral" ariaLabel="Gaussian integral">
-        {"\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx = \\sqrt{\\pi}"}
+  it("renders a focusable block with an accessible label", () => {
+    render(
+      <FormulaBlock aria-label="Gaussian integral">
+        <FormulaLabel>Gaussian integral</FormulaLabel>
+        <FormulaText>∫ e^-x² dx = √π</FormulaText>
       </FormulaBlock>
     )
 
-    expect(screen.getByText("Gaussian integral")).toBeInTheDocument()
     expect(
-      container.querySelector('[data-slot="formula-card"]')
+      document.querySelector('[data-slot="formula-block"]')
     ).toBeInTheDocument()
+    const content = screen.getByRole("group", { name: "Gaussian integral" })
+    expect(content).toHaveAttribute("tabindex", "0")
+    expect(content).toHaveAttribute("dir", "ltr")
     expect(
-      container.querySelector('[data-slot="formula"]')
-    ).toHaveAttribute("data-variant", "block")
-
-    await waitFor(
-      () => expect(container.querySelector(".katex-display")).toBeInTheDocument(),
-      { timeout: 10000 }
-    )
+      document.querySelector('[data-slot="formula-label"]')
+    ).toBeInTheDocument()
   })
 
-  it("falls back to source text when the formula cannot be parsed", async () => {
-    const onError = vi.fn()
-    const { container } = render(
-      <Formula tex={"\\frac{1"} onError={onError} />
-    )
-
-    await waitFor(
-      () =>
-        expect(
-          container.querySelector('[data-slot="formula"][data-state="error"]')
-        ).toBeInTheDocument(),
-      { timeout: 10000 }
-    )
-    const fallback = container.querySelector(
-      '[data-slot="formula-fallback"]'
-    )
-    expect(fallback).toHaveTextContent("\\frac{1")
-    expect(onError).toHaveBeenCalled()
-  })
-
-  it("supports the generic Formula component in block mode", async () => {
-    const { container } = render(
-      <Formula variant="block" tex={"E = mc^2"} />
-    )
-    expect(
-      container.querySelector('[data-slot="formula"]')
-    ).toHaveAttribute("data-variant", "block")
-    await waitFor(
-      () => expect(container.querySelector(".katex")).toBeInTheDocument(),
-      { timeout: 10000 }
+  it("renders an error fallback", () => {
+    render(<FormulaError>{"\\frac{1"}</FormulaError>)
+    expect(document.querySelector('[data-slot="formula-error"]')).toHaveTextContent(
+      "\\frac{1"
     )
   })
 })
