@@ -9,9 +9,12 @@ import {
   MenuGroup,
   MenuItem,
   MenuLabel,
+  MenuLinkItem,
   MenuRadioGroup,
   MenuRadioItem,
   MenuSeparator,
+  MenuSubmenu,
+  MenuSubmenuTrigger,
   MenuTrigger,
 } from "./menu"
 
@@ -112,5 +115,51 @@ describe("Menu", () => {
     expect(onOpenChange).toHaveBeenCalled()
     expect(onOpenChange.mock.calls[0]?.[0]).toBe(false)
     expect(screen.getByRole("menu")).toBeInTheDocument()
+  })
+
+  it("renders link items as menu items with href", async () => {
+    const user = userEvent.setup()
+    render(
+      <Menu>
+        <MenuTrigger render={<Button variant="secondary" size="base" />}>
+          Open
+        </MenuTrigger>
+        <MenuContent>
+          <MenuLinkItem href="/settings">Settings</MenuLinkItem>
+        </MenuContent>
+      </Menu>
+    )
+
+    await user.click(screen.getByRole("button", { name: "Open" }))
+    const link = await screen.findByRole("menuitem", { name: "Settings" })
+    expect(link).toHaveAttribute("href", "/settings")
+  })
+
+  it("opens a submenu from the submenu trigger", async () => {
+    const user = userEvent.setup()
+    render(
+      <Menu>
+        <MenuTrigger render={<Button variant="secondary" size="base" />}>
+          Open
+        </MenuTrigger>
+        <MenuContent>
+          <MenuSubmenu>
+            <MenuSubmenuTrigger>More</MenuSubmenuTrigger>
+            <MenuContent>
+              <MenuItem>Archive</MenuItem>
+            </MenuContent>
+          </MenuSubmenu>
+        </MenuContent>
+      </Menu>
+    )
+
+    await user.click(screen.getByRole("button", { name: "Open" }))
+    const trigger = await screen.findByRole("menuitem", { name: "More" })
+    expect(trigger).toHaveAttribute("aria-haspopup", "menu")
+
+    await user.click(trigger)
+    expect(
+      await screen.findByRole("menuitem", { name: "Archive" })
+    ).toBeInTheDocument()
   })
 })

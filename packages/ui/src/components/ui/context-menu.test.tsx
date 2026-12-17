@@ -54,12 +54,21 @@ describe("ContextMenu", () => {
     )
   })
 
-  it("closes on Escape and keeps keyboard focus inside the menu", async () => {
+  it("moves focus into the menu, highlights with ArrowDown, and closes on Escape", async () => {
     const user = userEvent.setup()
     render(<Demo />)
 
     fireEvent.contextMenu(screen.getByText("Right click here"))
-    expect(await screen.findByRole("menu")).toBeInTheDocument()
+    const menu = await screen.findByRole("menu")
+
+    await waitFor(() => expect(menu.contains(document.activeElement)).toBe(true))
+
+    await user.keyboard("{ArrowDown}")
+    await waitFor(() =>
+      expect(
+        screen.getByRole("menuitem", { name: "Duplicate" })
+      ).toHaveAttribute("data-highlighted", "")
+    )
 
     await user.keyboard("{Escape}")
     await waitFor(() =>

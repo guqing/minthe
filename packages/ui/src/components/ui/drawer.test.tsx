@@ -9,6 +9,7 @@ import {
   DrawerDescription,
   DrawerFooter,
   DrawerHeader,
+  DrawerSwipeArea,
   DrawerTitle,
   DrawerTrigger,
 } from "./drawer"
@@ -99,5 +100,24 @@ describe("Drawer", () => {
     expect(onOpenChange).toHaveBeenCalled()
     expect(onOpenChange.mock.calls[0]?.[0]).toBe(false)
     expect(screen.getByRole("dialog")).toBeInTheDocument()
+  })
+
+  it("exposes the default right swipe direction and renders DrawerSwipeArea", async () => {
+    render(
+      <Drawer defaultOpen>
+        <DrawerSwipeArea data-testid="swipe-area" className="w-4" />
+        <DrawerContent>
+          <DrawerHeader>
+            <DrawerTitle>Edge panel</DrawerTitle>
+            <DrawerDescription>Default direction.</DrawerDescription>
+          </DrawerHeader>
+        </DrawerContent>
+      </Drawer>
+    )
+
+    const dialog = await screen.findByRole("dialog")
+    expect(dialog).toHaveAttribute("data-swipe-direction", "right")
+    const swipeArea = screen.getByTestId("swipe-area")
+    expect(swipeArea).toHaveAttribute("data-slot", "drawer-swipe-area")
   })
 })

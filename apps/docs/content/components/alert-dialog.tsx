@@ -87,12 +87,6 @@ export default defineComponentDoc({
           type: "(open, eventDetails) => void",
           description: "开关回调，保留 Base UI 的 reason 和 event。",
         },
-        {
-          name: "disablePointerDismissal",
-          type: "boolean",
-          default: "false",
-          description: "禁止点击外部区域关闭。",
-        },
       ],
     },
     {
@@ -180,7 +174,7 @@ export default defineComponentDoc({
   ],
   accessibility: [
     "AlertDialogContent 暴露 role=\"alertdialog\"，由 AlertDialogTitle 提供可访问名称，Description 提供描述。",
-    "打开时焦点被限制在对话框内；默认按 Escape 关闭，需要强制确认时可用 disablePointerDismissal 等选项限制外部关闭。",
+    "AlertDialog 固定为模态，点击外部不会关闭；Escape 或关闭动作按钮会关闭并把焦点还给触发器。",
     "触发器和动作按钮用 Button render 组合，保留原生按钮语义和焦点样式。",
     "破坏性操作优先用 destructive Button，并在标题或说明里明确后果。",
   ],

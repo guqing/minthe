@@ -14,7 +14,8 @@ export default defineComponentDoc({
     {
       id: "basic",
       title: "Right click",
-      description: "ContextMenuTrigger 包裹可交互区域，右键打开菜单。",
+      description:
+        "ContextMenuTrigger 默认无视觉样式，示例用卡片表面类包裹可交互区域，右键打开菜单。",
       render: <ContextMenuDemo />,
       code: `<ContextMenu>
   <ContextMenuTrigger>
@@ -93,7 +94,8 @@ export default defineComponentDoc({
         {
           name: "className",
           type: "string",
-          description: "只接受尺寸、margin、grid 等布局类。",
+          description:
+            "触发区域默认无样式；可按需加布局类，或像示例一样加卡片表面类。",
         },
       ],
     },
@@ -160,8 +162,9 @@ export default defineComponentDoc({
   classNameContract: [
     {
       part: "ContextMenuTrigger",
-      accepts: "width, height, min-height, margin, grid placement",
-      guidance: "默认带边框和内边距；通过 className 只调整尺寸和布局。",
+      accepts: "width, height, min-height, margin, grid placement（默认无视觉样式）",
+      guidance:
+        "ContextMenuTrigger 默认不附带卡片样式；需要可见表面时由调用方或示例组合表面类。",
     },
     {
       part: "ContextMenuContent",

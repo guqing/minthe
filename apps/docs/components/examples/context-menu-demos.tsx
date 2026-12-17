@@ -14,7 +14,7 @@ import {
 export function ContextMenuDemo() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="max-w-sm">
+      <ContextMenuTrigger className="flex min-h-28 w-full max-w-sm items-center justify-center rounded-lg border border-border bg-surface-raised p-4 text-body text-muted-foreground select-none">
         Right-click anywhere in this area
       </ContextMenuTrigger>
       <ContextMenuContent>
@@ -35,7 +35,7 @@ export function ContextMenuDemo() {
 export function ContextMenuCheckableDemo() {
   return (
     <ContextMenu>
-      <ContextMenuTrigger className="max-w-sm">
+      <ContextMenuTrigger className="flex min-h-28 w-full max-w-sm items-center justify-center rounded-lg border border-border bg-surface-raised p-4 text-body text-muted-foreground select-none">
         Right-click to choose a view
       </ContextMenuTrigger>
       <ContextMenuContent>

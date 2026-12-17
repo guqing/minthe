@@ -15,7 +15,7 @@ export default defineComponentDoc({
       id: "side",
       title: "Side sheet",
       description:
-        "默认从右侧滑出；DrawerContent 内置遮罩、视口和可选关闭按钮。",
+        "默认从右侧滑出并向右滑动关闭；DrawerContent 内置遮罩、视口和可选关闭按钮。",
       render: <DrawerDemo />,
       code: `<Drawer>
   <DrawerTrigger render={<Button variant="secondary" size="base" />}>
@@ -96,8 +96,8 @@ export default defineComponentDoc({
         {
           name: "swipeDirection",
           type: '"up" | "down" | "left" | "right"',
-          default: '"down"',
-          description: "滑动手势关闭抽屉的方向，与 side 配合设置。",
+          default: '"right"',
+          description: "滑动手势关闭抽屉的方向，默认与 DrawerContent 的 side=\"right\" 一致。",
         },
         {
           name: "modal",
@@ -222,8 +222,8 @@ export default defineComponentDoc({
     "滑动关闭是附加手势，键盘和按钮关闭路径必须始终可用。",
   ],
   gotchas: [
-    "Drawer 的视觉方向由 DrawerContent 的 side 决定，而关闭手势由 Drawer 的 swipeDirection 决定；底部抽屉通常两边都设 down。",
-    "默认从右侧滑出；放左侧时传 side=\"left\" 并按需设置 swipeDirection=\"left\"。",
+    "Drawer 的视觉方向由 DrawerContent 的 side 决定，关闭手势由 Drawer 的 swipeDirection 决定；默认分别是 right 和 right，底部抽屉请两边都设为 down。",
+    "默认从右侧滑出并向右滑动关闭；放左侧或底部时请同时设置 side 与 swipeDirection。",
     "抽屉内容过长时由内部 content body 滚动；不要把滚动容器再套在 DrawerContent 外层。",
     "render 换成非 <button> 时加 nativeButton={false}。",
   ],

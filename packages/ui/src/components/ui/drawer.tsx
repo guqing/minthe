@@ -44,8 +44,17 @@ export type DrawerSide = NonNullable<
   VariantProps<typeof drawerContentVariants>["side"]
 >
 
-function Drawer({ ...props }: DrawerPrimitive.Root.Props) {
-  return <DrawerPrimitive.Root data-slot="drawer" {...props} />
+function Drawer({
+  swipeDirection = "right",
+  ...props
+}: DrawerPrimitive.Root.Props) {
+  return (
+    <DrawerPrimitive.Root
+      data-slot="drawer"
+      swipeDirection={swipeDirection}
+      {...props}
+    />
+  )
 }
 
 function DrawerTrigger({ ...props }: DrawerPrimitive.Trigger.Props) {

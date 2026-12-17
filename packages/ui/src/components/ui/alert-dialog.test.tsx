@@ -6,6 +6,7 @@ import {
   AlertDialog,
   AlertDialogAction,
   AlertDialogCancel,
+  AlertDialogClose,
   AlertDialogContent,
   AlertDialogDescription,
   AlertDialogFooter,
@@ -112,5 +113,28 @@ describe("AlertDialog", () => {
     expect(onOpenChange).toHaveBeenCalled()
     expect(onOpenChange.mock.calls[0]?.[0]).toBe(false)
     expect(screen.getByRole("alertdialog")).toBeInTheDocument()
+  })
+
+  it("closes with AlertDialogClose", async () => {
+    const user = userEvent.setup()
+    render(
+      <AlertDialog defaultOpen>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Unsaved changes</AlertDialogTitle>
+            <AlertDialogDescription>
+              Review your edits before leaving.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogClose>Dismiss</AlertDialogClose>
+        </AlertDialogContent>
+      </AlertDialog>
+    )
+
+    expect(await screen.findByRole("alertdialog")).toBeInTheDocument()
+    await user.click(screen.getByRole("button", { name: "Dismiss" }))
+    await waitFor(() =>
+      expect(screen.queryByRole("alertdialog")).not.toBeInTheDocument()
+    )
   })
 })

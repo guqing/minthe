@@ -19,10 +19,7 @@ function ContextMenuTrigger({
   return (
     <ContextMenuPrimitive.Trigger
       data-slot="context-menu-trigger"
-      className={cn(
-        "flex min-h-28 w-full items-center justify-center rounded-lg border border-border bg-surface-raised p-4 text-body text-muted-foreground select-none",
-        className
-      )}
+      className={className}
       {...props}
     />
   )
@@ -35,11 +32,12 @@ function ContextMenuContent({
   sideOffset = 4,
   align = "start",
   alignOffset = 0,
+  anchor,
   ...props
 }: ContextMenuPrimitive.Popup.Props &
   Pick<
     ContextMenuPrimitive.Positioner.Props,
-    "side" | "sideOffset" | "align" | "alignOffset"
+    "side" | "sideOffset" | "align" | "alignOffset" | "anchor"
   >) {
   return (
     <ContextMenuPrimitive.Portal data-slot="context-menu-portal">
@@ -49,6 +47,7 @@ function ContextMenuContent({
         sideOffset={sideOffset}
         align={align}
         alignOffset={alignOffset}
+        anchor={anchor}
         className="isolate z-50"
       >
         <ContextMenuPrimitive.Popup
