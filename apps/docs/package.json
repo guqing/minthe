@@ -11,6 +11,7 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
+    "@internationalized/date": "catalog:",
     "@minthe/theme": "workspace:*",
     "@minthe/ui": "workspace:*",
     "katex": "catalog:",

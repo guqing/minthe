@@ -12,28 +12,34 @@ import doc8 from "./components/chart"
 import doc9 from "./components/code-block"
 import doc10 from "./components/collapsible"
 import doc11 from "./components/color-palette"
-import doc12 from "./components/combobox"
-import doc13 from "./components/conditional-content"
-import doc14 from "./components/context-menu"
-import doc15 from "./components/docs-table"
-import doc16 from "./components/drawer"
-import doc17 from "./components/embed"
-import doc18 from "./components/formula"
-import doc19 from "./components/frame"
-import doc20 from "./components/highlight"
-import doc21 from "./components/image"
-import doc22 from "./components/link"
-import doc23 from "./components/list"
-import doc24 from "./components/menu"
-import doc25 from "./components/mermaid"
-import doc26 from "./components/middle-truncation"
-import doc27 from "./components/pagination"
-import doc28 from "./components/prompt"
-import doc29 from "./components/quote"
-import doc30 from "./components/select"
-import doc31 from "./components/steps"
-import doc32 from "./components/table"
-import doc33 from "./components/video"
+import doc12 from "./components/color-picker"
+import doc13 from "./components/combobox"
+import doc14 from "./components/conditional-content"
+import doc15 from "./components/context-menu"
+import doc16 from "./components/date-picker"
+import doc17 from "./components/date-range-picker"
+import doc18 from "./components/docs-table"
+import doc19 from "./components/drawer"
+import doc20 from "./components/embed"
+import doc21 from "./components/formula"
+import doc22 from "./components/frame"
+import doc23 from "./components/highlight"
+import doc24 from "./components/image"
+import doc25 from "./components/link"
+import doc26 from "./components/list"
+import doc27 from "./components/menu"
+import doc28 from "./components/mermaid"
+import doc29 from "./components/middle-truncation"
+import doc30 from "./components/number-input"
+import doc31 from "./components/otp-input"
+import doc32 from "./components/pagination"
+import doc33 from "./components/prompt"
+import doc34 from "./components/quote"
+import doc35 from "./components/select"
+import doc36 from "./components/steps"
+import doc37 from "./components/table"
+import doc38 from "./components/toast"
+import doc39 from "./components/video"
 
 export const generatedComponentDocs: ComponentDoc[] = [
   doc0,
@@ -69,5 +75,11 @@ export const generatedComponentDocs: ComponentDoc[] = [
   doc30,
   doc31,
   doc32,
-  doc33
+  doc33,
+  doc34,
+  doc35,
+  doc36,
+  doc37,
+  doc38,
+  doc39
 ]

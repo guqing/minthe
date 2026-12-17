@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@base-ui/react": "catalog:",
+    "@internationalized/date": "catalog:",
     "@minthe/theme": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
