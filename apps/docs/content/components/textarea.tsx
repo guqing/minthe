@@ -1,113 +1,207 @@
-import { TextareaBasicDemo } from "@/components/examples/textarea/basic"
-import { TextareaFieldDemo } from "@/components/examples/textarea/field"
-import { TextareaStatesDemo } from "@/components/examples/textarea/states"
+import { TextareaPlayground } from "@/components/playgrounds/textarea"
+import { TextareaLabeledDemo } from "@/components/examples/textarea/labeled"
+import { TextareaAutosizeDemo } from "@/components/examples/textarea/autosize"
+import { TextareaValidationDemo } from "@/components/examples/textarea/validation"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "textarea",
   title: "Textarea",
-  description:
-    "多行文本字段，共享 Input 的抬升表面、焦点环和 invalid 状态；高度随内容自动增长，并与 Label / Field 结构配合。",
+  description: "Multi-line text field on the Input anatomy, with the same Label, Optional, Description, and Error parts. There is no resize handle: the height starts at minRows, grows with autosize up to maxRows, and scrolls past that.",
   group: "Components",
+  playground: <TextareaPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
-      description:
-        "非受控或受控高度由内容决定（field-sizing-content）；示例统计当前字符数。",
-      render: <TextareaBasicDemo />,
-      code: exampleSources["textarea/basic"],
+      id: "labeled",
+      title: "Label and description",
+      description: "The same label, optional marker, info tooltip, and helper text as Input.",
+      render: <TextareaLabeledDemo />,
+      code: exampleSources["textarea/labeled"],
     },
     {
-      id: "states",
-      title: "Invalid and disabled",
-      description:
-        "aria-invalid 切换到 destructive 边框；disabled 阻止输入并降低不透明度。",
-      render: <TextareaStatesDemo />,
-      code: exampleSources["textarea/states"],
+      id: "autosize",
+      title: "Autosize",
+      description: "With autosize, the field grows from minRows as you type, then scrolls past maxRows.",
+      render: <TextareaAutosizeDemo />,
+      code: exampleSources["textarea/autosize"],
+    },
+    {
+      id: "validation",
+      title: "Validation",
+      description: "Native required validation on blur, with an error that replaces the helper text.",
+      render: <TextareaValidationDemo />,
+      code: exampleSources["textarea/validation"],
     },
   ],
-  anatomy: `<Textarea
-  rows={3}
-  placeholder="Write a short description for this page."
-/>`,
+  anatomy: "<Textarea.Root name=\"note\">\n  <Textarea.Header>\n    <Textarea.Label>\n      Label\n      <Textarea.Optional>(Optional)</Textarea.Optional>\n    </Textarea.Label>\n    <Tooltip.Info>Visible to everyone in the workspace</Tooltip.Info>\n  </Textarea.Header>\n  <Textarea.Group>\n    <Textarea.Control placeholder=\"Placeholder\" />\n  </Textarea.Group>\n  <Textarea.Description>Helper text</Textarea.Description>\n  <Textarea.Error match=\"valueMissing\">\n    Enter a value to continue.\n  </Textarea.Error>\n</Textarea.Root>",
   props: [
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Wins over name on Control."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Sets, which disables Control and Tooltip.Info natively.",
+        "default": "false"
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "description": "Shows the destructive ring. Pair it with match on Error."
+      },
+      {
+        "name": "validate",
+        "type": "(value, formValues) => string | string[] | null | Promise",
+        "description": ""
+      },
+      {
+        "name": "validationMode",
+        "type": "\"onSubmit\" | \"onBlur\" | \"onChange\"",
+        "description": "",
+        "default": "\"onSubmit\""
+      },
+      {
+        "name": "render",
+        "type": "ReactElement | function",
+        "description": "Defaults to the that carries disabled."
+      }
+    ]
+  },
+  {
+    "part": "Control",
+    "props": [
+      {
+        "name": "minRows",
+        "type": "number",
+        "description": "Visible rows and autosize floor. Native rows is removed from the type.",
+        "default": "3"
+      },
+      {
+        "name": "autosize",
+        "type": "boolean",
+        "description": "Grows with content through field-sizing: content, with a scrollHeight fallback.",
+        "default": "false"
+      },
+      {
+        "name": "maxRows",
+        "type": "number",
+        "description": "Autosize ceiling; past it the control scrolls. Ignored without autosize."
+      },
+      {
+        "name": "value, defaultValue",
+        "type": "string",
+        "description": "Autosize refits when value changes."
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value, eventDetails) => void",
+        "description": ""
+      },
+      {
+        "name": "placeholder, required, readOnly, disabled, maxLength, aria-*",
+        "type": "native",
+        "description": "Passed to the. children and rows are not accepted."
+      }
+    ]
+  },
+  {
+    "part": "Group",
+    "props": [
+      {
+        "name": "surface",
+        "type": "1 | 2",
+        "description": "Textarea has one size, so no part takes size.",
+        "default": "1"
+      }
+    ]
+  },
+  {
+    "part": "Description",
+    "props": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "description": "null drops the icon.",
+        "default": "<SquareInfo />"
+      }
+    ]
+  },
+  {
+    "part": "Error",
+    "props": [
+      {
+        "name": "match",
+        "type": "boolean | keyof ValidityState",
+        "description": "Renders only when it applies. A bare match with invalid on Root always shows it."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "description": "",
+        "default": "<SquareInfo />"
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
     {
-      part: "Textarea",
-      props: [
-        {
-          name: "value / defaultValue",
-          type: "string",
-          description: "受控或非受控文本值。",
-        },
-        {
-          name: "onChange",
-          type: "(event) => void",
-          description: "原生 textarea change 回调。",
-        },
-        {
-          name: "rows",
-          type: "number",
-          description: "初始最小行数；field-sizing-content 会随内容增长。",
-        },
-        {
-          name: "placeholder / name / maxLength",
-          type: "原生 textarea 属性",
-          description: "原样透传。",
-        },
-        {
-          name: "disabled / readOnly / required",
-          type: "boolean",
-          description: "禁用、只读和必填状态。",
-        },
-        {
-          name: "aria-invalid",
-          type: "boolean",
-          description: "错误态；边框和阴影切到 destructive。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受宽度、margin 等布局类。",
-        },
+      "part": "Root",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
       ],
+      "lookWith": [
+        "validationMode"
+      ]
     },
-  ],
-  keys: [
-    { keys: "Tab", action: "聚焦 / 离开字段" },
-    { keys: "Enter", action: "插入换行（原生 textarea 行为）" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="textarea"', description: "根元素。" },
-    { name: "aria-invalid", description: "错误态边框和阴影。" },
-    { name: "focus-visible:shadow-focus-ring", description: "焦点环。" },
-    { name: "disabled:opacity-50", description: "禁用态。" },
-  ],
-  classNameContract: [
     {
-      part: "Textarea",
-      accepts: "width, max-width, margin, placement, min-height",
-      guidance:
-        "只改宽度、布局和最小高度。边框、圆角、背景和内边距由组件决定。",
+      "part": "Header",
+      "accepts": [
+        "justify-between"
+      ],
+      "lookWith": []
     },
-  ],
-  accessibility: [
-    "用 Label、FieldLabel 或 aria-label 提供可访问名称。",
-    "错误态同时设置 aria-invalid，并通过 aria-describedby 关联错误说明。",
-    "需要只读展示时用 readOnly；disabled 字段不会提交且不可聚焦。",
-  ],
+    {
+      "part": "Label",
+      "accepts": [
+        "sr-only"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Control",
+      "accepts": [
+        "[--textarea-padding-block:*]"
+      ],
+      "lookWith": []
+    }
+  ]
+},
   gotchas: [
-    "不要在 className 上写固定 height；field-sizing-content 已经按内容调整高度。",
-    "不用 className 改边框或背景颜色，invalid 状态走 aria-invalid。",
-    "字符计数属于调用方 UI，组件不会自动渲染。",
-  ],
-  patterns: [
-    {
-      title: "Inside a field",
-      description: "与 Input 一样，Textarea 放在 Field 里自动获得标签和说明关联。",
-      render: <TextareaFieldDemo />,
-      code: exampleSources["textarea/field"],
-    },
-  ],
+  "Description hides while an Error renders but stays in aria-describedby; keep both in the tree.",
+  "For server-side errors, set invalid on Root and a bare match on Error.",
+  "maxRows without autosize does nothing; use minRows for a fixed height and let long text scroll.",
+  "An empty control never grows for its placeholder, so keep placeholders to one short line. Do not fix a clipped placeholder with rows, h-*, or a bigger minRows.",
+  "There is no resize handle, size, Addon, Suffix, Action, or Shortcut. Use Input when you need those on one line.",
+  "iPhone Safari zooms into 14px fields on focus; IosInputZoomScript from @mintlify/mentha/input is opt-in (see [setup.md](https://www.mintlify.design/agents/setup.md))."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks follow textarea-<part> (textarea on Root), plus textarea-description-icon, -description-text, -error-icon, and -error-text. Field state (data-disabled, data-invalid, data-focused, data-filled, …) sits on Root, Label, Control, Description, and textarea-error-text. Group has no field state: style the box through Root, [data-component-item=\"textarea\"][data-focused] [data-component-item=\"textarea-group\"]; its focus ring is on::after. textarea-error stays in the DOM while hidden, so target textarea-error-text or Root's data-invalid for a visible error."
+  }
+],
 })

@@ -1,71 +1,109 @@
 "use client"
 
 import { useState } from "react"
-import { Checkbox } from "@minthe/ui/checkbox"
+import {
+  Checkbox,
+  CheckboxContent,
+  CheckboxDescription,
+  CheckboxField,
+  CheckboxHeader,
+  CheckboxIndicator,
+  CheckboxLabel,
+  type CheckboxFieldSide,
+  type CheckboxFieldSize,
+  type CheckboxFieldVariant,
+} from "@minthe/ui/checkbox"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 export function CheckboxPlayground() {
-  const [checked, setChecked] = useState(true)
+  const [variant, setVariant] =
+    useState<CheckboxFieldVariant>("default")
+  const [side, setSide] = useState<CheckboxFieldSide>("start")
+  const [size, setSize] = useState<CheckboxFieldSize>("small")
+  const [indeterminate, setIndeterminate] = useState(false)
   const [disabled, setDisabled] = useState(false)
-  const [label, setLabel] = useState(true)
 
-  const checkboxLines = [
-    "<Checkbox",
-    "  checked={checked}",
-    "  onCheckedChange={setChecked}",
-    disabled ? "  disabled" : null,
-    label ? null : '  aria-label="Accept terms"',
-    "/>",
-  ].filter((line): line is string => line !== null)
-
-  const code = label
-    ? [
-        "const [checked, setChecked] = useState(true)",
-        "",
-        '<label className="flex items-center gap-2 text-body text-foreground">',
-        ...checkboxLines.map((line) => `  ${line}`),
-        "  Accept terms",
-        "</label>",
-      ].join("\n")
-    : [
-        "const [checked, setChecked] = useState(true)",
-        "",
-        ...checkboxLines,
-      ].join("\n")
+  const code = [
+    'import { Checkbox, CheckboxField } from "@minthe/ui/checkbox"',
+    "",
+    `<CheckboxField${disabled ? " disabled" : ""} variant="${variant}" side="${side}" size="${size}">`,
+    `  <Checkbox${indeterminate ? " indeterminate" : ""} defaultChecked>`,
+    "    <CheckboxIndicator />",
+    "  </Checkbox>",
+    "  <CheckboxContent>",
+    "    <CheckboxHeader>",
+    "      <CheckboxLabel>Production</CheckboxLabel>",
+    "    </CheckboxHeader>",
+    "    <CheckboxDescription>",
+    "      Updates will affect your live site.",
+    "    </CheckboxDescription>",
+    "  </CheckboxContent>",
+    "</CheckboxField>",
+  ].join("\n")
 
   return (
     <PlaygroundPanel
       language="tsx"
       code={code}
       preview={
-        <label className="flex items-center gap-2 text-body text-foreground">
-          <Checkbox
-            checked={checked}
-            onCheckedChange={setChecked}
-            disabled={disabled}
-            aria-label={label ? undefined : "Accept terms"}
-          />
-          {label ? "Accept terms" : null}
-        </label>
+        <div className="w-fit max-w-80">
+          <CheckboxField disabled={disabled} variant={variant} side={side} size={size}>
+            <Checkbox defaultChecked indeterminate={indeterminate}>
+              <CheckboxIndicator />
+            </Checkbox>
+            <CheckboxContent>
+              <CheckboxHeader>
+                <CheckboxLabel>Production</CheckboxLabel>
+              </CheckboxHeader>
+              <CheckboxDescription>
+                Updates will affect your live site.
+              </CheckboxDescription>
+            </CheckboxContent>
+          </CheckboxField>
+        </div>
       }
       controls={[
         {
+          type: "segmented",
+          label: "variant",
+          value: variant,
+          options: [
+            { label: "default", value: "default" },
+            { label: "card", value: "card" },
+          ],
+          onChange: (value) => setVariant(value as CheckboxFieldVariant),
+        },
+        {
+          type: "segmented",
+          label: "side",
+          value: side,
+          options: [
+            { label: "start", value: "start" },
+            { label: "end", value: "end" },
+          ],
+          onChange: (value) => setSide(value as CheckboxFieldSide),
+        },
+        {
+          type: "segmented",
+          label: "size",
+          value: size,
+          options: [
+            { label: "small", value: "small" },
+            { label: "base", value: "base" },
+          ],
+          onChange: (value) => setSize(value as CheckboxFieldSize),
+        },
+        {
           type: "switch",
-          label: "checked",
-          checked,
-          onChange: setChecked,
+          label: "indeterminate",
+          checked: indeterminate,
+          onChange: setIndeterminate,
         },
         {
           type: "switch",
           label: "disabled",
           checked: disabled,
           onChange: setDisabled,
-        },
-        {
-          type: "switch",
-          label: "label",
-          checked: label,
-          onChange: setLabel,
         },
       ]}
     />

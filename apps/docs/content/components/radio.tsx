@@ -1,141 +1,231 @@
-import { RadioDisabledDemo } from "@/components/examples/radio/disabled"
-import { RadioGroupDemo } from "@/components/examples/radio/group"
-import { RadioInlineDemo } from "@/components/examples/radio/inline"
+import { RadioPlayground } from "@/components/playgrounds/radio"
+import { RadioLabeledDemo } from "@/components/examples/radio/labeled"
+import { RadioCardsDemo } from "@/components/examples/radio/cards"
+import { RadioHorizontalDemo } from "@/components/examples/radio/horizontal"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "radio",
   title: "Radio",
-  description:
-    "RadioGroup + RadioGroupItem，基于 Base UI Radio，16px 圆形控件并保证同组内互斥单选。",
+  description: "15px radio group built on Base UI RadioGroup and Radio, wrapped in Base UI Field and Fieldset so each label wires to its own radio.",
   group: "Components",
+  playground: <RadioPlayground />,
   examples: [
     {
-      id: "group",
-      title: "Group",
-      description:
-        "受控值通过 RadioGroup 的 value 和 onValueChange 同步；每个选项用 RadioGroupItem 的 value 标识。",
-      render: <RadioGroupDemo />,
-      code: exampleSources["radio/group"],
+      id: "labeled",
+      title: "Legend and descriptions",
+      description: "A Radio.Legend names the group, and each option has its own label, hint, and description.",
+      render: <RadioLabeledDemo />,
+      code: exampleSources["radio/labeled"],
     },
     {
-      id: "inline",
-      title: "Inline layout",
-      description:
-        "RadioGroup 默认是纵向 grid gap-2；用布局类 grid-cols-3 可排成一行。",
-      render: <RadioInlineDemo />,
-      code: exampleSources["radio/inline"],
+      id: "cards",
+      title: "Cards with a disabled option",
+      description: "With variant=\"card\", the whole card selects, and a disabled card says why in its description.",
+      render: <RadioCardsDemo />,
+      code: exampleSources["radio/cards"],
     },
     {
-      id: "disabled",
-      title: "Disabled",
-      description:
-        "可以禁用单个选项（例如当前套餐不可选），也可以直接禁用整个 RadioGroup。",
-      render: <RadioDisabledDemo />,
-      code: exampleSources["radio/disabled"],
+      id: "horizontal",
+      title: "Horizontal",
+      description: "Short options can sit in one row with flex-row on the group. Without a Radio.Legend, the group needs an aria-label.",
+      render: <RadioHorizontalDemo />,
+      code: exampleSources["radio/horizontal"],
     },
   ],
-  anatomy: `<RadioGroup defaultValue="team" aria-label="Page visibility">
-  <label className="flex items-center gap-2 text-body">
-    <RadioGroupItem value="team" />
-    Team
-  </label>
-</RadioGroup>`,
+  anatomy: "<Radio.Field name=\"plan\">\n  <Radio.Group defaultValue=\"free\">\n    <Radio.Legend>Plan</Radio.Legend>\n    <Radio.Option>\n      <Radio.Root value=\"free\">\n        <Radio.Indicator />\n      </Radio.Root>\n      <Radio.Content>\n        <Radio.Header>\n          <Radio.Label>Free</Radio.Label>\n          <Radio.Hint>(Current)</Radio.Hint>\n          <Tooltip.Info>Up to three projects</Tooltip.Info>\n        </Radio.Header>\n        <Radio.Description>\n          For personal projects and experiments.\n        </Radio.Description>\n      </Radio.Content>\n    </Radio.Option>\n    <Radio.Option>\n      <Radio.Root value=\"pro\">\n        <Radio.Indicator />\n      </Radio.Root>\n      <Radio.Content>\n        <Radio.Header>\n          <Radio.Label>Pro</Radio.Label>\n        </Radio.Header>\n      </Radio.Content>\n    </Radio.Option>\n  </Radio.Group>\n</Radio.Field>",
   props: [
+  {
+    "part": "Field",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Name of the hidden input."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Cascades to every radio and dims Legend and Content.",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "part": "Group",
+    "props": [
+      {
+        "name": "value, defaultValue",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value, eventDetails) => void",
+        "description": ""
+      },
+      {
+        "name": "name, disabled, readOnly, required, form",
+        "type": "Base UI",
+        "description": "Use name here only when there is no Field."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Needed when there is no Legend."
+      }
+    ]
+  },
+  {
+    "part": "Option",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"card\"",
+        "description": "\"card\" has a surface-2 background, makes the whole card clickable, and swaps to the brand surface when checked.",
+        "default": "\"default\""
+      },
+      {
+        "name": "side",
+        "type": "\"start\" | \"end\"",
+        "description": "\"end\" puts the radio at the end, centers the row, and makes the whole row selectable.",
+        "default": "\"start\""
+      },
+      {
+        "name": "size",
+        "type": "\"small\" | \"base\"",
+        "description": "Text scale: \"base\" is 15px label and 14px description, for settings lists.",
+        "default": "\"small\""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Disables this option only.",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Needed when the Option has no Label."
+      },
+      {
+        "name": "disabled, readOnly, required, inputRef",
+        "type": "Base UI",
+        "description": "Mentha sets nativeButton and render; do not override render."
+      }
+    ]
+  },
+  {
+    "part": "Indicator",
+    "props": [
+      {
+        "name": "keepMounted",
+        "type": "boolean",
+        "description": "Unmounted when unchecked.",
+        "default": "false"
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
     {
-      part: "RadioGroup",
-      props: [
-        {
-          name: "value / defaultValue",
-          type: "string",
-          description: "受控或非受控的选中值。",
-        },
-        {
-          name: "onValueChange",
-          type: "(value, eventDetails) => void",
-          description: "选中值变化回调。",
-        },
-        {
-          name: "disabled / readOnly / required",
-          type: "boolean",
-          description: "整组禁用、只读或必填。",
-        },
-        {
-          name: "name / form / inputRef",
-          type: "表单属性 / Ref",
-          description: "透传隐藏 input 的表单语义。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "默认纵向 grid gap-2；布局类可改为横向。",
-        },
+      "part": "Root",
+      "accepts": [
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
       ],
+      "lookWith": []
     },
     {
-      part: "RadioGroupItem",
-      props: [
-        {
-          name: "value",
-          type: "string",
-          required: true,
-          description: "该选项的唯一值，提交给 RadioGroup。",
-        },
-        {
-          name: "disabled / readOnly / required",
-          type: "boolean",
-          description: "单个选项的状态。",
-        },
-        {
-          name: "inputRef",
-          type: "Ref<HTMLInputElement>",
-          description: "访问隐藏的原生 input。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类。",
-        },
+      "part": "Content",
+      "accepts": [
+        "max-w-*"
       ],
-    },
-  ],
-  keys: [
-    { keys: "Arrow keys", action: "在同组选项中移动并选中" },
-    { keys: "Space", action: "选中当前聚焦的选项" },
-    { keys: "Tab", action: "进入 / 离开单选组" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="radio-group"', description: "单选组容器。" },
-    { name: 'data-slot="radio"', description: "单个单选项。" },
-    { name: 'data-slot="radio-indicator"', description: "选中圆点容器。" },
-    { name: "data-checked / data-unchecked", description: "选中状态。" },
-    { name: "data-disabled", description: "禁用态。" },
-    { name: "aria-invalid", description: "错误态边框和阴影。" },
-    { name: "after:-inset-x-3 after:-inset-y-2", description: "扩展点击热区。" },
-  ],
-  classNameContract: [
-    {
-      part: "RadioGroup",
-      accepts: "width, grid-cols-*, gap, margin, placement",
-      guidance: "只改布局和列数；间距默认 8px。",
+      "lookWith": []
     },
     {
-      part: "RadioGroupItem",
-      accepts: "margin, placement, shrink-*",
-      guidance: "只改布局；圆点尺寸和颜色由组件决定。",
+      "part": "Description",
+      "accepts": [
+        "max-w-*"
+      ],
+      "lookWith": []
     },
-  ],
-  accessibility: [
-    "RadioGroup 必须有可访问名称：用 aria-label、aria-labelledby，或包在带 legend 的 fieldset 里。",
-    "每个选项都要有文字标签；用 label 包裹 RadioGroupItem 或关联 Label htmlFor。",
-    "单选组在 Tab 顺序里只占一个停留点，方向键在选项间移动并同时改变选择。",
-    "整组禁用用 RadioGroup disabled；只禁用不可用选项时用 RadioGroupItem disabled。",
-  ],
+    {
+      "part": "Field",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*",
+        "gap-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Group",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*",
+        "gap-*",
+        "flex-row",
+        "flex-wrap"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Option",
+      "accepts": [
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
+      ],
+      "lookWith": [
+        "variant",
+        "side",
+        "size"
+      ]
+    }
+  ]
+},
   gotchas: [
-    "RadioGroupItem 必须放在 RadioGroup 内；单独渲染不会获得互斥或键盘行为。",
-    "不要用 onClick 自己维护选中值；使用 value / onValueChange。",
-    "与 Checkbox 不同，Radio 不能取消选择；需要可切换的独立开关请用 Checkbox 或 Switch。",
-    "错误提示请通过 FieldError 或 Field 关联，而不要只在旁边写红字。",
-  ],
+  "Label, Hint, and Description wire to the right radio only inside Radio.Option; directly under Group they label nothing.",
+  "Radio.Field also sets spacing (group gap 8px, radio nudged 2.5px down to align with the label). Skip it only for bare unlabeled circles.",
+  "Radio does not cascade disabled to Tooltip.Info: a disabled Option or Field only blocks the mouse on it, so pass disabled to Tooltip.Info too.",
+  "With side=\"end\", Root drops its top nudge and centers; add no mt-*. A card can hold the follow-up field for its choice inside Content.",
+  "Converting a hand-built end-aligned row: delete flex-row-reverse, justify-between, and items-center from Option and flex-1 from Content, then add side=\"end\". Keep the order Root, leading Avatar, Content.",
+  "Without side=\"end\" or variant=\"card\", only the control and the Label select. Do not fake whole-row clicks with a row onClick.",
+  "A leading icon in Description is a direct <svg> child (16px, icon color). A Link in Description takes the description size, so give it no text-*.",
+  "The dot has no exit animation."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks: radio-field, radio-legend, radio-group, radio-option, radio (the circle, Root), radio-indicator, radio-content, radio-header, radio-label, radio-hint, radio-description. radio carries data-checked, data-unchecked, data-disabled, data-readonly, and data-invalid. radio-indicator exists only while checked. The option has no data-checked and misses data-disabled when only the radio or group is disabled, so match [data-component-item=\"radio-option\"]:has([data-checked]) or:has([data-disabled])."
+  }
+],
 })

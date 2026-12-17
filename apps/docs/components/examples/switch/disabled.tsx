@@ -1,18 +1,29 @@
 "use client"
 
-import { Switch } from "@minthe/ui/switch"
+import {
+  Switch,
+  SwitchContent,
+  SwitchDescription,
+  SwitchField,
+  SwitchHeader,
+  SwitchLabel,
+  SwitchThumb,
+} from "@minthe/ui/switch"
 
 export function SwitchDisabledDemo() {
   return (
-    <div className="flex flex-col gap-3">
-      <label className="flex items-center gap-3 text-body">
-        <Switch disabled aria-label="Disabled off" />
-        Disabled off
-      </label>
-      <label className="flex items-center gap-3 text-body">
-        <Switch defaultChecked disabled aria-label="Disabled on" />
-        Disabled on
-      </label>
-    </div>
+    <SwitchField className="w-fit max-w-80" disabled name="sso">
+      <Switch size="small">
+        <SwitchThumb />
+      </Switch>
+      <SwitchContent>
+        <SwitchHeader>
+          <SwitchLabel>Require SSO</SwitchLabel>
+        </SwitchHeader>
+        <SwitchDescription>
+          Single sign-on is available on the Enterprise plan.
+        </SwitchDescription>
+      </SwitchContent>
+    </SwitchField>
   )
 }

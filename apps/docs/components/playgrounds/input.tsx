@@ -1,66 +1,96 @@
 "use client"
 
 import { useState } from "react"
-import { Input, type InputAlign, type InputFont } from "@minthe/ui/input"
+import {
+  InputAddon,
+  InputControl,
+  InputDescription,
+  InputGroup,
+  InputHeader,
+  InputLabel,
+  InputRoot,
+  type InputSize,
+} from "@minthe/ui/input"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
+type Addon = "none" | "start" | "end"
+
 export function InputPlayground() {
-  const [align, setAlign] = useState<InputAlign>("start")
-  const [font, setFont] = useState<InputFont>("body")
+  const [size, setSize] = useState<InputSize>("base")
+  const [addon, setAddon] = useState<Addon>("none")
   const [invalid, setInvalid] = useState(false)
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    "<Input",
-    '  placeholder="Project name"',
-    align === "end" ? '  align="end"' : null,
-    font === "code" ? '  font="code"' : null,
-    invalid ? "  aria-invalid" : null,
-    disabled ? "  disabled" : null,
-    "/>",
-  ]
-    .filter((line): line is string => line !== null)
-    .join("\n")
+    'import { InputRoot, InputGroup, InputControl } from "@minthe/ui/input"',
+    "",
+    `<InputRoot${invalid ? " invalid" : ""}${disabled ? " disabled" : ""} name="subdomain">`,
+    "  <InputHeader>",
+    "    <InputLabel>Subdomain</InputLabel>",
+    "  </InputHeader>",
+    `  <InputGroup size="${size}">`,
+    ...(addon === "start"
+      ? ['    <InputAddon side="start">https://</InputAddon>']
+      : []),
+    '    <InputControl placeholder="acme" />',
+    ...(addon === "end"
+      ? ['    <InputAddon side="end">.mintlify.app</InputAddon>']
+      : []),
+    "  </InputGroup>",
+    "  <InputDescription>Letters, numbers, and dashes.</InputDescription>",
+    "</InputRoot>",
+  ].join("\n")
 
   return (
     <PlaygroundPanel
       language="tsx"
       code={code}
       preview={
-        <Input
-          key={`${align}-${font}-${invalid}-${disabled}`}
-          placeholder="Project name"
-          align={align}
-          font={font}
-          aria-invalid={invalid || undefined}
-          disabled={disabled}
-          className="max-w-xs"
-        />
+        <div className="w-full max-w-60">
+          <InputRoot invalid={invalid} disabled={disabled} name="subdomain">
+            <InputHeader>
+              <InputLabel>Subdomain</InputLabel>
+            </InputHeader>
+            <InputGroup size={size}>
+              {addon === "start" ? (
+                <InputAddon side="start">https://</InputAddon>
+              ) : null}
+              <InputControl placeholder="acme" />
+              {addon === "end" ? (
+                <InputAddon side="end">.mintlify.app</InputAddon>
+              ) : null}
+            </InputGroup>
+            <InputDescription>
+              Letters, numbers, and dashes.
+            </InputDescription>
+          </InputRoot>
+        </div>
       }
       controls={[
         {
           type: "segmented",
-          label: "align",
-          value: align,
+          label: "size",
+          value: size,
           options: [
-            { label: "start", value: "start" },
-            { label: "end", value: "end" },
+            { label: "base", value: "base" },
+            { label: "small", value: "small" },
           ],
-          onChange: (value) => setAlign(value as InputAlign),
+          onChange: (value) => setSize(value as InputSize),
         },
         {
-          type: "segmented",
-          label: "font",
-          value: font,
+          type: "select",
+          label: "addon",
+          value: addon,
           options: [
-            { label: "body", value: "body" },
-            { label: "code", value: "code" },
+            { label: "None", value: "none" },
+            { label: "Start", value: "start" },
+            { label: "End", value: "end" },
           ],
-          onChange: (value) => setFont(value as InputFont),
+          onChange: (value) => setAddon(value as Addon),
         },
         {
           type: "switch",
-          label: "aria-invalid",
+          label: "invalid",
           checked: invalid,
           onChange: setInvalid,
         },

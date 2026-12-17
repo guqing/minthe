@@ -1,229 +1,408 @@
-import { ComboboxBasicDemo } from "@/components/examples/combobox/basic"
-import { ComboboxControlledDemo } from "@/components/examples/combobox/controlled"
-import { ComboboxDisabledItemDemo } from "@/components/examples/combobox/disabled-item"
+import { ComboboxPlayground } from "@/components/playgrounds/combobox"
+import { ComboboxLabeledDemo } from "@/components/examples/combobox/labeled"
+import { ComboboxChipsDemo } from "@/components/examples/combobox/chips"
+import { ComboboxGroupsDemo } from "@/components/examples/combobox/groups"
+import { ComboboxInvalidDemo } from "@/components/examples/combobox/invalid"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "combobox",
   title: "Combobox",
-  description:
-    "可输入过滤的下拉选择控件，基于 Base UI Combobox，支持键盘导航、空状态、清除和受控值。",
+  description: "A text field with a filtered popup list, built on Base UI Combobox and Field. The field parts match Input's, and the popup parts match Select's.",
   group: "Components",
+  playground: <ComboboxPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
-      description:
-        "ComboboxInput 负责输入和过滤，ComboboxList 按 items 渲染选项；选择后显示当前值。",
-      render: <ComboboxBasicDemo />,
-      code: exampleSources["combobox/basic"],
+      id: "labeled",
+      title: "Search and pick",
+      description: "Type to filter, move with the arrow keys, and pick with Enter. The clear button shows only while there is a value.",
+      render: <ComboboxLabeledDemo />,
+      code: exampleSources["combobox/labeled"],
     },
     {
-      id: "controlled",
-      title: "Controlled",
-      description: "value 与 onValueChange 透传 Base UI，保留 eventDetails。",
-      render: <ComboboxControlledDemo />,
-      code: exampleSources["combobox/controlled"],
+      id: "chips",
+      title: "Multiple with chips",
+      description: "With multiple, picks become chips. Backspace in the empty input removes the last one.",
+      render: <ComboboxChipsDemo />,
+      code: exampleSources["combobox/chips"],
     },
     {
-      id: "disabled-item",
-      title: "Disabled option",
-      description: "单个选项禁用时保留在列表里，但不能被选择。",
-      render: <ComboboxDisabledItemDemo />,
-      code: exampleSources["combobox/disabled-item"],
+      id: "groups",
+      title: "Groups",
+      description: "Groups with labels and separators. A disabled item stays visible but cannot be picked.",
+      render: <ComboboxGroupsDemo />,
+      code: exampleSources["combobox/groups"],
+    },
+    {
+      id: "invalid",
+      title: "Invalid",
+      description: "An invalid Field draws the destructive ring and swaps the helper text for the error.",
+      render: <ComboboxInvalidDemo />,
+      code: exampleSources["combobox/invalid"],
     },
   ],
-  anatomy: `<Combobox items={fruits}>
-  <ComboboxInputGroup>
-    <ComboboxInput aria-label="Fruit" placeholder="Search fruit" />
-    <ComboboxClear />
-    <ComboboxTrigger />
-  </ComboboxInputGroup>
-  <ComboboxContent>
-    <ComboboxEmpty>No fruit found.</ComboboxEmpty>
-    <ComboboxList>
-      {(item: string) => (
-        <ComboboxItem key={item} value={item}>
-          {item}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>`,
+  anatomy: "\"use client\";\nconst REGIONS = [\n  { label: \"Frankfurt (eu-central-1)\", value: \"fra1\" },\n  { label: \"Virginia (us-east-1)\", value: \"iad1\" },\n];\n\n<Combobox.Field name=\"region\">\n  <Combobox.Header>\n    <Combobox.Label>Region</Combobox.Label>\n  </Combobox.Header>\n  <Combobox.Root items={REGIONS}>\n    <Combobox.InputGroup size=\"base\">\n      <Combobox.Input placeholder=\"Search regions\" />\n      <Combobox.Clear />\n      <Combobox.Trigger />\n    </Combobox.InputGroup>\n    <Combobox.Portal>\n      <Combobox.Positioner>\n        <Combobox.Popup>\n          <Combobox.Empty>No region found.</Combobox.Empty>\n          <Combobox.List>\n            {(region: (typeof REGIONS)[number]) => (\n              <Combobox.Item key={region.value} value={region}>\n                <Combobox.ItemIndicator />\n                <Combobox.ItemText>{region.label}</Combobox.ItemText>\n              </Combobox.Item>\n            )}\n          </Combobox.List>\n        </Combobox.Popup>\n      </Combobox.Positioner>\n    </Combobox.Portal>\n  </Combobox.Root>\n  <Combobox.Description>Helper text</Combobox.Description>\n</Combobox.Field>;",
   props: [
+  {
+    "part": "Field",
+    "props": [
+      {
+        "name": "name, disabled, invalid, validate",
+        "type": "Base UI",
+        "description": "As on Input.Root. cascades to the input, Clear, Trigger, and Tooltip.Info."
+      }
+    ]
+  },
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "items",
+        "type": "{ label, value }[] | { value, items }[]",
+        "description": "The second form is grouped. Drives filtering and Empty; without it nothing filters."
+      },
+      {
+        "name": "value, defaultValue, onValueChange",
+        "type": "Value | Value[] | null",
+        "description": "Pass the item object, not its value string. An array when multiple is set."
+      },
+      {
+        "name": "multiple",
+        "type": "boolean",
+        "description": "Indicators become checkboxes. Mount items under the Mentha root, which ItemIndicator reads it from.",
+        "default": "false"
+      },
+      {
+        "name": "filter",
+        "type": "((item, query) => boolean) | null",
+        "description": "null means you filter (async). Default: a locale-aware \"contains\" match."
+      },
+      {
+        "name": "inputValue, onInputValueChange",
+        "type": "string",
+        "description": "Leave inputValue uncontrolled; read it through onInputValueChange. details.reason === \"item-press\" means a selection caused the change."
+      },
+      {
+        "name": "virtualized",
+        "type": "boolean",
+        "description": "You render the rows with @tanstack/react-virtual; see Patterns.",
+        "default": "false"
+      },
+      {
+        "name": "isItemEqualToValue",
+        "type": "(item, value) => boolean",
+        "description": "Compare by id when item objects are rebuilt."
+      },
+      {
+        "name": "itemToStringLabel, itemToStringValue",
+        "type": "(item) => string",
+        "description": "Only for objects not shaped as { label, value }."
+      },
+      {
+        "name": "readOnly, disabled, required",
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "openOnInputClick",
+        "type": "boolean",
+        "description": "",
+        "default": "true"
+      },
+      {
+        "name": "autoHighlight",
+        "type": "boolean | \"always\"",
+        "description": "true highlights the first match once the user types, so Enter picks it. \"always\" also highlights on open. Set it for creatable lists.",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "part": "InputGroup",
+    "props": [
+      {
+        "name": "size",
+        "type": "\"base\" | \"small\"",
+        "description": "32px or 28px.",
+        "required": true
+      },
+      {
+        "name": "surface",
+        "type": "1 | 2",
+        "description": "",
+        "default": "1"
+      }
+    ]
+  },
+  {
+    "part": "Trigger",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"icon\" | \"field\"",
+        "description": "\"icon\" is the chevron button in the group. \"field\" is the whole control for the input-in-popup layout; it needs size and accepts surface.",
+        "default": "\"icon\""
+      }
+    ]
+  },
+  {
+    "part": "Clear",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Renders only while there is something to clear.",
+        "default": "\"Clear\""
+      }
+    ]
+  },
+  {
+    "part": "Chip",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Not required by the type, but set it to the option label. Children: ChipLabel and ChipRemove."
+      }
+    ]
+  },
+  {
+    "part": "ChipRemove",
+    "props": [
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Not required by the type, but set it to \"Remove {label}\". Renders a Cross icon by default."
+      }
+    ]
+  },
+  {
+    "part": "Value",
+    "props": [
+      {
+        "name": "placeholder, children",
+        "type": "ReactNode | (value) => ReactNode",
+        "description": "Inside Chips, the function child renders the chips and the Input."
+      }
+    ]
+  },
+  {
+    "part": "ItemIndicator",
+    "props": [
+      {
+        "name": "keepMounted",
+        "type": "boolean",
+        "description": "Mentha default; reserves the 16px column. Leave it on.",
+        "default": "true"
+      }
+    ]
+  },
+  {
+    "part": "Collection",
+    "props": [
+      {
+        "name": "children",
+        "type": "(item) => ReactNode",
+        "description": "Renders the items of the enclosing Group. No element."
+      }
+    ]
+  },
+  {
+    "part": "useFilter",
+    "props": [
+      {
+        "name": "(options?)",
+        "type": "Intl.CollatorOptions & { locale?, multiple?, value? }",
+        "description": "Returns { contains, startsWith, endsWith }, each (item, query, itemToString?) => boolean, for a custom filter."
+      }
+    ]
+  },
+  {
+    "part": "useFilteredItems",
+    "props": [
+      {
+        "name": "()",
+        "type": "returns Item[]",
+        "description": "The items left after filtering; call it inside Popup (virtualized lists)."
+      }
+    ]
+  },
+  {
+    "part": "Positioner",
+    "props": [
+      {
+        "name": "sideOffset",
+        "type": "number",
+        "description": "Mentha default; Base UI's is 0.",
+        "default": "6"
+      },
+      {
+        "name": "align",
+        "type": "\"start\" | \"center\" | \"end\"",
+        "description": "Mentha default; Base UI's is \"center\".",
+        "default": "\"start\""
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
     {
-      part: "Combobox",
-      props: [
-        {
-          name: "items",
-          type: "readonly any[]",
-          description: "候选项数据；过滤、空状态和 List 渲染函数都依赖它。",
-        },
-        {
-          name: "value / defaultValue",
-          type: "Value | Value[] | null",
-          description: "受控或非受控的选中值。",
-        },
-        {
-          name: "onValueChange",
-          type: "(value, eventDetails) => void",
-          description: "选中值变化回调。",
-        },
-        {
-          name: "onInputValueChange",
-          type: "(inputValue, eventDetails) => void",
-          description: "输入框文本变化回调。",
-        },
-        {
-          name: "open / defaultOpen",
-          type: "boolean",
-          description: "受控或非受控的弹层开关。",
-        },
-        {
-          name: "multiple",
-          type: "boolean",
-          default: "false",
-          description: "开启多选，值变为数组。",
-        },
-        {
-          name: "itemToStringLabel",
-          type: "(item) => string",
-          description: "对象值转换为输入框显示文本（{value,label} 结构自动识别）。",
-        },
+      "part": "Header",
+      "accepts": [
+        "justify-between"
       ],
+      "lookWith": []
     },
     {
-      part: "ComboboxInputGroup / ComboboxInput",
-      props: [
-        {
-          name: "aria-label / aria-invalid",
-          type: "string / boolean",
-          description: "Input 必须有可访问名称；无效态使用 destructive 描边。",
-        },
-        {
-          name: "placeholder",
-          type: "string",
-          description: "输入框占位文本。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          description: "禁用输入。",
-        },
+      "part": "Label",
+      "accepts": [
+        "sr-only"
       ],
+      "lookWith": []
     },
     {
-      part: "ComboboxTrigger / ComboboxClear",
-      props: [
-        {
-          name: "aria-label",
-          type: "string",
-          default: '"Toggle options" / "Clear selection"',
-          description: "图标按钮的可访问名称，可覆盖。",
-        },
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description:
-            "替换触发元素；不是 <button> 时加 nativeButton={false}。",
-        },
+      "part": "Backdrop",
+      "accepts": [
+        "z-*"
       ],
+      "lookWith": []
     },
     {
-      part: "ComboboxContent",
-      props: [
-        {
-          name: "side / align",
-          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
-          default: '"bottom" / "start"',
-          description: "弹层定位。",
-        },
-        {
-          name: "sideOffset / alignOffset",
-          type: "number",
-          default: "4 / 0",
-          description: "弹层偏移量。",
-        },
+      "part": "Empty",
+      "accepts": [
+        "hidden",
+        "justify-*",
+        "text-center"
       ],
+      "lookWith": []
     },
     {
-      part: "ComboboxItem",
-      props: [
-        {
-          name: "value",
-          type: "any",
-          description: "选项值，和 Root 的 items 项对应。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用该选项。",
-        },
+      "part": "Field",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
       ],
+      "lookWith": []
     },
     {
-      part: "ComboboxEmpty / ComboboxGroup / ComboboxGroupLabel / ComboboxLabel / ComboboxSeparator",
-      props: [
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；排版和颜色由组件决定。",
-        },
+      "part": "Item",
+      "accepts": [
+        "absolute",
+        "inset-x-0",
+        "top-0",
+        "w-full",
+        "h-*",
+        "contain-*",
+        "group",
+        "group/*"
       ],
-    },
-  ],
-  keys: [
-    { keys: "ArrowDown / ArrowUp", action: "打开列表并移动高亮项" },
-    { keys: "Enter", action: "选择高亮项并关闭弹层" },
-    { keys: "Escape", action: "关闭弹层，保留输入内容" },
-    { keys: "输入字符", action: "过滤候选项" },
-    { keys: "Tab", action: "关闭弹层并离开输入框" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="combobox-input-group"', description: "输入框外壳。" },
-    { name: 'data-slot="combobox-input"', description: "实际 input 元素。" },
-    { name: 'data-slot="combobox-content"', description: "弹层容器。" },
-    { name: 'data-slot="combobox-item"', description: "单个候选项。" },
-    { name: "data-highlighted", description: "当前高亮项。" },
-    { name: "data-selected", description: "当前选中项。" },
-    { name: "data-disabled", description: "禁用态。" },
-    { name: "data-empty", description: "空结果状态；Base UI 将其输出在 ComboboxPositioner 和弹层上，供样式钩子使用。" },
-    { name: "focus-within:shadow-focus-ring", description: "输入组获得焦点时的焦点环。" },
-  ],
-  classNameContract: [
-    {
-      part: "ComboboxInputGroup",
-      accepts: "width, margin, grid placement",
-      guidance: "只改宽度和放置；高度、边框和圆角由组件决定。",
+      "lookWith": []
     },
     {
-      part: "ComboboxInput",
-      accepts: "placement, cursor-*",
-      guidance: "不要改高度、边框或字号。",
+      "part": "ItemEnd",
+      "accepts": [
+        "gap-*",
+        "self-*"
+      ],
+      "lookWith": []
     },
     {
-      part: "ComboboxContent",
-      accepts: "position, z-index, max-height, margin",
-      guidance: "弹层背景、阴影和圆角由组件决定。",
+      "part": "ItemText",
+      "accepts": [
+        "flex",
+        "items-*",
+        "gap-*"
+      ],
+      "lookWith": []
     },
     {
-      part: "ComboboxItem",
-      accepts: "margin, grid",
-      guidance: "不要改颜色和圆角，高亮走 data-highlighted。",
+      "part": "List",
+      "accepts": [
+        "hidden"
+      ],
+      "lookWith": []
     },
-  ],
+    {
+      "part": "Popup",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "max-h-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Positioner",
+      "accepts": [
+        "z-*"
+      ],
+      "lookWith": [
+        "align"
+      ]
+    },
+    {
+      "part": "Row",
+      "accepts": [
+        "absolute",
+        "inset-x-0",
+        "top-0",
+        "w-full",
+        "h-*",
+        "gap-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Separator",
+      "accepts": [
+        "py-*",
+        "pt-*",
+        "pb-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Status",
+      "accepts": [
+        "hidden",
+        "justify-*",
+        "text-center"
+      ],
+      "lookWith": []
+    }
+  ]
+},
   accessibility: [
-    "ComboboxInput 必须有 aria-label 或关联 label；它对外暴露 role=\"combobox\" 和 aria-expanded。",
-    "ComboboxEmpty 需要保持挂载，Base UI 依赖它向读屏器播报空结果。",
-    "ComboboxTrigger / ComboboxClear 是图标按钮，默认带 aria-label，可在调用处覆盖。",
-    "列表项使用 role=\"option\"，选中状态通过 aria-selected 暴露。",
-  ],
+  "The input is the only tab stop; Clear, Trigger, and ChipRemove are pointer targets (tabIndex={-1}), so add no buttons that expect a Tab stop. The field Label names the input and the trigger, overriding an aria-label on Trigger. Keys beyond the listbox defaults: <kbd>Home</kbd>/<kbd>End</kbd> move the caret; <kbd>Backspace</kbd> in an empty input removes the last chip; <kbd>←</kbd> from the start of the input moves onto the chips. <kbd>Esc</kbd> closes the popup; on a closed popup it clears the input and the selection, so inside a Dialog the first <kbd>Esc</kbd> reaches the Dialog only when the combobox is empty."
+],
   gotchas: [
-    "必须传 items，并且用 ComboboxList 的渲染函数渲染，过滤和空状态才会生效。",
-    "ComboboxItem 的 value 必须类型一致；对象值请传 itemToStringLabel。",
-    "ComboboxEmpty 不要用条件渲染移除节点，否则读屏器播报会丢失。",
-    "render 换成非 <button> 时加 nativeButton={false}。",
-  ],
+  "The whole subtree is client code: Combobox.List takes a function child.",
+  "multiple: render the Input inside the Chips > Value function child, after the chips, or chips and text stop wrapping together.",
+  "Typed text that matches nothing is dropped on close, and <kbd>Esc</kbd> restores the selected label. \"Keep free text\" is an autocomplete, not this.",
+  "Empty needs items on Root.",
+  "Creatable has no API: append a synthetic \"Create …\" item when nothing matches, let filter pass it, intercept it in onValueChange, and set autoHighlight, or <kbd>Enter</kbd> does nothing on the lone Create row.",
+  "Async: filter={null}, drive items yourself, skip the refetch when the onInputValueChange reason is \"item-press\", and show progress in Status.",
+  "Input inside the popup: Trigger variant=\"field\" with size, holding Value and Icon, as the control, and Input as the first child of Popup. The popup becomes a dialog and focuses the input. A Separator right after that <input> sits flush with no padding; leave its className off and do not wrap the input.",
+  "Leading content in items goes between ItemIndicator and ItemText, as in Select. ItemText takes className=\"flex items-center gap-1.5\" only for a two-part label; badges and counts go in ItemEnd. Two-line labels: build as in [select.md](https://www.mintlify.design/agents/select.md).",
+  "Items need stable identity: build items and every item object in useMemo or at module scope, and pass isItemEqualToValue when objects are rebuilt from server data. A fresh object per render re-syncs the input text, which undoes keystrokes and breaks <kbd>Delete</kbd> and Clear. Controlling inputValue fights the same re-sync.",
+  "List scrolls on its own; never wrap it in a ScrollArea. An inline list with no Popup (for example in a Menu.Popup) takes its cap from a wrapper: <div className=\"flex max-h-60 min-h-0 flex-col\"><Combobox.List aria-label=\"Models\">…</Combobox.List></div>.",
+  "Virtualize unbounded lists (files, branches, members). The virtualizer must live in a component inside Popup, next to Combobox.List; a hook in the field component never sees the portaled list.",
+  "A disabled Field also disables Tooltip.Info, so put a reason users must read in Description."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks follow combobox-<part-kebab> (no bare combobox: Root, Portal, and Collection render nothing), plus combobox-separator-line, combobox-description-icon/-text, combobox-error-icon/-text. combobox-input appears in the group and in the popup; scope it with [data-component-item=\"combobox-popup\"]. InputGroup, Input, and Trigger carry field state plus data-popup-open, data-readonly, and data-list-empty. Item has data-selected, data-highlighted, data-disabled. Positioner and Popup have data-side, data-align, and data-empty. The popup is portaled, so a selector starting at combobox-field never reaches it. Empty and Status stay mounted while empty; pair them with:not(:empty)."
+  }
+],
 })

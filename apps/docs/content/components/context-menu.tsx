@@ -1,178 +1,276 @@
-import { ContextMenuBasicDemo } from "@/components/examples/context-menu/basic"
-import { ContextMenuCardActionsDemo } from "@/components/examples/context-menu/card-actions"
-import { ContextMenuCheckableDemo } from "@/components/examples/context-menu/checkable"
+import { ContextMenuPlayground } from "@/components/playgrounds/context-menu"
+import { ContextMenuPageCardDemo } from "@/components/examples/context-menu/page-card"
+import { ContextMenuOptionsDemo } from "@/components/examples/context-menu/options"
+import { ContextMenuSubmenuDemo } from "@/components/examples/context-menu/submenu"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "context-menu",
   title: "Context menu",
-  description:
-    "在右键或长按时打开、跟随指针定位的菜单，基于 Base UI Context Menu，菜单项能力与 Menu 一致。",
+  description: "A menu that opens at the pointer on right-click or long-press; every item part is the same component as Menu.*.",
   group: "Components",
+  playground: <ContextMenuPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Right click",
-      description:
-        "ContextMenuTrigger 默认无视觉样式，示例在触发区域内组合卡片表面，右键打开菜单并记录最后动作。",
-      render: <ContextMenuBasicDemo />,
-      code: exampleSources["context-menu/basic"],
+      id: "page-card",
+      title: "On a card",
+      description: "The menu opens at the pointer. The card has tabIndex={0}, so on Windows and Linux \u21e7Shift+F10 opens it from the keyboard.",
+      render: <ContextMenuPageCardDemo />,
+      code: exampleSources["context-menu/page-card"],
     },
     {
-      id: "checkable",
-      title: "Grouped with checkbox and radio",
-      description: "分组标题、分隔线、复选项和单选组可以组合使用。",
-      render: <ContextMenuCheckableDemo />,
-      code: exampleSources["context-menu/checkable"],
+      id: "options",
+      title: "Checkbox and radio items",
+      description: "Checkbox and radio items work as they do in Menu and stay open on toggle.",
+      render: <ContextMenuOptionsDemo />,
+      code: exampleSources["context-menu/options"],
+    },
+    {
+      id: "submenu",
+      title: "Submenu",
+      description: "Submenus open beside the root popup, which stays anchored to the pointer.",
+      render: <ContextMenuSubmenuDemo />,
+      code: exampleSources["context-menu/submenu"],
     },
   ],
-  anatomy: `<ContextMenu>
-  <ContextMenuTrigger>Right-click here</ContextMenuTrigger>
-  <ContextMenuContent>
-    <ContextMenuGroup>
-      <ContextMenuLabel>Actions</ContextMenuLabel>
-      <ContextMenuItem>Duplicate</ContextMenuItem>
-      <ContextMenuItem>Rename</ContextMenuItem>
-    </ContextMenuGroup>
-    <ContextMenuSeparator />
-    <ContextMenuCheckboxItem defaultChecked>Show grid</ContextMenuCheckboxItem>
-  </ContextMenuContent>
-</ContextMenu>`,
+  anatomy: "<ContextMenu.Root>\n  <ContextMenu.Trigger\n    className=\"flex h-32 w-full max-w-100 items-center justify-center rounded-box-6 bg-surface-main-surface-1 text-14-regular text-text-main-base shadow-weak outline-hidden focus-visible:shadow-weak-focus data-popup-open:bg-surface-hover-base\"\n    tabIndex={0}\n  >\n    Right-click here\n  </ContextMenu.Trigger>\n  <ContextMenu.Portal>\n    <ContextMenu.Positioner>\n      <ContextMenu.Popup>\n        <ContextMenu.Item>\n          <CircleHalfFill />\n          Add to library\n        </ContextMenu.Item>\n        <ContextMenu.Item disabled>Export</ContextMenu.Item>\n        <ContextMenu.Separator />\n        <ContextMenu.Item variant=\"destructive\">Delete</ContextMenu.Item>\n      </ContextMenu.Popup>\n    </ContextMenu.Positioner>\n  </ContextMenu.Portal>\n</ContextMenu.Root>",
   props: [
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "open, defaultOpen, onOpenChange",
+        "type": "Base UI",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Right-click falls through to the browser's native menu.",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "part": "Trigger",
+    "props": [
+      {
+        "name": "tabIndex",
+        "type": "number",
+        "description": "Pass 0 unless the trigger contains a focusable control, so the Menu key and ⇧ Shift + F10 (not on macOS) can open it. Mentha does not add it. Drop it when Root is disabled."
+      },
+      {
+        "name": "render",
+        "type": "ReactElement | function",
+        "description": "Renders a by default. Keep it a, not a Button."
+      }
+    ]
+  },
+  {
+    "part": "Positioner",
+    "props": [
+      {
+        "name": "sideOffset",
+        "type": "number | OffsetFunction",
+        "description": "Mentha passes a function: -5 for top and bottom, 6 for inline sides, so the popup lands under the cursor and submenus keep the flyout gap. Do not pass a number."
+      },
+      {
+        "name": "side, align",
+        "type": "Base UI",
+        "description": "Root popup \"bottom\", \"start\"; submenus \"inline-end\", \"start\"."
+      }
+    ]
+  },
+  {
+    "part": "LinkItem",
+    "props": [
+      {
+        "name": "href",
+        "type": "string",
+        "description": "Renders an."
+      }
+    ]
+  },
+  {
+    "part": "CheckboxItemIndicator",
+    "props": [
+      {
+        "name": "side",
+        "type": "\"start\" | \"end\"",
+        "description": "Added by Mentha.",
+        "default": "\"start\""
+      }
+    ]
+  },
+  {
+    "part": "RadioItem",
+    "props": [
+      {
+        "name": "value",
+        "type": "string",
+        "description": "",
+        "required": true
+      }
+    ]
+  },
+  {
+    "part": "Shared by several parts",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"destructive\"",
+        "description": "Added by Mentha.",
+        "default": "\"default\""
+      },
+      {
+        "name": "closeOnClick",
+        "type": "boolean",
+        "description": "CheckboxItem and RadioItem default to false.",
+        "default": "true"
+      },
+      {
+        "name": "keepMounted",
+        "type": "boolean",
+        "description": "Base UI: false. Keeps the check mark gutter reserved.",
+        "default": "true"
+      },
+      {
+        "name": "aria-current",
+        "type": "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+        "description": "Same as Menu.",
+        "default": "Item"
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
     {
-      part: "ContextMenu",
-      props: [
-        {
-          name: "open / defaultOpen",
-          type: "boolean",
-          description: "受控或非受控的菜单开关。",
-        },
-        {
-          name: "onOpenChange",
-          type: "(open, eventDetails) => void",
-          description: "菜单开关回调，保留响应的指针位置和 reason 信息。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用右键打开。",
-        },
+      "part": "CheckboxItem",
+      "accepts": [
+        "hidden",
+        "order-*"
       ],
+      "lookWith": []
     },
     {
-      part: "ContextMenuTrigger",
-      props: [
-        {
-          name: "render",
-          type: "ReactElement | function",
-          description: "替换触发区域元素。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description:
-            "触发区域默认无样式；只传布局类（宽度等），可见表面在内部元素上组合。",
-        },
+      "part": "Group",
+      "accepts": [
+        "hidden"
       ],
+      "lookWith": []
     },
     {
-      part: "ContextMenuContent",
-      props: [
-        {
-          name: "side / align",
-          type: '"top" | "bottom" | "left" | "right" | "inline-start" | "inline-end" / "start" | "center" | "end"',
-          default: '"bottom" / "start"',
-          description: "相对指针或 anchor 的定位。",
-        },
-        {
-          name: "sideOffset / alignOffset",
-          type: "number",
-          default: "4 / 0",
-          description: "弹层偏移量。",
-        },
-        {
-          name: "anchor",
-          type: "Element | RefObject | VirtualElement",
-          description: "可选的自定义锚点，默认跟随指针。",
-        },
+      "part": "GroupLabel",
+      "accepts": [
+        "hidden",
+        "tabular-nums"
       ],
+      "lookWith": []
     },
     {
-      part: "ContextMenuItem / ContextMenuCheckboxItem / ContextMenuRadioItem / ContextMenuLinkItem / ContextMenuLabel / ContextMenuSeparator / ContextMenuGroup",
-      props: [
-        {
-          name: "onClick / onCheckedChange / onValueChange",
-          type: "function",
-          description: "与 Menu 对应项一致，保留 Base UI 的 eventDetails。",
-        },
-        {
-          name: "disabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用菜单项。",
-        },
-        {
-          name: "closeOnClick",
-          type: "boolean",
-          default: "true（Item）/ false（LinkItem）",
-          description: "点击后是否关闭菜单。",
-        },
+      "part": "Item",
+      "accepts": [
+        "hidden",
+        "order-*"
       ],
-    },
-  ],
-  keys: [
-    { keys: "右键 / 长按", action: "在指针位置打开菜单" },
-    { keys: "ArrowDown / ArrowUp", action: "在菜单项间移动" },
-    { keys: "Home / End", action: "跳到首项 / 末项" },
-    { keys: "Enter / Space", action: "激活菜单项" },
-    { keys: "Escape", action: "关闭菜单" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="context-menu-trigger"', description: "右键触发区域。" },
-    { name: 'data-slot="context-menu-content"', description: "菜单弹层。" },
-    { name: 'data-slot="context-menu-item"', description: "普通菜单项。" },
-    { name: "data-highlighted", description: "当前高亮项。" },
-    { name: "data-disabled", description: "禁用态。" },
-    { name: "data-open / data-closed", description: "弹层开关状态。" },
-  ],
-  classNameContract: [
-    {
-      part: "ContextMenuTrigger",
-      accepts: "width, height, min-height, margin, grid placement（默认无视觉样式）",
-      guidance:
-        "ContextMenuTrigger 默认不附带卡片样式；需要可见表面时由内部子元素承担。",
+      "lookWith": [
+        "variant"
+      ]
     },
     {
-      part: "ContextMenuContent",
-      accepts: "min-width, max-height, position, z-index, margin",
-      guidance: "背景、阴影和圆角由组件决定。",
+      "part": "ItemLabel",
+      "accepts": [
+        "truncate",
+        "line-clamp-*",
+        "flex",
+        "flex-col",
+        "items-*",
+        "gap-*"
+      ],
+      "lookWith": []
     },
     {
-      part: "ContextMenu*Item / Label / Separator / Group",
-      accepts: "margin, grid, scroll-mt-*",
-      guidance: "不要改颜色、圆角、字号或字重。",
+      "part": "LinkItem",
+      "accepts": [
+        "hidden",
+        "order-*"
+      ],
+      "lookWith": [
+        "variant"
+      ]
     },
-  ],
+    {
+      "part": "Popup",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "RadioGroup",
+      "accepts": [
+        "hidden"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "RadioItem",
+      "accepts": [
+        "hidden",
+        "order-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Separator",
+      "accepts": [
+        "hidden",
+        "py-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "SubmenuTrigger",
+      "accepts": [
+        "hidden",
+        "order-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Positioner",
+      "accepts": [
+        "z-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Trigger",
+      "accepts": [
+        "*"
+      ],
+      "lookWith": []
+    }
+  ]
+},
   accessibility: [
-    "右键触发区域是普通元素，请在内部提供可见文本或 aria-label 说明可操作的区域。",
-    "打开后的菜单暴露 role=\"menu\"，菜单项暴露 menuitem / menuitemcheckbox / menuitemradio。",
-    "Base UI 支持键盘打开（ContextMenu 键或 Shift+F10）和完整的菜单方向键导航。",
-    "Escape 关闭菜单并把焦点还给触发区域。",
-  ],
+  "Always provide a visible path to the same actions, such as a Menu button or row controls. <kbd>⇧F10</kbd> opens it on Windows and Linux only; macOS browsers fire no contextmenu event for it."
+],
   gotchas: [
-    "ContextMenuLabel 必须放在 ContextMenuGroup 或 ContextMenuRadioGroup 内。",
-    "ContextMenuTrigger 默认渲染 <div>，不要在其中嵌套按钮等交互元素来承载菜单。",
-    "菜单定位是 fixed 的 Portal；容器有 transform 时会把 fixed 锚定到容器，注意布局层级。",
-    "LinkItem 默认不关闭菜单；需要关闭时传 closeOnClick。",
-  ],
-  patterns: [
-    {
-      title: "Card actions",
-      description: "把右键菜单绑定在文件卡片上，点击菜单项执行操作并显示结果。",
-      render: <ContextMenuCardActionsDemo />,
-      code: exampleSources["context-menu/card-actions"],
-    },
-  ],
+  "Below 640px the popup stays at the long-press point, with no bottom sheet or backdrop, but it still takes the shared Popup's max-sm: sheet styles (top-only radius, larger padding, slide-up motion). Test on touch.",
+  "Every submenu level repeats Portal > Positioner > Popup.",
+  "Trigger is select-none; do not put text users must copy inside it.",
+  "There is no popup size or loading state."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks are Menu's with the context-menu- prefix (see [menu.md](https://www.mintlify.design/agents/menu.md)), submenus included. There is no backdrop. Trigger gets data-popup-open and data-pressed. <ContextMenu.Trigger render={<Tree.Row />}> keeps the tree row's value."
+  }
+],
 })

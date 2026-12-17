@@ -1,131 +1,220 @@
 import { CheckboxPlayground } from "@/components/playgrounds/checkbox"
-import { CheckboxCheckedDemo } from "@/components/examples/checkbox/checked"
-import { CheckboxGroupDemo } from "@/components/examples/checkbox/group"
+import { CheckboxLabeledDemo } from "@/components/examples/checkbox/labeled"
+import { CheckboxCardsDemo } from "@/components/examples/checkbox/cards"
 import { CheckboxSelectAllDemo } from "@/components/examples/checkbox/select-all"
-import { CheckboxStatesDemo } from "@/components/examples/checkbox/states"
+import { CheckboxSettingsDemo } from "@/components/examples/checkbox/settings"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "checkbox",
   title: "Checkbox",
-  description:
-    "16px 的 Base UI 复选框，带 3px 圆角、Mentha 勾选标记、扩展点击热区和 checked / unchecked / indeterminate 状态。",
+  description: "A 15px Base UI checkbox with an optional Field wrapper for a label, hint, description, info tooltip, and card variant.",
   group: "Components",
   playground: <CheckboxPlayground />,
   examples: [
     {
-      id: "checked",
-      title: "Checked",
-      description:
-        "受控状态用 checked 和 onCheckedChange 管理；把 Checkbox 放在 label 里即可获得可点击文字。",
-      render: <CheckboxCheckedDemo />,
-      code: exampleSources["checkbox/checked"],
+      id: "labeled",
+      title: "Label and description",
+      description: "Checkbox.Field wires the label, hint, and description to the box. Say why an option is disabled in its description.",
+      render: <CheckboxLabeledDemo />,
+      code: exampleSources["checkbox/labeled"],
     },
     {
-      id: "group",
-      title: "Group",
-      description:
-        "多个复选框各自管理状态，示例用一个数组跟踪已选项并显示当前选择。",
-      render: <CheckboxGroupDemo />,
-      code: exampleSources["checkbox/group"],
+      id: "cards",
+      title: "Cards",
+      description: "With variant=\"card\", the whole card toggles and tints when checked.",
+      render: <CheckboxCardsDemo />,
+      code: exampleSources["checkbox/cards"],
     },
     {
-      id: "states",
-      title: "States",
-      description:
-        "disabled 阻止交互并降低不透明度；aria-invalid 切换到 destructive 错误态。",
-      render: <CheckboxStatesDemo />,
-      code: exampleSources["checkbox/states"],
-    },
-  ],
-  anatomy: `<label className="flex items-center gap-2 text-body">
-  <Checkbox checked={checked} onCheckedChange={setChecked} />
-  Publish to search engines
-</label>`,
-  props: [
-    {
-      part: "Checkbox",
-      props: [
-        {
-          name: "checked / defaultChecked",
-          type: "boolean",
-          description: "受控或非受控勾选状态。",
-        },
-        {
-          name: "onCheckedChange",
-          type: "(checked, eventDetails) => void",
-          description: "勾选变化回调。",
-        },
-        {
-          name: "indeterminate",
-          type: "boolean",
-          default: "false",
-          description: "混合状态，用于“全选”父复选框；写入 data-indeterminate。",
-        },
-        {
-          name: "disabled / readOnly",
-          type: "boolean",
-          default: "false",
-          description: "禁用或只读；禁用会降低不透明度并阻止点击。",
-        },
-        {
-          name: "required / name / value / form",
-          type: "表单属性",
-          description: "透传隐藏 input 的表单语义。",
-        },
-        {
-          name: "inputRef",
-          type: "Ref<HTMLInputElement>",
-          description: "访问隐藏的原生 input。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类。",
-        },
-      ],
-    },
-  ],
-  keys: [
-    { keys: "Space", action: "切换勾选状态" },
-    { keys: "Tab", action: "聚焦 / 离开复选框" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="checkbox"', description: "根元素。" },
-    { name: 'data-slot="checkbox-indicator"', description: "勾选标记容器。" },
-    { name: "data-checked / data-unchecked", description: "勾选状态。" },
-    { name: "data-indeterminate", description: "混合状态。" },
-    { name: "aria-invalid", description: "错误态边框和阴影。" },
-    { name: "after:-inset-x-3 after:-inset-y-2", description: "扩展点击热区。" },
-  ],
-  classNameContract: [
-    {
-      part: "Checkbox",
-      accepts: "margin, placement, shrink-*, self-*",
-      guidance:
-        "只改布局。尺寸固定 16px，勾选标记和颜色由组件决定；点击热区通过 ::after 扩展。",
-    },
-  ],
-  accessibility: [
-    "每个复选框都需要可访问名称：用 label 包裹、关联 Label htmlFor，或提供 aria-label。",
-    "“全选”父复选框使用 indeterminate 表达部分选中，并同步 aria-checked=\"mixed\"（Base UI 自动处理）。",
-    "错误态用 aria-invalid，并在附近提供可读的错误说明。",
-    "禁用项仍在 DOM 中，读屏器可以读到；不要用 CSS 隐藏禁用项。",
-  ],
-  gotchas: [
-    "不要用 className 改尺寸或颜色；需要不同状态时使用 checked / indeterminate / disabled / aria-invalid。",
-    "Checkbox 是通过 ::after 扩大点击热区的（左右各 12px、上下各 8px）；相邻复选框横向至少保留 24px、纵向至少保留 16px 间距，避免热区重叠。",
-    "disabled 的复选框不提交值；需要展示但不可修改时用 readOnly。",
-    "多个复选框互斥请改用 Radio；分段切换请改用 SegmentedControl。",
-  ],
-  patterns: [
-    {
+      id: "select-all",
       title: "Select all",
-      description:
-        "用 indeterminate 表达部分选中，父复选框切换全部子项；子项变化时自动更新父状态。",
+      description: "A parent box shows the indeterminate state while only some of its children are checked.",
       render: <CheckboxSelectAllDemo />,
       code: exampleSources["checkbox/select-all"],
     },
+    {
+      id: "settings",
+      title: "Settings rows",
+      description: "In a settings list, put the box at the end of the row and use the base text size.",
+      render: <CheckboxSettingsDemo />,
+      code: exampleSources["checkbox/settings"],
+    },
   ],
+  anatomy: "import { Checkbox } from \"@mintlify/mentha/checkbox\";\n\n<Checkbox.Field name=\"updates\">\n  <Checkbox.Root defaultChecked>\n    <Checkbox.Indicator />\n  </Checkbox.Root>\n  <Checkbox.Content>\n    <Checkbox.Header>\n      <Checkbox.Label>Product updates</Checkbox.Label>\n      <Checkbox.Hint>(Optional)</Checkbox.Hint>\n      <Tooltip.Info>Changes go live as soon as you save.</Tooltip.Info>\n    </Checkbox.Header>\n    <Checkbox.Description>\n      Updates will affect your live site.\n    </Checkbox.Description>\n  </Checkbox.Content>\n</Checkbox.Field>;",
+  props: [
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "checked",
+        "type": "boolean",
+        "description": "Controlled."
+      },
+      {
+        "name": "defaultChecked",
+        "type": "boolean",
+        "description": "Uncontrolled.",
+        "default": "false"
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked, eventDetails) => void",
+        "description": ""
+      },
+      {
+        "name": "indeterminate",
+        "type": "boolean",
+        "description": "Minus icon and aria-checked=\"mixed\". Independent of checked.",
+        "default": "false"
+      },
+      {
+        "name": "surface",
+        "type": "1 | 2",
+        "description": "",
+        "default": "1"
+      },
+      {
+        "name": "disabled, readOnly, required",
+        "type": "boolean",
+        "description": "disabled is also inherited from Field. readOnly drops the hover fills and interactive cursor on Root, Field, and Label.",
+        "default": "false"
+      },
+      {
+        "name": "name, value, uncheckedValue, form",
+        "type": "string",
+        "description": "Hidden. value falls back to \"on\"; an unchecked box submits nothing unless uncheckedValue is set."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Needed when there is no Checkbox.Label."
+      },
+      {
+        "name": "nativeButton, render",
+        "type": "Base UI",
+        "description": "Set by Mentha. Do not override."
+      }
+    ]
+  },
+  {
+    "part": "Indicator",
+    "props": [
+      {
+        "name": "keepMounted",
+        "type": "boolean",
+        "description": "Unmounted when unchecked.",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "part": "Field",
+    "props": [
+      {
+        "name": "variant",
+        "type": "\"default\" | \"card\"",
+        "description": "\"card\" makes the whole card clickable and tints it when checked.",
+        "default": "\"default\""
+      },
+      {
+        "name": "side",
+        "type": "\"start\" | \"end\"",
+        "description": "\"end\" puts the box at the end, centers the row, and makes the whole row toggle.",
+        "default": "\"start\""
+      },
+      {
+        "name": "size",
+        "type": "\"small\" | \"base\"",
+        "description": "Text scale: \"base\" is 15px label and 14px description, for settings lists.",
+        "default": "\"small\""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Renders a <fieldset disabled>, which cascades to Root and disables the Tooltip.Info button.",
+        "default": "false"
+      },
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Overrides name on Root."
+      },
+      {
+        "name": "invalid, validate, validationMode",
+        "type": "Base UI",
+        "description": "Forwarded to Base UI Field."
+      },
+      {
+        "name": "render",
+        "type": "ReactElement | function",
+        "description": "Defaults to the that carries disabled. Do not override."
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
+    {
+      "part": "Root",
+      "accepts": [
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Content",
+      "accepts": [
+        "max-w-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Description",
+      "accepts": [
+        "max-w-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Field",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
+      ],
+      "lookWith": [
+        "variant",
+        "side",
+        "size"
+      ]
+    }
+  ]
+},
+  accessibility: [
+  "Root is a <button role=\"checkbox\">. <kbd>Enter</kbd> submits the form instead of toggling."
+],
+  gotchas: [
+  "indeterminate does not change checked. On click Base UI sets checked; clear indeterminate yourself.",
+  "Field renders a <fieldset>: not inside a <p> or a bare <td>, and never nested.",
+  "Converting a hand-built end-aligned row: delete flex-row-reverse, justify-between, and items-center from Field and flex-1 from Content, then add side=\"end\". Keep the order Root, leading Avatar, Content; Root moves itself to the end.",
+  "Without side=\"end\" or variant=\"card\", only the control and the Label toggle. Do not fake whole-row clicks with a row onClick. A side=\"end\" row stays horizontal at every width.",
+  "A leading icon in Description is a direct <svg> child: it gets 16px and the icon color, and wrapped lines align under the text. A Link in Description takes the description size, so give it no text-*.",
+  "Not provided: a checkbox group or parent aggregation (use Base UI CheckboxGroup directly) and an Error slot."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks: checkbox (Root), checkbox-indicator, checkbox-indicator-icon (default icons only), checkbox-field, checkbox-content, checkbox-header, checkbox-label, checkbox-hint, checkbox-description. checkbox and checkbox-indicator carry data-checked, data-unchecked, data-indeterminate, data-disabled, data-readonly, data-invalid, and data-focused. Indeterminate sets neither data-checked nor data-unchecked, so a filled-box rule needs [data-checked],[data-indeterminate]. The indicator unmounts while unchecked; style the empty box on checkbox. checkbox-field has data-variant, data-control-side, and data-text-size, and gets data-disabled only from its own prop. Match a checked card with [data-component-item=\"checkbox-field\"]:has([data-component-item=\"checkbox\"][data-checked])."
+  }
+],
 })

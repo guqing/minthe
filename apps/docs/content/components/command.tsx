@@ -1,172 +1,321 @@
-import { CommandBasicDemo } from "@/components/examples/command/basic"
-import { CommandControlledDemo } from "@/components/examples/command/controlled"
-import { CommandShortcutsDemo } from "@/components/examples/command/shortcuts"
-import { CommandWorkspaceActionsDemo } from "@/components/examples/command/workspace-actions"
+import { CommandPlayground } from "@/components/playgrounds/command"
+import { CommandGroupedDemo } from "@/components/examples/command/grouped"
+import { CommandPathsDemo } from "@/components/examples/command/paths"
+import { CommandTranslatedDemo } from "@/components/examples/command/translated"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "command",
   title: "Command",
-  description:
-    "从输入框过滤并选择动作或页面的轻量命令列表，基于 Base UI Autocomplete：支持空状态、图标、快捷键提示、受控展开和选择回调。",
+  description: "Command palette: a search input over a grouped result list, inside a top-aligned modal, built on Base UI Autocomplete.",
   group: "Components",
+  playground: <CommandPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
-      description:
-        "传 items 渲染动作列表；输入文字实时过滤，点击或回车后显示选中项。",
-      render: <CommandBasicDemo />,
-      code: exampleSources["command/basic"],
+      id: "grouped",
+      title: "Grouped results",
+      description: "Groups passed to Command.Root filter as you type, with a separator between them.",
+      render: <CommandGroupedDemo />,
+      code: exampleSources["command/grouped"],
     },
     {
-      id: "shortcuts",
-      title: "With shortcuts",
-      description:
-        "每项可以带快捷提示；defaultOpen 让列表初始可见，方便在文档预览里直接体验过滤和选择。",
-      render: <CommandShortcutsDemo />,
-      code: exampleSources["command/shortcuts"],
+      id: "paths",
+      title: "Results with paths",
+      description: "Command.ItemPath shows the section each setting lives in, after its name.",
+      render: <CommandPathsDemo />,
+      code: exampleSources["command/paths"],
     },
     {
-      id: "controlled",
-      title: "Controlled",
-      description:
-        "open 与 onOpenChange 控制列表开关；外部按钮可以切换展开状态。",
-      render: <CommandControlledDemo />,
-      code: exampleSources["command/controlled"],
+      id: "translated",
+      title: "Translated",
+      description: "Each built-in string is the children of its own part, with an English default. Compose Command.Empty and Command.Footer to translate them.",
+      render: <CommandTranslatedDemo />,
+      code: exampleSources["command/translated"],
     },
   ],
-  anatomy: `<Command
-  items={items}
-  defaultOpen
-  placeholder="Search commands..."
-  onSelect={(item) => run(item)}
-/>`,
+  anatomy: "<Command.Dialog open={open} onOpenChange={setOpen}>\n  <Command.Portal>\n    <Command.Backdrop />\n    <Command.Viewport>\n      <Command.Popup>\n        <Command.Title>Search</Command.Title>\n        <Command.Root items={entries}>\n          <Command.Input aria-label=\"Search\" placeholder=\"Search\u2026\" />\n          <Command.Content>\n            <Command.Empty />\n            <Command.List>\n              {(item: Entry) => (\n                <Command.Item\n                  key={item.id}\n                  onClick={() => run(item)}\n                  value={item}\n                >\n                  <item.icon />\n                  <Command.ItemText>{item.label}</Command.ItemText>\n                </Command.Item>\n              )}\n            </Command.List>\n          </Command.Content>\n          <Command.Footer />\n        </Command.Root>\n      </Command.Popup>\n    </Command.Viewport>\n  </Command.Portal>\n</Command.Dialog>",
   props: [
+  {
+    "part": "Dialog",
+    "props": [
+      {
+        "name": "open, defaultOpen, onOpenChange, onOpenChangeComplete",
+        "type": "Base UI",
+        "description": "Command.Trigger is not needed when a hotkey drives open."
+      }
+    ]
+  },
+  {
+    "part": "Popup",
+    "props": [
+      {
+        "name": "finalFocus",
+        "type": "boolean | RefObject<HTMLElement | null> | function",
+        "description": "Pass false when the chosen action moves focus itself."
+      }
+    ]
+  },
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "items",
+        "type": "unknown[] | { value?: unknown; items: unknown[] }[]",
+        "description": "A flat array, or groups. Drives built-in filtering, Empty, and Collection."
+      },
+      {
+        "name": "filter",
+        "type": "((item, query, itemToString?) => boolean) | null",
+        "description": "Defaults to a contains match on label. Pass null when your app ranks results itself."
+      },
+      {
+        "name": "value, onValueChange",
+        "type": "string",
+        "description": "The typed query. Control it for async search."
+      },
+      {
+        "name": "open, inline, autoHighlight, keepHighlight",
+        "type": "boolean | \"always\"",
+        "description": "Mentha sets true, true, \"always\", true (Base UI: all false ). Leave them."
+      }
+    ]
+  },
+  {
+    "part": "Input",
+    "props": [
+      {
+        "name": "aria-label, placeholder, enterKeyHint",
+        "type": "string",
+        "description": "enterKeyHint defaults to \"go\". ⌘ Ctrl + Enter or ⇧ Shift + Enter clicks the highlighted LinkItem with that modifier, so its onClick runs, then opens a new tab unless onClick called event.preventDefault()."
+      }
+    ]
+  },
+  {
+    "part": "Content",
+    "props": [
+      {
+        "name": "loading",
+        "type": "boolean",
+        "description": "Shows Loading and keeps Empty silent.",
+        "default": "false"
+      }
+    ]
+  },
+  {
+    "part": "Group",
+    "props": [
+      {
+        "name": "items",
+        "type": "unknown[]",
+        "description": "This group's items, taken from the group object List passes. Collection inside it renders them."
+      }
+    ]
+  },
+  {
+    "part": "Collection",
+    "props": [
+      {
+        "name": "children",
+        "type": "(item, index) => ReactNode",
+        "description": "Renders the rows of the enclosing Group. No element of its own."
+      }
+    ]
+  },
+  {
+    "part": "Item",
+    "props": [
+      {
+        "name": "value",
+        "type": "unknown",
+        "description": "The item object, one per row, compared with Object.is."
+      },
+      {
+        "name": "onClick, closeOnClick, disabled",
+        "type": "function, boolean, boolean",
+        "description": "closeOnClick defaults to true. Enter clicks the highlighted row, which closes Command.Dialog unless onClick calls event.preventDefault()."
+      }
+    ]
+  },
+  {
+    "part": "LinkItem",
+    "props": [
+      {
+        "name": "href, target, rel",
+        "type": "native",
+        "description": "Renders a real. Use render={ } for client routing."
+      },
+      {
+        "name": "closeOnClick",
+        "type": "boolean",
+        "description": "Stays open on a modified click, a middle-click, or a target other than _self.",
+        "default": "true"
+      }
+    ]
+  },
+  {
+    "part": "ItemPath",
+    "props": [
+      {
+        "name": "segments",
+        "type": "string[]",
+        "description": "",
+        "required": true
+      },
+      {
+        "name": "max",
+        "type": "number",
+        "description": "The minimum is 3. Longer paths show the first segment, …, then the last ones.",
+        "default": "3"
+      }
+    ]
+  },
+  {
+    "part": "Highlight",
+    "props": [
+      {
+        "name": "text, query",
+        "type": "string",
+        "description": "Wraps matched words in. Pass locale for Turkish casing.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "part": "useFilter",
+    "props": [
+      {
+        "name": "(options?)",
+        "type": "Intl.CollatorOptions & { locale? }",
+        "description": "Returns { contains, startsWith, endsWith }, each (item, query, itemToString?) => boolean, for a custom filter built on the same collator."
+      }
+    ]
+  },
+  {
+    "part": "useFilteredItems",
+    "props": [
+      {
+        "name": "()",
+        "type": "returns T[]",
+        "description": "The current filtered items, read inside Root. Treat the array as read-only."
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
     {
-      part: "Command",
-      props: [
-        {
-          name: "items",
-          type: "CommandItemData[]",
-          description: "必填。候选项列表，输入值按 label 过滤。",
-        },
-        {
-          name: "placeholder",
-          type: "string",
-          default: '"Search..."',
-          description: "输入框占位文本。",
-        },
-        {
-          name: "emptyText",
-          type: "ReactNode",
-          default: '"No results"',
-          description: "没有匹配项时显示的文本。",
-        },
-        {
-          name: "onSelect",
-          type: "(item: CommandItemData) => void",
-          description: "点击或选择某一项时触发；单条 item 的 onSelect 会先执行。",
-        },
-        {
-          name: "open / defaultOpen",
-          type: "boolean",
-          description: "受控或非受控的列表展开状态。",
-        },
-        {
-          name: "onOpenChange",
-          type: "(open: boolean) => void",
-          description: "列表展开状态变化回调。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；作用于弹出列表容器。",
-        },
-        {
-          name: "inputClassName",
-          type: "string",
-          description: "只接受布局类；作用于输入框。",
-        },
+      "part": "Backdrop",
+      "accepts": [
+        "z-*"
       ],
+      "lookWith": []
     },
     {
-      part: "CommandItemData",
-      props: [
-        {
-          name: "value",
-          type: "string",
-          description: "必填。唯一标识，用于 key 和选择。",
-        },
-        {
-          name: "label",
-          type: "string",
-          description: "必填。显示文本，也是过滤依据与可访问名称。",
-        },
-        {
-          name: "icon",
-          type: "ReactNode",
-          description: "可选的前置图标，自动缩放为 16px。",
-        },
-        {
-          name: "shortcut",
-          type: "ReactNode",
-          description: "可选的行尾快捷键提示。",
-        },
-        {
-          name: "onSelect",
-          type: "() => void",
-          description: "选中该项时先执行的单项回调。",
-        },
+      "part": "EmptyDescription",
+      "accepts": [
+        "text-pretty"
       ],
-    },
-  ],
-  keys: [
-    { keys: "输入字符", action: "按 label 过滤候选项" },
-    { keys: "ArrowDown / ArrowUp", action: "在候选项之间移动高亮" },
-    { keys: "Enter", action: "选择高亮项" },
-    { keys: "Escape", action: "关闭列表" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="command-input"', description: "搜索输入框（role=\"combobox\"）。" },
-    { name: 'data-slot="command-content"', description: "弹出列表容器。" },
-    { name: 'data-slot="command-list"', description: "选项列表。" },
-    { name: 'data-slot="command-item"', description: "单个命令项。" },
-    { name: 'data-slot="command-empty"', description: "空结果提示。" },
-    { name: "data-highlighted", description: "当前高亮项。" },
-  ],
-  classNameContract: [
-    {
-      part: "Command",
-      accepts: "width, max-width, margin, grid placement",
-      guidance:
-        "弹出列表宽度绑定输入框的锚点宽度；外层容器负责宽度。不要覆盖背景、圆角和阴影。",
+      "lookWith": []
     },
     {
-      part: "Command inputClassName",
-      accepts: "width, margin, placement",
-      guidance: "输入框默认 h-9、w-full；不要改边框、字号或焦点环。",
+      "part": "GroupLabel",
+      "accepts": [
+        "tabular-nums"
+      ],
+      "lookWith": []
     },
-  ],
+    {
+      "part": "Item",
+      "accepts": [
+        "hidden",
+        "order-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "ItemDescription",
+      "accepts": [
+        "line-clamp-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "ItemMeta",
+      "accepts": [
+        "tabular-nums"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "LinkItem",
+      "accepts": [
+        "hidden",
+        "order-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Popup",
+      "accepts": [
+        "w-*",
+        "max-w-*"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Status",
+      "accepts": [
+        "hidden",
+        "justify-*",
+        "text-center"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Viewport",
+      "accepts": [
+        "z-*"
+      ],
+      "lookWith": []
+    }
+  ]
+},
   accessibility: [
-    "输入框由 Base UI 暴露 role=\"combobox\" 和展开状态；用 placeholder 或外部 label 说明搜索目的。",
-    "候选项以 role=\"option\" 暴露，输入值作为可访问名称；保持 label 清晰且不重复。",
-    "空状态通过 command-empty 节点播报，不要用条件渲染替换掉它。",
-    "列表通过 Portal 挂载并跟随输入框定位；Escape 关闭后焦点留在输入框。",
-  ],
+  "Focus stays in the input while the arrow keys move the highlight; the visually hidden Command.Title names the dialog. Give Input an aria-label."
+],
   gotchas: [
-    "Command 的输入框会一直渲染，列表由 open 控制；没有 defaultOpen 时需要在输入框上聚焦或输入来打开。",
-    "过滤比较的是 item.label；如果 label 包含动态文本，确保用户能输入到可匹配的关键词。",
-    "Command 不支持分组或分隔线；需要分组时用多个列表或改用 Command Palette 等组合块。",
-    "受控 open 时必须同时传 onOpenChange，否则内部关闭操作不会生效。",
-  ],
-  patterns: [
-    {
-      title: "Workspace actions",
-      description: "把常用工作区操作集中到一个可搜索列表，选中后执行并显示结果。",
-      render: <CommandWorkspaceActionsDemo />,
-      code: exampleSources["command/workspace-actions"],
-    },
-  ],
+  "Command.Title is required, even though it is visually hidden.",
+  "Built-in filtering and Empty need items on Root. Static <Command.Item> children without items are never filtered.",
+  "With filter={null}, pass pre-ranked items; you may reorder groups between renders. Drop empty groups yourself.",
+  "The same entity in two groups needs two value objects. Never key rows by array index.",
+  "Items close the dialog after onClick. To run work after the exit animation, store it and run it in onOpenChangeComplete(false).",
+  "<mark> inside ItemText and ItemDescription gets the gray match fill at the same weight. Pre-built HTML through dangerouslySetInnerHTML works; do not add bold.",
+  "Loading shows exactly while loading is true. Debounce in your app if fast answers flicker.",
+  "ItemShortcut and Footer hide on touch devices. ItemShortcut is aria-hidden; add aria-keyshortcuts on the row only when the shortcut works.",
+  "Input already ignores <kbd>Enter</kbd> during IME composition and while held. Your own key handlers on it must skip event.nativeEvent.isComposing and event.repeat. Match <kbd>⌥</kbd> shortcuts on event.code, skip AltGraph outside macOS, and avoid <kbd>⌥E</kbd>, <kbd>⌥U</kbd>, <kbd>⌥N</kbd>, <kbd>⌥I</kbd>, and <kbd>⌥</kbd> with backtick: they are dead keys on macOS.",
+  "There are no nested pages; swap items instead.",
+  "Command.Root also works without Command.Dialog; then nothing closes on activation."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks follow command-<part-kebab>. Exceptions: Content renders command-scroll-area (the fixed-height panel) around command-content; ItemPath segments are command-item-path-label and command-item-path-separator; each <mark> is command-highlight; Loading adds command-loading-label and command-loading-separator. Dialog, Root, Portal, Collection, and Query render no hook. Trigger, Close, Input, Item, and LinkItem drop their value when you pass render. Row icons have no hook: target [data-component-item=\"command-item\"] > svg. Item and LinkItem get data-highlighted and data-disabled, so a hover look is [data-component-item=\"command-item\"][data-highlighted]:not([data-disabled]). List gets data-empty. Input's data-popup-open is always set here, so it tells you nothing."
+  }
+],
+  keys: [
+  {
+    "keys": "---",
+    "action": "---"
+  },
+  {
+    "keys": "<kbd>⌘Enter</kbd> <kbd>⇧Enter</kbd>",
+    "action": "Opens the highlighted LinkItem in a new tab"
+  },
+  {
+    "keys": "<kbd>Home</kbd> <kbd>End</kbd>",
+    "action": "Move the caret in the input, not the highlight"
+  }
+],
 })
