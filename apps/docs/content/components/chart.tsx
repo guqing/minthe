@@ -94,6 +94,11 @@ export default defineComponentDoc({
           type: "ReactNode",
           description: "具体的图表：ChartTimeSeries、ChartFunnel 或 ChartSankey。",
         },
+        {
+          name: "className",
+          type: "string",
+          description: "只用于 figure 的外层布局。",
+        },
       ],
     },
     {
@@ -143,6 +148,16 @@ export default defineComponentDoc({
           type: "string",
           description: "SVG 的无障碍名称；默认用序列数量和点数生成。",
         },
+        {
+          name: "emptyText",
+          type: "ReactNode",
+          description: "没有有效数据时的空状态文案。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只用于外层布局。",
+        },
       ],
     },
     {
@@ -162,6 +177,16 @@ export default defineComponentDoc({
           name: "ariaLabel",
           type: "string",
           description: "SVG 的无障碍摘要。",
+        },
+        {
+          name: "emptyText",
+          type: "ReactNode",
+          description: "阶段为空时的空状态文案。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只用于外层布局。",
         },
       ],
     },
@@ -194,6 +219,16 @@ export default defineComponentDoc({
           type: "string",
           description: "SVG 的无障碍摘要。",
         },
+        {
+          name: "emptyText",
+          type: "ReactNode",
+          description: "阶段为空时的空状态文案。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只用于外层布局。",
+        },
       ],
     },
   ],
@@ -207,7 +242,8 @@ export default defineComponentDoc({
   stylingHooks: [
     { name: 'data-slot="chart"', description: "Chart 根 figure。" },
     { name: 'data-slot="chart-time-series"', description: "时间序列根元素。" },
-    { name: 'data-slot="chart-line"', description: "折线路径，带 data-series。" },
+    { name: 'data-slot="chart-series"', description: "单条序列分组，带 data-series。" },
+    { name: 'data-slot="chart-line"', description: "折线路径。" },
     { name: 'data-slot="chart-area"', description: "面积填充路径。" },
     { name: 'data-slot="chart-point"', description: "数据圆点，≤24 个点时显示。" },
     { name: 'data-slot="chart-funnel-stage"', description: "漏斗阶段分组。" },
@@ -221,7 +257,7 @@ export default defineComponentDoc({
       part: "Chart / ChartTimeSeries / ChartFunnel / ChartSankey",
       accepts: "width, max-w-*, margin, grid placement, position",
       guidance:
-        "只用于外层布局。颜色、圆角、边框和字号已由组件和 token 固定，不要用 className 改填充或描边。",
+        "只用于外层布局。颜色、圆角、边框和字号由组件和 token 固定，不要用 className 改填充或描边。",
     },
   ],
   accessibility: [

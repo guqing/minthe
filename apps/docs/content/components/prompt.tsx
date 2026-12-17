@@ -95,7 +95,7 @@ export default defineComponentDoc({
     { name: 'data-slot="prompt-title"', description: "h3 标题。" },
     { name: 'data-slot="prompt-description"', description: "可选说明。" },
     { name: 'data-slot="prompt-actions"', description: "标题栏右侧操作区。" },
-    { name: 'data-slot="prompt-copy"', description: "复制按钮包装，带 data-copy-state。" },
+    { name: 'data-slot="prompt-copy"', description: "复制按钮包装；内部 button 带 data-copy-state。" },
     { name: 'data-slot="prompt-body"', description: "正文容器。" },
     { name: 'data-slot="prompt-text"', description: "四行截断的 prompt 文本。" },
     { name: 'data-slot="prompt-footer"', description: "Open in 链接区。" },

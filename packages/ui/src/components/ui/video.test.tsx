@@ -1,6 +1,6 @@
-import { render, screen, waitFor } from "@testing-library/react"
+import { render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it } from "vitest"
 import { Video } from "./video"
 
 describe("Video", () => {
@@ -11,41 +11,43 @@ describe("Video", () => {
         title="Product demo"
         poster="https://example.com/poster.jpg"
         caption="Two minute walkthrough"
-        engine="native"
       />
     )
 
-    const video = container.querySelector('[data-slot="video-player"]')
+    const video = container.querySelector(
+      '[data-slot="video-player"]'
+    ) as HTMLVideoElement
     expect(video).toHaveAttribute("src", "https://example.com/demo.mp4")
     expect(video).toHaveAttribute("poster", "https://example.com/poster.jpg")
     expect(video).toHaveAttribute("controls")
+    expect(video.autoplay).toBe(false)
+    expect(video.loop).toBe(false)
+    expect(video.muted).toBe(false)
     expect(screen.getByText("Two minute walkthrough")).toHaveAttribute(
       "data-slot",
       "video-caption"
     )
   })
 
-  it("falls back to native controls when video.js cannot initialize", async () => {
-    const onEngineFallback = vi.fn()
+  it("propagates explicit controls, autoPlay, loop, and muted props", () => {
     const { container } = render(
       <Video
         src="https://example.com/demo.mp4"
         title="Product demo"
-        onEngineFallback={onEngineFallback}
+        controls={false}
+        autoPlay
+        loop
+        muted
       />
     )
 
-    await waitFor(
-      () =>
-        expect(
-          container.querySelector('[data-slot="video"]')
-        ).toHaveAttribute("data-engine", "fallback"),
-      { timeout: 5000 }
-    )
-    expect(onEngineFallback).toHaveBeenCalled()
-    const video = container.querySelector('[data-slot="video-player"]')
-    expect(video).toBeInTheDocument()
-    expect(video).toHaveAttribute("controls")
+    const video = container.querySelector(
+      '[data-slot="video-player"]'
+    ) as HTMLVideoElement
+    expect(video).not.toHaveAttribute("controls")
+    expect(video.autoplay).toBe(true)
+    expect(video.loop).toBe(true)
+    expect(video.muted).toBe(true)
   })
 
   it("renders a muted GIF-style looping video", () => {
@@ -65,7 +67,31 @@ describe("Video", () => {
     expect(video.autoplay).toBe(true)
     expect(video.muted).toBe(true)
     expect(video).not.toHaveAttribute("controls")
+    expect(video.autoplay).toBe(true)
+    expect(video.loop).toBe(true)
     expect(video).toHaveAttribute("playsinline")
+  })
+
+  it("allows loop variants to opt out of defaults", () => {
+    const { container } = render(
+      <Video
+        src="https://example.com/loop.mp4"
+        title="Ambient loop"
+        variant="loop"
+        autoPlay={false}
+        loop={false}
+        muted={false}
+        controls
+      />
+    )
+
+    const video = container.querySelector(
+      '[data-slot="video-player"]'
+    ) as HTMLVideoElement
+    expect(video.autoplay).toBe(false)
+    expect(video.loop).toBe(false)
+    expect(video.muted).toBe(false)
+    expect(video).toHaveAttribute("controls")
   })
 
   it("loads a YouTube facade only after click", async () => {

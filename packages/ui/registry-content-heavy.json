@@ -91,8 +91,7 @@
       "title": "Video",
       "description": "Video card with native player fallback, GIF-style loop, and click-to-load YouTube, Vimeo, and Loom facade.",
       "dependencies": [
-        "lucide-react",
-        "video.js"
+        "lucide-react"
       ],
       "registryDependencies": [
         "@minthe/utils",

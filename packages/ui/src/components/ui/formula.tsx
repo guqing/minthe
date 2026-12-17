@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import "katex/dist/katex.min.css"
 import { cn } from "@/lib/cn"
 
 export type FormulaVariant = "inline" | "block"
@@ -50,7 +49,6 @@ function Formula({
           displayMode: variant === "block",
           throwOnError: true,
           strict: "ignore",
-          output: "html",
         })
         if (!cancelled) setResult({ key, html })
       })
@@ -130,6 +128,8 @@ function Formula({
       data-component="formula"
       data-variant="inline"
       data-state={state}
+      role={html ? "math" : undefined}
+      aria-label={html ? (ariaLabel ?? source) : undefined}
       className={cn(
         "inline-flex max-w-full items-baseline align-middle text-foreground",
         className

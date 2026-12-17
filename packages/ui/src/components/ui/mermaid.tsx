@@ -277,7 +277,9 @@ function Mermaid({
         className="relative min-h-24 w-full overflow-auto bg-card p-4"
       >
         {svg ? (
-          <DiagramCanvas html={svg} zoom={zoom} slot="mermaid-diagram" />
+          open ? null : (
+            <DiagramCanvas html={svg} zoom={zoom} slot="mermaid-diagram" />
+          )
         ) : (
           fallback
         )}

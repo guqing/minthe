@@ -90,6 +90,12 @@ describe("Mermaid", () => {
     expect(
       dialog.querySelector('[data-slot="mermaid-fullscreen-diagram"] svg')
     ).toBeInTheDocument()
+    expect(
+      document.querySelectorAll('[data-slot="mermaid-diagram"]')
+    ).toHaveLength(0)
+    expect(
+      document.querySelectorAll('[data-slot="mermaid-fullscreen-diagram"] svg')
+    ).toHaveLength(1)
 
     await user.keyboard("{Escape}")
     await waitFor(() =>

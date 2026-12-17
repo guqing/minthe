@@ -71,6 +71,16 @@ export default defineComponentDoc({
           description: "可访问名称；默认使用 TeX 源码。",
         },
         {
+          name: "id",
+          type: "string",
+          description: "根元素 id，便于标题或引用通过 aria-describedby 关联。",
+        },
+        {
+          name: "fallbackClassName",
+          type: "string",
+          description: "加载中或失败时源码回退元素的 className。",
+        },
+        {
           name: "onError",
           type: "(error: unknown) => void",
           description: "KaTeX 解析失败时回调，便于记录日志。",
@@ -108,13 +118,13 @@ export default defineComponentDoc({
     },
   ],
   accessibility: [
-    "KaTeX 输出自带 MathML，屏幕阅读器可以读取公式结构；ariaLabel 可提供更简洁的读法。",
+    "KaTeX 默认同时输出 HTML 和 MathML（不传 output: \"html\"），屏幕阅读器可以读取公式结构；行内渲染完成后根元素带 role=\"math\" 和 aria-label，未传 ariaLabel 时使用 TeX 源码。",
     "行内回退使用 <code> 保留 TeX 源码，块级回退使用 <pre>，不会出现空白公式。",
     "块级公式区域带 role=\"math\" 和 aria-label，横向溢出时容器可滚动。",
   ],
   gotchas: [
     "KaTeX 在客户端动态 import；SSR 和首帧显示源码回退，随后替换为渲染结果，不要依赖服务端已经渲染好。",
-    "组件会引入 katex/dist/katex.min.css；如果通过 registry 安装，请确认构建器允许从 node_modules 导入 CSS。",
+    "组件本身不导入 KaTeX 样式；消费方需要在应用入口导入一次 katex/dist/katex.min.css（docs 在 apps/docs/app/globals.css 中导入）。",
     "TeX 语法错误时默认 throwOnError: true，由组件捕获并回退；不要在调用方自己再包 try/catch。",
     "块级公式不要放进 <p> 里；inline 模式返回 span，block 模式返回 div。",
   ],

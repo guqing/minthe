@@ -205,6 +205,51 @@ describe("CodeBlock", () => {
     )
   })
 
+  it("returns to the plain pre when highlight switches off", async () => {
+    const { container, rerender } = render(
+      <CodeBlock code={"const a = 1"} language="tsx" />
+    )
+
+    await waitFor(
+      () =>
+        expect(
+          container.querySelector('[data-slot="code-block-highlighted"]')
+        ).toBeInTheDocument(),
+      { timeout: 10000 }
+    )
+
+    rerender(
+      <CodeBlock code={"const a = 1"} language="tsx" highlight={false} />
+    )
+    expect(
+      container.querySelector('[data-slot="code-block-highlighted"]')
+    ).not.toBeInTheDocument()
+    expect(
+      container.querySelector('[data-slot="code-block-pre"]')
+    ).toBeInTheDocument()
+  })
+
+  it("preserves Tabs data-slot attributes in tabbed layouts", async () => {
+    const { container } = render(
+      <CodeBlock
+        highlight={false}
+        tabs={[
+          { id: "a", label: "A", code: "one" },
+          { id: "b", label: "B", code: "two" },
+        ]}
+      />
+    )
+    expect(
+      container.querySelector('[data-component="code-block-tabs"]')
+    ).toHaveAttribute("data-slot", "tabs-list")
+    expect(
+      container.querySelector('[data-component="code-block-tab"]')
+    ).toHaveAttribute("data-slot", "tabs-trigger")
+    expect(
+      container.querySelector('[data-component="code-block-panel"]')
+    ).toHaveAttribute("data-slot", "tabs-content")
+  })
+
   it("highlights code with shiki and keeps line marks", async () => {
     const { container } = render(
       <CodeBlock

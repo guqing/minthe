@@ -10,7 +10,7 @@ export function VideoPlayerDemo() {
     <Video
       src={sampleVideo}
       title="Flower sample"
-      caption="controls 播放器，video.js 不可用时回退到原生 video 控件。"
+      caption="原生 controls 播放器，不加载额外播放器库。"
     />
   )
 }

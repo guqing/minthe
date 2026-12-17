@@ -13,6 +13,7 @@
   "dependencies": {
     "@minthe/theme": "workspace:*",
     "@minthe/ui": "workspace:*",
+    "katex": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

@@ -21,6 +21,11 @@ describe("Formula", () => {
     expect(
       container.querySelector('[data-slot="formula-content"]')
     ).toHaveAttribute("data-rendered", "")
+    const root = container.querySelector('[data-slot="formula"]')
+    expect(root).toHaveAttribute("role", "math")
+    expect(root).toHaveAttribute("aria-label", "Pythagorean theorem")
+    expect(container.querySelector("math")).not.toBeNull()
+    expect(container.querySelector(".katex-mathml")).toBeInTheDocument()
   })
 
   it("renders a block card with a label", async () => {

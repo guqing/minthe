@@ -395,8 +395,8 @@ function ChartFunnel({
     )
   }
 
-  const maxValue = Math.max(1, ...visibleStages.map((stage) => stage.value))
   const firstValue = visibleStages[0]?.value ?? 0
+  const denominator = firstValue > 0 ? firstValue : Math.max(1, ...visibleStages.map((stage) => stage.value))
   const height = visibleStages.length * FUNNEL_ROW_HEIGHT + 8
   const summary =
     ariaLabel ??
@@ -423,7 +423,7 @@ function ChartFunnel({
           const y = index * FUNNEL_ROW_HEIGHT + 4
           const barWidth = Math.max(
             6,
-            maxValue > 0 ? (stage.value / maxValue) * FUNNEL_BAR_MAX : 0
+            Math.min(1, stage.value / denominator) * FUNNEL_BAR_MAX
           )
           const conversion = formatPercent(stage.value, firstValue)
           return (

@@ -6,7 +6,6 @@ import { cn } from "@/lib/cn"
 
 export type VideoVariant = "player" | "loop" | "embed"
 export type VideoProvider = "youtube" | "vimeo" | "loom"
-export type VideoEngine = "videojs" | "native"
 export type VideoAspectRatio = "16/9" | "4/3" | "1/1"
 
 export type VideoProps = {
@@ -21,8 +20,6 @@ export type VideoProps = {
   autoPlay?: boolean
   loop?: boolean
   muted?: boolean
-  engine?: VideoEngine
-  onEngineFallback?: (error: unknown) => void
   className?: string
 }
 
@@ -100,73 +97,15 @@ function Video({
   autoPlay,
   loop,
   muted,
-  engine = "videojs",
-  onEngineFallback,
   className,
 }: VideoProps) {
-  const videoRef = React.useRef<HTMLVideoElement>(null)
+  const isLoop = variant === "loop"
   const [activated, setActivated] = React.useState(false)
-  const [resolvedEngine, setResolvedEngine] = React.useState<
-    "native" | "videojs" | "fallback"
-  >("native")
-  const onEngineFallbackRef = React.useRef(onEngineFallback)
-  React.useEffect(() => {
-    onEngineFallbackRef.current = onEngineFallback
-  }, [onEngineFallback])
 
   React.useEffect(() => {
     setActivated(false)
   }, [src])
 
-  React.useEffect(() => {
-    if (variant !== "player" || engine === "native") {
-      setResolvedEngine("native")
-      return
-    }
-    let cancelled = false
-    let player: { dispose?: () => void } | null = null
-    setResolvedEngine("native")
-
-    import("video.js")
-      .then((module) => {
-        if (cancelled) return
-        const element = videoRef.current
-        if (!element) return
-        try {
-          const videojs = module.default as unknown as (
-            target: HTMLElement,
-            options?: Record<string, unknown>
-          ) => { dispose?: () => void }
-          player = videojs(element, {
-            controls: true,
-            preload: "metadata",
-          })
-          if (!cancelled) setResolvedEngine("videojs")
-        } catch (error) {
-          if (!cancelled) {
-            setResolvedEngine("fallback")
-            onEngineFallbackRef.current?.(error)
-          }
-        }
-      })
-      .catch((error) => {
-        if (!cancelled) {
-          setResolvedEngine("fallback")
-          onEngineFallbackRef.current?.(error)
-        }
-      })
-
-    return () => {
-      cancelled = true
-      try {
-        player?.dispose?.()
-      } catch {
-        // Disposing a partially initialized player can throw; native video stays usable.
-      }
-    }
-  }, [variant, engine, src, controls])
-
-  const isLoop = variant === "loop"
   const frameClass = cn(
     "relative w-full overflow-hidden rounded-lg border border-border bg-muted",
     aspectClasses[aspectRatio]
@@ -235,16 +174,14 @@ function Video({
   } else {
     content = (
       <video
-        ref={videoRef}
         data-slot="video-player"
-        data-engine={resolvedEngine}
         data-variant={variant}
         src={src}
         poster={poster}
-        controls={isLoop ? false : (controls ?? true)}
-        autoPlay={isLoop ? (autoPlay ?? true) : (autoPlay ?? false)}
-        loop={isLoop ? (loop ?? true) : (loop ?? false)}
-        muted={isLoop ? (muted ?? true) : (muted ?? false)}
+        controls={controls ?? !isLoop}
+        autoPlay={autoPlay ?? isLoop}
+        loop={loop ?? isLoop}
+        muted={muted ?? isLoop}
         playsInline
         preload="metadata"
         aria-label={title}
@@ -261,9 +198,6 @@ function Video({
       data-slot="video"
       data-component="video"
       data-variant={variant}
-      data-engine={
-        variant === "embed" ? undefined : resolvedEngine
-      }
       className={cn("flex w-full flex-col gap-2", className)}
     >
       <div data-slot="video-frame" className={frameClass}>

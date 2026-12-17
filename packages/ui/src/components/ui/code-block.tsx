@@ -316,6 +316,7 @@ function useHighlightedHtml(
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [code, language, marksKey, enabled])
 
+  if (!enabled) return null
   if (
     result &&
     result.code === code &&
@@ -564,14 +565,14 @@ function CodeBlock({
         {hasTabs ? (
           <TabsList
             variant="line"
-            data-slot="code-block-tabs"
+            data-component="code-block-tabs"
             className="h-7 max-w-full justify-start gap-1 overflow-x-auto bg-transparent p-0"
           >
             {tabs?.map((tab) => (
               <TabsTrigger
                 key={tab.id}
                 value={tab.id}
-                data-slot="code-block-tab"
+                data-component="code-block-tab"
                 className="h-7 flex-none px-2"
               >
                 {tab.label}
@@ -697,7 +698,7 @@ function CodeBlock({
               <TabsContent
                 key={tab.id}
                 value={tab.id}
-                data-slot="code-block-panel"
+                data-component="code-block-panel"
                 className="m-0 outline-none"
               >
                 <CodeSurface

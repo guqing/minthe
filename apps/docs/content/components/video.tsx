@@ -16,7 +16,7 @@ export default defineComponentDoc({
       id: "player",
       title: "Player",
       description:
-        "默认渲染原生 <video controls>，并在后台尝试用 video.js 增强；库不可用时自动保留原生控件并带 data-engine=\"fallback\"。",
+        "使用原生 <video controls> 播放器，不加载额外播放器库；controls、autoPlay、loop、muted 依次透传。",
       render: <VideoPlayerDemo />,
       code: `<Video
   src="https://example.com/demo.mp4"
@@ -103,19 +103,7 @@ export default defineComponentDoc({
           name: "controls / autoPlay / loop / muted",
           type: "boolean",
           description:
-            "player 默认 controls=true；loop 默认 autoPlay/loop/muted=true 且 controls=false。",
-        },
-        {
-          name: "engine",
-          type: '"videojs" | "native"',
-          default: '"videojs"',
-          description:
-            "player 模式下是否尝试懒加载 video.js；native 跳过动态导入，直接使用原生控件。",
-        },
-        {
-          name: "onEngineFallback",
-          type: "(error: unknown) => void",
-          description: "video.js 加载或初始化失败时回调；画面继续使用原生 video。",
+            "player 默认 controls=true、其余 false；loop 默认 autoPlay/loop/muted=true 且 controls=false。显式传入的值始终优先。",
         },
         {
           name: "className",
@@ -131,9 +119,9 @@ export default defineComponentDoc({
     { keys: "原生媒体键", action: "聚焦原生 video 控件后使用浏览器媒体快捷键" },
   ],
   stylingHooks: [
-    { name: 'data-slot="video"', description: "根 figure，带 data-variant 和 data-engine。" },
+    { name: 'data-slot="video"', description: "根 figure，带 data-variant。" },
     { name: 'data-slot="video-frame"', description: "固定比例的媒体画框。" },
-    { name: 'data-slot="video-player"', description: "video 元素，带 data-engine。" },
+    { name: 'data-slot="video-player"', description: "原生 video 元素，带 data-variant。" },
     { name: 'data-slot="video-facade"', description: "embed 点击前门面按钮。" },
     { name: 'data-slot="video-poster"', description: "门面封面图。" },
     { name: 'data-slot="video-play"', description: "门面播放图标圆点。" },
@@ -156,8 +144,8 @@ export default defineComponentDoc({
     "caption 使用 figcaption，和媒体画框在同一 figure 中关联。",
   ],
   gotchas: [
-    "catalog 里的 video.js 10 是迁移提示包，不包含播放器；调用会抛出 VJS8_LEGACY_* 错误。组件捕获后回退到原生 <video controls>，并标记 data-engine=\"fallback\"。",
-    "需要在首屏完全跳过 video.js 动态导入时传 engine=\"native\"。",
+    "播放器直接使用原生 <video>，不会动态加载 video.js：catalog 里的 video.js 10 只是迁移提示包，会抛出 VJS8_LEGACY_* 错误。",
+    "loop 变体只是修改默认值；显式传入 controls、autoPlay、loop 或 muted 会覆盖对应默认值。",
     "embed 模式会解析 YouTube（含 youtu.be、shorts）、Vimeo 和 Loom 的常见链接；其他地址原样作为 iframe src。",
     "loop 变体默认无控件；需要暂停或拖动进度时改用 variant=\"player\"。",
     "切换 src 时 embed 门面会重新收起，需要用户再次点击。",

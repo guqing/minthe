@@ -25,8 +25,7 @@
     "lucide-react": "catalog:",
     "mermaid": "catalog:",
     "shiki": "catalog:",
-    "tailwind-merge": "catalog:",
-    "video.js": "catalog:"
+    "tailwind-merge": "catalog:"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "catalog:",
