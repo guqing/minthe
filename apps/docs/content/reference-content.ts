@@ -24,7 +24,8 @@ export const agentsFileRules = [
   "每个 part 带 data-slot；需要组件级选择器时加 data-component，不要覆盖 data-slot。",
   "className 只接受布局类（宽度、margin、position、grid、scroll-mt-*、cursor-*）。视觉重设必须走 variant / size / surface 等 prop。",
   "新增组件前先读 DESIGN.md 的 token 和 API 约定；新增 token 先改 tokens.css，再加语义别名。",
-  "每个组件都要有 registry item、docs 页、交互测试和 axe 检查。",
+  "每个组件都要有 registry item、docs 页、交互测试和 axe 检查；参考 DESIGN.md 的 Definition of Done。",
+  "不引入 Radix、@ui-sdk/react 或第二套 headless 库。ui-sdk 只作为未来评估。",
 ]
 
 export const agentLintRules: AgentLintRule[] = [

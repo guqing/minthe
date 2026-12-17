@@ -133,9 +133,12 @@ export function componentDocToMarkdown(
   lines.push(`# ${doc.title}`, "", oneLine(doc.description), "")
   lines.push("## Installation", "", codeBlock(install, "bash"), "")
 
-  if (doc.examples.length > 0) {
+  const examples = doc.examples.filter(
+    (example) => example.code || example.description
+  )
+  if (examples.length > 0) {
     lines.push("## Examples", "")
-    for (const example of doc.examples) {
+    for (const example of examples) {
       lines.push(`### ${example.title}`, "")
       if (example.description) lines.push(oneLine(example.description), "")
       if (example.code) lines.push(codeBlock(example.code), "")

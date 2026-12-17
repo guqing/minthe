@@ -44,8 +44,8 @@ export default function ForAgentsPage() {
         <h2 className="text-heading">ESLint 插件</h2>
         <p className="text-body text-muted-foreground">
           <code className="font-mono">@minthe/eslint-plugin</code>{" "}
-          把 Minthe 的约定变成可自动修复的 lint 错误。报错信息会说明组件接受什么，agent
-          按提示改自己的代码，不要 fork 或绕过组件。
+          把 Minthe 的约定变成 lint 错误。报错信息会说明组件接受什么，agent
+          按提示手动修改自己的代码，不要 fork 或绕过组件。
         </p>
         <div className="overflow-x-auto rounded-lg border border-border">
           <table className="w-full text-left text-body">
