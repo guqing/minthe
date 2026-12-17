@@ -1,4 +1,236 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "items": []
+  "items": [
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Inline status message with destructive, success, warning and info variants plus banner styling.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/alert.tsx",
+          "type": "registry:ui",
+          "target": "@ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Surface container with header, title, description, action, media, icon and footer parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "@ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Square 16-48px Base UI avatar with image, letter or icon fallback, loading shimmer and group.",
+      "dependencies": [
+        "@base-ui/react@1.9.0",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/avatar.tsx",
+          "type": "registry:ui",
+          "target": "@ui/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "highlight",
+      "type": "registry:ui",
+      "title": "Highlight",
+      "description": "Inline mark with semantic color and background variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/highlight.tsx",
+          "type": "registry:ui",
+          "target": "@ui/highlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote",
+      "type": "registry:ui",
+      "title": "Quote",
+      "description": "Blockquote with optional attribution in rule, card and ornament variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/quote.tsx",
+          "type": "registry:ui",
+          "target": "@ui/quote.tsx"
+        }
+      ]
+    },
+    {
+      "name": "conditional-content",
+      "type": "registry:ui",
+      "title": "Conditional content",
+      "description": "Striped sunken block that marks content shown only to some readers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/conditional-content.tsx",
+          "type": "registry:ui",
+          "target": "@ui/conditional-content.tsx"
+        }
+      ]
+    },
+    {
+      "name": "frame",
+      "type": "registry:ui",
+      "title": "Frame",
+      "description": "Gray frame around an example, screenshot or video with an optional caption.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/frame.tsx",
+          "type": "registry:ui",
+          "target": "@ui/frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "Content image with rounded corners, optional frame, caption and click-to-zoom dialog.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/dialog",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/image.tsx",
+          "type": "registry:ui",
+          "target": "@ui/image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "embed",
+      "type": "registry:ui",
+      "title": "Embed",
+      "description": "Low-level parts for link and file cards with optional render-element root.",
+      "dependencies": [
+        "@base-ui/react@1.9.0"
+      ],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/embed.tsx",
+          "type": "registry:ui",
+          "target": "@ui/embed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps",
+      "type": "registry:ui",
+      "title": "Steps",
+      "description": "Ordered steps rendered as a timeline or divided rows with status markers.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/steps.tsx",
+          "type": "registry:ui",
+          "target": "@ui/steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "changelog",
+      "type": "registry:ui",
+      "title": "Changelog",
+      "description": "Timeline of release notes with version, date, title and content parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/changelog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/changelog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-palette",
+      "type": "registry:ui",
+      "title": "Color palette",
+      "description": "Filled color tiles in a compact grid or a titled rows table with name and value.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/ui/color-palette.tsx",
+          "type": "registry:ui",
+          "target": "@ui/color-palette.tsx"
+        }
+      ]
+    }
+  ]
 }
