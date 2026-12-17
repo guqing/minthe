@@ -213,8 +213,7 @@ export default function Home() {
           <Button variant="secondary" size="base" disabled>
             Disabled
           </Button>
-          <Button variant="secondary" size="base">
-            <Spinner className="size-3.5" />
+          <Button variant="secondary" size="base" loading>
             Saving
           </Button>
         </div>

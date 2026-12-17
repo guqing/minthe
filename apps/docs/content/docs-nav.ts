@@ -1,4 +1,4 @@
-import { componentManifest, foundationManifest } from "./component-manifest"
+import { foundationManifest } from "./component-manifest"
 import { generatedComponentManifest } from "./generated-component-manifest"
 
 export type NavItem = {
@@ -20,52 +20,12 @@ export const componentGroupOrder = [
   "Blocks",
 ] as const
 
-// Legacy phase-1 docs all shared "Form controls" as their group. Keep the
-// category labels consistent with the generated component docs instead.
-const legacyComponentGroups: Record<string, string> = {
-  button: "Form controls",
-  badge: "Content",
-  kbd: "Content",
-  input: "Form controls",
-  textarea: "Form controls",
-  field: "Form controls",
-  label: "Form controls",
-  checkbox: "Form controls",
-  radio: "Form controls",
-  switch: "Form controls",
-  "segmented-control": "Form controls",
-  spinner: "Content",
-  skeleton: "Content",
-  separator: "Navigation",
-  "scroll-area": "Navigation",
-}
-
-export function componentGroupForSlug(
-  slug: string,
-  fallback = "Content"
-): string {
-  return legacyComponentGroups[slug] ?? fallback
-}
-
 export function getComponentNavEntries() {
-  const entries = new Map<string, { slug: string; title: string; group: string }>()
-
-  for (const item of componentManifest) {
-    entries.set(item.slug, {
-      slug: item.slug,
-      title: item.title,
-      group: componentGroupForSlug(item.slug),
-    })
-  }
-  for (const item of generatedComponentManifest) {
-    entries.set(item.slug, {
-      slug: item.slug,
-      title: item.title,
-      group: item.group,
-    })
-  }
-
-  return [...entries.values()]
+  return generatedComponentManifest.map((item) => ({
+    slug: item.slug,
+    title: item.title,
+    group: item.group,
+  }))
 }
 
 export function getDocsNav(): NavGroup[] {

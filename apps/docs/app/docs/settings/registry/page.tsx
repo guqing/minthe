@@ -95,9 +95,9 @@ export default function RegistryPage() {
           <span className="text-foreground">
             {generatedComponentManifest.length}
           </span>{" "}
-          个组件文档页；旧的{" "}
-          <code className="font-mono">componentManifest</code>{" "}
-          仍列出 Button、Input 等早期表单控件，两者在文档路由里按 slug 合并。
+          个组件文档页，由{" "}
+          <code className="font-mono">content/components/*.tsx</code>{" "}
+          自动生成，导航、组件索引和 Markdown 路由都读取同一份清单。
         </p>
       </section>
 
