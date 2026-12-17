@@ -76,7 +76,7 @@ export default defineComponentDoc({
   ],
   keys: [
     { keys: "Tab", action: "聚焦 / 离开字段" },
-    { keys: "Shift + Enter", action: "插入换行（默认原生行为）" },
+    { keys: "Enter", action: "插入换行（原生 textarea 行为）" },
   ],
   stylingHooks: [
     { name: 'data-slot="textarea"', description: "根元素。" },

@@ -60,6 +60,12 @@ export default defineComponentDoc({
       ],
     },
   ],
+  keys: [
+    {
+      keys: "Tab",
+      action: "Label 本身不进入 Tab 顺序；焦点直接落到它关联的表单控件。",
+    },
+  ],
   stylingHooks: [
     { name: 'data-slot="label"', description: "根元素。" },
     {

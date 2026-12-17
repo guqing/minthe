@@ -91,7 +91,6 @@ export default defineComponentDoc({
     { name: 'data-size="default" | "sm"', description: "尺寸档位。" },
     { name: "data-checked / data-unchecked", description: "开关状态。" },
     { name: "data-disabled", description: "禁用态。" },
-    { name: "aria-invalid", description: "错误态边框。" },
   ],
   classNameContract: [
     {
@@ -105,7 +104,7 @@ export default defineComponentDoc({
     "每个开关都需要可访问名称：用 label 包裹、关联 Label htmlFor，或传入 aria-label。",
     "开关在 DOM 中渲染为 role=\"switch\" 并带 aria-checked；不需要手动设置。",
     "开关立即生效；如果变更需要保存确认，说明这一点或改用 Checkbox。",
-    "错误态用 aria-invalid 并通过 Field 关联错误文本。",
+    "错误语义由 Field 提供并关联错误文本；Switch 本身没有 aria-invalid 的边框或阴影样式。",
   ],
   gotchas: [
     "不要在 label 里再叠重排；Switch 自带扩展点击热区（::after），点击周围区域也能切换。",

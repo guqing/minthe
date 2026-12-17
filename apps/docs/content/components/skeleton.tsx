@@ -55,6 +55,12 @@ export default defineComponentDoc({
       ],
     },
   ],
+  keys: [
+    {
+      keys: "—",
+      action: "Skeleton 是非交互占位块，不进入 Tab 顺序，不响应按键。",
+    },
+  ],
   stylingHooks: [
     { name: 'data-slot="skeleton"', description: "根元素。" },
     { name: "animate-pulse", description: "循环透明度动画。" },

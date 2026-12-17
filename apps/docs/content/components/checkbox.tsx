@@ -115,9 +115,9 @@ export default defineComponentDoc({
   ],
   gotchas: [
     "不要用 className 改尺寸或颜色；需要不同状态时使用 checked / indeterminate / disabled / aria-invalid。",
-    "Checkbox 是通过 ::after 扩大点击热区的；相邻复选框间距太小时热区会重叠，至少保留 12px 间距。",
+    "Checkbox 是通过 ::after 扩大点击热区的（左右各 12px、上下各 8px）；相邻复选框横向至少保留 24px、纵向至少保留 16px 间距，避免热区重叠。",
     "disabled 的复选框不提交值；需要展示但不可修改时用 readOnly。",
-    "多个复选框互斥请改用 Radio；Toggle 分组请改用 SegmentedControl 或 ToggleGroup。",
+    "多个复选框互斥请改用 Radio；分段切换请改用 SegmentedControl。",
   ],
   patterns: [
     {

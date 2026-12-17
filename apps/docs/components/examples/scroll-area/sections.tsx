@@ -19,21 +19,23 @@ const sections = [
 
 export function ScrollAreaSectionsDemo() {
   return (
-    <ScrollArea className="h-48 w-64 rounded-md border border-border">
-      <div className="flex flex-col gap-3 p-3">
-        {sections.map((section) => (
-          <div key={section.title} className="flex flex-col gap-1.5">
-            <span className="text-meta-sm text-muted-foreground">
-              {section.title}
-            </span>
-            {section.items.map((item) => (
-              <span key={item} className="text-body text-foreground">
-                {item}
+    <div className="w-64 overflow-hidden rounded-md border border-border">
+      <ScrollArea className="h-48 w-full">
+        <div className="flex flex-col gap-3 p-3">
+          {sections.map((section) => (
+            <div key={section.title} className="flex flex-col gap-1.5">
+              <span className="text-meta-sm text-muted-foreground">
+                {section.title}
               </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </ScrollArea>
+              {section.items.map((item) => (
+                <span key={item} className="text-body text-foreground">
+                  {item}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
+      </ScrollArea>
+    </div>
   )
 }

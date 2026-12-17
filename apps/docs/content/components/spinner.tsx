@@ -63,6 +63,12 @@ export default defineComponentDoc({
       ],
     },
   ],
+  keys: [
+    {
+      keys: "—",
+      action: "Spinner 是非交互状态指示器，不进入 Tab 顺序，不响应按键。",
+    },
+  ],
   stylingHooks: [
     { name: 'data-slot="spinner"', description: "根 SVG 元素。" },
     { name: "animate-spin", description: "持续旋转动画。" },
@@ -85,7 +91,7 @@ export default defineComponentDoc({
   gotchas: [
     "不要把 Spinner 手动放进 Button 的图标槽；Button 的 loading prop 会保留焦点、设置 aria-busy 并处理图标。",
     "不要用 className 写 text-* 或 fill-* 着色；颜色继承 currentColor，通过父元素控制。",
-    "Spinner 只表达不确定进度；有明确百分比时使用 Progress 组件（若已提供）或文字说明。",
+    "Spinner 只表达不确定进度；有明确百分比时用文字或自行绘制的进度条说明。",
     "动画始终运行；需要减少动态效果时在调用方按 prefers-reduced-motion 用文字替代。",
   ],
   patterns: [

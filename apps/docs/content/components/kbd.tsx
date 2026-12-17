@@ -8,7 +8,7 @@ export default defineComponentDoc({
   slug: "kbd",
   title: "Kbd",
   description:
-    "表示单个键盘按键或快捷键组合的静态元素；KbdGroup 负责并排按键之间的间距和基线。",
+    "表示单个键盘按键或快捷键组合的静态元素；KbdGroup 负责并排按键的间距和垂直居中对齐。",
   group: "Content",
   examples: [
     {
@@ -61,6 +61,12 @@ export default defineComponentDoc({
           description: "只接受布局类。",
         },
       ],
+    },
+  ],
+  keys: [
+    {
+      keys: "—",
+      action: "Kbd 只展示按键，不进入 Tab 顺序，也没有内置按键处理。",
     },
   ],
   stylingHooks: [

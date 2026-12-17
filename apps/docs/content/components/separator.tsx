@@ -8,7 +8,7 @@ export default defineComponentDoc({
   slug: "separator",
   title: "Separator",
   description:
-    "0.5px 发丝线分隔符，基于 Base UI Separator，支持水平和垂直方向，默认带 role=\"separator\" 与 aria-orientation。",
+    "1px 发丝线分隔符，基于 Base UI Separator，支持水平和垂直方向，默认带 role=\"separator\" 与 aria-orientation。",
   group: "Navigation",
   examples: [
     {
@@ -56,6 +56,12 @@ export default defineComponentDoc({
           description: "只接受布局类，例如宽度、margin 和 flex-*。",
         },
       ],
+    },
+  ],
+  keys: [
+    {
+      keys: "—",
+      action: "Separator 是非交互分隔元素，不进入 Tab 顺序，不响应按键。",
     },
   ],
   stylingHooks: [

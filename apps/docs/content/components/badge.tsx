@@ -72,6 +72,12 @@ export default defineComponentDoc({
       ],
     },
   ],
+  keys: [
+    {
+      keys: "—",
+      action: "Badge 是静态元素，没有内置键盘交互，也不进入 Tab 顺序。",
+    },
+  ],
   stylingHooks: [
     { name: 'data-slot="badge"', description: "根元素。" },
     { name: "[&_svg]:size-3", description: "内部图标固定为 12px。" },
