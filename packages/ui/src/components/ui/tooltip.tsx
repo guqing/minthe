@@ -2,6 +2,7 @@
 
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip"
 import { cn } from "@/lib/cn"
+import { SquareInfo, tooltipInfoButtonClass } from "@/lib/field-parts"
 
 function TooltipProvider({
   delay = 0,
@@ -64,4 +65,55 @@ function TooltipContent({
   )
 }
 
-export { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider }
+
+function TooltipInfo({
+  children,
+  disabled = false,
+}: {
+  children: string
+  disabled?: boolean
+}) {
+  return (
+    <TooltipPrimitive.Root>
+      <TooltipPrimitive.Trigger
+        delay={150}
+        disabled={disabled}
+        render={
+          <button
+            type="button"
+            aria-label={children}
+            data-component-item="tooltip-info"
+            className={cn(tooltipInfoButtonClass, "disabled:pointer-events-none")}
+          />
+        }
+      >
+        <SquareInfo
+          className="size-4 text-icon-main-weaker"
+          data-component-item="tooltip-info-icon"
+        />
+      </TooltipPrimitive.Trigger>
+      <TooltipPrimitive.Portal>
+        <TooltipPrimitive.Positioner
+          data-component-item="tooltip-positioner"
+          side="top"
+          sideOffset={6}
+          className="z-50 print:hidden"
+        >
+          <TooltipPrimitive.Popup
+            data-component-item="tooltip-popup"
+            className="flex max-w-57.5 origin-(--transform-origin) flex-col items-start gap-0.5 rounded-box-6 bg-surface-main-surface-3 px-2 py-1 text-text-main-strong shadow-strong forced-colors:border [&_kbd]:bg-surface-main-surface-1"
+          >
+            <div
+              className="text-13-regular"
+              data-component-item="tooltip-description"
+            >
+              {children}
+            </div>
+          </TooltipPrimitive.Popup>
+        </TooltipPrimitive.Positioner>
+      </TooltipPrimitive.Portal>
+    </TooltipPrimitive.Root>
+  )
+}
+
+export { Tooltip, TooltipContent, TooltipInfo, TooltipProvider, TooltipTrigger }

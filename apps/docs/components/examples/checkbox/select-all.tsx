@@ -1,51 +1,61 @@
 "use client"
 
 import { useState } from "react"
-import { Checkbox } from "@minthe/ui/checkbox"
+import {
+  Checkbox,
+  CheckboxContent,
+  CheckboxField,
+  CheckboxHeader,
+  CheckboxIndicator,
+  CheckboxLabel,
+} from "@minthe/ui/checkbox"
 
-const options = ["Search indexing", "Comments", "Analytics"]
+const PAGES = ["Introduction", "Quickstart", "API reference"]
 
 export function CheckboxSelectAllDemo() {
-  const [selected, setSelected] = useState<string[]>(["Search indexing"])
-  const all = selected.length === options.length
-  const some = selected.length > 0 && !all
-
-  function toggleAll(checked: boolean) {
-    setSelected(checked ? options : [])
-  }
-
-  function toggle(option: string, checked: boolean) {
-    setSelected((current) =>
-      checked
-        ? [...current, option]
-        : current.filter((item) => item !== option)
-    )
-  }
+  const [checked, setChecked] = useState([true, false, false])
+  const all = checked.every(Boolean)
+  const some = checked.some(Boolean)
 
   return (
-    <div className="flex flex-col gap-2">
-      <label className="flex items-center gap-2 text-body">
+    <div className="flex w-fit max-w-80 flex-col gap-3">
+      <CheckboxField>
         <Checkbox
           checked={all}
-          indeterminate={some}
-          onCheckedChange={toggleAll}
-        />
-        Enable all features
-      </label>
-      <div className="flex flex-col gap-2 pl-6">
-        {options.map((option) => (
-          <label key={option} className="flex items-center gap-2 text-body">
+          indeterminate={some && !all}
+          onCheckedChange={(next) => {
+            setChecked(checked.map(() => next))
+          }}
+        >
+          <CheckboxIndicator />
+        </Checkbox>
+        <CheckboxContent>
+          <CheckboxHeader>
+            <CheckboxLabel>All pages</CheckboxLabel>
+          </CheckboxHeader>
+        </CheckboxContent>
+      </CheckboxField>
+      <div className="flex flex-col gap-3 ps-6">
+        {PAGES.map((page, index) => (
+          <CheckboxField key={page}>
             <Checkbox
-              checked={selected.includes(option)}
-              onCheckedChange={(checked) => toggle(option, checked)}
-            />
-            {option}
-          </label>
+              checked={checked[index]}
+              onCheckedChange={(next) => {
+                setChecked(
+                  checked.map((value, i) => (i === index ? next : value))
+                )
+              }}
+            >
+              <CheckboxIndicator />
+            </Checkbox>
+            <CheckboxContent>
+              <CheckboxHeader>
+                <CheckboxLabel>{page}</CheckboxLabel>
+              </CheckboxHeader>
+            </CheckboxContent>
+          </CheckboxField>
         ))}
       </div>
-      <span className="pl-6 text-meta-sm text-muted-foreground">
-        {selected.length} of {options.length} enabled
-      </span>
     </div>
   )
 }

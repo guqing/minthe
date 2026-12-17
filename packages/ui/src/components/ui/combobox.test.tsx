@@ -124,7 +124,7 @@ describe("Combobox", () => {
     const input = screen.getByRole("combobox", { name: "Fruit" })
     expect(input).toHaveValue("Apple")
 
-    await user.click(screen.getByRole("button", { name: "Clear selection" }))
+    await user.click(screen.getByRole("button", { name: "Clear" }))
     await waitFor(() => expect(input).toHaveValue(""))
   })
 })

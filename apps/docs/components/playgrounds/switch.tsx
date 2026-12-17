@@ -1,63 +1,83 @@
 "use client"
 
 import { useState } from "react"
-import { Switch } from "@minthe/ui/switch"
+import {
+  Switch,
+  SwitchContent,
+  SwitchDescription,
+  SwitchField,
+  SwitchHeader,
+  SwitchLabel,
+  SwitchThumb,
+  type SwitchFieldSide,
+  type SwitchSize,
+} from "@minthe/ui/switch"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 export function SwitchPlayground() {
-  const [checked, setChecked] = useState(true)
-  const [size, setSize] = useState<"default" | "sm">("default")
+  const [side, setSide] = useState<SwitchFieldSide>("start")
+  const [size, setSize] = useState<SwitchSize>("small")
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    "const [checked, setChecked] = useState(true)",
+    'import { Switch, SwitchField } from "@minthe/ui/switch"',
     "",
-    '<label className="flex items-center gap-3 text-body text-foreground">',
-    "  <Switch",
-    "    checked={checked}",
-    "    onCheckedChange={setChecked}",
-    size === "sm" ? '    size="sm"' : null,
-    disabled ? "    disabled" : null,
-    '    aria-label="Assistant"',
-    "  />",
-    "  <span>Assistant</span>",
-    "</label>",
-  ]
-    .filter((line): line is string => line !== null)
-    .join("\n")
+    `<SwitchField${disabled ? " disabled" : ""} side="${side}" size="${size}">`,
+    '  <Switch defaultChecked size="small">',
+    "    <SwitchThumb />",
+    "  </Switch>",
+    "  <SwitchContent>",
+    "    <SwitchHeader>",
+    "      <SwitchLabel>Page feedback</SwitchLabel>",
+    "    </SwitchHeader>",
+    "    <SwitchDescription>",
+    "      Readers can rate each page and leave a comment.",
+    "    </SwitchDescription>",
+    "  </SwitchContent>",
+    "</SwitchField>",
+  ].join("\n")
 
   return (
     <PlaygroundPanel
       language="tsx"
       code={code}
       preview={
-        <label className="flex items-center gap-3 text-body text-foreground">
-          <Switch
-            checked={checked}
-            onCheckedChange={setChecked}
-            size={size}
-            disabled={disabled}
-            aria-label="Assistant"
-          />
-          <span>Assistant</span>
-        </label>
+        <div className="w-fit max-w-80">
+          <SwitchField disabled={disabled} side={side} size={size}>
+            <Switch defaultChecked size="small">
+              <SwitchThumb />
+            </Switch>
+            <SwitchContent>
+              <SwitchHeader>
+                <SwitchLabel>Page feedback</SwitchLabel>
+              </SwitchHeader>
+              <SwitchDescription>
+                Readers can rate each page and leave a comment.
+              </SwitchDescription>
+            </SwitchContent>
+          </SwitchField>
+        </div>
       }
       controls={[
         {
-          type: "switch",
-          label: "checked",
-          checked,
-          onChange: setChecked,
+          type: "segmented",
+          label: "side",
+          value: side,
+          options: [
+            { label: "start", value: "start" },
+            { label: "end", value: "end" },
+          ],
+          onChange: (value) => setSide(value as SwitchFieldSide),
         },
         {
           type: "segmented",
           label: "size",
           value: size,
           options: [
-            { label: "default", value: "default" },
-            { label: "sm", value: "sm" },
+            { label: "small", value: "small" },
+            { label: "base", value: "base" },
           ],
-          onChange: (value) => setSize(value as "default" | "sm"),
+          onChange: (value) => setSize(value as SwitchSize),
         },
         {
           type: "switch",

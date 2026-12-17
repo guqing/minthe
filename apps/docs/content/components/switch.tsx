@@ -1,7 +1,7 @@
 import { SwitchPlayground } from "@/components/playgrounds/switch"
-import { SwitchBasicDemo } from "@/components/examples/switch/basic"
+import { SwitchLabeledDemo } from "@/components/examples/switch/labeled"
+import { SwitchSettingsDemo } from "@/components/examples/switch/settings"
 import { SwitchDisabledDemo } from "@/components/examples/switch/disabled"
-import { SwitchSettingsRowDemo } from "@/components/examples/switch/settings-row"
 import { SwitchSizesDemo } from "@/components/examples/switch/sizes"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
@@ -9,115 +9,235 @@ import { defineComponentDoc } from "../component-doc-types"
 export default defineComponentDoc({
   slug: "switch",
   title: "Switch",
-  description:
-    "两态开关：default 高 28px、宽 48px，sm 高 20px、宽 36px；选中轨道使用 brand 色，滑块带轻阴影。",
+  description: "An on-and-off control on a sunken track 28px wide; the thumb slides 14px, and the checked track fills with surface-brand-base.",
   group: "Components",
   playground: <SwitchPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
-      description:
-        "受控开关通过 checked 和 onCheckedChange 同步，示例同时显示当前状态。",
-      render: <SwitchBasicDemo />,
-      code: exampleSources["switch/basic"],
+      id: "labeled",
+      title: "Label and description",
+      description: "Switch.Field wires the label, hint, and description to the switch, and clicking the label toggles it.",
+      render: <SwitchLabeledDemo />,
+      code: exampleSources["switch/labeled"],
     },
     {
-      id: "sizes",
-      title: "Sizes",
-      description:
-        "default 用于设置项主开关，sm 用于紧凑列表；两种尺寸共用同一状态演示联动。",
-      render: <SwitchSizesDemo />,
-      code: exampleSources["switch/sizes"],
+      id: "settings",
+      title: "Settings list",
+      description: "Switches at the end of each row, the base text size, and padding and dividers on the rows.",
+      render: <SwitchSettingsDemo />,
+      code: exampleSources["switch/settings"],
     },
     {
       id: "disabled",
       title: "Disabled",
-      description:
-        "disabled 阻止交互并降低不透明度，关闭和打开两种状态都可读。",
+      description: "A disabled Switch.Field dims the whole row. Say why in the description.",
       render: <SwitchDisabledDemo />,
       code: exampleSources["switch/disabled"],
     },
+    {
+      id: "sizes",
+      title: "Bare switch sizes",
+      description: "Without a Field, the switch needs an aria-label. size=\"base\" is the 18px-tall track; size=\"small\" is the 15px-tall one.",
+      render: <SwitchSizesDemo />,
+      code: exampleSources["switch/sizes"],
+    },
   ],
-  anatomy: `<label className="flex items-center gap-3 text-body">
-  <Switch name="assistant" defaultChecked />
-  Assistant
-</label>`,
+  anatomy: "import { Switch } from \"@mintlify/mentha/switch\";\nimport { Tooltip } from \"@mintlify/mentha/tooltip\";\n\n<Switch.Field>\n  <Switch.Root defaultChecked size=\"small\">\n    <Switch.Thumb />\n  </Switch.Root>\n  <Switch.Content>\n    <Switch.Header>\n      <Switch.Label>Label</Switch.Label>\n      <Switch.Hint>(Optional)</Switch.Hint>\n      <Tooltip.Info>Changes go live as soon as you save.</Tooltip.Info>\n    </Switch.Header>\n    <Switch.Description>Updates will affect your live site.</Switch.Description>\n  </Switch.Content>\n</Switch.Field>;",
   props: [
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "size",
+        "type": "\"base\" | \"small\"",
+        "description": "Track 18px or 15px tall, both 28px wide. Inside Field the small track always renders, so pass \"small\" there.",
+        "required": true
+      },
+      {
+        "name": "checked, defaultChecked",
+        "type": "boolean",
+        "description": "",
+        "default": "false"
+      },
+      {
+        "name": "onCheckedChange",
+        "type": "(checked, eventDetails) => void",
+        "description": ""
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "50% opacity and cursor-not-allowed.",
+        "default": "false"
+      },
+      {
+        "name": "name, value, uncheckedValue, form, required, readOnly",
+        "type": "Base UI",
+        "description": "Feed the hidden."
+      },
+      {
+        "name": "aria-label",
+        "type": "string",
+        "description": "Needed when there is no Field with a Label."
+      }
+    ]
+  },
+  {
+    "part": "Field",
+    "props": [
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Renders a <fieldset disabled>; disables the switch and dims Content.",
+        "default": "false"
+      },
+      {
+        "name": "side",
+        "type": "\"start\" | \"end\"",
+        "description": "\"end\" puts the switch at the end and centers the row. Only the label and the switch toggle.",
+        "default": "\"start\""
+      },
+      {
+        "name": "size",
+        "type": "\"base\" | \"small\"",
+        "description": "Text scale, not the track: \"base\" is 15px label and 14px description.",
+        "default": "\"small\""
+      },
+      {
+        "name": "name, invalid, validate, validationMode",
+        "type": "Base UI",
+        "description": "Forwarded to Field.Root. Put name on Field or Root, not both."
+      },
+      {
+        "name": "render",
+        "type": "ReactElement | function",
+        "description": "Defaults to the; overriding it drops the fieldset."
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
     {
-      part: "Switch",
-      props: [
-        {
-          name: "checked / defaultChecked",
-          type: "boolean",
-          description: "受控或非受控开关状态。",
-        },
-        {
-          name: "onCheckedChange",
-          type: "(checked, eventDetails) => void",
-          description: "开关状态变化回调。",
-        },
-        {
-          name: "size",
-          type: '"default" | "sm"',
-          default: '"default"',
-          description: "default 高 28px，sm 高 20px；写入 data-size。",
-        },
-        {
-          name: "disabled / readOnly / required",
-          type: "boolean",
-          description: "禁用、只读和必填状态。",
-        },
-        {
-          name: "name / value / form",
-          type: "表单属性",
-          description: "透传隐藏 input 的表单语义。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类。",
-        },
+      "part": "Root",
+      "accepts": [
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
       ],
+      "lookWith": [
+        "size"
+      ]
     },
-  ],
-  keys: [
-    { keys: "Space", action: "切换开关状态" },
-    { keys: "Tab", action: "聚焦 / 离开开关" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="switch"', description: "轨道根元素。" },
-    { name: 'data-slot="switch-thumb"', description: "滑块。" },
-    { name: 'data-size="default" | "sm"', description: "尺寸档位。" },
-    { name: "data-checked / data-unchecked", description: "开关状态。" },
-    { name: "data-disabled", description: "禁用态。" },
-  ],
-  classNameContract: [
     {
-      part: "Switch",
-      accepts: "margin, placement, shrink-*, self-*",
-      guidance:
-        "只改布局。轨道和滑块尺寸由 size 决定，选中颜色由组件决定；不要用 className 改背景或尺寸。",
+      "part": "Content",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "truncate",
+        "text-start",
+        "text-end",
+        "text-center"
+      ],
+      "lookWith": []
     },
-  ],
-  accessibility: [
-    "每个开关都需要可访问名称：用 label 包裹、关联 Label htmlFor，或传入 aria-label。",
-    "开关在 DOM 中渲染为 role=\"switch\" 并带 aria-checked；不需要手动设置。",
-    "开关立即生效；如果变更需要保存确认，说明这一点或改用 Checkbox。",
-    "错误语义由 Field 提供并关联错误文本；Switch 本身没有 aria-invalid 的边框或阴影样式。",
-  ],
+    {
+      "part": "Description",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "truncate",
+        "text-start",
+        "text-end",
+        "text-center"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Field",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*",
+        "p-*",
+        "px-*",
+        "py-*",
+        "ps-*",
+        "pe-*",
+        "pt-*",
+        "pb-*",
+        "divide-*",
+        "border-b",
+        "border-t"
+      ],
+      "lookWith": [
+        "side",
+        "size"
+      ]
+    },
+    {
+      "part": "Header",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "truncate",
+        "text-start",
+        "text-end",
+        "text-center"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Hint",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "truncate",
+        "text-start",
+        "text-end",
+        "text-center"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Label",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "truncate",
+        "text-start",
+        "text-end",
+        "text-center"
+      ],
+      "lookWith": []
+    }
+  ]
+},
   gotchas: [
-    "不要在 label 里再叠重排；Switch 自带扩展点击热区（::after），点击周围区域也能切换。",
-    "不要用 className 改轨道宽高或颜色；紧凑场景选 size=\"sm\"。",
-    "与 Checkbox 的区别：Switch 表示立即生效的开关，Checkbox 表示表单里的选择。",
-    "不要给 Switch 绑定 onClick 自己做切换；使用 onCheckedChange。",
-  ],
-  patterns: [
-    {
-      title: "Settings rows",
-      description: "设置页用两列布局：左侧标题与说明，右侧 Switch，状态变化即时反馈。",
-      render: <SwitchSettingsRowDemo />,
-      code: exampleSources["switch/settings-row"],
-    },
-  ],
+  "Label already toggles the switch and drives the track hover. Add no htmlFor, row onClick, or group-hover classes; an extra handler toggles twice.",
+  "The label hover link works only through Switch.Field. A bare Root beside your own <label> lights up only on its own hover, and a group/* class on your wrapper never reaches the track. Build a settings row as Switch.Field side=\"end\" size=\"base\", not a wrapper around a bare Root with aria-labelledby.",
+  "Field is a <fieldset>: never inside another fieldset or Base UI Field.Root.",
+  "With side=\"end\" only the Label and the control toggle, not the description or the row. Keep links and buttons inside Content.",
+  "Converting a hand-built end-aligned row: delete flex-row-reverse, justify-between, and items-center from Field and flex-1 from Content, then add side=\"end\". Keep the order Root, leading Avatar, Content. Field accepts no flex-col, so the row never stacks.",
+  "When Field is disabled, the Tooltip.Info button is pointer-events-none; put the reason in Description.",
+  "A leading icon in Description is a direct <svg> child (16px, icon color). A Link in Description takes the description size, so give it no text-*.",
+  "No loading, indeterminate, or error styling, and no Error part."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks: switch (hit box), switch-track, switch-thumb, switch-field, switch-content, switch-header, switch-label, switch-hint, switch-description. switch and switch-thumb carry data-checked, data-unchecked, data-disabled, data-readonly, data-invalid, and data-focused. The track has no state: [data-component-item=\"switch\"][data-checked] [data-component-item=\"switch-track\"]. The field has data-control-side and data-text-size."
+  }
+],
 })

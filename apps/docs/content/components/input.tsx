@@ -1,150 +1,234 @@
 import { InputPlayground } from "@/components/playgrounds/input"
-import { InputAlignFontDemo } from "@/components/examples/input/align-font"
-import { InputBasicDemo } from "@/components/examples/input/basic"
-import { InputFieldDemo } from "@/components/examples/input/field"
-import { InputInvalidDemo } from "@/components/examples/input/invalid"
-import { InputStatesDemo } from "@/components/examples/input/states"
+import { InputLabeledDemo } from "@/components/examples/input/labeled"
+import { InputValidationDemo } from "@/components/examples/input/validation"
+import { InputSearchDemo } from "@/components/examples/input/search"
+import { InputPasswordDemo } from "@/components/examples/input/password"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "input",
   title: "Input",
-  description:
-    "抬升表面上的单行字段，基于 Base UI Input，带 Mentha 焦点环、invalid 状态，以及 align / font 两个排版 prop。",
+  description: "Single-line text field built on Base UI Field and Input: a label row, a boxed control with optional addons, a suffix icon or Kbd shortcut, and helper text that swaps to an error.",
   group: "Components",
   playground: <InputPlayground />,
   examples: [
     {
-      id: "basic",
-      title: "Basic",
-      description:
-        "受控值通过 value 和 onValueChange 同步；输入内容立即反映在状态里。",
-      render: <InputBasicDemo />,
-      code: exampleSources["input/basic"],
+      id: "labeled",
+      title: "Label and description",
+      description: "Input.Optional marks the field as optional, Tooltip.Info adds a hint, and Input.Description sits under the field.",
+      render: <InputLabeledDemo />,
+      code: exampleSources["input/labeled"],
     },
     {
-      id: "invalid",
-      title: "Invalid",
-      description:
-        "aria-invalid 切换为 destructive 边框与阴影；用 aria-describedby 把错误说明关联到输入框。",
-      render: <InputInvalidDemo />,
-      code: exampleSources["input/invalid"],
+      id: "validation",
+      title: "Validation",
+      description: "Native validation on blur. The error replaces the helper text, and screen readers still hear both.",
+      render: <InputValidationDemo />,
+      code: exampleSources["input/validation"],
     },
     {
-      id: "states",
-      title: "Disabled, read-only and invalid",
-      description:
-        "disabled 降低不透明度并阻止交互；readOnly 保留焦点和选择能力；invalid 只改边框与阴影。",
-      render: <InputStatesDemo />,
-      code: exampleSources["input/states"],
+      id: "search",
+      title: "Search with a shortcut",
+      description: "A Kbd hint at the end of a search field. Announce the shortcut with aria-keyshortcuts on the control.",
+      render: <InputSearchDemo />,
+      code: exampleSources["input/search"],
     },
     {
-      id: "align-font",
-      title: "Align and font",
-      description:
-        "数值用 align=\"end\" 右对齐并启用等宽数字；标识符用 font=\"code\" 显示等宽字体。",
-      render: <InputAlignFontDemo />,
-      code: exampleSources["input/align-font"],
+      id: "password",
+      title: "Password toggle",
+      description: "An Input.Action inside the suffix shows and hides the password.",
+      render: <InputPasswordDemo />,
+      code: exampleSources["input/password"],
     },
   ],
-  anatomy: `<Input
-  type="email"
-  placeholder="you@example.com"
-  align="start"
-  font="body"
-  aria-invalid={hasError}
-/>`,
+  anatomy: "import { Input } from \"@mintlify/mentha/input\";\nimport { Tooltip } from \"@mintlify/mentha/tooltip\";\n\n<Tooltip.Provider>\n  <Input.Root className=\"w-72\" name=\"site\">\n    <Input.Header>\n      <Input.Label>\n        Site URL\n        <Input.Optional>(Optional)</Input.Optional>\n      </Input.Label>\n      <Tooltip.Info>Public address of your site</Tooltip.Info>\n    </Input.Header>\n    <Input.Group size=\"base\">\n      <Input.Addon side=\"start\">https://</Input.Addon>\n      <Input.Control autoComplete=\"url\" placeholder=\"docs.acme.com\" />\n    </Input.Group>\n    <Input.Description>Helper text</Input.Description>\n    <Input.Error match>Enter a value to continue.</Input.Error>\n  </Input.Root>\n</Tooltip.Provider>;",
   props: [
+  {
+    "part": "Root",
+    "props": [
+      {
+        "name": "name",
+        "type": "string",
+        "description": "Wins over name on Control."
+      },
+      {
+        "name": "disabled",
+        "type": "boolean",
+        "description": "Renders a <fieldset disabled>, so Control, Action, and Tooltip.Info disable natively.",
+        "default": "false"
+      },
+      {
+        "name": "invalid",
+        "type": "boolean",
+        "description": "Forces the error state, for example from an external form library."
+      },
+      {
+        "name": "validate",
+        "type": "(value, formValues) => string | string[] | null | Promise",
+        "description": ""
+      },
+      {
+        "name": "validationMode",
+        "type": "\"onSubmit\" | \"onBlur\" | \"onChange\"",
+        "description": "",
+        "default": "\"onSubmit\""
+      },
+      {
+        "name": "render",
+        "type": "ReactElement | function",
+        "description": "Defaults to the that carries disabled. Do not override."
+      }
+    ]
+  },
+  {
+    "part": "Group",
+    "props": [
+      {
+        "name": "size",
+        "type": "\"base\" | \"small\"",
+        "description": "Control height: 32px or 28px. No default, so leaving it out is a type error.",
+        "required": true
+      },
+      {
+        "name": "surface",
+        "type": "1 | 2",
+        "description": "",
+        "default": "1"
+      }
+    ]
+  },
+  {
+    "part": "Control",
+    "props": [
+      {
+        "name": "value, defaultValue",
+        "type": "string",
+        "description": ""
+      },
+      {
+        "name": "onValueChange",
+        "type": "(value: string, eventDetails) => void",
+        "description": "Use it or native onChange, not both."
+      },
+      {
+        "name": "readOnly",
+        "type": "boolean",
+        "description": "Native. Mentha adds no read-only styling: the box keeps its hover and focus ring and the text stays selectable."
+      },
+      {
+        "name": "type, placeholder, required, autoComplete, aria-keyshortcuts",
+        "type": "native",
+        "description": "Passed to the."
+      }
+    ]
+  },
+  {
+    "part": "Addon",
+    "props": [
+      {
+        "name": "side",
+        "type": "\"start\" | \"end\"",
+        "description": "Logical: \"start\" is on the right in RTL.",
+        "required": true
+      }
+    ]
+  },
+  {
+    "part": "Action",
+    "props": [
+      {
+        "name": "aria-label, aria-pressed, onClick",
+        "type": "native",
+        "description": "Preset to type=\"button\"."
+      }
+    ]
+  },
+  {
+    "part": "Description",
+    "props": [
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "description": "null drops the default icon.",
+        "default": "<SquareInfo />"
+      }
+    ]
+  },
+  {
+    "part": "Error",
+    "props": [
+      {
+        "name": "match",
+        "type": "boolean | keyof ValidityState",
+        "description": "Unmounts unless it applies. Pair a bare match with invalid on Root."
+      },
+      {
+        "name": "icon",
+        "type": "ReactNode",
+        "description": "null drops the default icon.",
+        "default": "<SquareInfo />"
+      }
+    ]
+  }
+],
+  lintContract: {
+  "intro": "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+  "rows": [
     {
-      part: "Input",
-      props: [
-        {
-          name: "value / defaultValue",
-          type: "string",
-          description: "受控或非受控值，透传 Base UI Input。",
-        },
-        {
-          name: "onValueChange",
-          type: "(value, eventDetails) => void",
-          description: "值变化回调；eventDetails 保留 Base UI 的事件细节。",
-        },
-        {
-          name: "align",
-          type: '"start" | "end"',
-          default: '"start"',
-          description:
-            "文本对齐方式。end 时右对齐并使用 tabular-nums，适合数值；写入 data-align。",
-        },
-        {
-          name: "font",
-          type: '"body" | "code"',
-          default: '"body"',
-          description:
-            "文字字体。code 时使用等宽字体与 13px 代码字号；写入 data-font。",
-        },
-        {
-          name: "aria-invalid",
-          type: "boolean",
-          description: "错误态；边框和阴影切到 destructive。",
-        },
-        {
-          name: "type / placeholder / name / autoComplete",
-          type: "原生 input 属性",
-          description: "原样透传，遵循表单语义。",
-        },
-        {
-          name: "disabled / readOnly / required",
-          type: "boolean",
-          description: "禁用、只读和必填状态。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受宽度、margin、position 等布局类。",
-        },
+      "part": "Root",
+      "accepts": [
+        "w-*",
+        "min-w-*",
+        "max-w-*",
+        "m-*",
+        "order-*",
+        "self-*",
+        "col-*"
       ],
+      "lookWith": [
+        "validationMode"
+      ]
     },
-  ],
-  keys: [
-    { keys: "Tab", action: "聚焦 / 离开输入框" },
-    { keys: "Cmd/Ctrl + A", action: "全选文本" },
-    { keys: "Enter", action: "提交所在表单（若存在）" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="input"', description: "根元素。" },
-    { name: 'data-align="start" | "end"', description: "当前对齐方式。" },
-    { name: 'data-font="body" | "code"', description: "当前字体。" },
-    { name: "aria-invalid", description: "错误态边框和阴影。" },
-    { name: "focus-visible:shadow-focus-ring", description: "焦点环。" },
-  ],
-  classNameContract: [
     {
-      part: "Input",
-      accepts: "width, max-width, margin, placement, flex-*",
-      guidance:
-        "只改宽度和布局。高度、圆角、边框颜色、背景、对齐和字体分别由组件或 align / font 决定。",
+      "part": "Header",
+      "accepts": [
+        "justify-between"
+      ],
+      "lookWith": []
     },
-  ],
+    {
+      "part": "Label",
+      "accepts": [
+        "sr-only"
+      ],
+      "lookWith": []
+    },
+    {
+      "part": "Suffix",
+      "accepts": [
+        "gap-*"
+      ],
+      "lookWith": []
+    }
+  ]
+},
   accessibility: [
-    "始终提供可见标签（Label 或 FieldLabel）；没有可见标签时用 aria-label，不要把 placeholder 当标签。",
-    "错误态同时设置 aria-invalid，并用 aria-describedby 指向错误文本。",
-    "需要说明但不可编辑时用 readOnly，不要用 disabled 隐藏可读文本。",
-    "Input 直接配合 Field 使用，Base UI 会自动关联标签和校验状态。",
-  ],
+  "Base UI Field wires the label, description, and error to the <input>. Error is role=\"alert\", read with an \"Error:\" prefix. Description hides while an Error shows but stays in aria-describedby, so keep it mounted. Shortcut is aria-hidden; announce the key with aria-keyshortcuts on Control."
+],
   gotchas: [
-    "不要用 className 写 text-right、font-mono 或 text-code-sm；用 align / font prop。",
-    "aria-invalid 在 React 中按布尔属性传入，不要写字符串 \"false\"。",
-    "Input 已经有抬升表面和阴影；不要再用 className 覆盖背景或边框。",
-    "enabled 状态下 type=\"number\" 的浏览器步进器样式不在设计系统内；需要数值输入时优先参考 Number input。",
-  ],
-  patterns: [
-    {
-      title: "Inside a field",
-      description:
-        "把 Input 放进 Field，由 Field 关联标签、说明和错误；说明文字可以随输入实时更新。",
-      render: <InputFieldDemo />,
-      code: exampleSources["input/field"],
-    },
-  ],
+  "Errors show after blur or submit: with native validity use required on Control, match=\"valueMissing\" on Error, and validationMode=\"onBlur\" on Root. With an external library, derive invalid from a touched flag set in onBlur, not from the live value.",
+  "A clear button is <Input.Action aria-label=\"Clear\"> inside Suffix, rendered only while the value is non-empty.",
+  "Bare icons in Suffix are decorative; anything clickable goes in Input.Action with aria-label. The slot sizes and colors a 16px currentColor SVG.",
+  "Shortcut hides on touch devices. Addon and Shortcut focus the control on mouse down.",
+  "Leave surface off a Kbd inside Shortcut: Group picks the Kbd fill from its own surface, and the prop overrides it.",
+  "There are no loading, prefixIcon, clear, or suggestions props. Put a Spinner in Suffix; compose with Popover or Menu for results.",
+  "iPhone Safari zooms into 14px fields on focus. IosInputZoomScript stops it but caps pinch zoom in WKWebView browsers, so treat it as opt-in (see [setup.md](https://www.mintlify.design/agents/setup.md))."
+],
+  stylingHooks: [
+  {
+    "name": "Hooks",
+    "description": "Hooks follow input-<part> (input on Root), plus input-description-icon, input-description-text, input-error-icon, and input-error-text. The -icon hooks sit only on the default icon. Root carries data-input-field. Root, Label, Control, Description, and input-error-text carry Base UI's field state (data-disabled, data-invalid, data-focused, data-filled, data-dirty, data-touched). Group has no field state, so style the box through Root: [data-component-item=\"input\"][data-focused] [data-component-item=\"input-group\"]; its focus ring is on::after. Group has data-size and data-surface; Addon has data-input-addon=\"start|end\"."
+  }
+],
 })
