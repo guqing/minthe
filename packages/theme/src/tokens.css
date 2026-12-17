@@ -1,0 +1,165 @@
+/*
+ * Mentha raw scale. Internal only: components must use the shadcn semantic
+ * aliases in theme.css. Values are the measured Mintlify dashboard tokens
+ * (see sujian/reference/tokens.json); dark rungs are derived from the same
+ * gray scale and verified against the dark screenshots.
+ */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-main-surface-0: #f9f9f9;
+  --surface-main-surface-1: #fcfcfc;
+  --surface-main-surface-2: #ffffff;
+  --surface-main-surface-3: #ffffff;
+  --surface-main-surface-sunken-1: #f0f0f0;
+  --surface-main-surface-sunken-2: #e8e8e8;
+  --surface-main-inverse: #111111;
+  --surface-hover-base: #00000005;
+  --surface-hover-base-strong: #0000000d;
+  --surface-hover-inverse: #ffffff52;
+  --surface-hover-inverse-weak: #ffffff14;
+  --surface-special-grey: #0000000d;
+  --surface-elements-backdrop: #00000029;
+  --surface-elements-tooltip: #000000b8;
+
+  /* Text */
+  --text-main-strong: #202020;
+  --text-main-base: #4a4a4a;
+  --text-main-weak: #707070;
+  --text-main-on-inverse: #fcfcfc;
+  --text-main-on-brand: #ffffff;
+
+  /* Icons */
+  --icon-main-base: #8d8d8d;
+  --icon-main-weak: #bbbbbb;
+  --icon-main-weaker: #d9d9d9;
+
+  /* Strokes */
+  --stroke-main-weak: #f0f0f0;
+  --stroke-main-base: #e8e8e8;
+  --stroke-main-strong: #a3a3a3;
+  --stroke-main-stronger: #737373;
+
+  /* Brand and focus */
+  --surface-brand-base: #4cbba5;
+  --stroke-brand-focus: #4cbba5;
+  --stroke-brand-focus-halo: #c8f4e9;
+
+  /* Alerts */
+  --surface-alert-destructive: #fef3f2;
+  --text-alert-destructive: #b42318;
+  --icon-alert-destructive: #d92d20;
+  --stroke-alert-destructive: #fecdca;
+
+  --surface-alert-success: #ecfdf3;
+  --text-alert-success: #027a48;
+  --icon-alert-success: #12b76a;
+  --stroke-alert-success: #abefc6;
+
+  --surface-alert-warning: #fffaeb;
+  --text-alert-warning: #b54708;
+  --icon-alert-warning: #f79009;
+  --stroke-alert-warning: #fedf89;
+
+  --surface-alert-info: #eff8ff;
+  --text-alert-info: #175cd3;
+  --icon-alert-info: #2e90fa;
+  --stroke-alert-info: #b2ddff;
+
+  /* Selection */
+  --surface-selection: color-mix(in oklch, var(--surface-brand-base) 18%, var(--surface-main-surface-0));
+  --text-selection: var(--text-main-strong);
+
+  /* Shadows */
+  --shadow-part-border: 0 0 0 0.5px #00000029;
+  --shadow-part-layer-1: 0 1px 2px -0.5px #0000001f;
+  --shadow-part-layer-2: 0 2px 4px -1px #00000014;
+  --shadow-part-layer-3: 0 4px 8px -2px #00000012;
+  --shadow-part-layer-4: 0 8px 16px -4px #00000010;
+  --shadow-part-focus-ring: 0 0 0 1px #4cbba5;
+  --shadow-part-focus-halo: 0 0 0 2px #c8f4e9;
+  --shadow-part-inset: inset 0 0 0 0.5px #fffc;
+
+  /* Hairline */
+  --hairline: 0.5px;
+}
+
+.dark,
+[data-minthe-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --surface-main-surface-0: #191919;
+  --surface-main-surface-1: #1f1f1f;
+  --surface-main-surface-2: #262626;
+  --surface-main-surface-3: #2a2a2a;
+  --surface-main-surface-sunken-1: #000000;
+  --surface-main-surface-sunken-2: #000000;
+  --surface-main-inverse: #fcfcfc;
+  --surface-hover-base: #ffffff0d;
+  --surface-hover-base-strong: #ffffff14;
+  --surface-hover-inverse: #00000052;
+  --surface-hover-inverse-weak: #00000014;
+  --surface-special-grey: #ffffff0d;
+  --surface-elements-backdrop: #00000066;
+  --surface-elements-tooltip: #fcfcfcb8;
+
+  /* Text */
+  --text-main-strong: #ffffff;
+  --text-main-base: #b3b3b3;
+  --text-main-weak: #8d8d8d;
+  --text-main-on-inverse: #202020;
+  --text-main-on-brand: #0b0b0b;
+
+  /* Icons */
+  --icon-main-base: #a3a3a3;
+  --icon-main-weak: #737373;
+  --icon-main-weaker: #525252;
+
+  /* Strokes */
+  --stroke-main-weak: #262626;
+  --stroke-main-base: #333333;
+  --stroke-main-strong: #525252;
+  --stroke-main-stronger: #737373;
+
+  /* Brand and focus */
+  --surface-brand-base: #4cbba5;
+  --stroke-brand-focus: #4cbba5;
+  --stroke-brand-focus-halo: #1f4a42;
+
+  /* Alerts */
+  --surface-alert-destructive: #3b1219;
+  --text-alert-destructive: #fda29b;
+  --icon-alert-destructive: #f97066;
+  --stroke-alert-destructive: #55160c;
+
+  --surface-alert-success: #053321;
+  --text-alert-success: #75e0a7;
+  --icon-alert-success: #47cd89;
+  --stroke-alert-success: #085d3a;
+
+  --surface-alert-warning: #4e1d09;
+  --text-alert-warning: #fec84b;
+  --icon-alert-warning: #fdb022;
+  --stroke-alert-warning: #792e0d;
+
+  --surface-alert-info: #102a56;
+  --text-alert-info: #84caff;
+  --icon-alert-info: #53b1fd;
+  --stroke-alert-info: #194185;
+
+  /* Selection */
+  --surface-selection: color-mix(in oklch, var(--surface-brand-base) 22%, var(--surface-main-surface-0));
+  --text-selection: var(--text-main-strong);
+
+  /* Shadows */
+  --shadow-part-border: 0 0 0 0.5px #ffffff1f;
+  --shadow-part-layer-1: 0 1px 2px -0.5px #00000066;
+  --shadow-part-layer-2: 0 2px 4px -1px #0000004d;
+  --shadow-part-layer-3: 0 4px 8px -2px #00000040;
+  --shadow-part-layer-4: 0 8px 16px -4px #00000033;
+  --shadow-part-focus-ring: 0 0 0 1px #4cbba5;
+  --shadow-part-focus-halo: 0 0 0 2px #1f4a42;
+  --shadow-part-inset: inset 0 0 0 0.5px #ffffff14;
+}

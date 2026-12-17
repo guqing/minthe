@@ -1,0 +1,10 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "minthe",
+  "homepage": "https://minthe.dev",
+  "include": [
+    "packages/theme/registry.json",
+    "packages/ui/registry.json",
+    "packages/blocks/registry.json"
+  ]
+}
