@@ -1,0 +1,139 @@
+import {
+  FileTreeCollapsedDemo,
+  FileTreeDemo,
+} from "@/components/examples/file-tree-demos"
+import { defineComponentDoc } from "../component-doc-types"
+
+export default defineComponentDoc({
+  slug: "file-tree",
+  title: "FileTree",
+  description:
+    "280px 可收起写作侧栏，基于 Tree、Button 和 Collapsible：32px 目录行、4px 圆角、悬停和选中使用 5% 黑色叠层，文件夹默认展开。",
+  group: "Blocks",
+  examples: [
+    {
+      id: "default",
+      title: "Page sidebar",
+      description:
+        "文件夹默认展开；悬停时显示添加和更多操作，头部按钮收起侧栏后保留 40px 的展开把手。",
+      render: <FileTreeDemo />,
+      code: `<FileTree
+  items={items}
+  selectedId={selectedId}
+  onSelect={(item) => setSelectedId(item.id)}
+  onAdd={addPage}
+  onMore={openRowMenu}
+/>`,
+    },
+    {
+      id: "collapsed",
+      title: "Collapsed by default",
+      description: "defaultOpen={false} 时只显示展开把手，点击后恢复完整的 280px 侧栏。",
+      render: <FileTreeCollapsedDemo />,
+      code: `<FileTree
+  items={items}
+  defaultOpen={false}
+  selectedId={selectedId}
+  onSelect={(item) => setSelectedId(item.id)}
+/>`,
+    },
+  ],
+  anatomy: `<FileTree
+  title="Pages"
+  items={[
+    {
+      id: "getting-started",
+      label: "Getting Started",
+      children: [
+        { id: "introduction", label: "Introduction" },
+        { id: "quickstart", label: "Quickstart" },
+      ],
+    },
+  ]}
+  selectedId="introduction"
+  onSelect={(item) => setSelectedId(item.id)}
+  onAdd={addPage}
+  onMore={openRowMenu}
+/>`,
+  props: [
+    {
+      part: "FileTree",
+      props: [
+        {
+          name: "items",
+          type: "FileTreeItem[]",
+          description:
+            "目录数据。每项包含 id、label，可选 icon、href、children、defaultOpen、edited、disabled。",
+        },
+        {
+          name: "selectedId / defaultSelectedId / onSelect",
+          type: "string / string / (item: FileTreeItem) => void",
+          description: "当前选中项；onSelect 返回原始 FileTreeItem，而不是内部 TreeItem。",
+        },
+        {
+          name: "expandedIds / defaultExpandedIds / onExpandedChange",
+          type: "string[] / string[] / (ids: string[]) => void",
+          description: "受控或非受控的文件夹展开状态。未指定时，带 children 的文件夹默认展开。",
+        },
+        {
+          name: "open / defaultOpen / onOpenChange",
+          type: "boolean / boolean / (open: boolean) => void",
+          description: "侧栏收起状态；默认 true，收起后显示展开把手。",
+        },
+        {
+          name: "onAdd / onMore",
+          type: "(item?: FileTreeItem) => void / (item: FileTreeItem) => void",
+          description:
+            "头部添加按钮调用 onAdd()；文件夹行的添加按钮调用 onAdd(item)；行的更多按钮调用 onMore(item)。",
+        },
+        {
+          name: "title / headerActions / footer",
+          type: "ReactNode",
+          description: "头部标题、额外头部动作和底部插槽。",
+        },
+      ],
+    },
+  ],
+  keys: [
+    { keys: "ArrowUp / ArrowDown", action: "在目录行之间移动焦点" },
+    { keys: "Home / End", action: "跳到第一行或最后一行" },
+    { keys: "ArrowRight / ArrowLeft", action: "展开或收起当前文件夹" },
+    { keys: "Enter / Space", action: "选择目录项或切换文件夹" },
+  ],
+  stylingHooks: [
+    { name: 'data-slot="file-tree"', description: "侧栏根元素；展开时 w-70（280px）。" },
+    { name: "data-state=\"open\" / data-collapsed", description: "展开与收起状态。" },
+    { name: 'data-slot="tree"', description: "内部 Tree 列表。" },
+    { name: "data-tree-row", description: "32px 目录行，悬停显示行内动作。" },
+  ],
+  classNameContract: [
+    {
+      part: "FileTree",
+      accepts: "height, position, border, radius, shrink",
+      guidance:
+        "只改容器布局。侧栏展开宽度固定 w-70（280px），收起宽度 w-10（40px），颜色和内边距由组件决定。",
+    },
+  ],
+  accessibility: [
+    "侧栏是带 aria-label 的 aside，内部 Tree 暴露 role=\"tree\" 和 roving tabindex。",
+    "收起和展开按钮有独立 aria-label，并通过 aria-controls 关联侧栏内容。",
+    "目录行的添加和更多动作都有基于页面名称的 aria-label；点击动作不会触发选中。",
+    "行高固定 32px、圆角 4px，悬停和选中都使用 bg-accent 语义 token。",
+  ],
+  gotchas: [
+    "FileTree 把行内动作放在 Tree 的 actions 插槽里，动作元素需要阻止冒泡，组件已处理。",
+    "收起侧栏会卸载 Tree，内部展开和选中状态会回到初始值；需要保留时请受控传入 expandedIds 和 selectedId。",
+    "默认把有 children 的文件夹设为 defaultOpen，需要默认收起的文件夹显式传 defaultOpen: false。",
+  ],
+  patterns: [
+    {
+      title: "Row hover actions",
+      description: "只在需要时传 onAdd / onMore；Tree 会在悬停或 focus-within 时显示动作区。",
+      code: `<FileTree
+  items={items}
+  onAdd={(folder) => createPage(folder?.id)}
+  onMore={(item) => openPageMenu(item)}
+/>`,
+    },
+  ],
+})

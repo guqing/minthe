@@ -1,0 +1,187 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "rail",
+      "type": "registry:block",
+      "title": "Rail",
+      "description": "56px workspace icon rail with tooltips, active nav, project, help, and profile menus.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/menu",
+        "@minthe/tooltip",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/rail.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:block",
+      "title": "FileTree",
+      "description": "280px collapsible page sidebar with 32px tree rows, default-open folders, and hover actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/tree",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/file-tree.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/file-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trial-bar",
+      "type": "registry:block",
+      "title": "TrialBar",
+      "description": "Dismissible trial strip with Explore plans and Dismiss actions.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/trial-bar.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/trial-bar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-panel",
+      "type": "registry:block",
+      "title": "AgentPanel",
+      "description": "Assistant side panel with header, message log, empty state, and prompt composer with attach and submit states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/textarea",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/agent-panel.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/agent-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "settings-layout",
+      "type": "registry:block",
+      "title": "SettingsLayout",
+      "description": "Settings shell with Rail, 280px grouped sidebar navigation, and a scrollable content slot.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/rail",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/settings-layout.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/settings-layout.tsx"
+        }
+      ]
+    },
+    {
+      "name": "editor-shell",
+      "type": "registry:block",
+      "title": "EditorShell",
+      "description": "Workspace editor canvas combining Rail, FileTree, TrialBar, sticky top bar, editable title, and body slot.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/button",
+        "@minthe/kbd",
+        "@minthe/menu",
+        "@minthe/rail",
+        "@minthe/file-tree",
+        "@minthe/trial-bar",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/editor-shell.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/editor-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:block",
+      "title": "CommandPalette",
+      "description": "Modal command palette built with Dialog and Command, grouped results, search, and keyboard hints.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/command",
+        "@minthe/dialog",
+        "@minthe/kbd",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/command-palette.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/command-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shortcut-dialog",
+      "type": "registry:block",
+      "title": "ShortcutDialog",
+      "description": "Keyboard shortcuts dialog with Dialog and Kbd, grouped sections, search, and question-mark shortcut.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@minthe/dialog",
+        "@minthe/input",
+        "@minthe/kbd",
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "src/components/blocks/shortcut-dialog.tsx",
+          "type": "registry:block",
+          "target": "@components/blocks/shortcut-dialog.tsx"
+        }
+      ]
+    }
+  ]
+}
