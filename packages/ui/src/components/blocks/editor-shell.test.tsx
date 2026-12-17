@@ -30,9 +30,9 @@ describe("EditorShell", () => {
     expect(
       document.querySelector('[data-slot="trial-bar"]')
     ).toBeInTheDocument()
-    expect(
-      screen.getByRole("textbox", { name: "Page title" })
-    ).toHaveTextContent("Getting Started")
+    const title = screen.getByRole("textbox", { name: "Page title" })
+    expect(title).toHaveTextContent("Getting Started")
+    expect(title.className).toContain("focus-visible:shadow-focus-ring")
     expect(screen.getByText("Page body")).toBeInTheDocument()
     expect(screen.getByText("Edited 2h ago")).toBeInTheDocument()
 
@@ -74,6 +74,26 @@ describe("EditorShell", () => {
     await user.type(title, "!")
     expect(onTitleChange).toHaveBeenCalled()
     expect(title.textContent).toContain("Getting Started")
+  })
+
+  it("keeps a controlled title in sync with the prop", async () => {
+    const user = userEvent.setup()
+    const onTitleChange = vi.fn()
+    const { rerender } = render(
+      <EditorShell title="Initial title" onTitleChange={onTitleChange} />
+    )
+
+    const title = screen.getByRole("textbox", { name: "Page title" })
+    await user.click(title)
+    await user.type(title, "!")
+    expect(onTitleChange).toHaveBeenCalled()
+    expect(title.textContent).toBe("Initial title!")
+
+    title.blur()
+    rerender(
+      <EditorShell title="Updated title" onTitleChange={onTitleChange} />
+    )
+    expect(title.textContent).toBe("Updated title")
   })
 
   it("dismisses the trial bar and collapses the sidebar", async () => {

@@ -129,7 +129,7 @@ function EditableTitle({
           event.currentTarget.blur()
         }
       }}
-      className="w-full text-heading text-foreground outline-none empty:before:text-muted-foreground empty:before:content-[attr(data-placeholder)]"
+      className="w-full rounded-sm text-heading text-foreground outline-none focus-visible:shadow-focus-ring empty:before:text-muted-foreground empty:before:content-[attr(data-placeholder)]"
     >
       {current}
     </h1>

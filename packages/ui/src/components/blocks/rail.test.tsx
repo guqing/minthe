@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react"
+import { render, screen, waitFor, within } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
 import { Rail } from "./rail"
@@ -49,13 +49,86 @@ describe("Rail", () => {
 
     await user.click(screen.getByRole("button", { name: "Project menu" }))
     expect(await screen.findByRole("menu")).toBeInTheDocument()
-    expect(
-      await screen.findByRole("menuitemradio", { name: /Docs/ })
-    ).toBeInTheDocument()
+    const docs = await screen.findByRole("menuitemradio", { name: /Docs/ })
+    expect(docs).toBeInTheDocument()
     await user.click(
       screen.getByRole("menuitemradio", { name: /Blog/ })
     )
     expect(onProjectSelect).toHaveBeenCalledWith("blog")
+  })
+
+  it("switches the selected radio item in uncontrolled project state", async () => {
+    const user = userEvent.setup()
+    render(
+      <Rail
+        projects={[
+          { id: "docs", name: "Docs" },
+          { id: "blog", name: "Blog" },
+        ]}
+      />
+    )
+
+    const trigger = screen.getByRole("button", { name: "Project menu" })
+    await user.click(trigger)
+    const docs = await screen.findByRole("menuitemradio", { name: /Docs/ })
+    const blog = screen.getByRole("menuitemradio", { name: /Blog/ })
+    expect(docs).toHaveAttribute("aria-checked", "true")
+    expect(blog).toHaveAttribute("aria-checked", "false")
+
+    await user.click(blog)
+    expect(blog).toHaveAttribute("aria-checked", "true")
+    expect(docs).toHaveAttribute("aria-checked", "false")
+
+    await user.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+    )
+
+    await user.click(trigger)
+    const docsAfter = await screen.findByRole("menuitemradio", {
+      name: /Docs/,
+    })
+    const blogAfter = screen.getByRole("menuitemradio", { name: /Blog/ })
+    expect(blogAfter).toHaveAttribute("aria-checked", "true")
+    expect(docsAfter).toHaveAttribute("aria-checked", "false")
+  })
+
+  it("renders icons and marks in nav and menu triggers", () => {
+    render(
+      <Rail
+        activeId="home"
+        projects={[
+          {
+            id: "docs",
+            name: "Docs",
+            mark: <span data-testid="project-mark">M</span>,
+          },
+        ]}
+      />
+    )
+
+    expect(
+      screen.getByRole("button", { name: "Writing" }).querySelector("svg")
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: "Search" }).querySelector("svg")
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: "Help" }).querySelector("svg")
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole("button", { name: "Profile" }).querySelector("svg")
+    ).toBeNull()
+    const projectTrigger = screen.getByRole("button", {
+      name: "Project menu",
+    })
+    expect(
+      within(projectTrigger).getByTestId("project-mark")
+    ).toBeInTheDocument()
+    const profileTrigger = screen.getByRole("button", { name: "Profile" })
+    expect(
+      within(profileTrigger).getByTestId("project-mark")
+    ).toBeInTheDocument()
   })
 
   it("opens the help menu and runs an action", async () => {

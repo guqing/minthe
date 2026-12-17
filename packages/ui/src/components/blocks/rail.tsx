@@ -224,7 +224,9 @@ function RailIconButton({
             onClick={onClick}
           />
         }
-      />
+      >
+        {icon}
+      </TooltipTrigger>
       <TooltipContent side="right">{label}</TooltipContent>
     </Tooltip>
   )
@@ -244,27 +246,29 @@ function RailNavItem({
     onSelect?.(item)
   }
 
-  const button = (
-    <Button
-      type="button"
-      variant="ghost"
-      size="base"
-      shape="square"
-      aria-label={item.label}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "relative [&_svg]:size-5",
-        active && "bg-accent text-foreground"
-      )}
-      onClick={handleSelect}
-      render={item.href ? <a href={item.href} /> : undefined}
-      nativeButton={item.href ? false : undefined}
-    />
-  )
-
   return (
     <Tooltip>
-      <TooltipTrigger render={button} />
+      <TooltipTrigger
+        render={
+          <Button
+            type="button"
+            variant="ghost"
+            size="base"
+            shape="square"
+            aria-label={item.label}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "relative [&_svg]:size-5",
+              active && "bg-accent text-foreground"
+            )}
+            onClick={handleSelect}
+            render={item.href ? <a href={item.href} /> : undefined}
+            nativeButton={item.href ? false : undefined}
+          />
+        }
+      >
+        {item.icon}
+      </TooltipTrigger>
       <TooltipContent side="right">{item.label}</TooltipContent>
     </Tooltip>
   )
@@ -313,7 +317,12 @@ function ProjectMenu({
                   className="p-0"
                 />
               }
-            />
+            >
+              <RailMark
+                name={activeProject?.name ?? organizationName}
+                mark={activeProject?.mark}
+              />
+            </MenuTrigger>
           }
         />
         <TooltipContent side="right">{projectLabel}</TooltipContent>
@@ -366,7 +375,9 @@ function HelpMenu({
                   aria-label={label}
                 />
               }
-            />
+            >
+              <CircleHelp />
+            </MenuTrigger>
           }
         />
         <TooltipContent side="right">{label}</TooltipContent>
@@ -437,7 +448,9 @@ function ProfileMenu({
                   className="p-0"
                 />
               }
-            />
+            >
+              <RailMark name={profileName} mark={profileMark} />
+            </MenuTrigger>
           }
         />
         <TooltipContent side="right">{label}</TooltipContent>
@@ -540,8 +553,17 @@ function Rail({
     { id: "changelog", label: "Full changelog", icon: <ScrollText />, href: "#" },
   ]
 
+  const [internalProjectId, setInternalProjectId] = React.useState(
+    activeProjectId ?? projects[0]?.id
+  )
+  const selectedProjectId = activeProjectId ?? internalProjectId
   const activeProject =
-    projects.find((project) => project.id === activeProjectId) ?? projects[0]
+    projects.find((project) => project.id === selectedProjectId) ?? projects[0]
+
+  const handleProjectSelect = (projectId: string) => {
+    if (activeProjectId === undefined) setInternalProjectId(projectId)
+    onProjectSelect?.(projectId)
+  }
 
   return (
     <div
@@ -556,8 +578,8 @@ function Rail({
         <ProjectMenu
           organizationName={organizationName}
           projects={projects}
-          activeProjectId={activeProject?.id}
-          onProjectSelect={onProjectSelect}
+          activeProjectId={activeProjectId}
+          onProjectSelect={handleProjectSelect}
           projectActions={projectActions}
           projectLabel={projectLabel}
         />

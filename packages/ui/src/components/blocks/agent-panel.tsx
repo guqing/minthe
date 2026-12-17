@@ -221,7 +221,7 @@ function AgentPanel({
             aria-label={placeholder}
             disabled={pending}
             rows={2}
-            className="min-h-12 resize-none border-0 bg-transparent p-0 shadow-none focus-visible:shadow-none"
+            className="min-h-12 resize-none border-0 bg-transparent p-0"
           />
           <div className="mt-2 flex items-center gap-1">
             <Button

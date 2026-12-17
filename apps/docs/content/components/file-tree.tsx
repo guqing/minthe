@@ -8,7 +8,7 @@ export default defineComponentDoc({
   slug: "file-tree",
   title: "FileTree",
   description:
-    "280px 可收起写作侧栏，基于 Tree、Button 和 Collapsible：32px 目录行、4px 圆角、悬停和选中使用 5% 黑色叠层，文件夹默认展开。",
+    "280px 可收起写作侧栏，基于 Collapsible 和 Button：32px 目录行、4px 圆角、悬停和选中使用 5% 黑色叠层，文件夹默认展开。",
   group: "Blocks",
   examples: [
     {
@@ -103,8 +103,10 @@ export default defineComponentDoc({
   stylingHooks: [
     { name: 'data-slot="file-tree"', description: "侧栏根元素；展开时 w-70（280px）。" },
     { name: "data-state=\"open\" / data-collapsed", description: "展开与收起状态。" },
-    { name: 'data-slot="tree"', description: "内部 Tree 列表。" },
+    { name: 'data-slot="file-tree-list"', description: "目录滚动容器，也是收起按钮 aria-controls 指向的元素。" },
+    { name: 'data-slot="tree"', description: '目录树列表，role="tree"。' },
     { name: "data-tree-row", description: "32px 目录行，悬停显示行内动作。" },
+    { name: "data-slot=\"file-tree-row-actions\"", description: "行内动作容器，与行触发器同级。" },
   ],
   classNameContract: [
     {
@@ -115,20 +117,21 @@ export default defineComponentDoc({
     },
   ],
   accessibility: [
-    "侧栏是带 aria-label 的 aside，内部 Tree 暴露 role=\"tree\" 和 roving tabindex。",
-    "收起和展开按钮有独立 aria-label，并通过 aria-controls 关联侧栏内容。",
-    "目录行的添加和更多动作都有基于页面名称的 aria-label；点击动作不会触发选中。",
+    "侧栏是带 aria-label 的 aside，内部目录树暴露 role=\"tree\" 和 roving tabindex。",
+    "收起和展开按钮有独立 aria-label；收起按钮通过 aria-controls 关联目录列表容器，展开把手在收起状态不引用已卸载的容器。",
+    "目录行的添加和更多动作都是与行触发器同级的独立 Button，有基于页面名称的 aria-label，可通过 Tab 和 Enter 操作，且嵌套在行触发器之外。",
+    "行触发器使用 roving tabindex；没有选中项时第一行可 Tab 聚焦，方向键在目录行之间移动。",
     "行高固定 32px、圆角 4px，悬停和选中都使用 bg-accent 语义 token。",
   ],
   gotchas: [
-    "FileTree 把行内动作放在 Tree 的 actions 插槽里，动作元素需要阻止冒泡，组件已处理。",
-    "收起侧栏会卸载 Tree，内部展开和选中状态会回到初始值；需要保留时请受控传入 expandedIds 和 selectedId。",
+    "行内动作渲染为行触发器旁边的独立按钮，不嵌套在行按钮内部；它们默认透明度为 0，悬停或 focus-within 时显示，但始终可键盘聚焦。",
+    "收起侧栏会卸载目录树，内部展开和选中状态会回到初始值；需要保留时请受控传入 expandedIds 和 selectedId。",
     "默认把有 children 的文件夹设为 defaultOpen，需要默认收起的文件夹显式传 defaultOpen: false。",
   ],
   patterns: [
     {
       title: "Row hover actions",
-      description: "只在需要时传 onAdd / onMore；Tree 会在悬停或 focus-within 时显示动作区。",
+      description: "只在需要时传 onAdd / onMore；组件会在悬停或 focus-within 时显示动作区。",
       code: `<FileTree
   items={items}
   onAdd={(folder) => createPage(folder?.id)}

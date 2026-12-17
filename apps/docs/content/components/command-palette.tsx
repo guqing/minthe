@@ -96,6 +96,8 @@ export default defineComponentDoc({
     { name: 'data-slot="command-palette-group"', description: "结果分组。" },
     { name: 'data-slot="command-palette-item"', description: "单条命令，当前项带 data-active。" },
     { name: "aria-selected", description: "当前高亮项，供读屏和样式使用。" },
+    { name: "aria-controls", description: "搜索输入指向结果 listbox 的 id。" },
+    { name: "aria-activedescendant", description: "搜索输入指向当前高亮选项的 id，方向键切换时同步更新。" },
     { name: 'data-slot="command-palette-footer"', description: "底部键盘提示条。" },
   ],
   classNameContract: [
@@ -108,7 +110,8 @@ export default defineComponentDoc({
   ],
   accessibility: [
     "DialogTitle 和 DialogDescription 以 sr-only 提供给读屏，对话框有稳定名称。",
-    "Command 输入自带 role=\"combobox\"；结果分组用 role=\"group\" 标注组名，选项用 role=\"option\" 和 aria-selected。",
+    "Command 输入自带 role=\"combobox\"；块会同步 aria-controls 指向结果 listbox、aria-activedescendant 指向当前选项，并随搜索或方向键移动把高亮项滚动到可视区域。",
+    "结果分组用 role=\"group\" 标注组名，选项用 role=\"option\" 和 aria-selected。",
     "打开时自动聚焦搜索框；底部列出 Esc、方向键和 Enter 的键盘提示。",
     "关闭后焦点由 Base UI Dialog 归还给触发元素。",
   ],

@@ -124,7 +124,7 @@ function highlight(text: string, query: string) {
   return (
     <>
       {text.slice(0, index)}
-      <mark className="rounded-sm bg-accent px-0.5 text-foreground">
+      <mark className="rounded-sm bg-selection px-0.5 text-foreground">
         {text.slice(index, index + needle.length)}
       </mark>
       {text.slice(index + needle.length)}
@@ -151,7 +151,12 @@ function CommandPalette({
   const isOpen = open ?? internalOpen
   const [query, setQuery] = React.useState("")
   const [activeIndex, setActiveIndex] = React.useState(0)
-  const paletteRef = React.useRef<HTMLDivElement>(null)
+  const [paletteNode, setPaletteNode] = React.useState<HTMLDivElement | null>(
+    null
+  )
+  const optionRefs = React.useRef<Array<HTMLButtonElement | null>>([])
+  const baseId = React.useId().replace(/:/g, "")
+  const listboxId = `${baseId}-listbox`
 
   const setOpen = React.useCallback(
     (next: boolean) => {
@@ -182,11 +187,11 @@ function CommandPalette({
   }, [isOpen])
 
   React.useEffect(() => {
-    if (!isOpen) return
-    paletteRef.current
-      ?.querySelector<HTMLInputElement>('[data-slot="command-input"]')
+    if (!isOpen || !paletteNode) return
+    paletteNode
+      .querySelector<HTMLInputElement>('[data-slot="command-input"]')
       ?.focus()
-  }, [isOpen])
+  }, [isOpen, paletteNode])
 
   const groups = React.useMemo(() => {
     const order: string[] = []
@@ -236,6 +241,50 @@ function CommandPalette({
   React.useEffect(() => {
     setActiveIndex(0)
   }, [needle, isOpen])
+
+  const activeOptionId =
+    activeCommandIndex >= 0
+      ? `${baseId}-option-${activeCommandIndex}`
+      : undefined
+
+  React.useEffect(() => {
+    if (!isOpen || !paletteNode) return
+    const input = paletteNode.querySelector<HTMLInputElement>(
+      '[data-slot="command-input"]'
+    )
+    if (!input) return
+    const sync = () => {
+      if (input.getAttribute("aria-controls") !== listboxId) {
+        input.setAttribute("aria-controls", listboxId)
+      }
+      if (activeOptionId) {
+        if (input.getAttribute("aria-activedescendant") !== activeOptionId) {
+          input.setAttribute("aria-activedescendant", activeOptionId)
+        }
+      } else if (input.hasAttribute("aria-activedescendant")) {
+        input.removeAttribute("aria-activedescendant")
+      }
+    }
+    sync()
+    const observer = new MutationObserver(sync)
+    observer.observe(input, {
+      attributes: true,
+      attributeFilter: ["aria-controls", "aria-activedescendant"],
+    })
+    return () => {
+      observer.disconnect()
+      input.removeAttribute("aria-controls")
+      input.removeAttribute("aria-activedescendant")
+    }
+  }, [isOpen, paletteNode, listboxId, activeOptionId])
+
+  React.useEffect(() => {
+    if (!isOpen || !paletteNode || activeCommandIndex < 0) return
+    const node = optionRefs.current[activeCommandIndex]
+    if (node && typeof node.scrollIntoView === "function") {
+      node.scrollIntoView({ block: "nearest" })
+    }
+  }, [isOpen, paletteNode, activeCommandIndex, needle])
 
   const select = (command: CommandPaletteCommand) => {
     command.onSelect?.()
@@ -288,7 +337,7 @@ function CommandPalette({
           {description}
         </DialogDescription>
         <div
-          ref={paletteRef}
+          ref={setPaletteNode}
           data-slot="command-palette"
           data-component="command-palette"
           className="flex min-h-0 flex-col"
@@ -308,10 +357,11 @@ function CommandPalette({
               items={[]}
               open={false}
               placeholder={placeholder}
-              inputClassName="h-11 w-full border-0 bg-transparent pr-3 pl-9 text-body shadow-none focus-visible:border-0 focus-visible:shadow-none"
+              inputClassName="h-11 w-full border-0 bg-transparent pr-3 pl-9 text-body"
             />
           </div>
           <div
+            id={listboxId}
             data-slot="command-palette-list"
             role="listbox"
             aria-label={ariaLabel}
@@ -344,6 +394,10 @@ function CommandPalette({
                     return (
                       <button
                         key={command.id}
+                        ref={(node) => {
+                          optionRefs.current[index] = node
+                        }}
+                        id={`${baseId}-option-${index}`}
                         type="button"
                         role="option"
                         aria-selected={active}

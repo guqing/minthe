@@ -41,17 +41,34 @@ describe("FileTree", () => {
     const user = userEvent.setup()
     render(<FileTree items={items} />)
 
-    await user.click(
-      screen.getByRole("button", { name: "Collapse sidebar" })
-    )
+    const collapse = screen.getByRole("button", { name: "Collapse sidebar" })
+    const controls = collapse.getAttribute("aria-controls")
+    expect(controls).toBeTruthy()
+    expect(document.getElementById(controls ?? "")).toBeInTheDocument()
+
+    await user.click(collapse)
     expect(
       screen.queryByRole("button", { name: "Introduction" })
     ).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole("button", { name: "Expand sidebar" }))
+    const expand = screen.getByRole("button", { name: "Expand sidebar" })
+    expect(expand).not.toHaveAttribute("aria-controls")
+    await user.click(expand)
     expect(
       screen.getByRole("button", { name: "Introduction" })
     ).toBeInTheDocument()
+  })
+
+  it("makes the first row tabbable when nothing is selected", () => {
+    render(<FileTree items={items} />)
+
+    expect(
+      screen.getByRole("button", { name: "Getting Started" })
+    ).toHaveAttribute("tabindex", "0")
+    expect(screen.getByRole("button", { name: "Introduction" })).toHaveAttribute(
+      "tabindex",
+      "-1"
+    )
   })
 
   it("toggles folders and selects a file", async () => {
@@ -97,5 +114,28 @@ describe("FileTree", () => {
       expect.objectContaining({ id: "introduction" })
     )
     expect(onSelect).not.toHaveBeenCalled()
+  })
+
+  it("keeps row actions outside the row trigger and keyboard reachable", async () => {
+    const user = userEvent.setup()
+    const onAdd = vi.fn()
+    render(<FileTree items={items} onAdd={onAdd} onMore={() => undefined} />)
+
+    const row = screen.getByRole("button", { name: "Getting Started" })
+    expect(row.querySelector("button, [role='button']")).toBeNull()
+    expect(document.querySelectorAll("button button")).toHaveLength(0)
+
+    const add = screen.getByRole("button", {
+      name: "Add to Getting Started",
+    })
+    expect(add).toHaveAttribute("tabindex", "0")
+
+    row.focus()
+    await user.tab()
+    expect(add).toHaveFocus()
+    await user.keyboard("{Enter}")
+    expect(onAdd).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "getting-started" })
+    )
   })
 })

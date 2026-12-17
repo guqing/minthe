@@ -98,15 +98,34 @@ describe("CommandPalette", () => {
     )
 
     const input = screen.getByRole("combobox")
+    expect(input.className).toContain("focus-visible:shadow-focus-ring")
+    expect(input.className).not.toContain("focus-visible:shadow-none")
+    expect(input.getAttribute("aria-controls")).toBe(
+      screen.getByRole("listbox", { name: "Commands" }).id
+    )
+    const first = screen.getByRole("option", { name: /Getting Started/ })
+    expect(input).toHaveAttribute("aria-activedescendant", first.id)
+
+    const originalScroll = HTMLElement.prototype.scrollIntoView
+    const scrollSpy = vi.fn()
+    HTMLElement.prototype.scrollIntoView = scrollSpy
     await waitFor(() => expect(input).toHaveFocus())
     await user.keyboard("{ArrowDown}")
-    expect(
-      screen.getByRole("option", { name: /Keyboard shortcuts/ })
-    ).toHaveAttribute("aria-selected", "true")
+    const second = screen.getByRole("option", {
+      name: /Keyboard shortcuts/,
+    })
+    expect(second).toHaveAttribute("aria-selected", "true")
+    expect(input).toHaveAttribute("aria-activedescendant", second.id)
+    expect(scrollSpy).toHaveBeenCalled()
     await user.keyboard("{ArrowUp}")
-    expect(
-      screen.getByRole("option", { name: /Getting Started/ })
-    ).toHaveAttribute("aria-selected", "true")
+    expect(first).toHaveAttribute("aria-selected", "true")
+    expect(input).toHaveAttribute("aria-activedescendant", first.id)
+    if (originalScroll) {
+      HTMLElement.prototype.scrollIntoView = originalScroll
+    } else {
+      delete (HTMLElement.prototype as { scrollIntoView?: unknown })
+        .scrollIntoView
+    }
 
     await user.click(screen.getByRole("option", { name: /Site settings/ }))
     expect(onSelect).toHaveBeenCalledWith(

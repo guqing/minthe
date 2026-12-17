@@ -41,6 +41,8 @@ describe("AgentPanel", () => {
     render(<AgentPanel onAttach={onAttach} onSend={onSend} />)
 
     const input = screen.getByRole("textbox", { name: "Ask the agent..." })
+    expect(input.className).toContain("focus-visible:shadow-focus-ring")
+    expect(input.className).not.toContain("focus-visible:shadow-none")
     const submit = screen.getByRole("button", { name: "Send message" })
     expect(submit).toBeDisabled()
 
