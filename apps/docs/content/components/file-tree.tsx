@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "file-tree",
-  title: "FileTree",
+  title: "File tree",
   description:
     "280px 可收起写作侧栏，基于 Collapsible 和 Button：32px 目录行、4px 圆角、悬停和选中使用 5% 黑色叠层，文件夹默认展开。",
   group: "Blocks",

@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "agent-panel",
-  title: "AgentPanel",
+  title: "Agent panel",
   description:
     "写作助手侧栏：48px 头部带新对话和关闭按钮，中间是可滚动的消息列表和空状态，底部是带附件按钮、提交状态和 Enter 发送的输入框。",
   group: "Blocks",

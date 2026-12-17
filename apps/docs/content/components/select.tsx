@@ -1,3 +1,4 @@
+import { SelectPlayground } from "@/components/playgrounds/select"
 import {
   SelectControlledDemo,
   SelectDemo,
@@ -12,6 +13,7 @@ export default defineComponentDoc({
   description:
     "从预定义选项里选一个值的下拉控件，基于 Base UI Select，支持分组、分隔线、受控值和非受控值。",
   group: "Overlays",
+  playground: <SelectPlayground />,
   examples: [
     {
       id: "basic",

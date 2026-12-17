@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "assistant-config-screen",
-  title: "Assistant config screen",
+  title: "Assistant config",
   description:
     "Assistant 配置页组合块：总开关、支持与销售邮箱、联系表单、搜索域名、Bot protection 分段控件和最多 3 条 Starter questions，以及可关闭的试用横幅。",
   group: "Blocks",

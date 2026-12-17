@@ -84,14 +84,16 @@ function Section({
   title,
   children,
 }: {
-  eyebrow: string
+  eyebrow?: string
   title: string
   children: React.ReactNode
 }) {
   return (
     <section className="flex flex-col gap-5">
       <div className="flex flex-col gap-1">
-        <span className="text-meta text-muted-foreground">{eyebrow}</span>
+        {eyebrow ? (
+          <span className="text-meta text-muted-foreground">{eyebrow}</span>
+        ) : null}
         <h2 className="text-heading">{title}</h2>
       </div>
       {children}
@@ -162,7 +164,7 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section eyebrow="Foundations" title="Typography">
+      <Section title="Typography">
         <div className="flex flex-col gap-5 rounded-lg border border-border bg-card p-5">
           {typeScale.map((type) => (
             <div

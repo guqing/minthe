@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "shortcut-dialog",
-  title: "ShortcutDialog",
+  title: "Shortcut dialog",
   description:
     "键盘快捷键对话框，基于 Dialog 和 Kbd：按 General、Sidebar、Editor、Formatting 分组，支持搜索标签或按键，页面里按 ? 可直接打开。",
   group: "Blocks",

@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "command-palette",
-  title: "CommandPalette",
+  title: "Command palette",
   description:
     "模态命令面板：用 Dialog 提供遮罩和焦点陷阱，用 Command 提供搜索输入，结果按组展示，底部和行内显示键盘提示；支持 ⌘K / Ctrl K 打开。",
   group: "Blocks",

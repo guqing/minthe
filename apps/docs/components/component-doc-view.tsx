@@ -1,9 +1,13 @@
 import Link from "next/link"
-import { Badge } from "@minthe/ui/badge"
-import { CodeBlock } from "@/components/code-block"
-import type { ComponentDoc } from "@/content/component-doc-types"
-
-type TocItem = { id: string; label: string }
+import type { ComponentDoc, PropRow } from "@/content/component-doc-types"
+import { CodeBlock, InstallCommand } from "@/components/code-block"
+import { DocsPageShell } from "@/components/docs-page-shell"
+import { Heading } from "@/components/docs-heading"
+import { PageHeader } from "@/components/page-header"
+import { PreviewCard } from "@/components/preview-card"
+import { PrevNext } from "@/components/prev-next"
+import { getComponentDocToc } from "@/utils/component-doc-sections"
+import { createHeadingIdFactory } from "@/utils/slug"
 
 function Section({
   id,
@@ -15,44 +19,122 @@ function Section({
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className="flex scroll-mt-10 flex-col gap-5">
-      <h2 className="text-heading">{title}</h2>
+    <section className="flex flex-col gap-4">
+      <Heading as="h2" id={id}>
+        {title}
+      </Heading>
       {children}
     </section>
   )
 }
 
-function PropTable({
+function DataTable({
+  head,
   rows,
 }: {
-  rows: { name: string; type: string; default?: string; description: string }[]
+  head: string[]
+  rows: React.ReactNode[][]
 }) {
   return (
-    <div className="overflow-x-auto rounded-lg border border-border">
+    <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-weak">
       <table className="w-full text-left text-body">
         <thead className="bg-muted text-meta text-muted-foreground">
           <tr>
-            <th className="px-3 py-2 font-medium">Name</th>
-            <th className="px-3 py-2 font-medium">Type</th>
-            <th className="px-3 py-2 font-medium">Default</th>
-            <th className="px-3 py-2 font-medium">Note</th>
+            {head.map((cell) => (
+              <th key={cell} scope="col" className="px-3 py-2">
+                {cell}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
-            <tr key={row.name} className="border-t border-border">
-              <td className="px-3 py-2 font-mono text-code-sm">{row.name}</td>
-              <td className="px-3 py-2 font-mono text-code-sm text-muted-foreground">
-                {row.type}
-              </td>
-              <td className="px-3 py-2 font-mono text-code-sm text-muted-foreground">
-                {row.default ?? "—"}
-              </td>
-              <td className="px-3 py-2 text-muted-foreground">{row.description}</td>
+          {rows.map((row, rowIndex) => (
+            <tr key={rowIndex} className="border-t border-border">
+              {row.map((cell, cellIndex) => (
+                <td key={cellIndex} className="px-3 py-2 align-top">
+                  {cell}
+                </td>
+              ))}
             </tr>
           ))}
         </tbody>
       </table>
+    </div>
+  )
+}
+
+function PropCard({ prop }: { prop: PropRow }) {
+  const required =
+    prop.required ?? /必填|required/i.test(prop.description)
+  const description = prop.description.replace(/^必填。\s*/, "")
+  const hasDefault =
+    prop.default !== undefined &&
+    prop.default !== "" &&
+    prop.default !== "—"
+
+  return (
+    <div
+      data-slot="prop-card"
+      className="flex flex-col gap-1.5 rounded-lg border border-border bg-card px-3 py-2.5 shadow-weak"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <code className="font-mono text-code-sm text-foreground">
+          {prop.name}
+          {required ? (
+            <span aria-label="required" className="ml-0.5 text-destructive">
+              *
+            </span>
+          ) : null}
+        </code>
+        <code className="font-mono text-code-sm text-muted-foreground">
+          {prop.type}
+        </code>
+      </div>
+      <p className="text-body text-muted-foreground">{description}</p>
+      {hasDefault ? (
+        <div className="flex items-center gap-1.5 border-t border-border pt-2 text-meta-sm text-muted-foreground">
+          <span>Default</span>
+          <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-code-sm text-foreground">
+            {prop.default}
+          </code>
+        </div>
+      ) : null}
+    </div>
+  )
+}
+
+function ExampleBody({
+  id,
+  title,
+  description,
+  render,
+  code,
+}: {
+  id: string
+  title: string
+  description?: string
+  render?: React.ReactNode
+  code?: string
+}) {
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-1">
+        <Heading as="h3" id={id}>
+          {title}
+        </Heading>
+        {description ? (
+          <p className="max-w-prose text-body text-muted-foreground">
+            {description}
+          </p>
+        ) : null}
+      </div>
+      {render ? (
+        <PreviewCard code={code} language="tsx">
+          {render}
+        </PreviewCard>
+      ) : code ? (
+        <CodeBlock code={code} language="tsx" />
+      ) : null}
     </div>
   )
 }
@@ -66,249 +148,204 @@ export function ComponentDocView({
   prev?: ComponentDoc
   next?: ComponentDoc
 }) {
-  const toc = (
-    [
-      doc.examples.length ? { id: "examples", label: "Examples" } : null,
-      doc.anatomy ? { id: "anatomy", label: "Anatomy" } : null,
-      doc.props?.length ? { id: "props", label: "Props" } : null,
-      doc.keys?.length ? { id: "keys", label: "Keys" } : null,
-      doc.stylingHooks?.length ? { id: "styling-hooks", label: "Styling hooks" } : null,
-      doc.classNameContract?.length
-        ? { id: "classname-contract", label: "className contract" }
-        : null,
-      doc.accessibility?.length ? { id: "accessibility", label: "Accessibility" } : null,
-      doc.gotchas?.length ? { id: "gotchas", label: "Gotchas" } : null,
-      doc.patterns?.length ? { id: "patterns", label: "Patterns" } : null,
-    ] as (TocItem | null)[]
-  ).filter((item): item is TocItem => item !== null)
+  const toc = getComponentDocToc(doc)
+  const nextHeadingId = createHeadingIdFactory(toc.map((item) => item.id))
+  const exampleIds = doc.examples.map((example) =>
+    nextHeadingId(example.id || example.title, "example-")
+  )
+  const partIds = (doc.props ?? []).map((part) =>
+    nextHeadingId(part.part, "part-")
+  )
+  const patternIds = (doc.patterns ?? []).map((pattern) =>
+    nextHeadingId(pattern.title, "pattern-")
+  )
 
   return (
-    <div className="flex gap-10">
-      <article className="flex min-w-0 flex-1 flex-col gap-10 pb-16">
-        <header className="flex flex-col gap-3">
-          <Badge variant="secondary" size="small">
-            {doc.group}
-          </Badge>
-          <h1 className="text-title">{doc.title}</h1>
-          <p className="max-w-2xl text-body-lg text-muted-foreground">
-            {doc.description}
-          </p>
-          <CodeBlock
-            code={
-              doc.install ??
-              `pnpm dlx shadcn@latest add @minthe/${doc.slug}`
-            }
-            language="bash"
-            title="Install"
-          />
-        </header>
+    <DocsPageShell toc={toc}>
+      <PageHeader
+        eyebrow={doc.group}
+        title={doc.title}
+        description={doc.description}
+        copyPage={{
+          markdownUrl: `/docs/components/${doc.slug}.md`,
+          pageUrl: `/docs/components/${doc.slug}`,
+        }}
+      />
 
-        {doc.examples.length > 0 && (
-          <Section id="examples" title="Examples">
-            {doc.examples.map((example) => (
-              <div key={example.id} className="flex flex-col gap-3">
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-subheading">{example.title}</h3>
-                  {example.description ? (
-                    <p className="text-body text-muted-foreground">
-                      {example.description}
-                    </p>
-                  ) : null}
-                </div>
-                {example.render ? (
-                  <div className="rounded-lg border border-border bg-card p-6">
-                    {example.render}
-                  </div>
-                ) : null}
-                {example.code ? <CodeBlock code={example.code} /> : null}
-              </div>
-            ))}
-          </Section>
-        )}
+      {doc.playground ? (
+        <section id="preview" className="scroll-mt-20">
+          {doc.playground}
+        </section>
+      ) : null}
 
-        {doc.anatomy ? (
-          <Section id="anatomy" title="Anatomy">
-            <CodeBlock code={doc.anatomy} />
-          </Section>
-        ) : null}
-
-        {doc.props?.length ? (
-          <Section id="props" title="Props">
-            {doc.props.map((part) => (
-              <div key={part.part} className="flex flex-col gap-3">
-                <h3 className="text-subheading">{part.part}</h3>
-                <PropTable rows={part.props} />
-              </div>
-            ))}
-          </Section>
-        ) : null}
-
-        {doc.keys?.length ? (
-          <Section id="keys" title="Keys">
-            <div className="overflow-x-auto rounded-lg border border-border">
-              <table className="w-full text-left text-body">
-                <thead className="bg-muted text-meta text-muted-foreground">
-                  <tr>
-                    <th className="px-3 py-2 font-medium">Key</th>
-                    <th className="px-3 py-2 font-medium">Action</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {doc.keys.map((row) => (
-                    <tr key={row.keys} className="border-t border-border">
-                      <td className="px-3 py-2 font-mono text-code-sm">
-                        {row.keys}
-                      </td>
-                      <td className="px-3 py-2 text-muted-foreground">
-                        {row.action}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Section>
-        ) : null}
-
-        {doc.stylingHooks?.length ? (
-          <Section id="styling-hooks" title="Styling hooks">
-            <div className="overflow-x-auto rounded-lg border border-border">
-              <table className="w-full text-left text-body">
-                <thead className="bg-muted text-meta text-muted-foreground">
-                  <tr>
-                    <th className="px-3 py-2 font-medium">Hook</th>
-                    <th className="px-3 py-2 font-medium">Description</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {doc.stylingHooks.map((hook) => (
-                    <tr key={hook.name} className="border-t border-border">
-                      <td className="px-3 py-2 font-mono text-code-sm">
-                        {hook.name}
-                      </td>
-                      <td className="px-3 py-2 text-muted-foreground">
-                        {hook.description}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Section>
-        ) : null}
-
-        {doc.classNameContract?.length ? (
-          <Section id="classname-contract" title="className contract">
-            <div className="overflow-x-auto rounded-lg border border-border">
-              <table className="w-full text-left text-body">
-                <thead className="bg-muted text-meta text-muted-foreground">
-                  <tr>
-                    <th className="px-3 py-2 font-medium">Part</th>
-                    <th className="px-3 py-2 font-medium">className accepts</th>
-                    <th className="px-3 py-2 font-medium">Guidance</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {doc.classNameContract.map((row) => (
-                    <tr key={row.part} className="border-t border-border">
-                      <td className="px-3 py-2 font-mono text-code-sm">
-                        {row.part}
-                      </td>
-                      <td className="px-3 py-2 font-mono text-code-sm text-muted-foreground">
-                        {row.accepts}
-                      </td>
-                      <td className="px-3 py-2 text-muted-foreground">
-                        {row.guidance ?? "—"}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </Section>
-        ) : null}
-
-        {doc.accessibility?.length ? (
-          <Section id="accessibility" title="Accessibility">
-            <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-muted-foreground">
-              {doc.accessibility.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Section>
-        ) : null}
-
-        {doc.gotchas?.length ? (
-          <Section id="gotchas" title="Gotchas">
-            <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-muted-foreground">
-              {doc.gotchas.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </Section>
-        ) : null}
-
-        {doc.patterns?.length ? (
-          <Section id="patterns" title="Patterns">
-            {doc.patterns.map((pattern) => (
-              <div key={pattern.title} className="flex flex-col gap-3">
-                <div className="flex flex-col gap-1">
-                  <h3 className="text-subheading">{pattern.title}</h3>
-                  {pattern.description ? (
-                    <p className="text-body text-muted-foreground">
-                      {pattern.description}
-                    </p>
-                  ) : null}
-                </div>
-                {pattern.render ? (
-                  <div className="rounded-lg border border-border bg-card p-6">
-                    {pattern.render}
-                  </div>
-                ) : null}
-                {pattern.code ? <CodeBlock code={pattern.code} /> : null}
-              </div>
-            ))}
-          </Section>
-        ) : null}
-
-        <div className="flex items-center justify-between gap-4 border-t border-border pt-6">
-          {prev ? (
-            <Link
-              href={`/docs/components/${prev.slug}`}
-              className="text-body text-muted-foreground hover:text-foreground"
-            >
-              ← {prev.title}
-            </Link>
-          ) : (
-            <span />
-          )}
-          {next ? (
-            <Link
-              href={`/docs/components/${next.slug}`}
-              className="text-body text-muted-foreground hover:text-foreground"
-            >
-              {next.title} →
-            </Link>
-          ) : (
-            <span />
-          )}
-        </div>
-      </article>
-
-      <aside className="hidden w-40 shrink-0 xl:block">
-        <div className="sticky top-10 flex flex-col gap-2">
-          <span className="text-meta text-muted-foreground">On this page</span>
-          {toc.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              className="text-body text-muted-foreground hover:text-foreground"
-            >
-              {item.label}
-            </a>
+      {doc.examples.length > 0 && (
+        <Section id="examples" title="Examples">
+          {doc.examples.map((example, index) => (
+            <ExampleBody
+              key={example.id}
+              id={exampleIds[index]}
+              title={example.title}
+              description={example.description}
+              render={example.render}
+              code={example.code}
+            />
           ))}
-        </div>
-      </aside>
-    </div>
+        </Section>
+      )}
+
+      <Section id="installation" title="Installation">
+        <p className="text-body text-muted-foreground">
+          Install from the{" "}
+          <Link
+            href="/docs/settings/registry"
+            className="text-foreground underline underline-offset-2"
+          >
+            Minthe registry
+          </Link>
+          . The source is copied into your project.
+        </p>
+        <InstallCommand slug={doc.slug} command={doc.install} />
+      </Section>
+
+      {doc.anatomy ? (
+        <Section id="anatomy" title="Anatomy">
+          <CodeBlock code={doc.anatomy} language="tsx" collapsible={false} />
+        </Section>
+      ) : null}
+
+      {doc.props?.length ? (
+        <Section id="props" title="Props">
+          {doc.props.map((part, partIndex) => (
+            <div key={part.part} className="flex flex-col gap-2">
+              <Heading as="h3" id={partIds[partIndex]}>
+                {part.part}
+              </Heading>
+              <div className="flex flex-col gap-2">
+                {part.props.map((prop) => (
+                  <PropCard key={prop.name} prop={prop} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </Section>
+      ) : null}
+
+      {doc.keys?.length ? (
+        <Section id="keys" title="Keys">
+          <DataTable
+            head={["Key", "Action"]}
+            rows={doc.keys.map((row) => [
+              <code
+                key="keys"
+                className="font-mono text-code-sm whitespace-nowrap text-foreground"
+              >
+                {row.keys}
+              </code>,
+              <span key="action" className="text-muted-foreground">
+                {row.action}
+              </span>,
+            ])}
+          />
+        </Section>
+      ) : null}
+
+      {doc.stylingHooks?.length ? (
+        <Section id="styling-hooks" title="Styling hooks">
+          <DataTable
+            head={["Hook", "Description"]}
+            rows={doc.stylingHooks.map((hook) => [
+              <code
+                key="name"
+                className="font-mono text-code-sm text-foreground"
+              >
+                {hook.name}
+              </code>,
+              <span key="description" className="text-muted-foreground">
+                {hook.description}
+              </span>,
+            ])}
+          />
+        </Section>
+      ) : null}
+
+      {doc.classNameContract?.length ? (
+        <Section id="classname-contract" title="className contract">
+          <DataTable
+            head={["Part", "className accepts", "Guidance"]}
+            rows={doc.classNameContract.map((row) => [
+              <code
+                key="part"
+                className="font-mono text-code-sm text-foreground"
+              >
+                {row.part}
+              </code>,
+              <code
+                key="accepts"
+                className="font-mono text-code-sm text-muted-foreground"
+              >
+                {row.accepts}
+              </code>,
+              <span key="guidance" className="text-muted-foreground">
+                {row.guidance ?? "—"}
+              </span>,
+            ])}
+          />
+        </Section>
+      ) : null}
+
+      {doc.accessibility?.length ? (
+        <Section id="accessibility" title="Accessibility">
+          <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-muted-foreground marker:text-icon">
+            {doc.accessibility.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      {doc.gotchas?.length ? (
+        <Section id="gotchas" title="Gotchas">
+          <ul className="flex list-disc flex-col gap-2 pl-5 text-body text-muted-foreground marker:text-icon">
+            {doc.gotchas.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Section>
+      ) : null}
+
+      {doc.patterns?.length ? (
+        <Section id="patterns" title="Patterns">
+          {doc.patterns.map((pattern, index) => (
+            <ExampleBody
+              key={pattern.title}
+              id={patternIds[index]}
+              title={pattern.title}
+              description={pattern.description}
+              render={pattern.render}
+              code={pattern.code}
+            />
+          ))}
+        </Section>
+      ) : null}
+
+      <PrevNext
+        prev={
+          prev
+            ? {
+                title: prev.title,
+                href: `/docs/components/${prev.slug}`,
+              }
+            : undefined
+        }
+        next={
+          next
+            ? {
+                title: next.title,
+                href: `/docs/components/${next.slug}`,
+              }
+            : undefined
+        }
+      />
+    </DocsPageShell>
   )
 }

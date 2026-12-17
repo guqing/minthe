@@ -6,7 +6,7 @@ import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "editor-shell",
-  title: "EditorShell",
+  title: "Editor shell",
   description:
     "写作台整体画布：组合 Rail、FileTree、试用条、sticky 顶栏、可编辑页面标题和正文插槽；只使用语义 token，自动跟随明暗主题。",
   group: "Blocks",
