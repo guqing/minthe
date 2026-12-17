@@ -68,6 +68,18 @@ const items: TreeItem[] = [
     defaultOpen: true,
     children: [
       { id: "docs", label: "Introduction", icon: <FileText />, href: "/docs" },
+      {
+        id: "for-agents",
+        label: "For agents",
+        icon: <FileText />,
+        href: "/docs/for-agents",
+      },
+      {
+        id: "changelog",
+        label: "Changelog",
+        icon: <FileText />,
+        href: "/docs/changelog",
+      },
     ],
   },
   {

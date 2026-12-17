@@ -5,6 +5,7 @@ export type FoundationDoc = {
   title: string
   description: string
   content: ReactNode
+  markdown: string
 }
 
 const colorRows = [
@@ -87,47 +88,95 @@ function Table({
   )
 }
 
+function markdownTable(head: string[], rows: (string | number)[][]) {
+  const escape = (cell: string | number) =>
+    String(cell).replace(/\|/g, "\\|").replace(/\n/g, " ")
+  return [
+    `| ${head.join(" | ")} |`,
+    `| ${head.map(() => "---").join(" | ")} |`,
+    ...rows.map((row) => `| ${row.map(escape).join(" | ")} |`),
+  ].join("\n")
+}
+
+function foundationMarkdown(
+  title: string,
+  description: string,
+  head: string[],
+  rows: (string | number)[][]
+) {
+  return `# ${title}\n\n${description}\n\n${markdownTable(head, rows)}`
+}
+
+const colorDescription =
+  "每个颜色 token 只有一个职责。先选表面，再选它上面的文字和线条。公开名称使用 shadcn 语义 token，Mentha 原始 scale 只存在于 tokens.css。"
+const typographyDescription =
+  "一个类同时决定字号、行高、字距和字重。按角色选类，不要再叠 font-medium 或 font-semibold。"
+const radiusDescription =
+  "圆角由 --radius: 6px 一个输入控制。控件和小零件用 rounded-sm / md，大表面用 box 半径。"
+const shadowsDescription =
+  "阴影把部件抬离页面。每个类叠加同样的几层，暗色只换 part，不写 dark: 变体。"
+
 export const foundationDocs: FoundationDoc[] = [
   {
     slug: "color",
     title: "Color",
-    description:
-      "每个颜色 token 只有一个职责。先选表面，再选它上面的文字和线条。公开名称使用 shadcn 语义 token，Mentha 原始 scale 只存在于 tokens.css。",
+    description: colorDescription,
     content: (
       <Table
         head={["Token", "Mentha 来源", "Light", "Dark"]}
         rows={colorRows}
       />
     ),
+    markdown: foundationMarkdown(
+      "Color",
+      colorDescription,
+      ["Token", "Mentha 来源", "Light", "Dark"],
+      colorRows
+    ),
   },
   {
     slug: "typography",
     title: "Typography",
-    description:
-      "一个类同时决定字号、行高、字距和字重。按角色选类，不要再叠 font-medium 或 font-semibold。",
+    description: typographyDescription,
     content: (
       <Table
         head={["Class", "Size / line", "Weight"]}
         rows={typeRows}
       />
     ),
+    markdown: foundationMarkdown(
+      "Typography",
+      typographyDescription,
+      ["Class", "Size / line", "Weight"],
+      typeRows
+    ),
   },
   {
     slug: "radius",
     title: "Radius",
-    description:
-      "圆角由 --radius: 6px 一个输入控制。控件和小零件用 rounded-sm / md，大表面用 box 半径。",
+    description: radiusDescription,
     content: (
       <Table head={["Class", "Value", "Use"]} rows={radiusRows} />
+    ),
+    markdown: foundationMarkdown(
+      "Radius",
+      radiusDescription,
+      ["Class", "Value", "Use"],
+      radiusRows
     ),
   },
   {
     slug: "shadows",
     title: "Shadows",
-    description:
-      "阴影把部件抬离页面。每个类叠加同样的几层，暗色只换 part，不写 dark: 变体。",
+    description: shadowsDescription,
     content: (
       <Table head={["Class", "Use"]} rows={shadowRows} />
+    ),
+    markdown: foundationMarkdown(
+      "Shadows",
+      shadowsDescription,
+      ["Class", "Use"],
+      shadowRows
     ),
   },
 ]
