@@ -43,7 +43,7 @@ Mintlify **Mentha** 的设计系统实现。行为层是 Base UI 1.9.0；样式�
 | `--stroke-strong` | stroke-main-strong | `#A3A3A3` | `#737373` |
 | `--stroke-stronger` | stroke-main-stronger | `#737373` | `#525252` |
 | `--brand` | surface-brand-base | `#4CBBA5` | `#4CBBA5` |
-| `--brand-foreground` | text-main-on-brand | `#FFFFFF` | `#0B0B0B` |
+| `--brand-foreground` | text-main-on-brand | `#0B0B0B` | `#0B0B0B` |
 | `--success` / `--warning` / `--info` | alert 四组 | 生成 | 生成 |
 | `--selection` | surface-selection | brand 混色 | brand 混色 |
 
