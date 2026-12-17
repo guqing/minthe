@@ -1,41 +1,63 @@
 "use client"
 
 import { useState } from "react"
-import { Badge, type BadgeVariants } from "@minthe/ui/badge"
+import { Badge, type BadgeColor, type BadgeSize, type BadgeType } from "@minthe/ui/badge"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-type BadgeVariant = NonNullable<BadgeVariants["variant"]>
-type BadgeSize = NonNullable<BadgeVariants["size"]>
-
-const variantOptions = [
-  { label: "default", value: "default" },
-  { label: "secondary", value: "secondary" },
-  { label: "outline", value: "outline" },
-  { label: "ghost", value: "ghost" },
-  { label: "destructive", value: "destructive" },
+const colorOptions = [
+  { label: "gray", value: "gray" },
+  { label: "violet", value: "violet" },
+  { label: "info", value: "info" },
   { label: "success", value: "success" },
   { label: "warning", value: "warning" },
-  { label: "info", value: "info" },
+  { label: "destructive", value: "destructive" },
 ]
 
 export function BadgePlayground() {
-  const [variant, setVariant] = useState<BadgeVariant>("default")
+  const [color, setColor] = useState<BadgeColor>("success")
+  const [type, setType] = useState<BadgeType>("color")
   const [size, setSize] = useState<BadgeSize>("base")
+  const [icon, setIcon] = useState<"auto" | "none">("auto")
 
-  const code = `<Badge variant="${variant}" size="${size}">\n  Published\n</Badge>`
+  const code = [
+    `import { Badge } from "@minthe/ui/badge";`,
+    "",
+    `<Badge color="${color}"${icon === "none" ? " icon={null}" : ""} size="${size}" type="${type}">`,
+    "  Passed",
+    "</Badge>",
+  ].join("\n")
 
   return (
     <PlaygroundPanel
       language="tsx"
       code={code}
-      preview={<Badge variant={variant} size={size}>Published</Badge>}
+      preview={
+        <Badge
+          color={color}
+          icon={icon === "none" ? null : undefined}
+          size={size}
+          type={type}
+        >
+          Passed
+        </Badge>
+      }
       controls={[
         {
           type: "select",
-          label: "variant",
-          value: variant,
-          options: variantOptions,
-          onChange: (value) => setVariant(value as BadgeVariant),
+          label: "color",
+          value: color,
+          options: colorOptions,
+          onChange: (value) => setColor(value as BadgeColor),
+        },
+        {
+          type: "segmented",
+          label: "type",
+          value: type,
+          options: [
+            { label: "default", value: "default" },
+            { label: "color", value: "color" },
+          ],
+          onChange: (value) => setType(value as BadgeType),
         },
         {
           type: "segmented",
@@ -43,9 +65,19 @@ export function BadgePlayground() {
           value: size,
           options: [
             { label: "base", value: "base" },
-            { label: "small", value: "small" },
+            { label: "inline", value: "inline" },
           ],
           onChange: (value) => setSize(value as BadgeSize),
+        },
+        {
+          type: "segmented",
+          label: "icon",
+          value: icon,
+          options: [
+            { label: "auto", value: "auto" },
+            { label: "none", value: "none" },
+          ],
+          onChange: (value) => setIcon(value as "auto" | "none"),
         },
       ]}
     />

@@ -1,19 +1,14 @@
-"use client"
+import { Kbd } from "@minthe/ui/kbd";
 
-import { Kbd, KbdGroup } from "@minthe/ui/kbd"
+const KeysExample = () => (
+  <div className="flex flex-wrap items-center gap-3">
+    <Kbd meta shift>
+      P
+    </Kbd>
+    <Kbd alt>F</Kbd>
+    <Kbd enter />
+    <Kbd esc />
+  </div>
+);
 
-export function KbdKeysDemo() {
-  return (
-    <div className="flex flex-wrap items-center gap-3 text-body text-muted-foreground">
-      <KbdGroup>
-        <Kbd>⌘</Kbd>
-        <Kbd>K</Kbd>
-      </KbdGroup>
-      <KbdGroup>
-        <Kbd>Ctrl</Kbd>
-        <Kbd>S</Kbd>
-      </KbdGroup>
-      <Kbd>Esc</Kbd>
-    </div>
-  )
-}
+export default KeysExample;

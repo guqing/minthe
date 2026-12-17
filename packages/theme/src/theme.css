@@ -1,6 +1,9 @@
 @import "./tokens.css";
 @import "./fonts.css";
 
+@custom-variant win (&:where(.win, .win *));
+@custom-variant touch (@media (hover: none) and (pointer: coarse));
+
 /*
  * Public semantic aliases. Components use these names (or the Mintlify
  * vocabulary aliases exposed in @theme below: bg-surface-main-surface-0,
@@ -292,6 +295,9 @@
   --color-hover-base-strong-surface-main-surface-2: color-mix(in srgb, rgb(from var(--surface-hover-base-strong) r g b / 1) 4%, var(--surface-main-surface-2));
   --color-hover-base-strong-surface-main-surface-sunken-1: color-mix(in srgb, rgb(from var(--surface-hover-base-strong) r g b / 1) 4%, var(--surface-main-surface-sunken-1));
   --color-hover-inverse-weak-surface-main-inverse: color-mix(in srgb, rgb(from var(--surface-hover-inverse-weak) r g b / 1) 8%, var(--surface-main-inverse));
+  --color-hover-inverse-weak-surface-brand-base: color-mix(in srgb, rgb(from var(--surface-hover-inverse-weak) r g b / 1) 8%, var(--surface-brand-base));
+  --color-hover-inverse-surface-brand-base: color-mix(in srgb, rgb(from var(--surface-hover-inverse) r g b / 1) 32%, var(--surface-brand-base));
+  --color-hover-inverse-text-main-base: color-mix(in srgb, rgb(from var(--surface-hover-inverse) r g b / 1) 32%, var(--text-main-base));
 
   /* Raw scales as color utilities */
   --color-gray-1: var(--gray-1);
@@ -724,6 +730,140 @@
   --shadow-weak-brand: var(--shadow-part-layer-1), var(--shadow-part-border-brand), var(--shadow-part-inset-brand);
   --shadow-weak-no-inset: var(--shadow-part-layer-1), var(--shadow-part-border);
   --shadow-focus-ring: var(--shadow-part-focus-ring), var(--shadow-part-select-ring);
+}
+
+
+:root {
+  --skeleton-shine: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--black-a3) 10%,
+    var(--black-a3) 20%,
+    var(--black-a3) 30%,
+    var(--black-a3) 40%,
+    var(--black-a3) 50%,
+    var(--black-a3) 60%,
+    var(--black-a3) 70%,
+    var(--black-a3) 80%,
+    var(--black-a3) 90%,
+    transparent 100%
+  );
+  --cursor-interactive: default;
+}
+
+.dark,
+[data-minthe-theme="dark"] {
+  --skeleton-shine: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--white-a3) 10%,
+    var(--white-a3) 20%,
+    var(--white-a3) 30%,
+    var(--white-a3) 40%,
+    var(--white-a3) 50%,
+    var(--white-a3) 60%,
+    var(--white-a3) 70%,
+    var(--white-a3) 80%,
+    var(--white-a3) 90%,
+    transparent 100%
+  );
+}
+
+@keyframes spinner-linear {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes spinner-ease {
+  0% {
+    transform: rotate(0);
+  }
+  22% {
+    transform: rotate(1turn);
+  }
+  47% {
+    transform: rotate(2turn);
+  }
+  68% {
+    transform: rotate(3turn);
+  }
+  to {
+    transform: rotate(4turn);
+  }
+}
+
+@keyframes spinner-arc {
+  0% {
+    stroke-dasharray: 32 999;
+  }
+  16% {
+    stroke-dasharray: 11 999;
+  }
+  37% {
+    stroke-dasharray: 59 999;
+  }
+  55% {
+    stroke-dasharray: 20 999;
+  }
+  74% {
+    stroke-dasharray: 68 999;
+  }
+  90% {
+    stroke-dasharray: 27 999;
+  }
+  to {
+    stroke-dasharray: 32 999;
+  }
+}
+
+@keyframes skeleton-shimmer {
+  to {
+    transform: translate(-50%);
+  }
+}
+
+@keyframes skeleton-shimmer-rtl {
+  to {
+    transform: translate(50%);
+  }
+}
+
+@theme {
+  --animate-spinner-linear: spinner-linear 1.2s linear infinite;
+  --animate-spinner-ease: spinner-ease 4.2s ease-in-out infinite;
+  --animate-spinner-arc: spinner-arc 3.3s ease-in-out infinite;
+  --animate-skeleton-shimmer: skeleton-shimmer 1.5s ease-in-out infinite reverse;
+  --animate-skeleton-shimmer-rtl: skeleton-shimmer-rtl 1.5s ease-in-out infinite reverse;
+}
+
+@utility skeleton-shine {
+  background-image: var(--skeleton-shine);
+  background-size: 50% 100%;
+}
+
+@utility text-hover-inverse-link {
+  color: color-mix(
+    in srgb,
+    rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
+    var(--link-text, var(--text-main-strong))
+  );
+}
+
+@utility border-hover-inverse-link {
+  border-color: color-mix(
+    in srgb,
+    rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
+    var(--link-stroke, var(--stroke-main-strong))
+  );
+}
+
+@utility text-hover-inverse-link-icon {
+  color: color-mix(
+    in srgb,
+    rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
+    var(--link-icon, var(--icon-main-weaker))
+  );
 }
 
 @layer base {

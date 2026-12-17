@@ -1,88 +1,98 @@
-import { SkeletonCardDemo } from "@/components/examples/skeleton/card"
-import { SkeletonLoadingDemo } from "@/components/examples/skeleton/loading"
-import { SkeletonTextDemo } from "@/components/examples/skeleton/text"
+import { SkeletonPlayground } from "@/components/playgrounds/skeleton"
+import TextExample from "@/components/examples/skeleton/text"
+import RowsExample from "@/components/examples/skeleton/rows"
+import CardExample from "@/components/examples/skeleton/card"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "skeleton",
   title: "Skeleton",
-  description:
-    "带循环 pulse 动画的占位块，使用 muted 背景；高度、宽度和圆角由调用方通过 className 决定。",
+  description: "A placeholder block with a seamless looping shimmer; you set its whole shape.",
   group: "Components",
+  playground: <SkeletonPlayground />,
   examples: [
     {
       id: "text",
       title: "Text lines",
-      description: "用不同宽度模拟段落行，保持每行高度 16px（h-4）与 8px 间距。",
-      render: <SkeletonTextDemo />,
+      description: "Size each bar to the line it stands in for, and shorten the last one like real text.",
+      render: <TextExample />,
       code: exampleSources["skeleton/text"],
     },
     {
-      id: "card",
-      title: "Card placeholder",
-      description:
-        "组合圆形头像和两行文字占位，形状完全由调用方的尺寸和圆角类决定。",
-      render: <SkeletonCardDemo />,
-      code: exampleSources["skeleton/card"],
+      id: "rows",
+      title: "List rows",
+      description: "Build the placeholder rows the same way as the loaded rows, so nothing moves on the swap.",
+      render: <RowsExample />,
+      code: exampleSources["skeleton/rows"],
     },
     {
-      id: "loading",
-      title: "Loading state",
-      description:
-        "在真实内容加载前后用同一区域互换 Skeleton 和内容；示例用 Switch 切换，便于观察布局稳定。",
-      render: <SkeletonLoadingDemo />,
-      code: exampleSources["skeleton/loading"],
+      id: "card",
+      title: "Card",
+      description: "A loading card. Put `aria-busy=\"true\"` on the region; the skeleton itself is hidden from screen readers.",
+      render: <CardExample />,
+      code: exampleSources["skeleton/card"],
     },
   ],
-  anatomy: `<Skeleton className="h-4 w-3/4" />
-<Skeleton className="size-10 rounded-full" />`,
+  anatomy: "import { Skeleton } from \"@minthe/ui/skeleton\";\n\n<div aria-busy=\"true\" className=\"flex items-center gap-2.5\">\n  <Skeleton className=\"size-8 rounded-full\" />\n  <div className=\"flex flex-col gap-1.5\">\n    <Skeleton className=\"h-4 w-32\" />\n    <Skeleton className=\"h-3 w-20\" />\n  </div>\n</div>;",
   props: [
     {
       part: "Skeleton",
       props: [
         {
-          name: "className",
-          type: "string",
-          description:
-            "用于高度、宽度和圆角（如 h-4 w-3/4、size-10 rounded-full）；背景色固定为 muted，不要覆盖。",
+          name: "variant",
+          type: "\"shimmer\" | \"static\"",
+          default: "\"shimmer\"",
+          description: "`\"static\"` is the bare fill with no shimmer.",
         },
         {
-          name: "children / 原生 div 属性",
-          type: "React.ComponentProps<\"div\">",
-          description: "透传原生 div 属性；通常为空占位。",
+          name: "className",
+          type: "string",
+          description: "Sets shape and placement.",
         },
       ],
     },
   ],
-  keys: [
-    {
-      keys: "—",
-      action: "Skeleton 是非交互占位块，不进入 Tab 顺序，不响应按键。",
-    },
-  ],
   stylingHooks: [
-    { name: 'data-slot="skeleton"', description: "根元素。" },
-    { name: "animate-pulse", description: "循环透明度动画。" },
-    { name: "bg-muted", description: "占位背景色。" },
-    { name: "rounded-md", description: "默认圆角 6px，可用 className 覆盖形状。" },
-  ],
-  classNameContract: [
     {
-      part: "Skeleton",
-      accepts: "height, width, size-*, rounded-*, margin, placement",
-      guidance:
-        "只改尺寸、圆角和布局；背景色固定为 muted，不要用 className 改颜色或动画。",
+      name: "data-component-item=\"skeleton\"",
+      description: "The element, also inside Table and Chart loading states (scope by ancestor). No state attributes.",
+    },
+    {
+      name: "::after",
+      description: "The shimmer, present only with `variant=\"shimmer\"`.",
     },
   ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Skeleton",
+        accepts: ["w-*", "min-w-*", "max-w-*", "h-*", "min-h-*", "max-h-*", "m-*", "order-*", "self-*", "col-*", "rounded-*", "aspect-*", "inline-block", "align-*"],
+        lookWith: ["variant"],
+      },
+    ],
+  },
   accessibility: [
-    "Skeleton 是装饰性占位，建议加 aria-hidden=\"true\"，同时在区域上提供加载文字或状态角色。",
-    "保持占位尺寸接近真实内容，避免加载完成后布局跳动。",
-    "不要在 Skeleton 里放可读文本；需要描述时用视觉隐藏的状态文字。",
+    "Skeleton is `aria-hidden`. Put `aria-busy=\"true\"` on the loading region. The swap to real content is silent; add your own live region only for long loads.",
   ],
   gotchas: [
-    "不要改背景色；不同表面上的对比度由 muted token 统一保证。",
-    "不要用 Skeleton 替代加载失败状态；失败时应显示错误信息和重试入口。",
-    "动画是循环的；需要尊重 prefers-reduced-motion 时在调用方样式里处理。",
+    "Do not replace a rendered `Avatar` with a Skeleton: `AvatarImage` shows its own shimmer while loading, so a Skeleton doubles it and shifts the chip on swap.",
+    "Mirror the real layout (same wrapper, gaps, widths) so nothing shifts on swap. Shorten the last text line (`w-2/3`).",
+    "Shape it with width and height classes; children are ignored.",
+    "Add no animation or opacity pulse of your own; reduced motion already falls back to the static fill.",
+    "There are no component-shaped presets. Compose blocks; Table's loading state already composes rows.",
+  ],
+  patterns: [
+    {
+      title: "Loading card",
+      description: "Mirror the real layout so nothing shifts on swap.",
+      code: "<div\n  aria-busy=\"true\"\n  className=\"flex w-80 flex-col gap-4 rounded-box-8 bg-surface-main-surface-1 p-4 shadow-weak\"\n>\n  <Skeleton className=\"h-5 w-24\" />\n  <Skeleton className=\"h-40 w-full rounded-box-6\" />\n  <Skeleton className=\"h-4 w-full\" />\n  <Skeleton className=\"h-4 w-2/3\" />\n</div>;",
+    },
+    {
+      title: "Static",
+      description: "For example in a dense list.",
+      code: "<Skeleton className=\"h-4 w-40\" variant=\"static\" />",
+    },
   ],
 })

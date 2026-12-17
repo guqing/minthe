@@ -1,163 +1,225 @@
-import { AvatarDefaultDemo } from "@/components/examples/avatar/default"
-import { AvatarSizesDemo } from "@/components/examples/avatar/sizes"
-import { AvatarFallbackDemo } from "@/components/examples/avatar/fallback"
-import { AvatarGroupDemo } from "@/components/examples/avatar/group"
-import { AvatarMemberStackDemo } from "@/components/examples/avatar/member-stack"
+import { AvatarPlayground } from "@/components/playgrounds/avatar"
+import SizesExample from "@/components/examples/avatar/sizes"
+import ContentExample from "@/components/examples/avatar/content"
+import GroupExample from "@/components/examples/avatar/group"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "avatar",
   title: "Avatar",
-  description:
-    "基于 Base UI Avatar 的方形头像，提供 16–48px 五档尺寸、图片加载、字母或图标兜底、加载 shimmer 和 AvatarGroup 叠放。",
+  description: "Square identity chip (from 16 to 48px) showing an image, a first-letter fallback, an icon, or a seeded dither pattern, with a built-in shimmer while a slow photo loads; `Avatar.Group` stacks them with overflow.",
   group: "Components",
+  playground: <AvatarPlayground />,
   examples: [
-    {
-      id: "default",
-      title: "Default avatar",
-      description:
-        "传入图片和姓名兜底；图片加载完成后显示头像，失败或未加载时显示首字母。",
-      render: <AvatarDefaultDemo />,
-      code: exampleSources["avatar/default"],
-    },
     {
       id: "sizes",
       title: "Sizes",
-      description:
-        "Minthe 的头像始终是方形，五档尺寸分别是 16、24、32、40、48px。",
-      render: <AvatarSizesDemo />,
+      description: "Eight sizes, 16–48px. Pass the full name, and the fallback shows its first letter.",
+      render: <SizesExample />,
       code: exampleSources["avatar/sizes"],
     },
     {
-      id: "fallback",
-      title: "Fallback states",
-      description:
-        "传入 name 时 AvatarFallback 自动生成首字母，也可以放图标。演示按钮在有图和无图之间切换，展示兜底状态。",
-      render: <AvatarFallbackDemo />,
-      code: exampleSources["avatar/fallback"],
+      id: "content",
+      title: "Photo, letter, icon, and pattern",
+      description: "A photo with a letter behind it, a letter alone, an icon, and a seeded pattern for a workspace without a logo.",
+      render: <ContentExample />,
+      code: exampleSources["avatar/content"],
     },
     {
       id: "group",
-      title: "Avatar group",
-      description:
-        "AvatarGroup 横向叠放并给头像加背景色描边，用来表示成员列表；末尾可放一个 +N 的兜底头像。",
-      render: <AvatarGroupDemo />,
+      title: "Group with overflow",
+      description: "`Avatar.Group` overlaps the avatars and hands everything past `max` to your overflow component, here a menu.",
+      render: <GroupExample />,
       code: exampleSources["avatar/group"],
     },
   ],
-  anatomy: `<Avatar size="lg">
-  <AvatarImage src="/ada.png" alt="Ada Lovelace" />
-  <AvatarFallback name="Ada Lovelace" />
-</Avatar>`,
+  anatomy: "import { Avatar, AvatarFallback, AvatarImage } from \"@minthe/ui/avatar\";\n\n<Avatar aria-label=\"Ada Lovelace\" size={20}>\n  <AvatarImage src=\"/ada.jpg\" />\n  <AvatarFallback>Ada Lovelace</AvatarFallback>\n</Avatar>;",
   props: [
     {
-      part: "Avatar",
+      part: "Root",
       props: [
         {
           name: "size",
-          type: '"xs" | "sm" | "md" | "lg" | "xl"',
-          default: '"md"',
-          description: "16 / 24 / 32 / 40 / 48px 五档方形尺寸。",
+          required: true,
+          type: "16 | 18 | 20 | 24 | 28 | 32 | 40 | 48",
+          description: "A number literal (`size={20}`). Sets box, radius, text and fallback SVG size.",
+        },
+        {
+          name: "seed",
+          type: "string",
+          description: "Deterministic dither pattern shown until an `Image` loads; hides `Fallback`. For workspaces and organizations, not people.",
+        },
+        {
+          name: "aria-label",
+          type: "string",
+          description: "Gives `Root` `role=\"img\"`; without it the avatar is decorative.",
         },
         {
           name: "render",
           type: "ReactElement | function",
-          description: "透传 Base UI Root 的 render；不是 button 时无需 nativeButton。",
+          description: "Base UI pass-through.",
         },
       ],
     },
     {
-      part: "AvatarImage",
+      part: "Image",
       props: [
         {
-          name: "src / alt",
+          name: "src",
           type: "string",
-          description: "图片地址和替代文本。",
+          description: "",
         },
         {
-          name: "keepMounted",
+          name: "alt",
+          type: "string",
+          default: "\"\"",
+          description: "Leave it empty; `Root` 's `aria-label` names the avatar.",
+        },
+        {
+          name: "pending",
           type: "boolean",
           default: "false",
-          description: "保留 img 原地加载，支持 loading=\"lazy\" 和 next/image。",
+          description: "The `src` itself is still resolving (signed URL, lookup): shows the loading shimmer. Drop it once `src` is set.",
         },
         {
           name: "onLoadingStatusChange",
           type: "(status) => void",
-          description: "加载状态变化回调：idle / loading / loaded / error。",
+          description: "Avatar uses it for the shimmer and still calls yours.",
         },
       ],
     },
     {
-      part: "AvatarFallback",
+      part: "Fallback",
       props: [
         {
-          name: "name",
-          type: "string",
-          description: "未传 children 时按姓名生成大写首字母（单字取前两个字符）。",
+          name: "children",
+          type: "string | ReactNode",
+          description: "A string collapses to its first code point, uppercased; an `<svg>` renders as is.",
         },
         {
           name: "delay",
           type: "number",
           default: "0",
-          description: "Base UI Fallback 的延迟显示毫秒数。",
+          description: "Milliseconds before the fallback mounts. Leave it; the shimmer already covers an unresolved photo.",
         },
       ],
     },
     {
-      part: "AvatarGroup",
+      part: "Group",
       props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "Avatar 列表，自动负间距叠放并加 ring-background。",
+          name: "size",
+          required: true,
+          type: "28 | 32",
+          description: "Also picks the overlap (5px at 28, 6px at 32).",
+        },
+        {
+          name: "max",
+          type: "number",
+          description: "Children past `max` go to `overflow`. Defaults to all.",
+        },
+        {
+          name: "overflow",
+          required: true,
+          type: "ComponentType<{ hidden: ReactNode[]; size: AvatarGroupSize }>",
+          description: "Rendered last, only when something is hidden.",
+        },
+        {
+          name: "aria-label",
+          type: "string",
+          description: "`Group` has `role=\"group\"`; name it.",
+        },
+      ],
+    },
+    {
+      part: "Overflow",
+      props: [
+        {
+          name: "count",
+          required: true,
+          type: "number",
+          description: "Becomes `aria-label=\"{count} more\"`.",
+        },
+        {
+          name: "size",
+          required: true,
+          type: "28 | 32",
+          description: "32 maps to Button `size=\"base\"`, 28 to `size=\"small\"`.",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Tab", action: "头像本身不可聚焦；外层链接或按钮负责键盘焦点" },
-  ],
   stylingHooks: [
-    { name: 'data-slot="avatar"', description: "方形根元素，带 group/avatar。" },
-    { name: 'data-size="md"', description: "当前尺寸档位。" },
-    { name: 'data-loading', description: "有图片且仍在加载时为存在态。" },
-    { name: "data-image-status", description: "idle / loading / loaded / error。" },
-    { name: 'data-slot="avatar-shimmer"', description: "加载时的脉冲遮罩。" },
-    { name: 'data-slot="avatar-fallback"', description: "兜底内容容器。" },
-    { name: 'data-slot="avatar-group"', description: "叠放容器。" },
-  ],
-  classNameContract: [
     {
-      part: "Avatar",
-      accepts: "margin, position, align-self",
-      guidance: "只改放置。尺寸必须用 size，圆角和背景由组件决定。",
+      name: "data-component-item=\"avatar\"",
+      description: "The root chip. While loading, target `[data-component-item=\"avatar\"]:has(> [data-loading])`.",
     },
     {
-      part: "AvatarGroup",
-      accepts: "margin, placement",
-      guidance: "间距由组件统一控制，不要手动给头像加负 margin。",
+      name: "data-component-item=\"avatar-image\"",
+      description: "The image. During the fade it has `data-starting-style` / `data-ending-style`.",
+    },
+    {
+      name: "data-component-item=\"avatar-fallback\"",
+      description: "The letter, icon, or custom fallback. `Image` and `Fallback` take turns in the DOM, so expect one of them outside the crossfade.",
+    },
+    {
+      name: "data-component-item=\"avatar-group\"",
+      description: "The group wrapper.",
+    },
+    {
+      name: "data-component-item=\"avatar-overflow\" / \"avatar-overflow-icon\"",
+      description: "The overflow button is a Button, so it has `data-disabled` and `data-popup-open` as a Menu or Popover trigger; its icon is the `avatar-overflow-icon`. There is no size attribute.",
     },
   ],
-  accessibility: [
-    "AvatarImage 必须提供有意义的 alt；装饰性头像可在外层 aria-hidden 或使用图标兜底。",
-    "Base UI 在图片未加载完成时会给 img 加 aria-hidden，由 fallback 承担可访问名称，避免重复朗读。",
-    "AvatarGroup 建议提供 aria-label 或作为列表项的一部分，让读屏器知道这组头像代表什么。",
-    "字母兜底只展示首字母，重要身份信息请在头像旁写出完整姓名。",
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+      {
+        part: "Group",
+        accepts: ["m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+      {
+        part: "Overflow",
+        accepts: ["m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+    ],
+  },
   gotchas: [
-    "头像固定为方形圆角，不支持圆形；需要圆形请避免使用 Avatar 或自行组合。",
-    "shimmer 只在挂载了 AvatarImage 且状态为 idle / loading 时出现；没有图片时直接显示 fallback。",
-    "默认模式会预加载图片后才渲染 img；使用 next/image 或懒加载时传 keepMounted，并在图片加载完成后由组件隐藏 fallback。",
-    "Fallback 的 name 只做简单首字母提取，不处理复杂姓名规则；需要特殊格式时直接传 children。",
+    "Always render both `Image` and `Fallback`; never `src ? <Image /> : <Fallback />`. The `<img>` stays out of the DOM until loaded and `Fallback` shows while `src` is missing, loading, or broken, so the ternary only adds a flash. Keep `Fallback` with `seed` too.",
+    "The loading shimmer is built in, server-rendered, and fades as the photo fades in; on error the pattern or letter returns. Don't wrap an avatar in `Skeleton` or gate it on a `loaded` flag.",
+    "The shimmer only tracks the `<img>`. When `src` comes from a request, pass `pending={isPending}` instead of branching.",
+    "Pass the full name to `Fallback`: `\"AL\"` renders `\"A\"`. Two-letter initials are not supported.",
+    "`Group` and `Overflow` take only `28 | 32`; 40 and 48 are for standalone avatars.",
+    "Omit `aria-label` on `Root` when adjacent text names the person (Menu item, table cell), or it is read twice.",
+    "`Group` counts direct children, so a `Tooltip` wrapper counts as one avatar and a fragment defeats `max`.",
+    "`hidden` is the array of hidden elements, not names. Keep your own list to render the overflow contents.",
+    "`Root` is a non-focusable `<span>`. For a keyboard-reachable tooltip, add `tabIndex={0}` to the `Avatar` you pass to `TooltipTrigger render`.",
+    "Never use a bare `Avatar` as a `MenuTrigger` or `PopoverTrigger`; it has no button semantics. Wrap it in `Button shape=\"square\" variant=\"ghost\"` with the `aria-label` on the Button. The stack's overflow trigger is `AvatarOverflow`.",
+    "No status dots or presence rings are built in; compose them outside the chip.",
   ],
   patterns: [
     {
-      title: "Member stack",
-      description:
-        "在成员列表末尾放一个明确数量的 +N 兜底头像，避免无限增长；小尺寸头像同样通过 size 控制。",
-      render: <AvatarMemberStackDemo />,
-      code: exampleSources["avatar/member-stack"],
+      title: "Letter, icon, pattern",
+      description: "Use the full name for the fallback, an `<svg>` for icons, and a stable `seed` for workspaces.",
+      code: "<Avatar aria-label=\"Ada Lovelace\" size={24}><AvatarFallback>Ada Lovelace</AvatarFallback></Avatar>\n<Avatar aria-label=\"Luna\" size={28}><AvatarFallback><User /></AvatarFallback></Avatar>\n<Avatar aria-label={workspace.name} seed={workspace.id} size={32}>\n  <AvatarImage src={workspace.logo} />\n  <AvatarFallback>{workspace.name}</AvatarFallback>\n</Avatar>",
+    },
+    {
+      title: "Inside a Menu item",
+      description: "The text names it, so no `aria-label`; the item spaces it, so no margin.",
+      code: "<MenuItem>\n  <Avatar size={16}>\n    <AvatarFallback>{name}</AvatarFallback>\n  </Avatar>\n  {name}\n</MenuItem>",
+    },
+    {
+      title: "Group with an overflow Menu",
+      description: "`hidden` is the array of hidden elements; render the overflow contents from your own list.",
+      code: "const Overflow = ({\n  hidden,\n  size,\n}: {\n  hidden: React.ReactNode[];\n  size: AvatarGroupSize;\n}) => (\n  <Menu>\n    <MenuTrigger render={<AvatarOverflow count={hidden.length} size={size} />} />\n    <MenuContent align=\"start\">\n      {PEOPLE.slice(PEOPLE.length - hidden.length).map((name) => (\n        <MenuItem key={name}>{name}</MenuItem>\n      ))}\n    </MenuContent>\n  </Menu>\n);\n\n<AvatarGroup aria-label=\"Collaborators\" max={4} overflow={Overflow} size={32}>\n  {PEOPLE.map((name) => (\n    <Avatar key={name} aria-label={name} size={32}>\n      <AvatarFallback>{name}</AvatarFallback>\n    </Avatar>\n  ))}\n</AvatarGroup>",
     },
   ],
 })

@@ -168,7 +168,12 @@ function DocsTableCellContent({
         <span data-slot="docs-table-cell-text">{value.text}</span>
       ) : null}
       {value.link ? (
-        <Link href={value.link.href} external={value.link.external}>
+        <Link
+          href={value.link.href}
+          iconRight={value.link.external || undefined}
+          rel={value.link.external ? "noreferrer" : undefined}
+          target={value.link.external ? "_blank" : undefined}
+        >
           {value.link.label ?? value.link.href}
         </Link>
       ) : null}

@@ -1,154 +1,195 @@
-import { SegmentedControlBasicDemo } from "@/components/examples/segmented-control/basic"
-import { SegmentedControlDisabledDemo } from "@/components/examples/segmented-control/disabled"
-import { SegmentedControlIconsDemo } from "@/components/examples/segmented-control/icons"
-import { SegmentedControlMultipleDemo } from "@/components/examples/segmented-control/multiple"
+import { SegmentedControlPlayground } from "@/components/playgrounds/segmented-control"
+import BasicExample from "@/components/examples/segmented-control/basic"
+import IconOnlyExample from "@/components/examples/segmented-control/icon-only"
+import SmallExample from "@/components/examples/segmented-control/small"
+import ControlledExample from "@/components/examples/segmented-control/controlled"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "segmented-control",
   title: "Segmented control",
-  description:
-    "基于 Base UI Toggle Group 的一排分段按钮，用于视图切换或互斥筛选；pressed 状态写入 data-pressed。",
+  description: "A radio group drawn as a row of segments. Exactly one is always selected, and a sliding card marks it.",
   group: "Components",
+  playground: <SegmentedControlPlayground />,
   examples: [
     {
       id: "basic",
       title: "Basic",
-      description:
-        "单选用一个值：value 和 onValueChange 都以数组传递，示例保留当前选中项并显示结果。",
-      render: <SegmentedControlBasicDemo />,
+      description: "Two to five options with an immediate effect. Always set a `defaultValue` and name the group.",
+      render: <BasicExample />,
       code: exampleSources["segmented-control/basic"],
     },
     {
-      id: "icons",
-      title: "With icons",
-      description: "分段可以同时包含图标和文字；图标加 aria-hidden，标签保持可读。",
-      render: <SegmentedControlIconsDemo />,
-      code: exampleSources["segmented-control/icons"],
+      id: "icon-only",
+      title: "Icon only",
+      description: "Each icon-only segment needs an `aria-label`, and TypeScript enforces it.",
+      render: <IconOnlyExample />,
+      code: exampleSources["segmented-control/icon-only"],
     },
     {
-      id: "disabled",
-      title: "Disabled item",
-      description: "单个分段可设为 disabled，保留在布局中但不可按下。",
-      render: <SegmentedControlDisabledDemo />,
-      code: exampleSources["segmented-control/disabled"],
+      id: "small",
+      title: "Small with icons",
+      description: "The small size with icons beside the labels, for dense toolbars and menus.",
+      render: <SmallExample />,
+      code: exampleSources["segmented-control/small"],
+    },
+    {
+      id: "controlled",
+      title: "Controlled",
+      description: "Control the selection with `value` and `onValueChange` when other UI depends on it.",
+      render: <ControlledExample />,
+      code: exampleSources["segmented-control/controlled"],
     },
   ],
-  anatomy: `<SegmentedControl defaultValue={["30d"]} aria-label="Date range">
-  <SegmentedControlItem value="7d">7 days</SegmentedControlItem>
-  <SegmentedControlItem value="30d">30 days</SegmentedControlItem>
-  <SegmentedControlItem value="90d">90 days</SegmentedControlItem>
-</SegmentedControl>`,
+  anatomy: "import { SegmentedControl, SegmentedControlItem } from \"@minthe/ui/segmented-control\";\n\n<SegmentedControl aria-label=\"View density\" defaultValue=\"comfortable\">\n  <SegmentedControlItem value=\"compact\">Compact</SegmentedControlItem>\n  <SegmentedControlItem value=\"comfortable\">Comfortable</SegmentedControlItem>\n  <SegmentedControlItem value=\"spacious\">Spacious</SegmentedControlItem>\n</SegmentedControl>;",
   props: [
     {
-      part: "SegmentedControl",
+      part: "Root",
       props: [
         {
-          name: "value / defaultValue",
-          type: "string[]",
-          description: "按下项的数组；默认单选只保留一个值。",
+          name: "size",
+          type: "\"base\" | \"small\"",
+          default: "\"base\"",
+          description: "`\"base\"` has a 32px track and 28px segments; `\"small\"` has a 28px track and 24px segments. Use `\"small\"` for menus and dense toolbars.",
+        },
+        {
+          name: "surface",
+          type: "1 | 2",
+          default: "1",
+          description: "The ground under the track. `1` on `surface-0` to `surface-2` grounds (track `sunken-1`). `2` on a `sunken-1` ground such as a sidebar, where the default track is invisible: the track becomes `surface-special-gray`.",
+        },
+        {
+          name: "aria-label, aria-labelledby",
+          type: "string",
+          description: "Set one; the types do not enforce it. There is no visible legend.",
+        },
+        {
+          name: "defaultValue",
+          type: "string",
+          description: "Uncontrolled. Always pass `defaultValue` or `value`: with nothing checked, the card has zero width until the first click.",
+        },
+        {
+          name: "value",
+          type: "string",
+          description: "Controlled; pair with `onValueChange`.",
         },
         {
           name: "onValueChange",
           type: "(value, eventDetails) => void",
-          description: "按下项变化回调，参数为当前按下的 value 数组。",
+          description: "Needs a `\"use client\"` file.",
         },
         {
-          name: "multiple",
-          type: "boolean",
-          default: "false",
-          description: "允许多个分段同时按下，适合筛选标签。",
-        },
-        {
-          name: "disabled / orientation / loopFocus",
-          type: "boolean / 'horizontal' | 'vertical' / boolean",
-          description: "整组禁用、方向和键盘焦点循环。",
-        },
-        {
-          name: "aria-label / aria-labelledby",
+          name: "name, form",
           type: "string",
-          description: "给整组提供可访问名称。",
-        },
-        {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；默认 inline-flex 容器。",
-        },
-      ],
-    },
-    {
-      part: "SegmentedControlItem",
-      props: [
-        {
-          name: "value",
-          type: "string",
-          required: true,
-          description: "该分段的唯一值。",
+          description: "`name` submits the value through a hidden input. `form` is the `id` of the form that owns it, for a group outside that form.",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "禁用单个分段。",
+          description: "Renders `<fieldset disabled>` and disables every segment.",
         },
         {
-          name: "pressed / defaultPressed",
+          name: "readOnly, required",
           type: "boolean",
-          description: "在组外单独使用时的受控 / 非受控 pressed；组内由 value 决定。",
+          default: "false",
+          description: "",
+        },
+      ],
+    },
+    {
+      part: "Item",
+      props: [
+        {
+          name: "value",
+          required: true,
+          type: "string",
+          description: "",
         },
         {
-          name: "className",
+          name: "aria-label",
           type: "string",
-          description: "只接受布局类。",
+          description: "Required when `children` is omitted; the types enforce it.",
+        },
+        {
+          name: "iconLeft, iconRight",
+          type: "ReactNode",
+          description: "A 16px stroke `<svg>` in `currentColor`. The Item sets its size and color.",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          description: "Grays out the segment and skips it in arrow-key navigation.",
         },
       ],
     },
   ],
   keys: [
-    { keys: "Tab", action: "进入 / 离开分段组" },
-    { keys: "Arrow keys", action: "在分段之间移动焦点" },
-    { keys: "Space / Enter", action: "切换当前分段的 pressed 状态" },
+    {
+      keys: "← → ↑ ↓",
+      action: "Selects the previous or next segment, wrapping at the ends",
+    },
+    {
+      keys: "Space",
+      action: "Selects the focused segment",
+    },
   ],
   stylingHooks: [
-    { name: 'data-slot="segmented-control"', description: "组容器，muted 背景与 2px 内边距。" },
-    { name: 'data-slot="segmented-control-item"', description: "单个分段。" },
-    { name: "data-pressed", description: "按下态获得抬升表面和阴影。" },
-    { name: "data-disabled", description: "禁用态。" },
-    { name: "focus-visible:shadow-focus-ring", description: "分段焦点环。" },
-  ],
-  classNameContract: [
     {
-      part: "SegmentedControl",
-      accepts: "width, margin, placement, flex-*, align-self",
-      guidance: "只改布局。背景、圆角和内边距由组件决定。",
+      name: "data-component-item=\"segmented-control\"",
+      description: "The root. Root always carries `data-size` and `data-surface`; `data-disabled` is present when disabled.",
     },
     {
-      part: "SegmentedControlItem",
-      accepts: "width, padding-inline, margin",
-      guidance:
-        "分段宽度默认由内容决定；需要等宽时用布局类设置宽度。颜色、圆角、高度由组件决定。",
+      name: "data-component-item=\"segmented-control-item\"",
+      description: "Each segment. Base UI state, present only when true: `data-checked` and `data-disabled`.",
+    },
+    {
+      name: "data-component-item=\"segmented-control-item-label\"",
+      description: "The label span, only when the item has text.",
+    },
+    {
+      name: "data-component-item=\"segmented-control-indicator\"",
+      description: "The sliding card. Don't restyle its `left` or `width`: they are set at runtime. Use the child combinator (`[data-component-item=\"segmented-control\"] > [data-component-item=\"segmented-control-item\"]`) so a nested control's items do not match.",
     },
   ],
-  accessibility: [
-    "SegmentedControl 必须有可访问名称（aria-label 或 aria-labelledby）；不要只靠图标传达当前视图。",
-    "只在选项互斥或筛选语义清楚时使用；纯触发操作的按钮请用 Button / ButtonGroup。",
-    "图标分段同时保留文字或 aria-label，装饰图标加 aria-hidden=\"true\"。",
-    "选中状态由 aria-pressed 暴露给读屏器；不要自己写 aria-selected。",
-  ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: ["size"],
+      },
+      {
+        part: "Item",
+        accepts: ["flex-1", "grow", "grow-*", "min-w-*"],
+        lookWith: [],
+      },
+    ],
+  },
   gotchas: [
-    "value / onValueChange 是数组而不是字符串；单选时也需要传 [value]。",
-    "单选模式下点击当前分段会触发取消选中；受控时请忽略空数组以保持始终有一个选项。",
-    "不要用 className 改 pressed 背景或圆角；需要不同层级时换用 ButtonGroup。",
-    "分段宽度由内容决定，文本长度差异过大时请统一措辞或约束宽度。",
+    "`size` goes on Root only; segments and the card read it from there.",
+    "On a `sunken-1` ground, pass `surface={2}` instead of recoloring the track.",
+    "Don't add `tabIndex` or key handlers; Tab enters and leaves the group and arrows move the selection.",
+    "There is no deselect: selecting changes the value at once, and nothing-selected is not a state.",
+    "Many or long segments overflow the container. Keep to about five, or use `Select`.",
   ],
   patterns: [
     {
-      title: "Multiple filters",
-      description:
-        "multiple 打开后每个分段独立切换，onValueChange 返回全部按下项；适合邮件或列表筛选。",
-      render: <SegmentedControlMultipleDemo />,
-      code: exampleSources["segmented-control/multiple"],
+      title: "Controlled",
+      description: "Control the selection with `value` and `onValueChange` when other UI depends on it.",
+      code: "\"use client\";\nconst [view, setView] = useState(\"list\");\n\n<SegmentedControl aria-label=\"Layout\" onValueChange={setView} value={view}>\n  <SegmentedControlItem value=\"list\">List</SegmentedControlItem>\n  <SegmentedControlItem value=\"board\">Board</SegmentedControlItem>\n</SegmentedControl>;",
+    },
+    {
+      title: "Icon-only",
+      description: "Each icon-only segment needs an `aria-label`; TypeScript enforces it.",
+      code: "<SegmentedControl aria-label=\"Theme\" defaultValue=\"light\">\n  <SegmentedControlItem\n    aria-label=\"Light\"\n    iconLeft={<Sun />}\n    value=\"light\"\n  />\n  <SegmentedControlItem\n    aria-label=\"Dark\"\n    iconLeft={<Moon />}\n    value=\"dark\"\n  />\n</SegmentedControl>",
+    },
+    {
+      title: "In a form",
+      description: "`name` submits the value through a hidden input.",
+      code: "<form action={save}>\n  <SegmentedControl aria-label=\"Plan\" defaultValue=\"pro\" name=\"plan\">\n    <SegmentedControlItem value=\"free\">Free</SegmentedControlItem>\n    <SegmentedControlItem value=\"pro\">Pro</SegmentedControlItem>\n  </SegmentedControl>\n</form>",
     },
   ],
 })

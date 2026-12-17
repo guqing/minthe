@@ -30,10 +30,9 @@ describe("Button", () => {
       </Button>
     )
 
-    expect(screen.getByRole("button", { name: "Docs" })).toHaveAttribute(
-      "href",
-      "/docs"
-    )
+    const link = screen.getByRole("button", { name: "Docs" })
+    expect(link).toHaveAttribute("href", "/docs")
+    expect(link).toHaveAttribute("data-component-item", "button")
   })
 
   it("exposes the disabled state", () => {
@@ -48,11 +47,42 @@ describe("Button", () => {
 
   it("renders an icon-only square button with an accessible label", () => {
     render(
-      <Button variant="ghost" size="small" shape="square" aria-label="More" />
+      <Button
+        aria-label="More"
+        iconLeft={<svg data-testid="icon" />}
+        shape="square"
+        size="base"
+        variant="ghost"
+      />
     )
 
-    expect(screen.getByRole("button", { name: "More" })).toHaveClass(
-      "aspect-square"
+    const button = screen.getByRole("button", { name: "More" })
+    expect(button.className).toContain("w-8")
+    expect(button.className).toContain("px-0")
+    expect(screen.getByTestId("icon")).toBeInTheDocument()
+  })
+
+  it("renders icon slots, shortcut, and active state", () => {
+    render(
+      <Button
+        active
+        iconLeft={<svg data-testid="left" />}
+        iconRight={<svg data-testid="right" />}
+        shortcut={<kbd>S</kbd>}
+        size="base"
+        variant="secondary"
+      >
+        Save
+      </Button>
+    )
+
+    const button = screen.getByRole("button", { name: "Save" })
+    expect(button).toHaveAttribute("data-active", "")
+    expect(screen.getByTestId("left")).toBeInTheDocument()
+    expect(screen.getByTestId("right")).toBeInTheDocument()
+    expect(button.querySelector('[aria-hidden="true"] kbd')).toBeInTheDocument()
+    expect(button.querySelector('[data-component-item="button-label"]')).toHaveTextContent(
+      "Save"
     )
   })
 
@@ -68,9 +98,41 @@ describe("Button", () => {
 
     const button = screen.getByRole("button", { name: /Save/ })
     expect(button).toHaveAttribute("aria-busy", "true")
-    expect(button).not.toBeDisabled()
+    expect(button).toHaveAttribute("data-loading", "")
+    expect(button).toHaveAttribute("aria-disabled", "true")
+    expect(button).not.toHaveAttribute("disabled")
 
     await user.click(button)
     expect(onClick).not.toHaveBeenCalled()
+    expect(screen.getByText("Loading")).toBeInTheDocument()
+    expect(
+      button.querySelector('[data-component-item="spinner"]')
+    ).toBeInTheDocument()
+  })
+
+  it("wraps the label in a crossfade span only when loading is passed", () => {
+    const { rerender } = render(
+      <Button variant="primary" size="base">
+        Save
+      </Button>
+    )
+
+    expect(
+      screen
+        .getByRole("button", { name: "Save" })
+        .querySelector('[aria-live="polite"]')
+    ).not.toBeInTheDocument()
+
+    rerender(
+      <Button variant="primary" size="base" loading={false}>
+        Save
+      </Button>
+    )
+
+    expect(
+      screen
+        .getByRole("button", { name: "Save" })
+        .querySelector('[aria-live="polite"]')
+    ).toBeInTheDocument()
   })
 })

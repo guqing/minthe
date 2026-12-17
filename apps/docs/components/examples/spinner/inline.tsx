@@ -1,18 +1,10 @@
-"use client"
+import { Spinner } from "@minthe/ui/spinner";
 
-import { Spinner } from "@minthe/ui/spinner"
+const InlineExample = () => (
+  <p className="flex items-center gap-2 text-14-regular text-text-main-weak">
+    <Spinner />
+    Checking your DNS records…
+  </p>
+);
 
-export function SpinnerInlineDemo() {
-  return (
-    <div className="flex flex-col gap-3 text-body text-muted-foreground">
-      <span className="flex items-center gap-2">
-        <Spinner aria-label="Loading workspace" />
-        Loading workspace…
-      </span>
-      <span className="flex items-center gap-2">
-        <Spinner className="size-3.5" aria-label="Saving changes" />
-        Saving changes…
-      </span>
-    </div>
-  )
-}
+export default InlineExample;

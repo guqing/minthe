@@ -1,154 +1,178 @@
 import { ButtonPlayground } from "@/components/playgrounds/button"
-import { Plus } from "lucide-react"
-import { Button } from "@minthe/ui/button"
-import { ButtonVariantsDemo } from "@/components/examples/button/variants"
+import VariantsExample from "@/components/examples/button/variants"
+import SizesAndIconsExample from "@/components/examples/button/sizes-and-icons"
+import LoadingExample from "@/components/examples/button/loading"
+import ShortcutExample from "@/components/examples/button/shortcut"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "button",
   title: "Button",
-  description:
-    "Mentha 的唯一按钮原语：label、可选图标、loading 状态和六种强调层级。导航用 render 换成链接，不要用 onClick 跳转。",
+  description: "The only button component: a label, optional icon slots, an optional `Kbd` shortcut, and a built-in loading spinner.",
   group: "Components",
   playground: <ButtonPlayground />,
   examples: [
     {
       id: "variants",
       title: "Variants",
-      description:
-        "按强调层级选 variant，不按颜色选。一个屏幕只放一个 primary。",
-      render: <ButtonVariantsDemo />,
+      description: "Six variants, from the one primary action on a screen to quiet ghost buttons in a toolbar.",
+      render: <VariantsExample />,
       code: exampleSources["button/variants"],
+    },
+    {
+      id: "sizes-and-icons",
+      title: "Sizes and icons",
+      description: "Two sizes, icons on either side, and a square icon-only shape that needs an `aria-label`.",
+      render: <SizesAndIconsExample />,
+      code: exampleSources["button/sizes-and-icons"],
     },
     {
       id: "loading",
       title: "Loading",
-      description:
-        "loading 保留焦点并设置 aria-busy；不要在图标槽里手动塞 Spinner。",
-      render: (
-        <Button variant="primary" size="base" loading>
-          Save
-        </Button>
-      ),
-      code: `<Button variant="primary" size="base" loading>
-  Save
-</Button>`,
+      description: "`loading` blocks clicks, keeps focus, and crossfades a spinner over the label for at least 400ms.",
+      render: <LoadingExample />,
+      code: exampleSources["button/loading"],
     },
     {
-      id: "link",
-      title: "Link",
-      description:
-        "需要导航时用 render 换成锚点或路由 Link，并传 nativeButton={false}。",
-      render: (
-        <Button
-          variant="secondary"
-          size="base"
-          render={<a href="#examples" />}
-          nativeButton={false}
-        >
-          Open docs
-        </Button>
-      ),
-      code: `<Button
-  variant="secondary"
-  size="base"
-  render={<Link href="/docs" />}
-  nativeButton={false}
->
-  Open docs
-</Button>`,
+      id: "shortcut",
+      title: "Shortcut",
+      description: "A `Kbd` in the shortcut slot. It only shows the key: bind the shortcut yourself and add `aria-keyshortcuts`.",
+      render: <ShortcutExample />,
+      code: exampleSources["button/shortcut"],
     },
   ],
-  anatomy: `<Button variant="primary" size="base" iconLeft={<Plus />}>
-  New page
-</Button>`,
+  anatomy: "import { Button } from \"@minthe/ui/button\";\nimport { Kbd } from \"@minthe/ui/kbd\";\nimport { Plus, X } from \"lucide-react\";\n\n<Button size=\"base\" variant=\"primary\">Publish</Button>\n<Button iconLeft={<Plus />} size=\"base\" variant=\"secondary\">New page</Button>\n<Button aria-label=\"Close\" iconLeft={<X />} shape=\"square\" size=\"small\" variant=\"ghost\" />\n<Button aria-keyshortcuts=\"Meta+S\" shortcut={<Kbd meta>S</Kbd>} size=\"base\" variant=\"primary\">Save</Button>",
   props: [
     {
       part: "Button",
       props: [
         {
           name: "variant",
-          type: '"primary" | "brand" | "secondary" | "tertiary" | "ghost" | "destructive"',
-          description: "必填。按强调层级选择。",
+          required: true,
+          type: "\"primary\" | \"secondary\" | \"tertiary\" | \"ghost\" | \"brand\" | \"destructive\"",
+          description: "No default.",
         },
         {
           name: "size",
-          type: '"base" | "small"',
-          description: "必填。base 高 32px，small 高 28px。",
+          required: true,
+          type: "\"base\" | \"small\"",
+          description: "No default. 32px or 28px tall.",
         },
         {
           name: "shape",
-          type: '"default" | "square"',
-          default: '"default"',
-          description: "square 时宽度等于高度，图标按钮要配 aria-label。",
+          type: "\"default\" | \"square\"",
+          default: "\"default\"",
+          description: "`\"square\"` sets width to height and drops padding. Add `aria-label`.",
         },
         {
-          name: "render",
-          type: "ReactElement | function",
-          description: "换元素；不是 <button> 时加 nativeButton={false}。",
+          name: "iconLeft, iconRight",
+          type: "ReactNode",
+          description: "A 16px `currentColor` SVG. Button sizes and tints it.",
+        },
+        {
+          name: "shortcut",
+          type: "ReactNode",
+          description: "A `<Kbd>`, paired with `aria-keyshortcuts`. Rendered `aria-hidden`, hidden on touch. Leave the Kbd `surface` unset: the variant picks the key fill.",
+        },
+        {
+          name: "loading",
+          type: "boolean",
+          default: "undefined",
+          description: "Sets `aria-busy`, disables clicks but keeps focus, crossfades the spinner, announces \"Loading\". Pass it, even `false`, on any button that can ever load.",
+        },
+        {
+          name: "active",
+          type: "boolean",
+          default: "false",
+          description: "Visual selected look only (`data-active`). `ghost` takes the `tertiary` fill.",
         },
         {
           name: "disabled",
           type: "boolean",
           default: "false",
-          description: "禁用态，50% 不透明度。",
+          description: "50% opacity, no hover.",
+        },
+        {
+          name: "render",
+          type: "ReactElement | function",
+          description: "Set it only to render a link or another non-button element, with `nativeButton={false}`. Overlay triggers work the other way round: `<Menu.Trigger render={<Button … />} />`.",
+        },
+        {
+          name: "nativeButton",
+          type: "boolean",
+          default: "true",
+          description: "`false` whenever `render` is not a `<button>`.",
         },
         {
           name: "focusableWhenDisabled",
-          type: "boolean",
-          default: "false",
-          description: "禁用时仍可聚焦，配合 aria-describedby 说明原因。",
+          type: "never",
+          description: "Omitted from the type. Button sets it from `loading`; forcing it breaks focus while loading.",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Enter / Space", action: "触发点击" },
-    { keys: "Tab", action: "聚焦 / 离开按钮" },
-  ],
   stylingHooks: [
-    { name: "data-slot=\"button\"", description: "根元素。" },
-    { name: "data-component=\"button\"", description: "组件级选择器。" },
-    { name: "data-disabled", description: "禁用态。" },
-    { name: "focus-visible:shadow-focus-ring", description: "1px 内环 + 2px 外环。" },
-  ],
-  classNameContract: [
     {
-      part: "Button",
-      accepts: "placement, width, justify-start, tabular-nums, cursor-*, after:*",
-      guidance:
-        "只改布局和宽度。颜色、圆角、内边距和高度由 variant / size / shape 决定。",
+      name: "data-component-item=\"button\"",
+      description: "The `<button>` or the `render` element. `data-variant` holds the variant.",
+    },
+    {
+      name: "data-component-item=\"button-label\"",
+      description: "The label span.",
+    },
+    {
+      name: "data-active, data-loading, data-disabled, data-popup-open",
+      description: "States. `data-loading` tracks the visible spinner, and `data-disabled` is also set while loading, so pair with `:not([aria-busy])`.",
+    },
+    {
+      name: "[data-component-item=\"button\"] > svg / > span > svg",
+      description: "Icons are its `<svg>` children, or sit inside the crossfade span while `loading` is set. The shortcut keeps `kbd` and the spinner `spinner`; scope them under `button`.",
     },
   ],
+  lintContract: {
+    intro: "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Button",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*", "justify-start", "tabular-nums", "cursor-*", "touch-none", "after:absolute", "after:-inset-*", "after:inset-*", "after:select-none"],
+        lookWith: ["variant", "size", "shape"],
+      },
+    ],
+  },
   accessibility: [
-    "图标按钮必须提供 aria-label；可见文字不要换掉，用 aria-label 保持名称稳定。",
-    "loading 时设置 aria-busy，并保留焦点；不要和 disabled 同时由同一个标志驱动。",
-    "导航用 render 换成锚点或 Link，保留 href；不要用 onClick 跳转。",
+    "Icon-only button: `aria-label` on the Button; the SVG is `aria-hidden`.",
+    "`shortcut` is decoration and binds no key: add `aria-keyshortcuts` and bind the key yourself.",
+    "`active` is visual only: add `aria-pressed` for a toggle or `aria-current` for a nav item.",
   ],
   gotchas: [
-    "loading 和 disabled 不要同时使用；需要禁用原因时用 focusableWhenDisabled + aria-describedby。",
-    "不要在 Button 里手动给图标加 size 或 color 类，Button 会统一设置 16px 和 currentColor。",
-    "square 只用于图标按钮；带文字的按钮用默认 shape。",
+    "Pass the icon bare (`iconLeft={<Plus />}`). Button forces `size-4` and tints it per variant, so size and color classes fight it.",
+    "`loading` already disables: never write `disabled={pending || …}`. `disabled` plus `loading` makes the button unfocusable, so a keyboard submit drops focus to `<body>`. Keep `disabled` for validation state.",
+    "Write `loading={pending}` from the first render, never `loading={pending || undefined}`. The live region renders only when `loading` is passed, and a screen reader announces it only if it existed before the text changed.",
+    "The spinner stays at least 400ms once shown, and `data-loading` tracks the visible spinner, not the prop.",
+    "Show async work with `loading`, never a `Spinner` in an icon slot: `loading` owns the crossfade, the 400ms minimum, and focus.",
+    "A navigating button is `render={<NextLink href=\"…\" />} nativeButton={false}`. It is an `<a>`, so it already has the pointer cursor. Never pass `Link` as `render` (two styled elements stack).",
+    "As an overlay trigger, always `render={<Button size variant />}` on `*.Trigger` and `*.Close`, never a bare icon or `div`. The open look comes from `data-popup-open`.",
+    "Never put a Button inside a `<label>`: the label forwards clicks to its control and the button text joins the field's name.",
+    "For mutually exclusive choices use `SegmentedControl` or `Tabs`, not several `active` buttons.",
+    "`iconLeft`/`iconRight` mirror under `dir=\"rtl\"`; directional icons still need `rtl:rotate-180`.",
+    "There is no `IconButton`, `LinkButton`, `ToggleButton`, or `width` prop.",
   ],
   patterns: [
     {
-      title: "Toolbar action",
-      description: "工具栏里的 quiet 按钮用 ghost + small，主操作保留 primary。",
-      render: (
-        <div className="flex items-center gap-2">
-          <Button variant="ghost" size="small" shape="square" aria-label="More actions">
-            <Plus />
-          </Button>
-          <Button variant="primary" size="base">
-            Publish
-          </Button>
-        </div>
-      ),
-      code: `<Button variant="ghost" size="small" shape="square" aria-label="More actions">
-  <Plus />
-</Button>
-<Button variant="primary" size="base">Publish</Button>`,
+      title: "Loading and disabled are separate states",
+      description: "`loading` means a request is in flight; `disabled` means the form is not valid.",
+      code: "// wrong: pending drives both props; focus is lost on keyboard submit\n<Button disabled={pending || !email} loading={pending} size=\"base\" variant=\"primary\">Save</Button>\n// correct: loading = request in flight, disabled = form not valid\n<Button disabled={!email} loading={pending} size=\"base\" variant=\"primary\">Save</Button>",
+    },
+    {
+      title: "Overlay trigger and close",
+      description: "Render a Button inside overlay triggers and close parts so they keep their states, ARIA, and tab stop.",
+      code: "<DialogTrigger render={<Button size=\"base\" variant=\"secondary\">Rename</Button>} />\n<DialogClose render={<Button size=\"base\" variant=\"secondary\">Cancel</Button>} />\n<TooltipTrigger render={<Button aria-label=\"Add\" iconLeft={<Plus />} shape=\"square\" size=\"small\" variant=\"ghost\" />} />",
+    },
+    {
+      title: "Toggle in a row",
+      description: "`active` is visual only; pair it with `aria-pressed` for a toggle.",
+      code: "\"use client\";\n<Button\n  active={view === \"code\"}\n  aria-pressed={view === \"code\"}\n  onClick={() => setView(\"code\")}\n  size=\"small\"\n  variant=\"ghost\"\n>\n  Code\n</Button>;",
     },
   ],
 })
