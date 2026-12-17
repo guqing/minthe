@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { HelpCircle, Mail } from "lucide-react"
+import { HelpCircle, Info, Mail } from "lucide-react"
 import { Badge } from "@minthe/ui/badge"
 import { Button } from "@minthe/ui/button"
 import { Card } from "@minthe/ui/card"
@@ -112,12 +112,10 @@ export default function AssistantPage() {
                   </Select>
                 </Field>
                 <p className="flex items-center gap-1.5 text-meta-sm text-muted-foreground">
-                  <span
+                  <Info
+                    className="size-3.5 shrink-0 text-icon"
                     aria-hidden="true"
-                    className="inline-flex size-3.5 items-center justify-center rounded-sm bg-muted text-[10px] text-icon"
-                  >
-                    i
-                  </span>
+                  />
                   Allow users to contact your support team through email.
                 </p>
 

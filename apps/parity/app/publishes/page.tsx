@@ -39,7 +39,7 @@ export default function PublishesPage() {
             >
               <div className="flex h-7 items-center gap-1.5 border-b border-border bg-card px-2.5">
                 <span className="size-2 rounded-full bg-brand" />
-                <span className="text-[9px] text-muted-foreground">
+                <span className="text-meta-sm text-muted-foreground">
                   mintlify starter kit
                 </span>
                 <span className="ml-auto flex gap-1">

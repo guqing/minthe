@@ -20,7 +20,7 @@ function InlineContent({ inlines }: { inlines: Inline[] }) {
       {inlines.map((inline, index) => {
         if (inline.type === "strong") {
           return (
-            <strong key={index} className="font-medium text-foreground">
+            <strong key={index} className="text-body-lg-strong text-foreground">
               {inline.text}
             </strong>
           )
@@ -65,7 +65,7 @@ function BlockView({ block }: { block: Block }) {
     case "p": {
       const inlines = block.inlines
       return (
-        <p className="text-[15px] leading-7 text-muted-foreground">
+        <p className="text-body-lg text-muted-foreground">
           {inlines ? <InlineContent inlines={inlines} /> : block.text}
         </p>
       )
@@ -118,7 +118,7 @@ function BlockView({ block }: { block: Block }) {
           {block.items.map((item, index) => (
             <ListItem key={index}>
               {item.title ? (
-                <strong className="font-medium text-foreground">
+                <strong className="text-body-lg-strong text-foreground">
                   {item.title}
                 </strong>
               ) : null}
@@ -231,11 +231,11 @@ export function EditorDocument({ page }: { page: DocPage }) {
       className="mx-auto flex w-full max-w-[784px] flex-col px-8 pt-20 pb-24"
     >
       <header className="flex flex-col gap-2">
-        <h1 className="text-[36px] leading-10 font-semibold tracking-[-0.025em] text-foreground">
+        <h1 className="text-title text-foreground">
           {title}
         </h1>
         {page.description ? (
-          <p className="text-[18px] leading-7 text-muted-foreground">
+          <p className="text-body-lg text-muted-foreground">
             {page.description}
           </p>
         ) : null}

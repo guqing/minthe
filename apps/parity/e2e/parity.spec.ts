@@ -102,12 +102,12 @@ test.describe("editor chrome", () => {
       page.getByRole("button", { name: "Publish", exact: true })
     ).toBeFocused()
 
-    await page.waitForTimeout(350)
-    const shadow = await page
-      .getByRole("button", { name: "Publish", exact: true })
-      .evaluate((element) => getComputedStyle(element).boxShadow)
-    expect(shadow).toContain("rgb(76, 187, 165) 0px 0px 0px 1px")
-    expect(shadow).toContain("rgb(200, 244, 233) 0px 0px 0px 2px")
+    const shadow = () =>
+      page
+        .getByRole("button", { name: "Publish", exact: true })
+        .evaluate((element) => getComputedStyle(element).boxShadow)
+    await expect.poll(shadow).toContain("rgb(76, 187, 165) 0px 0px 0px 1px")
+    await expect.poll(shadow).toContain("rgb(200, 244, 233) 0px 0px 0px 2px")
   })
 
   test("dark publish button focus ring keeps the brand ring", async ({
@@ -128,12 +128,12 @@ test.describe("editor chrome", () => {
     }
     expect(focused).toBe(true)
 
-    await page.waitForTimeout(350)
-    const shadow = await page
-      .getByRole("button", { name: "Publish", exact: true })
-      .evaluate((element) => getComputedStyle(element).boxShadow)
-    expect(shadow).toContain("rgb(76, 187, 165) 0px 0px 0px 1px")
-    expect(shadow).toContain("rgb(31, 74, 66) 0px 0px 0px 2px")
+    const shadow = () =>
+      page
+        .getByRole("button", { name: "Publish", exact: true })
+        .evaluate((element) => getComputedStyle(element).boxShadow)
+    await expect.poll(shadow).toContain("rgb(76, 187, 165) 0px 0px 0px 1px")
+    await expect.poll(shadow).toContain("rgb(31, 74, 66) 0px 0px 0px 2px")
   })
 
   test("theme toggle updates html.dark", async ({ page }) => {
