@@ -1049,16 +1049,15 @@ function BillingSection({
             description="Email admins when total usage crosses threshold across organization."
             action={
               <div className="flex items-center gap-1.5">
-                <div className="w-20 text-right tabular-nums">
-                  <Input
-                    aria-label="Usage alert threshold"
-                    type="number"
-                    min={1}
-                    max={100}
-                    defaultValue={80}
-                    className="w-full"
-                  />
-                </div>
+                <Input
+                  aria-label="Usage alert threshold"
+                  type="number"
+                  min={1}
+                  max={100}
+                  defaultValue={80}
+                  align="end"
+                  className="w-20"
+                />
                 <span className="text-meta-sm text-muted-foreground">%</span>
               </div>
             }
@@ -1109,14 +1108,13 @@ function ApiKeysSection({
             description="Your unique application identifier."
             action={
               <div className="flex items-center gap-2">
-                <div className="w-56 font-mono text-code-sm">
-                  <Input
-                    readOnly
-                    aria-label="Project ID"
-                    value={projectId}
-                    className="w-full"
-                  />
-                </div>
+                <Input
+                  readOnly
+                  aria-label="Project ID"
+                  value={projectId}
+                  font="code"
+                  className="w-56"
+                />
                 <Button
                   variant="ghost"
                   size="small"
