@@ -1,8 +1,10 @@
-import {
-  PaginationControlledDemo,
-  PaginationDemo,
-  PaginationSummaryDemo,
-} from "@/components/examples/pagination-demos"
+import { PaginationDefaultDemo } from "@/components/examples/pagination/default"
+import { PaginationSummaryDemo } from "@/components/examples/pagination/summary"
+import { PaginationControlledDemo } from "@/components/examples/pagination/controlled"
+import { PaginationDisabledDemo } from "@/components/examples/pagination/disabled"
+import { PaginationListFooterDemo } from "@/components/examples/pagination/list-footer"
+import { PaginationLongResultSetDemo } from "@/components/examples/pagination/long-result-set"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,9 +18,9 @@ export default defineComponentDoc({
       id: "default",
       title: "Default",
       description:
-        "非受控时默认在第 1 页；点按页码、上一页和下一页会更新当前页与 live 计数。",
-      render: <PaginationDemo />,
-      code: `<Pagination pageCount={5} defaultPage={2} />`,
+        "非受控时用 defaultPage 指定初始页；点按页码、上一页和下一页会更新当前页与 live 计数。",
+      render: <PaginationDefaultDemo />,
+      code: exampleSources["pagination/default"],
     },
     {
       id: "summary",
@@ -26,21 +28,23 @@ export default defineComponentDoc({
       description:
         "传入 totalItems 和 pageSize 后，计数区从 Page X of Y 变成 Showing X–Y of N。",
       render: <PaginationSummaryDemo />,
-      code: `<Pagination
-  pageCount={5}
-  defaultPage={2}
-  totalItems={42}
-  pageSize={10}
-/>`,
+      code: exampleSources["pagination/summary"],
     },
     {
       id: "controlled",
       title: "Controlled",
-      description: "传 page 和 onPageChange 来接管当前页；当前页始终会被限制在有效范围内。",
+      description:
+        "传 page 和 onPageChange 来接管当前页；当前页始终会被限制在有效范围内，并在下方显示选中页码。",
       render: <PaginationControlledDemo />,
-      code: `const [page, setPage] = useState(3)
-
-<Pagination page={page} pageCount={8} onPageChange={setPage} />`,
+      code: exampleSources["pagination/controlled"],
+    },
+    {
+      id: "disabled",
+      title: "Disabled",
+      description:
+        "disabled 会禁用页码、上一页和下一页按钮，同时保留计数区展示。",
+      render: <PaginationDisabledDemo />,
+      code: exampleSources["pagination/disabled"],
     },
   ],
   anatomy: `<Pagination page={page} pageCount={8} totalItems={80} pageSize={10} onPageChange={setPage}>
@@ -160,21 +164,17 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "List footer",
-      description: "把 Pagination 放在列表或表格底部；有总条数时同时传 totalItems 和 pageSize。",
-      render: <PaginationSummaryDemo />,
-      code: `<Pagination
-  pageCount={5}
-  page={page}
-  totalItems={42}
-  pageSize={10}
-  onPageChange={setPage}
-/>`,
+      description:
+        "把 Pagination 放在列表或表格底部；有总条数时同时传 totalItems 和 pageSize。",
+      render: <PaginationListFooterDemo />,
+      code: exampleSources["pagination/list-footer"],
     },
     {
       title: "Long result set",
-      description: "页数较多时保持默认 siblingCount，当前页两侧各一页，其余折叠成省略号。",
-      render: <PaginationControlledDemo />,
-      code: `<Pagination page={page} pageCount={8} onPageChange={setPage} />`,
+      description:
+        "页数较多时保持默认 siblingCount，当前页两侧各一页，其余折叠成省略号。",
+      render: <PaginationLongResultSetDemo />,
+      code: exampleSources["pagination/long-result-set"],
     },
   ],
 })

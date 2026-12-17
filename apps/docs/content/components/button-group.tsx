@@ -1,8 +1,9 @@
-import {
-  ButtonGroupDemo,
-  ButtonGroupRenderDemo,
-  ButtonGroupVerticalDemo,
-} from "@/components/examples/button-group-demos"
+import { ButtonGroupHorizontalDemo } from "@/components/examples/button-group/horizontal"
+import { ButtonGroupVerticalDemo } from "@/components/examples/button-group/vertical"
+import { ButtonGroupRenderDemo } from "@/components/examples/button-group/render"
+import { ButtonGroupPrimaryActionDemo } from "@/components/examples/button-group/primary-action-with-menu"
+import { ButtonGroupToolbarDemo } from "@/components/examples/button-group/toolbar-grouping"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,12 +17,9 @@ export default defineComponentDoc({
       id: "horizontal",
       title: "Horizontal",
       description:
-        "默认水平排列，首尾按钮保留外圆角，中间按钮去掉相邻圆角并重叠 1px 接缝。",
-      render: <ButtonGroupDemo />,
-      code: `<ButtonGroup aria-label="Publish actions">
-  <Button variant="secondary" size="base">Preview</Button>
-  <Button variant="primary" size="base">Publish</Button>
-</ButtonGroup>`,
+        "默认水平排列，首尾按钮保留外圆角，中间按钮去掉相邻圆角并重叠 1px 接缝；点击后显示最近一次操作。",
+      render: <ButtonGroupHorizontalDemo />,
+      code: exampleSources["button-group/horizontal"],
     },
     {
       id: "vertical",
@@ -29,32 +27,15 @@ export default defineComponentDoc({
       description:
         "orientation=\"vertical\" 改为纵向堆叠，接缝移到顶部，适合窄侧栏里的排序或筛选切换。",
       render: <ButtonGroupVerticalDemo />,
-      code: `<ButtonGroup orientation="vertical" aria-label="Sort order">
-  <Button variant="secondary" size="base">Newest</Button>
-  <Button variant="secondary" size="base">Most viewed</Button>
-  <Button variant="secondary" size="base">Recently updated</Button>
-</ButtonGroup>`,
+      code: exampleSources["button-group/vertical"],
     },
     {
       id: "render",
-      title: "Render and icon split",
+      title: "Render and nav",
       description:
         "根节点用 render 换成 nav 时不再强制 role=\"group\"；按钮自身也可以用 render 换成链接，非 button 元素记得加 nativeButton={false}。",
       render: <ButtonGroupRenderDemo />,
-      code: `<ButtonGroup
-  aria-label="Editor actions"
-  render={<nav aria-label="Editor actions" />}
->
-  <Button
-    variant="secondary"
-    size="base"
-    render={<a href="/docs" />}
-    nativeButton={false}
-  >
-    Docs
-  </Button>
-  <Button variant="secondary" size="base">Changelog</Button>
-</ButtonGroup>`,
+      code: exampleSources["button-group/render"],
     },
   ],
   anatomy: `<ButtonGroup orientation="horizontal" aria-label="Publish actions">
@@ -132,26 +113,17 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Primary action with menu",
-      description: "主操作和下拉按钮拼成一组，下拉按钮使用 square shape 并提供 aria-label。",
-      render: <ButtonGroupRenderDemo />,
-      code: `<ButtonGroup aria-label="Create actions">
-  <Button variant="primary" size="base">
-    <Plus />
-    New page
-  </Button>
-  <Button variant="primary" size="base" shape="square" aria-label="More create options">
-    <ChevronDown />
-  </Button>
-</ButtonGroup>`,
+      description:
+        "主操作和下拉按钮拼成一组，下拉按钮使用 square shape 并提供 aria-label。",
+      render: <ButtonGroupPrimaryActionDemo />,
+      code: exampleSources["button-group/primary-action-with-menu"],
     },
     {
       title: "Toolbar grouping",
-      description: "工具条里可以把相关操作分组，并用 role=\"toolbar\" 表示整体语义。",
-      render: <ButtonGroupDemo />,
-      code: `<ButtonGroup role="toolbar" aria-label="Publish actions">
-  <Button variant="secondary" size="base">Preview</Button>
-  <Button variant="primary" size="base">Publish</Button>
-</ButtonGroup>`,
+      description:
+        "工具条里可以把相关操作分组，并用 role=\"toolbar\" 表示整体语义。",
+      render: <ButtonGroupToolbarDemo />,
+      code: exampleSources["button-group/toolbar-grouping"],
     },
   ],
 })

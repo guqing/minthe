@@ -1,9 +1,8 @@
 "use client"
 
 import { List, ListItem } from "@minthe/ui/list"
-import { Link } from "@minthe/ui/link"
 
-export function ListDemo() {
+export function ListVariantsDemo() {
   return (
     <div className="grid w-full max-w-2xl gap-6 sm:grid-cols-3">
       <div className="flex flex-col gap-2">
@@ -31,20 +30,5 @@ export function ListDemo() {
         </List>
       </div>
     </div>
-  )
-}
-
-export function ListLinksDemo() {
-  return (
-    <List variant="bullet" className="max-w-md">
-      <ListItem>
-        <Link href="/docs/components/accordion">Accordion</Link> for stacked
-        disclosure sections.
-      </ListItem>
-      <ListItem>
-        <Link href="/docs/components/pagination">Pagination</Link> for long
-        result sets.
-      </ListItem>
-    </List>
   )
 }

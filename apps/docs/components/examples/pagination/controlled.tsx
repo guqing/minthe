@@ -3,22 +3,6 @@
 import * as React from "react"
 import { Pagination } from "@minthe/ui/pagination"
 
-export function PaginationDemo() {
-  return <Pagination pageCount={5} defaultPage={2} className="max-w-xl" />
-}
-
-export function PaginationSummaryDemo() {
-  return (
-    <Pagination
-      pageCount={5}
-      defaultPage={2}
-      totalItems={42}
-      pageSize={10}
-      className="max-w-xl"
-    />
-  )
-}
-
 export function PaginationControlledDemo() {
   const [page, setPage] = React.useState(3)
 

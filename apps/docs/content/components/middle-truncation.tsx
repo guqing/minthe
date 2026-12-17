@@ -1,7 +1,9 @@
-import {
-  MiddleTruncationDemo,
-  MiddleTruncationListDemo,
-} from "@/components/examples/middle-truncation-demos"
+import { MiddleTruncationDefaultDemo } from "@/components/examples/middle-truncation/default"
+import { MiddleTruncationEllipsisDemo } from "@/components/examples/middle-truncation/ellipsis"
+import { MiddleTruncationListDemo } from "@/components/examples/middle-truncation/list"
+import { MiddleTruncationIdentifierDemo } from "@/components/examples/middle-truncation/identifier-display"
+import { MiddleTruncationDenseKeyListDemo } from "@/components/examples/middle-truncation/dense-key-list"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -16,18 +18,16 @@ export default defineComponentDoc({
       title: "Default",
       description:
         "按字符数截断：start 和 end 分别保留开头和结尾的字符，超出阈值时插入省略号。",
-      render: <MiddleTruncationDemo />,
-      code: `<MiddleTruncation
-  value="sk_sample_51H8xQ2eZvKYlo2C9p4nR7tW3yB6vM1q"
-  start={10}
-  end={8}
-/>
-
-<MiddleTruncation
-  value="/Users/you/project/minthe/packages/ui/src/components/ui/accordion.tsx"
-  start={18}
-  end={24}
-/>`,
+      render: <MiddleTruncationDefaultDemo />,
+      code: exampleSources["middle-truncation/default"],
+    },
+    {
+      id: "ellipsis",
+      title: "Custom ellipsis",
+      description:
+        "ellipsis 可替换省略号文本；长度未超过 start + end + ellipsis 时保持原样。",
+      render: <MiddleTruncationEllipsisDemo />,
+      code: exampleSources["middle-truncation/ellipsis"],
     },
     {
       id: "list",
@@ -35,9 +35,7 @@ export default defineComponentDoc({
       description:
         "长 API key 和路径放在 mono 容器中，只截断字符串本身，字体和颜色继承父元素。",
       render: <MiddleTruncationListDemo />,
-      code: `<code className="flex min-w-0 font-mono text-code-sm">
-  <MiddleTruncation value={item} start={12} end={12} />
-</code>`,
+      code: exampleSources["middle-truncation/list"],
     },
   ],
   anatomy: `<MiddleTruncation
@@ -119,18 +117,14 @@ export default defineComponentDoc({
     {
       title: "Identifier display",
       description: "API key、令牌和长路径适合中间截断；保留前后缀便于用户辨认。",
-      render: <MiddleTruncationDemo />,
-      code: `<code className="font-mono text-code-sm">
-  <MiddleTruncation value={key} start={10} end={8} />
-</code>`,
+      render: <MiddleTruncationIdentifierDemo />,
+      code: exampleSources["middle-truncation/identifier-display"],
     },
     {
       title: "Dense key list",
       description: "列表里每行保持单行，父容器负责 min-w-0 和字体样式。",
-      render: <MiddleTruncationListDemo />,
-      code: `<code className="flex min-w-0 font-mono text-code-sm">
-  <MiddleTruncation value={item} start={12} end={12} />
-</code>`,
+      render: <MiddleTruncationDenseKeyListDemo />,
+      code: exampleSources["middle-truncation/dense-key-list"],
     },
   ],
 })

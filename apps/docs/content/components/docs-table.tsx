@@ -1,7 +1,9 @@
-import {
-  DocsTableDemo,
-  DocsTablePagerDemo,
-} from "@/components/examples/docs-table-demos"
+import { DocsTableDefaultDemo } from "@/components/examples/docs-table/default"
+import { DocsTablePagerDemo } from "@/components/examples/docs-table/pager"
+import { DocsTableEmptyStateDemo } from "@/components/examples/docs-table/empty-state"
+import { DocsTableApiParameterDemo } from "@/components/examples/docs-table/api-parameter-table"
+import { DocsTablePagedContentDemo } from "@/components/examples/docs-table/paged-content-table"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,32 +17,9 @@ export default defineComponentDoc({
       id: "default",
       title: "Default",
       description:
-        "列和行用数据描述；rowHeader 把第一列渲染成 th scope=\"row\"。单元格对象支持 text、badge、link、copyable 四种内容。",
-      render: <DocsTableDemo />,
-      code: `const columns = [
-  { key: "field", header: "Field" },
-  { key: "type", header: "Type" },
-  { key: "status", header: "Status" },
-  { key: "reference", header: "Reference" },
-  { key: "example", header: "Example", align: "right" },
-]
-
-const rows = [
-  {
-    id: "cursor",
-    cells: {
-      field: "cursor",
-      type: "string",
-      status: { badge: { label: "Optional", variant: "outline" } },
-      reference: {
-        link: { href: "/docs/pagination", label: "Pagination guide" },
-      },
-      example: { copyable: "eyJwYWdlIjoyfQ", copyLabel: "Copy cursor" },
-    },
-  },
-]
-
-<DocsTable columns={columns} rows={rows} rowHeader caption="Request fields" />`,
+        "列和行用数据描述；rowHeader 把第一列渲染成 th scope=\"row\"。单元格对象支持 text、badge、link、copyable 四种内容，复制成功后按钮切换状态并触发 onCopy。",
+      render: <DocsTableDefaultDemo />,
+      code: exampleSources["docs-table/default"],
     },
     {
       id: "pager",
@@ -48,13 +27,15 @@ const rows = [
       description:
         "传入 pageSize 后按页切片行，并在底部显示 Pagination；pageCount 大于 1 时才渲染分页器。",
       render: <DocsTablePagerDemo />,
-      code: `<DocsTable
-  columns={pagerColumns}
-  rows={pagerRows}
-  rowHeader
-  pageSize={2}
-  caption="Environment variables"
-/>`,
+      code: exampleSources["docs-table/pager"],
+    },
+    {
+      id: "empty-state",
+      title: "Empty state",
+      description:
+        "rows 为空时保留表头，用 emptyMessage 显示跨列的占位说明。",
+      render: <DocsTableEmptyStateDemo />,
+      code: exampleSources["docs-table/empty-state"],
     },
   ],
   anatomy: `<DocsTable
@@ -205,25 +186,15 @@ const rows = [
   patterns: [
     {
       title: "API parameter table",
-      description: "字段名作为行标题，类型和示例保持 mono；状态用 Badge，引用用 Link。",
-      render: <DocsTableDemo />,
-      code: `<DocsTable
-  columns={columns}
-  rows={rows}
-  rowHeader
-  caption="Request fields"
-/>`,
+      description: "字段名作为行标题，类型和默认值保持 mono；状态用 Badge，引用用 Link。",
+      render: <DocsTableApiParameterDemo />,
+      code: exampleSources["docs-table/api-parameter-table"],
     },
     {
       title: "Paged content table",
       description: "行数较多时传 pageSize；Pagination 会自动显示 Showing X–Y of N。",
-      render: <DocsTablePagerDemo />,
-      code: `<DocsTable
-  columns={pagerColumns}
-  rows={pagerRows}
-  rowHeader
-  pageSize={2}
-/>`,
+      render: <DocsTablePagedContentDemo />,
+      code: exampleSources["docs-table/paged-content-table"],
     },
   ],
 })
