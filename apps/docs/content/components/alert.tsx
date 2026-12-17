@@ -3,7 +3,7 @@ import { AlertDefaultDemo } from "@/components/examples/alert/default"
 import { AlertVariantsDemo } from "@/components/examples/alert/variants"
 import { AlertBannerDemo } from "@/components/examples/alert/banner"
 import { AlertActionDemo } from "@/components/examples/alert/action"
-import { AlertDismissibleBannerDemo } from "@/components/examples/alert/dismissible-banner"
+import { AlertTopNoticeDemo } from "@/components/examples/alert/top-notice"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -154,11 +154,11 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "Dismissible banner",
+      title: "Page top notice",
       description:
-        "横幅用本地状态记录是否显示，关闭后保留恢复入口；下次渲染或刷新后可按产品策略决定是否再次显示。",
-      render: <AlertDismissibleBannerDemo />,
-      code: exampleSources["alert/dismissible-banner"],
+        "文档页或控制台顶部的通栏提示用 banner + warning，搭配 primary 的链接操作引导到迁移说明；静态提示传 role=\"status\"。",
+      render: <AlertTopNoticeDemo />,
+      code: exampleSources["alert/top-notice"],
     },
   ],
 })

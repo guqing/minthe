@@ -29,6 +29,10 @@ export function ChartSankeyDemo() {
     source === "all"
       ? LINKS
       : LINKS.filter((link) => link.source === source)
+  const nodeIds = new Set(
+    links.flatMap((link) => [link.source, link.target])
+  )
+  const nodes = NODES.filter((node) => nodeIds.has(node.id))
 
   return (
     <div className="flex w-full max-w-2xl flex-col gap-3">
@@ -50,7 +54,7 @@ export function ChartSankeyDemo() {
           source === "all" ? "Flows from every source" : `Flows from ${source}`
         }
       >
-        <ChartSankey nodes={NODES} links={links} />
+        <ChartSankey nodes={nodes} links={links} />
       </Chart>
     </div>
   )

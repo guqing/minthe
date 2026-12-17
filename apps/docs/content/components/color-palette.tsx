@@ -133,8 +133,8 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "Semantic token table",
-      description: "展示语义 token 时同时给出名称、CSS 变量和用途，便于查阅。",
+      title: "Token grid with usage notes",
+      description: "grid 布局同样支持 description；需要快速扫读一组语义色及用途时比表格更紧凑。",
       render: <ColorPaletteSemanticTokenTableDemo />,
       code: exampleSources["color-palette/semantic-token-table"],
     },

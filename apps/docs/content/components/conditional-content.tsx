@@ -91,7 +91,7 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Plan-gated section",
-      description: "在文档中标记仅企业版可用的步骤，并在正文中重复说明条件。",
+      description: "只传 label 不传 audience 时标题栏只显示条件标签；正文再次写明 Enterprise plan，避免只靠徽章表达条件。",
       render: <ConditionalContentPlanGatedSectionDemo />,
       code: exampleSources["conditional-content/plan-gated-section"],
     },

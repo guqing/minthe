@@ -10,71 +10,74 @@ import {
   StepsItem,
   StepsTitle,
 } from "@minthe/ui/steps"
-import type { StepStatus } from "@minthe/ui/steps"
 
-const SETUP_STEPS = [
-  { title: "Connect the repository", description: "Link your Git remote." },
-  { title: "Set the theme", description: "Pick brand and surface tokens." },
-  { title: "Publish", description: "Start the first deployment." },
+const TASKS = [
+  {
+    title: "Write the migration note",
+    description: "Summarize removed props for v2 readers.",
+  },
+  {
+    title: "Update code samples",
+    description: "Replace legacy props in every snippet.",
+  },
+  {
+    title: "Run the docs build",
+    description: "Confirm no broken links or missing demos.",
+  },
+  {
+    title: "Publish",
+    description: "Tag the release once checks pass.",
+  },
 ]
 
-function statusFor(index: number, current: number): StepStatus {
-  if (index < current) return "complete"
-  if (index === current) return "current"
-  return "pending"
-}
-
 export function StepsProgressComputedFromStepDemo() {
-  const [current, setCurrent] = useState(0)
-  const complete = SETUP_STEPS.filter(
-    (_, index) => index < current
-  ).length
+  const [completed, setCompleted] = useState<number[]>([0])
+  const current = TASKS.findIndex((_, index) => !completed.includes(index))
+  const doneCount = completed.length
+
+  function toggle(index: number) {
+    setCompleted((value) =>
+      value.includes(index)
+        ? value.filter((item) => item !== index)
+        : [...value, index]
+    )
+  }
 
   return (
     <div className="flex w-full max-w-xl flex-col gap-3">
-      <Steps variant="divided">
-        {SETUP_STEPS.map((step, index) => {
-          const status = statusFor(index, current)
+      <Steps variant="timeline">
+        {TASKS.map((task, index) => {
+          const status = completed.includes(index)
+            ? "complete"
+            : index === current
+              ? "current"
+              : "pending"
           return (
             <StepsItem
-              key={step.title}
+              key={task.title}
               status={status}
               aria-current={status === "current" ? "step" : undefined}
             >
               <StepsIndicator />
               <StepsContent>
-                <StepsTitle>{step.title}</StepsTitle>
-                <StepsDescription>{step.description}</StepsDescription>
+                <StepsTitle>{task.title}</StepsTitle>
+                <StepsDescription>{task.description}</StepsDescription>
+                <Button
+                  variant="secondary"
+                  size="small"
+                  className="mt-1 w-fit"
+                  onClick={() => toggle(index)}
+                >
+                  {status === "complete" ? "Reopen" : "Mark done"}
+                </Button>
               </StepsContent>
             </StepsItem>
           )
         })}
       </Steps>
-      <div className="flex items-center gap-2">
-        <Button
-          variant="secondary"
-          size="small"
-          disabled={current === 0}
-          onClick={() => setCurrent((value) => Math.max(0, value - 1))}
-        >
-          Back
-        </Button>
-        <Button
-          variant="primary"
-          size="small"
-          disabled={current === SETUP_STEPS.length - 1}
-          onClick={() =>
-            setCurrent((value) =>
-              Math.min(SETUP_STEPS.length - 1, value + 1)
-            )
-          }
-        >
-          Advance
-        </Button>
-        <span className="text-meta-sm text-muted-foreground">
-          {complete} of {SETUP_STEPS.length} complete
-        </span>
-      </div>
+      <p className="text-meta-sm text-muted-foreground">
+        {doneCount} of {TASKS.length} tasks done
+      </p>
     </div>
   )
 }

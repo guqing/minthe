@@ -2,7 +2,7 @@ import { PromptDefaultDemo } from "@/components/examples/prompt/default"
 import { PromptTargetsDemo } from "@/components/examples/prompt/targets"
 import { PromptNoTargetsDemo } from "@/components/examples/prompt/no-targets"
 import { PromptCustomActionDemo } from "@/components/examples/prompt/custom-action"
-import { PromptTrimTargetsByWorkflowDemo } from "@/components/examples/prompt/trim-targets-by-workflow"
+import { PromptSingleTargetDemo } from "@/components/examples/prompt/single-target"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -134,10 +134,10 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "Trim targets by workflow",
-      description: "只需要 Claude 和 ChatGPT 时用 targets 去掉不用的入口，减少视觉噪声。",
-      render: <PromptTrimTargetsByWorkflowDemo />,
-      code: exampleSources["prompt/trim-targets-by-workflow"],
+      title: "Single target with long prompt",
+      description: "只保留一个目标入口时传单元素数组；长 prompt 仍保留全文供复制和跳转，视觉上截断到四行。",
+      render: <PromptSingleTargetDemo />,
+      code: exampleSources["prompt/single-target"],
     },
   ],
 })

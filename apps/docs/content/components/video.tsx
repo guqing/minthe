@@ -148,7 +148,7 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Ambient loop without controls",
-      description: "背景氛围动图用 loop + 4/3，并给出简短的 caption 说明内容。",
+      description: "方形氛围动图用 loop + 1/1，并配 poster 封面与简短 caption。",
       render: <VideoAmbientLoopWithoutControlsDemo />,
       code: exampleSources["video/ambient-loop-without-controls"],
     },

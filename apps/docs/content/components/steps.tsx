@@ -161,9 +161,9 @@ export default defineComponentDoc({
   ],
   patterns: [
     {
-      title: "Progress computed from step",
+      title: "Task checklist",
       description:
-        "用当前步骤索引推导每一步的 status，并同步显示完成数量，保持 UI 和业务进度一致。",
+        "每个任务项自带 Mark done / Reopen 操作，status 由已完成集合推导，当前进行项是第一个未完成任务。",
       render: <StepsProgressComputedFromStepDemo />,
       code: exampleSources["steps/progress-computed-from-step"],
     },

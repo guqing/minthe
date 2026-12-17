@@ -4,9 +4,15 @@ import { ConditionalContent } from "@minthe/ui/conditional-content"
 
 export function ConditionalContentPlanGatedSectionDemo() {
   return (
-    <div className="w-full max-w-xl">
-      <ConditionalContent label="Enterprise only" audience="Admin">
-        <p>Configure SSO in workspace settings before inviting members.</p>
+    <div className="flex w-full max-w-xl flex-col gap-3">
+      <p className="text-body text-muted-foreground">
+        Local development works on every plan, including the free tier.
+      </p>
+      <ConditionalContent label="Enterprise only">
+        <p>
+          This step is available on the Enterprise plan only. Configure SSO in
+          workspace settings before inviting members.
+        </p>
       </ConditionalContent>
     </div>
   )
