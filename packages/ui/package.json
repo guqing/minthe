@@ -14,6 +14,7 @@
   "exports": {
     "./cn": "./src/lib/cn.ts",
     "./utils": "./src/lib/utils.ts",
+    "./blocks/*": "./src/components/blocks/*.tsx",
     "./*": "./src/components/ui/*.tsx"
   },
   "dependencies": {
