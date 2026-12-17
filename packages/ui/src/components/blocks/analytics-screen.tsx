@@ -20,7 +20,14 @@ import {
 import { cn } from "@/lib/cn"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import { Chart, ChartTimeSeries } from "@/components/ui/chart"
+import {
+  Chart,
+  ChartHeader,
+  ChartLines,
+  ChartTitle,
+  type ChartSeries,
+  type ChartStackedDatum,
+} from "@/components/ui/chart"
 import {
   Menu,
   MenuContent,
@@ -225,22 +232,48 @@ function AnalyticsSectionHeading({
   )
 }
 
-const TRAFFIC_LABELS = [
-  "20 Oct",
-  "23 Oct",
-  "26 Oct",
-  "29 Oct",
-  "1 Nov",
-  "5 Nov",
-  "9 Nov",
-  "12 Nov",
-  "15 Nov",
-  "18 Nov",
+const TRAFFIC_DATES = [
+  "2026-10-20",
+  "2026-10-23",
+  "2026-10-26",
+  "2026-10-29",
+  "2026-11-01",
+  "2026-11-05",
+  "2026-11-09",
+  "2026-11-12",
+  "2026-11-15",
+  "2026-11-18",
 ]
 
 const TRAFFIC_HUMANS = [0, 0, 0, 0, 0, 0, 0, 4, 0, 0]
 const TRAFFIC_AGENTS = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
 const ASSISTANT_ANSWERED = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+
+const TRAFFIC_SERIES: ChartSeries[] = [
+  { key: "humans", label: "Humans" },
+  { key: "agents", label: "Agents" },
+]
+
+const TRAFFIC_DATA: ChartStackedDatum[] = TRAFFIC_DATES.map((date, index) => ({
+  date,
+  values: {
+    humans: TRAFFIC_HUMANS[index] ?? 0,
+    agents: TRAFFIC_AGENTS[index] ?? 0,
+  },
+}))
+
+const ASSISTANT_SERIES: ChartSeries[] = [
+  { key: "answered", label: "Answered" },
+  { key: "unanswered", label: "Unanswered" },
+]
+
+const ASSISTANT_DATA: ChartStackedDatum[] = TRAFFIC_DATES.map((date, index) => ({
+  date,
+  values: {
+    answered: ASSISTANT_ANSWERED[index] ?? 0,
+    unanswered: 0,
+  },
+}))
 
 export interface AnalyticsScreenProps {
   defaultSection?: AnalyticsSection
@@ -491,18 +524,11 @@ function AnalyticsScreen({
               <AnalyticsStatCard label="Searches" value="0" />
               <AnalyticsStatCard label="Feedback" value="0" />
             </AnalyticsStatGroup>
-            <Chart
-              title="Views over time"
-              description="Human and agent page views for the selected range."
-            >
-              <ChartTimeSeries
-                labels={TRAFFIC_LABELS}
-                series={[
-                  { name: "Humans", data: TRAFFIC_HUMANS, tone: 1 },
-                  { name: "Agents", data: TRAFFIC_AGENTS, tone: 2 },
-                ]}
-                ariaLabel="Views over time"
-              />
+            <Chart data={TRAFFIC_DATA} series={TRAFFIC_SERIES}>
+              <ChartHeader>
+                <ChartTitle>Views over time</ChartTitle>
+              </ChartHeader>
+              <ChartLines />
             </Chart>
           </section>
 
@@ -607,26 +633,11 @@ function AnalyticsScreen({
                 </Button>
               </div>
             </AnalyticsPanel>
-            <Chart
-              title="Assistant usage"
-              description="Answered and unanswered conversations."
-            >
-              <ChartTimeSeries
-                labels={TRAFFIC_LABELS}
-                series={[
-                  {
-                    name: "Answered",
-                    data: ASSISTANT_ANSWERED,
-                    tone: 1,
-                  },
-                  {
-                    name: "Unanswered",
-                    data: ASSISTANT_ANSWERED,
-                    tone: 2,
-                  },
-                ]}
-                ariaLabel="Assistant usage"
-              />
+            <Chart data={ASSISTANT_DATA} series={ASSISTANT_SERIES}>
+              <ChartHeader>
+                <ChartTitle>Assistant usage</ChartTitle>
+              </ChartHeader>
+              <ChartLines />
             </Chart>
           </section>
 

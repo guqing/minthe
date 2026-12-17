@@ -1,0 +1,94 @@
+"use client"
+
+import { Badge } from "@minthe/ui/badge"
+import {
+  Changelog,
+  ChangelogBody,
+  ChangelogDate,
+  ChangelogEntry,
+  ChangelogHeader,
+  ChangelogMarker,
+  ChangelogMonth,
+  ChangelogMonthTitle,
+  ChangelogTitle,
+} from "@minthe/ui/changelog"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@minthe/ui/tooltip"
+
+const MONTHS = [
+  {
+    count: "2",
+    label: "2 updates in October 2026",
+    title: "October 2026, 2 updates",
+    updates: [
+      {
+        date: "October 21, 2026",
+        dateTime: "2026-10-21",
+        description: "Long lines no longer scroll sideways.",
+        id: "v2-3-4",
+        title: "Wider code blocks",
+      },
+      {
+        date: "October 14, 2026",
+        dateTime: "2026-10-14",
+        description: "New pages appear in search within a minute.",
+        id: "v2-3-2",
+        title: "Faster search",
+      },
+    ],
+  },
+  {
+    count: "1",
+    label: "1 update in September 2026",
+    title: "September 2026, 1 update",
+    updates: [
+      {
+        date: "September 24, 2026",
+        dateTime: "2026-09-24",
+        description: "Upload your own fonts in settings.",
+        id: "v2-3-0",
+        title: "Custom fonts",
+      },
+    ],
+  },
+]
+
+export function ChangelogMonthsDemo() {
+  return (
+    <div className="folium w-full">
+      <Changelog>
+        {MONTHS.map((month) => (
+          <ChangelogMonth key={month.title}>
+            <ChangelogMonthTitle>
+              <h2>{month.title}</h2>
+            </ChangelogMonthTitle>
+            <ChangelogMarker>
+              <Tooltip>
+                <TooltipTrigger
+                  render={<Badge variant="secondary" size="small" />}
+                >
+                  {month.count}
+                </TooltipTrigger>
+                <TooltipContent>{month.label}</TooltipContent>
+              </Tooltip>
+            </ChangelogMarker>
+            {month.updates.map((update) => (
+              <ChangelogEntry id={update.id} key={update.id}>
+                <ChangelogHeader>
+                  <ChangelogTitle>
+                    <h3>{update.title}</h3>
+                  </ChangelogTitle>
+                </ChangelogHeader>
+                <ChangelogDate dateTime={update.dateTime}>
+                  {update.date}
+                </ChangelogDate>
+                <ChangelogBody>
+                  <p>{update.description}</p>
+                </ChangelogBody>
+              </ChangelogEntry>
+            ))}
+          </ChangelogMonth>
+        ))}
+      </Changelog>
+    </div>
+  )
+}

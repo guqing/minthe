@@ -1,65 +1,146 @@
 "use client"
 
 import * as React from "react"
-import {
-  Maximize2,
-  Minus,
-  Plus,
-  RotateCcw,
-} from "lucide-react"
-import { Button } from "@/components/ui/button"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog"
+import { Dialog as DialogPrimitive } from "@base-ui/react/dialog"
 import { cn } from "@/lib/cn"
 
-export type MermaidProps = {
-  code: string
-  title?: React.ReactNode
-  ariaLabel?: string
-  zoomable?: boolean
-  fullscreen?: boolean
-  onRenderError?: (error: unknown) => void
-  className?: string
+export type TextMeasurer = {
+  measureText: (text: string, fontSize?: number) => number
+  regular?: ArrayBuffer | Uint8Array
+  bold?: ArrayBuffer | Uint8Array
+  mono?: ArrayBuffer | Uint8Array
 }
 
-type MermaidApi = {
-  initialize: (config: Record<string, unknown>) => void
-  render: (id: string, text: string) => Promise<{ svg: string }>
+export function createFontMeasurer(options: {
+  regular: ArrayBuffer | Uint8Array
+  bold?: ArrayBuffer | Uint8Array
+  mono?: ArrayBuffer | Uint8Array
+}): TextMeasurer {
+  return {
+    measureText: (text: string, fontSize = 14) => text.length * fontSize * 0.6,
+    regular: options.regular,
+    bold: options.bold,
+    mono: options.mono,
+  }
 }
 
-const MIN_ZOOM = 0.5
-const MAX_ZOOM = 2.5
-const ZOOM_STEP = 0.25
+type MermaidRenderResult =
+  | { svg: string; width: number; height: number; type: string }
+  | { error: { message: string } }
 
-function clampZoom(value: number) {
-  return Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Math.round(value * 100) / 100))
+export async function renderMermaid(
+  source: string,
+  options: { id: string; measurer?: TextMeasurer; now?: Date | number }
+): Promise<MermaidRenderResult> {
+  try {
+    if (typeof document === "undefined") {
+      return {
+        error: {
+          message:
+            "renderMermaid needs a browser document. Pass the source to Mermaid instead.",
+        },
+      }
+    }
+    const mod = await import("mermaid")
+    const mermaid = (mod.default ?? mod) as unknown as {
+      initialize: (config: Record<string, unknown>) => void
+      render: (id: string, text: string) => Promise<{ svg: string }>
+    }
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+    })
+    const { svg } = await mermaid.render(
+      `minthe-mermaid-${options.id.replace(/[^a-zA-Z0-9_-]/g, "")}`,
+      source
+    )
+    const dims = parseSvgDimensions(svg)
+    return {
+      svg,
+      width: dims.width,
+      height: dims.height,
+      type: detectDiagramType(source),
+    }
+  } catch (error) {
+    return {
+      error: {
+        message: error instanceof Error ? error.message : String(error),
+      },
+    }
+  }
 }
+
+function detectDiagramType(source: string) {
+  const first = source.trim().split("\n")[0]?.trim() ?? ""
+  return first.split(/\s+/)[0] ?? "diagram"
+}
+
+function parseSvgDimensions(svg: string) {
+  const viewBox = svg.match(/viewBox="([^"]+)"/)
+  if (viewBox) {
+    const parts = viewBox[1].trim().split(/[\s,]+/).map(Number)
+    if (parts.length === 4 && parts[2] > 0 && parts[3] > 0) {
+      return { width: parts[2], height: parts[3] }
+    }
+  }
+  const width = Number(svg.match(/\swidth="([\d.]+)"/)?.[1])
+  const height = Number(svg.match(/\sheight="([\d.]+)"/)?.[1])
+  if (width > 0 && height > 0) return { width, height }
+  return { width: 480, height: 240 }
+}
+
+type MermaidContextValue = {
+  svg: string | null
+  error: { message: string } | null
+  zoom: number
+  setZoom: React.Dispatch<React.SetStateAction<number>>
+  pan: { x: number; y: number }
+  setPan: React.Dispatch<React.SetStateAction<{ x: number; y: number }>>
+  open: boolean
+  setOpen: (open: boolean) => void
+  reset: () => void
+  dimensions: { width: number; height: number }
+}
+
+const MermaidContext = React.createContext<MermaidContextValue | null>(null)
+
+function useMermaid() {
+  const value = React.useContext(MermaidContext)
+  if (!value) throw new Error("Mermaid parts must be rendered inside Mermaid")
+  return value
+}
+
+type DialogZoomContextValue = {
+  zoom: number
+  setZoom: React.Dispatch<React.SetStateAction<number>>
+  pan: { x: number; y: number }
+  setPan: React.Dispatch<React.SetStateAction<{ x: number; y: number }>>
+  reset: () => void
+}
+
+const DialogZoomContext = React.createContext<DialogZoomContextValue | null>(null)
 
 function readThemeVariables(): Record<string, string> | undefined {
-  if (typeof window === "undefined" || typeof getComputedStyle !== "function") {
-    return undefined
-  }
+  if (typeof window === "undefined") return undefined
   const styles = getComputedStyle(document.documentElement)
   const entries: [string, string][] = [
-    ["primaryColor", "--card"],
-    ["primaryTextColor", "--foreground"],
-    ["primaryBorderColor", "--border"],
-    ["lineColor", "--stroke-strong"],
-    ["secondaryColor", "--muted"],
-    ["tertiaryColor", "--secondary"],
-    ["background", "--background"],
-    ["mainBkg", "--card"],
-    ["nodeBorder", "--border"],
-    ["clusterBkg", "--muted"],
-    ["clusterBorder", "--border"],
-    ["titleColor", "--foreground"],
-    ["textColor", "--foreground"],
-    ["edgeLabelBackground", "--card"],
+    ["primaryColor", "--surface-main-surface-1"],
+    ["primaryTextColor", "--text-main-base"],
+    ["primaryBorderColor", "--stroke-main-base"],
+    ["lineColor", "--stroke-main-strong"],
+    ["secondaryColor", "--surface-main-surface-sunken-1"],
+    ["tertiaryColor", "--surface-main-surface-2"],
+    ["background", "--surface-main-surface-0"],
+    ["mainBkg", "--surface-main-surface-1"],
+    ["nodeBorder", "--stroke-main-base"],
+    ["clusterBkg", "--surface-main-surface-sunken-1"],
+    ["clusterBorder", "--stroke-main-base"],
+    ["titleColor", "--text-main-strong"],
+    ["textColor", "--text-main-base"],
+    ["edgeLabelBackground", "--surface-main-surface-1"],
     ["fontFamily", "--font-inter"],
+    ["fontSize", "14px"],
   ]
   const variables = entries
     .map(([key, token]): [string, string] => [
@@ -70,62 +151,71 @@ function readThemeVariables(): Record<string, string> | undefined {
   return variables.length > 0 ? Object.fromEntries(variables) : undefined
 }
 
-function DiagramCanvas({
-  html,
-  zoom,
-  slot,
-}: {
-  html: string
-  zoom: number
-  slot: string
-}) {
-  return (
-    <div
-      data-slot={slot}
-      data-zoom={zoom}
-      style={{
-        transform: `scale(${zoom})`,
-        transformOrigin: "top left",
-      }}
-      className="w-full transition-transform duration-150 [&_svg]:mx-auto [&_svg]:h-auto [&_svg]:max-w-full"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  )
+const CANVAS_CLASS =
+  "relative min-w-0 cursor-grab touch-pan-y overflow-hidden rounded-(--corner-box-8-inset) bg-surface-main-surface-0 shadow-weak-no-inset outline-hidden select-none after:pointer-events-none after:absolute after:inset-0 after:z-1 after:rounded-(--corner-box-8-inset) after:shadow-(--shadow-part-inset) focus-visible:shadow-weak-focus data-dragging:cursor-grabbing forced-colors:border forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 bg-[radial-gradient(circle,var(--stroke-main-base)_1px,transparent_1px)] bg-size-[16px_16px] print:overflow-visible print:bg-none [--pele-accent:var(--text-main-base)] [--pele-bg:var(--surface-main-surface-0)] [--pele-border:var(--stroke-main-base)] [--pele-fg-on-dark:var(--text-main-on-color)] [--pele-fg-on-light:var(--black-a12)] [--pele-fg:var(--text-main-base)] [--pele-font-mono:var(--font-mono)] [--pele-font:var(--font-sans)] [--pele-line:var(--stroke-main-strong)] [--pele-muted:var(--text-main-weak)] [--pele-radius:var(--corner-6)] [--pele-surface-alt:var(--surface-main-surface-sunken-1)] [--pele-surface:var(--surface-main-surface-1)] [--pele-series-1:var(--icon-special-chart-gray)] [--pele-series-2:var(--icon-special-violet)] [--pele-series-3:var(--icon-special-crimson)] [--pele-series-4:var(--icon-special-sky)] [--pele-series-5:var(--icon-special-teal)] [--pele-series-6:var(--icon-special-chart-gray)] [--pele-series-7:var(--icon-special-violet)] [--pele-series-8:var(--icon-special-crimson)] forced-colors:[--pele-accent:LinkText] forced-colors:[--pele-bg:Canvas] forced-colors:[--pele-border:CanvasText] forced-colors:[--pele-fg-on-dark:CanvasText] forced-colors:[--pele-fg-on-light:CanvasText] forced-colors:[--pele-fg:CanvasText] forced-colors:[--pele-line:CanvasText] forced-colors:[--pele-muted:CanvasText] forced-colors:[--pele-surface-alt:Canvas] forced-colors:[--pele-surface:Canvas] [&_.pele-cluster>rect]:stroke-none [&_.pele-cluster>rect]:[fill-opacity:1] forced-colors:[&_.pele-cluster>rect]:stroke-[CanvasText] [&_.pele-edge-label_text]:fill-text-main-weak forced-colors:[&_.pele-edge-label_text]:fill-[CanvasText] [&_.pele-edges]:stroke-[1.25] [&_.pele-slice-labels]:fill-text-main-strong [&_.pele-slice-labels]:stroke-surface-main-surface-0 [&_.pele-slice-labels]:stroke-3 [&_.pele-slice-labels]:[paint-order:stroke]"
+
+const STAGE_CLASS =
+  "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none max-w-full min-w-(--mermaid-min-width) print:min-w-0 print:translate-none! print:scale-100! [&_svg]:h-auto [&_svg]:max-w-none! [&_svg]:w-[min(var(--mermaid-width),calc(max(30rem,var(--mermaid-min-height))*var(--mermaid-ratio)))] print:[&_svg]:max-w-full"
+
+const ACTION_BUTTON_CLASS =
+  "relative inline-flex cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border forced-colors:[&_:where(svg)]:text-current focus-visible:shadow-weak-focus focus-visible:outline-hidden [a]:cursor-pointer data-disabled:cursor-not-allowed not-aria-busy:data-disabled:opacity-50 forced-colors:data-active:outline-2 forced-colors:data-active:-outline-offset-2 forced-colors:data-active:outline-[Highlight] forced-colors:data-active:outline-solid forced-colors:data-active:focus-visible:outline-offset-2 forced-colors:data-active:focus-visible:outline-[ButtonText] aria-busy:cursor-not-allowed [&_svg]:size-4 [&_svg]:shrink-0 h-7 py-1 text-text-main-base [&_:where(svg)]:text-icon-main-base not-data-disabled:not-aria-busy:not-data-active:hover:bg-surface-hover-base data-popup-open:bg-surface-hover-base data-active:bg-surface-special-gray data-active:text-text-main-strong w-7 px-0 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:not-data-disabled:hover:bg-transparent"
+
+const DIALOG_ZOOM_BUTTON_CLASS =
+  "relative my-(--inset-hairline) flex w-8 cursor-interactive touch-manipulation items-center justify-center self-stretch text-text-main-base outline-hidden [--inset-hairline:max(var(--dp,0px),round(var(--hairline,0.5px),var(--dp,0.015625px)))] first:ms-(--inset-hairline) first:rounded-s-[calc(var(--corner-6)-var(--inset-hairline))] last:me-(--inset-hairline) last:rounded-e-[calc(var(--corner-6)-var(--inset-hairline))] focus-visible:shadow-weak-focus forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 hover:bg-surface-hover-base [&_svg]:size-4 aria-disabled:cursor-not-allowed aria-disabled:opacity-50"
+
+type MermaidRootProps = Omit<React.ComponentProps<"div">, "children"> & {
+  svg?: string
+  error?: { message?: string } | null
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  source?: string
+  code?: string
+  children?: React.ReactNode
 }
 
 function Mermaid({
-  code,
-  title,
-  ariaLabel,
-  zoomable = true,
-  fullscreen = true,
-  onRenderError,
   className,
-}: MermaidProps) {
+  svg: svgProp,
+  error: errorProp,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  source,
+  code,
+  children,
+  ...props
+}: MermaidRootProps) {
   const reactId = React.useId().replace(/[^a-zA-Z0-9_-]/g, "")
-  const runCounter = React.useRef(0)
-  const onRenderErrorRef = React.useRef(onRenderError)
-  React.useEffect(() => {
-    onRenderErrorRef.current = onRenderError
-  }, [onRenderError])
+  const [uncontrolledOpen, setUncontrolledOpen] = React.useState(defaultOpen)
+  const open = openProp ?? uncontrolledOpen
+  const setOpen = React.useCallback(
+    (next: boolean) => {
+      if (openProp === undefined) setUncontrolledOpen(next)
+      onOpenChange?.(next)
+    },
+    [openProp, onOpenChange]
+  )
 
-  const [result, setResult] = React.useState<{
-    code: string
+  const inputSource = source ?? code
+  const [rendered, setRendered] = React.useState<{
+    source: string
     svg: string | null
-    error?: unknown
+    error?: { message: string }
+    dimensions?: { width: number; height: number }
   } | null>(null)
-  const [zoom, setZoom] = React.useState(1)
-  const [open, setOpen] = React.useState(false)
 
   React.useEffect(() => {
+    if (!inputSource) return
+    const sourceText = inputSource
     let cancelled = false
-    const runId = ++runCounter.current
-    setZoom(1)
-
-    async function renderDiagram() {
+    async function run() {
       try {
-        const module = await import("mermaid")
-        const mermaid = (module.default ?? module) as unknown as MermaidApi
+        const mod = await import("mermaid")
+        const mermaid = (mod.default ?? mod) as unknown as {
+          initialize: (config: Record<string, unknown>) => void
+          render: (id: string, text: string) => Promise<{ svg: string }>
+        }
         const themeVariables = readThemeVariables()
         mermaid.initialize({
           startOnLoad: false,
@@ -134,181 +224,730 @@ function Mermaid({
           ...(themeVariables ? { themeVariables } : {}),
         })
         const { svg } = await mermaid.render(
-          `minthe-mermaid-${reactId}-${runId}`,
-          code
+          `minthe-mermaid-${reactId}`,
+          sourceText
         )
-        if (!cancelled) setResult({ code, svg })
-      } catch (error) {
         if (!cancelled) {
-          setResult({ code, svg: null, error })
-          onRenderErrorRef.current?.(error)
+          setRendered({
+            source: sourceText,
+            svg,
+            dimensions: parseSvgDimensions(svg),
+          })
+        }
+      } catch (err) {
+        if (!cancelled) {
+          setRendered({
+            source: sourceText,
+            svg: null,
+            error: { message: err instanceof Error ? err.message : String(err) },
+          })
         }
       }
     }
-
-    renderDiagram()
+    void run()
     return () => {
       cancelled = true
     }
-  }, [code, reactId])
+  }, [inputSource, reactId])
 
-  const settled = result?.code === code
-  const svg = settled ? result?.svg : null
-  const hasError = settled && result?.error !== undefined
-  const state = svg ? "ready" : hasError ? "error" : "pending"
+  const settled = rendered?.source === inputSource
+  const resolvedSvg = svgProp ?? (settled ? rendered?.svg ?? null : null)
+  const resolvedError =
+    errorProp ??
+    (settled && rendered?.error ? rendered.error : null)
 
-  const canZoomOut = zoom > MIN_ZOOM
-  const canZoomIn = zoom < MAX_ZOOM
+  const [zoom, setZoom] = React.useState(1)
+  const [pan, setPan] = React.useState({ x: 0, y: 0 })
+  const reset = React.useCallback(() => {
+    setZoom(1)
+    setPan({ x: 0, y: 0 })
+  }, [])
 
-  const fallback = (
-    <div data-slot="mermaid-fallback" data-fallback="">
-      {hasError ? (
-        <p
-          data-slot="mermaid-fallback-note"
-          className="mb-2 text-meta-sm text-muted-foreground"
-        >
-          Unable to render diagram. Showing the Mermaid source.
-        </p>
-      ) : null}
-      <pre
-        data-slot="mermaid-source"
-        className="m-0 overflow-x-auto font-mono text-code-sm leading-5 whitespace-pre-wrap text-foreground"
-      >
-        {code}
-      </pre>
-    </div>
-  )
+  const dimensions =
+    (settled && rendered?.dimensions) ||
+    (resolvedSvg ? parseSvgDimensions(resolvedSvg) : { width: 480, height: 240 })
 
   return (
-    <article
-      data-slot="mermaid"
-      data-component="mermaid"
-      data-state={state}
-      aria-label={ariaLabel}
-      className={cn(
-        "flex w-full flex-col overflow-hidden rounded-lg border border-border bg-card text-foreground",
-        className
-      )}
+    <MermaidContext.Provider
+      value={{
+        svg: resolvedSvg,
+        error: resolvedError
+          ? { message: resolvedError.message ?? "Unable to render diagram." }
+          : null,
+        zoom,
+        setZoom,
+        pan,
+        setPan,
+        open,
+        setOpen,
+        reset,
+        dimensions,
+      }}
     >
-      <header
-        data-slot="mermaid-header"
-        className="flex min-h-10 items-center justify-between gap-2 border-b border-border bg-muted/40 px-3 py-1"
-      >
-        <span
-          data-slot="mermaid-title"
-          className="truncate text-meta-sm text-muted-foreground"
-        >
-          {title ?? "Mermaid"}
-        </span>
-        {svg ? (
-          <div
-            data-slot="mermaid-actions"
-            className="flex shrink-0 items-center gap-0.5"
-          >
-            {zoomable ? (
-              <>
-                <span data-slot="mermaid-zoom-out" className="contents">
-                  <Button
-                    variant="ghost"
-                    size="small"
-                    shape="square"
-                    aria-label="Zoom out"
-                    disabled={!canZoomOut}
-                    onClick={() =>
-                      setZoom((value) => clampZoom(value - ZOOM_STEP))
-                    }
-                  >
-                    <Minus />
-                  </Button>
-                </span>
-                <span
-                  data-slot="mermaid-zoom-label"
-                  aria-live="polite"
-                  className="min-w-10 text-center font-mono text-meta-sm text-muted-foreground tabular-nums"
-                >
-                  {Math.round(zoom * 100)}%
-                </span>
-                <span data-slot="mermaid-zoom-in" className="contents">
-                  <Button
-                    variant="ghost"
-                    size="small"
-                    shape="square"
-                    aria-label="Zoom in"
-                    disabled={!canZoomIn}
-                    onClick={() =>
-                      setZoom((value) => clampZoom(value + ZOOM_STEP))
-                    }
-                  >
-                    <Plus />
-                  </Button>
-                </span>
-                <span data-slot="mermaid-zoom-reset" className="contents">
-                  <Button
-                    variant="ghost"
-                    size="small"
-                    shape="square"
-                    aria-label="Reset zoom"
-                    disabled={zoom === 1}
-                    onClick={() => setZoom(1)}
-                  >
-                    <RotateCcw />
-                  </Button>
-                </span>
-              </>
-            ) : null}
-            {fullscreen ? (
-              <span data-slot="mermaid-fullscreen-trigger" className="contents">
-                <Button
-                  variant="ghost"
-                  size="small"
-                  shape="square"
-                  aria-label="Fullscreen"
-                  onClick={() => setOpen(true)}
-                >
-                  <Maximize2 />
-                </Button>
-              </span>
-            ) : null}
-          </div>
-        ) : null}
-      </header>
       <div
-        data-slot="mermaid-body"
-        className="relative min-h-24 w-full overflow-auto bg-card p-4"
-      >
-        {svg ? (
-          open ? null : (
-            <DiagramCanvas html={svg} zoom={zoom} slot="mermaid-diagram" />
-          )
-        ) : (
-          fallback
+        data-slot="mermaid"
+        data-component-item="mermaid"
+        data-component="mermaid"
+        data-error={resolvedError ? "" : undefined}
+        className={cn(
+          "flex min-w-0 w-full flex-col gap-1 rounded-box-8 bg-surface-main-surface-sunken-1 p-1 [print-color-adjust:exact] print:break-inside-avoid forced-colors:border [[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-sunken-2 dark:[[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-0",
+          className
         )}
+        {...props}
+      >
+        {children}
       </div>
-      {fullscreen ? (
-        <Dialog open={open} onOpenChange={setOpen}>
-          <DialogContent className="sm:max-w-5xl">
-            <DialogHeader>
-              <DialogTitle>{title ?? "Mermaid"}</DialogTitle>
-            </DialogHeader>
-            <div
-              data-slot="mermaid-fullscreen"
-              className="max-h-[70vh] w-full overflow-auto rounded-md border border-border bg-background p-4"
-            >
-              {svg ? (
-                <DiagramCanvas
-                  html={svg}
-                  zoom={zoom}
-                  slot="mermaid-fullscreen-diagram"
-                />
-              ) : (
-                fallback
-              )}
-            </div>
-          </DialogContent>
-        </Dialog>
-      ) : null}
-    </article>
+    </MermaidContext.Provider>
   )
 }
 
-export { Mermaid }
+function MermaidHeader({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="mermaid-header"
+      data-component-item="mermaid-header"
+      className={cn("flex min-w-0 items-center", className)}
+      {...props}
+    />
+  )
+}
+
+function MermaidTitle({
+  className,
+  dir,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="mermaid-title"
+      data-component-item="mermaid-title"
+      dir={dir ?? "auto"}
+      className={cn(
+        "min-w-0 flex-1 truncate py-1.5 text-15-regular text-text-main-base ltr:pr-1 ltr:pl-1.5 ltr:text-left rtl:pr-1.5 rtl:pl-1 rtl:text-right",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function MermaidActions({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-slot="mermaid-actions"
+      data-component-item="mermaid-actions"
+      className={cn(
+        "ms-auto flex shrink-0 items-center gap-px p-1 print:hidden",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function MermaidLabel({ className, ...props }: React.ComponentProps<"span">) {
+  return <span className={cn("sr-only select-none", className)} {...props} />
+}
+
+function adjustZoom(
+  setZoom: React.Dispatch<React.SetStateAction<number>>,
+  delta: number
+) {
+  setZoom((value) =>
+    Math.min(4, Math.max(0.25, Math.round((value + delta) * 100) / 100))
+  )
+}
+
+function MermaidZoomOut({
+  className,
+  onClick,
+  children,
+  ...props
+}: React.ComponentProps<"button">) {
+  const ctx = useMermaid()
+  const dialog = React.useContext(DialogZoomContext)
+  const disabled = Boolean(ctx.error)
+  return (
+    <button
+      data-slot="mermaid-zoom-out"
+      data-component-item="mermaid-zoom-out"
+      data-disabled={disabled ? "" : undefined}
+      aria-disabled={disabled || undefined}
+      disabled={disabled}
+      tabIndex={0}
+      type="button"
+      className={cn(
+        dialog ? DIALOG_ZOOM_BUTTON_CLASS : ACTION_BUTTON_CLASS,
+        className
+      )}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented || disabled) return
+        adjustZoom(dialog ? dialog.setZoom : ctx.setZoom, -0.25)
+      }}
+      {...props}
+    >
+      {dialog ? children : <span className="px-1">{children}</span>}
+    </button>
+  )
+}
+
+function MermaidZoomIn({
+  className,
+  onClick,
+  children,
+  ...props
+}: React.ComponentProps<"button">) {
+  const ctx = useMermaid()
+  const dialog = React.useContext(DialogZoomContext)
+  const disabled = Boolean(ctx.error)
+  return (
+    <button
+      data-slot="mermaid-zoom-in"
+      data-component-item="mermaid-zoom-in"
+      data-disabled={disabled ? "" : undefined}
+      aria-disabled={disabled || undefined}
+      disabled={disabled}
+      tabIndex={0}
+      type="button"
+      className={cn(
+        dialog ? DIALOG_ZOOM_BUTTON_CLASS : ACTION_BUTTON_CLASS,
+        className
+      )}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented || disabled) return
+        adjustZoom(dialog ? dialog.setZoom : ctx.setZoom, 0.25)
+      }}
+      {...props}
+    >
+      {dialog ? children : <span className="px-1">{children}</span>}
+    </button>
+  )
+}
+
+function MermaidExpand({
+  className,
+  onClick,
+  children,
+  ...props
+}: React.ComponentProps<"button">) {
+  const ctx = useMermaid()
+  const disabled = Boolean(ctx.error)
+  return (
+    <button
+      data-slot="mermaid-expand"
+      data-component-item="mermaid-expand"
+      data-disabled={disabled ? "" : undefined}
+      aria-disabled={disabled || undefined}
+      disabled={disabled}
+      tabIndex={0}
+      type="button"
+      className={cn(ACTION_BUTTON_CLASS, className)}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented || disabled) return
+        ctx.setOpen(true)
+      }}
+      {...props}
+    >
+      <span className="px-1">{children}</span>
+    </button>
+  )
+}
+
+function MermaidStage({
+  className,
+  dialog = false,
+}: {
+  className?: string
+  dialog?: boolean
+}) {
+  const ctx = useMermaid()
+  const dialogZoom = React.useContext(DialogZoomContext)
+  const zoom = dialog && dialogZoom ? dialogZoom.zoom : ctx.zoom
+  const pan = dialog && dialogZoom ? dialogZoom.pan : ctx.pan
+  const { width, height } = ctx.dimensions
+  const ratio = height > 0 ? width / height : 2
+  const style = {
+    "--mermaid-min-height": `${height / 2 / 16}rem`,
+    "--mermaid-min-width": `${width / 2 / 16}rem`,
+    "--mermaid-ratio": String(ratio),
+    "--mermaid-width": `${width / 16}rem`,
+    translate: `${pan.x}px ${pan.y}px`,
+    scale: String(zoom),
+  } as React.CSSProperties
+  return (
+    <div
+      data-component-item="mermaid-stage"
+      dir="ltr"
+      style={style}
+      className={cn(
+        dialog
+          ? "origin-top-left in-data-animating:transition-[translate,scale] in-data-animating:duration-200 in-data-animating:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none absolute inset-s-0 top-0 [&_svg]:max-w-none!"
+          : STAGE_CLASS,
+        className
+      )}
+      dangerouslySetInnerHTML={{ __html: ctx.svg ?? "" }}
+    />
+  )
+}
+
+function usePanZoom(
+  containerRef: React.RefObject<HTMLDivElement | null>,
+  zoom: number,
+  setZoom: React.Dispatch<React.SetStateAction<number>>,
+  pan: { x: number; y: number },
+  setPan: React.Dispatch<React.SetStateAction<{ x: number; y: number }>>,
+  reset: () => void,
+  card: boolean
+) {
+  const [dragging, setDragging] = React.useState(false)
+  const dragRef = React.useRef<{ x: number; y: number } | null>(null)
+
+  return {
+    "data-dragging": dragging ? "" : undefined,
+    onPointerDown: (event: React.PointerEvent<HTMLDivElement>) => {
+      if (event.button !== 0) return
+      dragRef.current = { x: event.clientX - pan.x, y: event.clientY - pan.y }
+      setDragging(true)
+      event.currentTarget.setPointerCapture?.(event.pointerId)
+    },
+    onPointerMove: (event: React.PointerEvent<HTMLDivElement>) => {
+      if (!dragRef.current) return
+      setPan({
+        x: event.clientX - dragRef.current.x,
+        y: event.clientY - dragRef.current.y,
+      })
+    },
+    onPointerUp: (event: React.PointerEvent<HTMLDivElement>) => {
+      dragRef.current = null
+      setDragging(false)
+      event.currentTarget.releasePointerCapture?.(event.pointerId)
+    },
+    onWheel: (event: React.WheelEvent<HTMLDivElement>) => {
+      if (card && !(event.ctrlKey || event.metaKey)) return
+      event.preventDefault()
+      if (event.ctrlKey || event.metaKey) {
+        adjustZoom(setZoom, event.deltaY < 0 ? 0.25 : -0.25)
+      } else {
+        setPan((value) => ({
+          x: value.x - event.deltaX,
+          y: value.y - event.deltaY,
+        }))
+      }
+    },
+    onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
+      const step = event.shiftKey ? 40 : 16
+      if (event.key === "ArrowLeft") {
+        event.preventDefault()
+        setPan((value) => ({ ...value, x: value.x + step }))
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault()
+        setPan((value) => ({ ...value, x: value.x - step }))
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault()
+        setPan((value) => ({ ...value, y: value.y + step }))
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault()
+        setPan((value) => ({ ...value, y: value.y - step }))
+      } else if (event.key === "+" || event.key === "=") {
+        event.preventDefault()
+        adjustZoom(setZoom, 0.25)
+      } else if (event.key === "-") {
+        event.preventDefault()
+        adjustZoom(setZoom, -0.25)
+      } else if (event.key === "0") {
+        event.preventDefault()
+        reset()
+      }
+    },
+    ref: containerRef,
+    zoom,
+  }
+}
+
+function MermaidCanvas({
+  className,
+  "aria-label": ariaLabel,
+  ...props
+}: React.ComponentProps<"div"> & { "aria-label": string }) {
+  const ctx = useMermaid()
+  const ref = React.useRef<HTMLDivElement | null>(null)
+  const panZoom = usePanZoom(
+    ref,
+    ctx.zoom,
+    ctx.setZoom,
+    ctx.pan,
+    ctx.setPan,
+    ctx.reset,
+    true
+  )
+  if (ctx.error) return null
+  return (
+    <div
+      ref={panZoom.ref}
+      aria-label={ariaLabel}
+      data-slot="mermaid-canvas"
+      data-component-item="mermaid-canvas"
+      role="group"
+      tabIndex={0}
+      data-dragging={panZoom["data-dragging"]}
+      className={cn(CANVAS_CLASS, "flex justify-center-safe p-6", className)}
+      onPointerDown={panZoom.onPointerDown}
+      onPointerMove={panZoom.onPointerMove}
+      onPointerUp={panZoom.onPointerUp}
+      onWheel={panZoom.onWheel}
+      onKeyDown={panZoom.onKeyDown}
+      {...props}
+    >
+      {ctx.svg ? <MermaidStage /> : null}
+    </div>
+  )
+}
+
+function MermaidError({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
+  const ctx = useMermaid()
+  if (!ctx.error) return null
+  return (
+    <div
+      role="alert"
+      data-slot="mermaid-error"
+      data-component-item="mermaid-error"
+      className={cn(
+        "flex min-w-0 flex-col gap-1 rounded-(--corner-box-8-inset) bg-surface-main-surface-0 px-3 py-2.5 text-14-regular text-text-main-base shadow-weak forced-colors:border",
+        className
+      )}
+      {...props}
+    >
+      {children}
+    </div>
+  )
+}
+
+function MermaidErrorMessage({
+  className,
+  ...props
+}: React.ComponentProps<"pre">) {
+  const ctx = useMermaid()
+  if (!ctx.error) return null
+  return (
+    <pre
+      data-slot="mermaid-error-message"
+      data-component-item="mermaid-error-message"
+      className={cn(
+        "font-mono text-13-mono whitespace-pre-wrap text-text-main-base",
+        className
+      )}
+      {...props}
+    >
+      {ctx.error.message}
+    </pre>
+  )
+}
+
+function MermaidDialogRoot({ children }: { children?: React.ReactNode }) {
+  const ctx = useMermaid()
+  const [zoom, setZoom] = React.useState(1)
+  const [pan, setPan] = React.useState({ x: 0, y: 0 })
+  const reset = React.useCallback(() => {
+    setZoom(1)
+    setPan({ x: 0, y: 0 })
+  }, [])
+
+  React.useEffect(() => {
+    if (!ctx.open) {
+      setZoom(1)
+      setPan({ x: 0, y: 0 })
+    }
+  }, [ctx.open])
+
+  return (
+    <DialogPrimitive.Root
+      open={ctx.open}
+      onOpenChange={(next) => ctx.setOpen(next)}
+    >
+      <DialogZoomContext.Provider value={{ zoom, setZoom, pan, setPan, reset }}>
+        <DialogPrimitive.Portal>
+          <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-backdrop" />
+          <div
+            data-component-item="mermaid-dialog-viewport"
+            role="presentation"
+            className="fixed inset-0 z-50 flex items-center justify-center px-[clamp(1rem,5.787vw,6.25rem)] py-[clamp(1rem,8.953dvh,6.25rem)] data-ending-style:pointer-events-none"
+          >
+            <DialogPrimitive.Popup
+              data-component-item="mermaid-dialog"
+              data-slot="mermaid-dialog"
+              className="relative flex size-full flex-col gap-2 rounded-box-10 bg-surface-main-surface-sunken-1 p-2 outline-hidden transition-[opacity,scale] duration-[70ms,250ms] ease-[cubic-bezier(0.23,1,0.32,1),cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-[120ms,150ms] data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none forced-colors:border"
+            >
+              {children}
+            </DialogPrimitive.Popup>
+          </div>
+        </DialogPrimitive.Portal>
+      </DialogZoomContext.Provider>
+    </DialogPrimitive.Root>
+  )
+}
+
+function MermaidDialogViewport({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <DialogPrimitive.Portal>
+      <DialogPrimitive.Backdrop className="fixed inset-0 z-50 bg-backdrop" />
+      <div
+        data-component-item="mermaid-dialog-viewport"
+        role="presentation"
+        className={cn(
+          "fixed inset-0 z-50 flex items-center justify-center px-[clamp(1rem,5.787vw,6.25rem)] py-[clamp(1rem,8.953dvh,6.25rem)] data-ending-style:pointer-events-none",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </div>
+    </DialogPrimitive.Portal>
+  )
+}
+
+function MermaidDialog({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <MermaidDialogViewport>
+      <DialogPrimitive.Popup
+        data-component-item="mermaid-dialog"
+        data-slot="mermaid-dialog"
+        className={cn(
+          "relative flex size-full flex-col gap-2 rounded-box-10 bg-surface-main-surface-sunken-1 p-2 outline-hidden transition-[opacity,scale] duration-[70ms,250ms] ease-[cubic-bezier(0.23,1,0.32,1),cubic-bezier(0.22,1,0.36,1)] data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-[120ms,150ms] data-starting-style:scale-98 data-starting-style:opacity-0 motion-reduce:transition-none forced-colors:border",
+          className
+        )}
+        {...props}
+      >
+        {children}
+      </DialogPrimitive.Popup>
+    </MermaidDialogViewport>
+  )
+}
+
+function MermaidDialogHeader({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-component-item="mermaid-dialog-header"
+      className={cn("flex min-w-0 items-center", className)}
+      {...props}
+    />
+  )
+}
+
+function MermaidDialogTitle({
+  className,
+  dir,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Title>) {
+  return (
+    <DialogPrimitive.Title
+      data-component-item="mermaid-dialog-title"
+      dir={dir ?? "auto"}
+      className={cn(
+        "min-w-0 flex-1 truncate py-1 text-15-regular text-text-main-base ltr:pr-1 ltr:pl-1.5 ltr:text-left rtl:pr-1.5 rtl:pl-1 rtl:text-right",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function MermaidDialogClose({
+  className,
+  children,
+  onClick,
+  ...props
+}: React.ComponentProps<"button">) {
+  const ctx = useMermaid()
+  return (
+    <button
+      data-component-item="mermaid-close"
+      type="button"
+      tabIndex={0}
+      className={cn(ACTION_BUTTON_CLASS, className)}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented) return
+        ctx.setOpen(false)
+      }}
+      {...props}
+    >
+      <span className="px-1">{children}</span>
+    </button>
+  )
+}
+
+function MermaidDialogCanvas({
+  className,
+  "aria-label": ariaLabel,
+  children,
+  ...props
+}: React.ComponentProps<"div"> & { "aria-label": string }) {
+  const ctx = useMermaid()
+  const dialog = React.useContext(DialogZoomContext)
+  const ref = React.useRef<HTMLDivElement | null>(null)
+  const zoom = dialog?.zoom ?? 1
+  const pan = dialog?.pan ?? { x: 0, y: 0 }
+  const setZoom = dialog?.setZoom ?? ctx.setZoom
+  const setPan = dialog?.setPan ?? ctx.setPan
+  const reset = dialog?.reset ?? ctx.reset
+  const panZoom = usePanZoom(ref, zoom, setZoom, pan, setPan, reset, false)
+
+  return (
+    <div
+      ref={panZoom.ref}
+      aria-label={ariaLabel}
+      data-component-item="mermaid-dialog-canvas"
+      role="group"
+      tabIndex={0}
+      data-dragging={panZoom["data-dragging"]}
+      className={cn(CANVAS_CLASS, "flex-1 touch-none overscroll-contain", className)}
+      onPointerDown={panZoom.onPointerDown}
+      onPointerMove={panZoom.onPointerMove}
+      onPointerUp={panZoom.onPointerUp}
+      onWheel={panZoom.onWheel}
+      onKeyDown={panZoom.onKeyDown}
+      {...props}
+    >
+      <MermaidStage dialog />
+      {children}
+    </div>
+  )
+}
+
+function MermaidDialogToolbar({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-component-item="mermaid-toolbar"
+      className={cn(
+        "absolute inset-s-4 top-4 z-2 flex max-w-[calc(100%-2rem)] flex-wrap items-center gap-1.5 print:hidden",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function MermaidDialogZoom({
+  className,
+  ...props
+}: React.ComponentProps<"div">) {
+  return (
+    <div
+      data-component-item="mermaid-zoom"
+      className={cn(
+        "relative flex h-8 items-center rounded-6 bg-surface-main-surface-2 [print-color-adjust:exact] after:pointer-events-none after:absolute after:inset-0 after:rounded-6 after:shadow-weak forced-colors:border",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function MermaidDialogZoomLevel({
+  className,
+  ...props
+}: React.ComponentProps<"output">) {
+  const ctx = useMermaid()
+  const dialog = React.useContext(DialogZoomContext)
+  const zoom = dialog?.zoom ?? ctx.zoom
+  return (
+    <output
+      data-component-item="mermaid-zoom-level"
+      className={cn(
+        "flex w-18.25 justify-center text-14-regular text-text-main-weak tabular-nums",
+        className
+      )}
+      {...props}
+    >
+      {Math.round(zoom * 100)}%
+    </output>
+  )
+}
+
+function MermaidDialogResetIcon({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      className={cn("inline-flex [&_svg]:size-4", className)}
+      {...props}
+    />
+  )
+}
+
+function MermaidDialogReset({
+  className,
+  children,
+  onClick,
+  ...props
+}: React.ComponentProps<"button">) {
+  const ctx = useMermaid()
+  const dialog = React.useContext(DialogZoomContext)
+  return (
+    <button
+      data-component-item="mermaid-reset"
+      type="button"
+      tabIndex={0}
+      className={cn(
+        "relative inline-flex cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border focus-visible:shadow-weak-focus focus-visible:outline-hidden h-8 px-2.5 py-1.5 bg-surface-main-surface-2 text-text-main-strong shadow-weak [&_svg]:size-4 [&_svg]:shrink-0 [&_:where(svg)]:text-icon-main-base hover:bg-hover-base-surface-main-surface-2",
+        className
+      )}
+      onClick={(event) => {
+        onClick?.(event)
+        if (event.defaultPrevented) return
+        ;(dialog?.reset ?? ctx.reset)()
+      }}
+      {...props}
+    >
+      <span className="px-1 inline-flex items-center gap-1">{children}</span>
+    </button>
+  )
+}
+
+export {
+  Mermaid,
+  MermaidActions,
+  MermaidCanvas,
+  MermaidDialog,
+  MermaidDialogCanvas,
+  MermaidDialogClose,
+  MermaidDialogHeader,
+  MermaidDialogReset,
+  MermaidDialogResetIcon,
+  MermaidDialogRoot,
+  MermaidDialogTitle,
+  MermaidDialogToolbar,
+  MermaidDialogViewport,
+  MermaidDialogZoom,
+  MermaidDialogZoomLevel,
+  MermaidError,
+  MermaidErrorMessage,
+  MermaidExpand,
+  MermaidHeader,
+  MermaidLabel,
+  MermaidTitle,
+  MermaidZoomIn,
+  MermaidZoomOut,
+}

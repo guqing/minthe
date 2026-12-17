@@ -1,170 +1,132 @@
-"use client"
-
 import * as React from "react"
 import { cn } from "@/lib/cn"
 
-export type FormulaVariant = "inline" | "block"
-
-export type FormulaProps = {
-  children?: string
-  tex?: string
-  variant?: FormulaVariant
-  label?: React.ReactNode
-  ariaLabel?: string
-  id?: string
-  className?: string
-  fallbackClassName?: string
-  onError?: (error: unknown) => void
+type HtmlChildren = {
+  children?: React.ReactNode
+  dangerouslySetInnerHTML?: { __html: string }
 }
 
-function Formula({
-  children,
-  tex,
-  variant = "inline",
-  label,
-  ariaLabel,
-  id,
+function FormulaInline({
   className,
-  fallbackClassName,
-  onError,
-}: FormulaProps) {
-  const source = tex ?? children ?? ""
-  const key = `${variant}:${source}`
-  const [result, setResult] = React.useState<{
-    key: string
-    html: string | null
-    error?: unknown
-  } | null>(null)
-  const onErrorRef = React.useRef(onError)
-  React.useEffect(() => {
-    onErrorRef.current = onError
-  }, [onError])
-
-  React.useEffect(() => {
-    let cancelled = false
-    import("katex")
-      .then((module) => {
-        const katex = module.default ?? module
-        const html = katex.renderToString(source, {
-          displayMode: variant === "block",
-          throwOnError: true,
-          strict: "ignore",
-        })
-        if (!cancelled) setResult({ key, html })
-      })
-      .catch((error) => {
-        if (!cancelled) {
-          setResult({ key, html: null, error })
-          onErrorRef.current?.(error)
-        }
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [key, source, variant])
-
-  const settled = result?.key === key
-  const html = settled ? result?.html : null
-  const hasError = settled && result?.error !== undefined
-  const state = hasError ? "error" : html ? "ready" : "loading"
-
-  if (variant === "block") {
-    return (
-      <div
-        id={id}
-        data-slot="formula"
-        data-component="formula"
-        data-variant="block"
-        data-state={state}
-        className={cn("w-full", className)}
-      >
-        <div
-          data-slot="formula-card"
-          className="flex w-full flex-col gap-3 rounded-lg border border-border bg-card p-4 text-foreground"
-        >
-          {label ? (
-            <div
-              data-slot="formula-label"
-              className="text-meta-sm text-muted-foreground"
-            >
-              {label}
-            </div>
-          ) : null}
-          <div
-            data-slot="formula-body"
-            className="flex min-h-12 w-full items-center justify-center overflow-x-auto py-2"
-            role="math"
-            aria-label={ariaLabel ?? source}
-          >
-            {html ? (
-              <div
-                data-slot="formula-content"
-                data-rendered=""
-                className="max-w-full [&_.katex-display]:m-0"
-                dangerouslySetInnerHTML={{ __html: html }}
-              />
-            ) : (
-              <pre
-                data-slot="formula-fallback"
-                data-fallback=""
-                className={cn(
-                  "whitespace-pre-wrap font-mono text-code-sm text-muted-foreground",
-                  fallbackClassName
-                )}
-              >
-                {source}
-              </pre>
-            )}
-          </div>
-        </div>
-      </div>
-    )
-  }
-
+  children,
+  ...props
+}: React.ComponentProps<"span"> & HtmlChildren) {
   return (
     <span
-      id={id}
-      data-slot="formula"
-      data-component="formula"
-      data-variant="inline"
-      data-state={state}
-      role={html ? "math" : undefined}
-      aria-label={html ? (ariaLabel ?? source) : undefined}
-      className={cn(
-        "inline-flex max-w-full items-baseline align-middle text-foreground",
-        className
-      )}
+      data-slot="formula-inline"
+      data-component-item="formula-inline"
+      data-folium-inline=""
+      dir={props.dir ?? "ltr"}
+      className={cn("text-inherit [&_.katex]:leading-none!", className)}
+      {...props}
     >
-      {html ? (
-        <span
-          data-slot="formula-content"
-          data-rendered=""
-          className="inline-block max-w-full overflow-x-auto align-middle [&_.katex-display]:m-0"
-          dangerouslySetInnerHTML={{ __html: html }}
-        />
-      ) : (
-        <code
-          data-slot="formula-fallback"
-          data-fallback=""
-          aria-label={ariaLabel ?? source}
-          className={cn(
-            "font-mono text-code-sm text-muted-foreground",
-            fallbackClassName
-          )}
-        >
-          {source}
-        </code>
-      )}
+      {children}
     </span>
   )
 }
 
-function FormulaInline(props: Omit<FormulaProps, "variant">) {
-  return <Formula {...props} variant="inline" />
+function FormulaBlock({
+  className,
+  children,
+  "aria-label": ariaLabel,
+  ...props
+}: React.ComponentProps<"div"> & HtmlChildren) {
+  const {
+    dangerouslySetInnerHTML,
+    ...rest
+  } = props as {
+    dangerouslySetInnerHTML?: { __html: string }
+  } & React.ComponentProps<"div">
+
+  return (
+    <div
+      data-slot="formula-block"
+      data-component-item="formula-block"
+      className={cn(
+        "min-w-0 rounded-box-8 bg-surface-main-surface-sunken-1 p-1 text-text-main-strong [print-color-adjust:exact] not-in-[.folium]:text-15-regular in-[.not-folium]:text-15-regular print:break-inside-avoid forced-colors:border [[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-sunken-2 dark:[[data-component-item=accordion]:not([data-variant=simple])_[data-component-item=accordion-panel-box]_&]:bg-surface-main-surface-0",
+        className
+      )}
+      {...rest}
+    >
+      <div
+        data-slot="formula-block-content"
+        data-component-item="formula-block-content"
+        aria-label={ariaLabel}
+        role="group"
+        tabIndex={0}
+        dir="ltr"
+        className="scroll-area-scrollbar overflow-x-auto rounded-[calc(var(--corner-box-8)-4px)] outline-hidden focus-visible:shadow-focus-ring print:overflow-visible forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2"
+      >
+        <div
+          data-slot="formula-block-inner"
+          data-component-item="formula-block-inner"
+          className="w-max min-w-full px-4 py-10 text-center text-[1.285em] [&_.katex-display]:m-0!"
+          {...(dangerouslySetInnerHTML
+            ? { dangerouslySetInnerHTML }
+            : { children })}
+        />
+      </div>
+    </div>
+  )
 }
 
-function FormulaBlock(props: Omit<FormulaProps, "variant">) {
-  return <Formula {...props} variant="block" />
+function FormulaError({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="formula-error"
+      data-component-item="formula-error"
+      data-folium-inline=""
+      dir={props.dir ?? "ltr"}
+      className={cn(
+        "font-mono text-[0.875em] wrap-anywhere text-text-alert-destructive underline decoration-dashed decoration-1 underline-offset-[0.25em] forced-colors:text-[CanvasText]",
+        className
+      )}
+      {...props}
+    />
+  )
 }
 
-export { Formula, FormulaInline, FormulaBlock }
+function FormulaLabel({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="formula-label"
+      data-component-item="formula-label"
+      className={cn(
+        "-me-px inline-block size-px overflow-hidden whitespace-nowrap [clip-path:inset(50%)]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+function FormulaText({
+  className,
+  ...props
+}: React.ComponentProps<"span">) {
+  return (
+    <span
+      data-slot="formula-text"
+      data-component-item="formula-text"
+      className={cn(
+        "font-[KaTeX_Main,Times_New_Roman,serif] text-[1.21em]",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
+export {
+  FormulaBlock,
+  FormulaError,
+  FormulaInline,
+  FormulaLabel,
+  FormulaText,
+}

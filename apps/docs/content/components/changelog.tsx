@@ -1,170 +1,126 @@
-import { ChangelogDefaultDemo } from "@/components/examples/changelog/default"
-import { ChangelogTimelineDemo } from "@/components/examples/changelog/timeline"
-import { ChangelogListContentDemo } from "@/components/examples/changelog/list-content"
-import { ChangelogBreakingChangeReleaseDemo } from "@/components/examples/changelog/breaking-change-release"
+import { ChangelogMonthsDemo } from "@/components/examples/changelog/months"
+import { ChangelogRichBodyDemo } from "@/components/examples/changelog/rich-body"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { ChangelogPlayground } from "@/components/playgrounds/changelog"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "changelog",
   title: "Changelog",
   description:
-    "发布说明时间线，使用有序列表组织版本号、日期、标题和内容。适合产品更新日志和组件库变更页。",
+    "A timeline of release notes. A date column sits beside a rail with a dot per entry, and a month count is pinned to the rail at each month's first entry. Each entry has a title, a version label, tag badges at the end of the row, and a rich body.",
   group: "Components",
+  playground: <ChangelogPlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default entry",
+      id: "months",
+      title: "Grouped by month",
       description:
-        "单条记录用 ChangelogEntry 包裹，header 放版本和日期，标题与正文按语义分层。",
-      render: <ChangelogDefaultDemo />,
-      code: exampleSources["changelog/default"],
+        "Entries grouped by month. The month count sits on the rail with a tooltip, and the month heading is there for screen readers.",
+      render: <ChangelogMonthsDemo />,
+      code: exampleSources["changelog/months"],
     },
     {
-      id: "timeline",
-      title: "Release timeline",
+      id: "rich-body",
+      title: "Rich body without months",
       description:
-        "多个 ChangelogEntry 自动用左侧时间线和圆点连接，最新版本放在最前面。",
-      render: <ChangelogTimelineDemo />,
-      code: exampleSources["changelog/timeline"],
-    },
-    {
-      id: "list-content",
-      title: "List content",
-      description:
-        "ChangelogContent 支持段落和列表；一个版本的多项变更建议用列表列出。",
-      render: <ChangelogListContentDemo />,
-      code: exampleSources["changelog/list-content"],
+        "Without months, the rail runs through every entry. The body takes paragraphs, images, and lists, and a date without dateTime renders as a plain label.",
+      render: <ChangelogRichBodyDemo />,
+      code: exampleSources["changelog/rich-body"],
     },
   ],
   anatomy: `<Changelog>
-  <ChangelogEntry>
-    <ChangelogHeader>
-      <ChangelogVersion>v1.2.0</ChangelogVersion>
-      <ChangelogDate dateTime="2026-12-01">December 1, 2026</ChangelogDate>
-    </ChangelogHeader>
-    <ChangelogTitle>Content UI components</ChangelogTitle>
-    <ChangelogContent>
-      <p>Release details.</p>
-    </ChangelogContent>
-  </ChangelogEntry>
+  <ChangelogMonth>
+    <ChangelogMonthTitle>
+      <h2>October 2026, 7 updates</h2>
+    </ChangelogMonthTitle>
+    <ChangelogMarker>
+      <Tooltip>
+        <TooltipTrigger render={<Badge variant="secondary" size="small" />}>
+          7
+        </TooltipTrigger>
+        <TooltipContent>7 updates in October 2026</TooltipContent>
+      </Tooltip>
+    </ChangelogMarker>
+    <ChangelogEntry id="v2-4-0">
+      <ChangelogHeader>
+        <ChangelogTitle>
+          <h3>File attachments in the assistant</h3>
+        </ChangelogTitle>
+        <ChangelogVersion>v2.4.0</ChangelogVersion>
+        <ChangelogTags>
+          <Badge variant="secondary" size="small">Assistant</Badge>
+          <Badge variant="secondary" size="small">API</Badge>
+        </ChangelogTags>
+      </ChangelogHeader>
+      <ChangelogDate dateTime="2026-10-28">October 28, 2026</ChangelogDate>
+      <ChangelogBody>
+        <p>Readers can now attach PDFs, images, and Markdown files.</p>
+        <img alt="…" src="…" />
+      </ChangelogBody>
+    </ChangelogEntry>
+  </ChangelogMonth>
 </Changelog>`,
   props: [
     {
-      part: "Changelog",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "ChangelogEntry 列表，渲染为 ol。",
-        },
-      ],
-    },
-    {
-      part: "ChangelogEntry",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "单条发布记录，渲染为 li 并绘制左侧时间线和圆点。",
-        },
-      ],
-    },
-    {
-      part: "ChangelogHeader",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "版本号和日期的横向容器。",
-        },
-      ],
-    },
-    {
-      part: "ChangelogVersion",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "版本号，等宽字体小徽章。",
-        },
-      ],
-    },
-    {
-      part: "ChangelogDate",
+      part: "Date",
       props: [
         {
           name: "dateTime",
           type: "string",
-          description: "机器可读日期，写到 time 元素的 datetime 属性。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "可见日期文本。",
+          description:
+            'An ISO date. Renders a time element; without it, a span, for labels such as "Week 42".',
         },
       ],
     },
     {
-      part: "ChangelogTitle",
+      part: "Entry",
       props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "该版本标题，渲染为 h3。",
-        },
-      ],
-    },
-    {
-      part: "ChangelogContent",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "变更正文容器，支持段落和列表。",
+          name: "id",
+          type: "string",
+          description:
+            "The deep-link target, such as #v2-4-0. Lands below the sticky offset.",
         },
       ],
     },
   ],
-  keys: [{ keys: "—", action: "无键盘交互，按文档顺序阅读" }],
   stylingHooks: [
-    { name: 'data-slot="changelog"', description: "ol 根元素。" },
-    { name: 'data-slot="changelog-entry"', description: "li 记录，带左侧时间线。" },
-    { name: 'data-slot="changelog-header"', description: "版本和日期容器。" },
-    { name: 'data-slot="changelog-version"', description: "版本号徽章。" },
-    { name: 'data-slot="changelog-date"', description: "time 元素。" },
-    { name: 'data-slot="changelog-title"', description: "h3 标题。" },
-    { name: 'data-slot="changelog-content"', description: "正文容器。" },
+    { name: "changelog", description: "Root timeline." },
+    { name: "changelog-month", description: "Optional month section." },
+    { name: "changelog-month-title", description: "Visually hidden month heading." },
+    { name: "changelog-marker", description: "Month count pinned to the rail." },
+    { name: "changelog-entry", description: "One release entry." },
+    { name: "changelog-date", description: "Date column and rail dot." },
+    { name: "changelog-header", description: "Title, version, and tags row." },
+    { name: "changelog-title", description: "Entry title." },
+    { name: "changelog-version", description: "Version label." },
+    { name: "changelog-tags", description: "Tag badges." },
+    { name: "changelog-body", description: "Rich body content." },
   ],
-  classNameContract: [
-    {
-      part: "Changelog",
-      accepts: "width, max-width, margin, placement",
-      guidance: "只改布局。时间线、圆点和间距由组件决定。",
-    },
-    {
-      part: "ChangelogEntry",
-      accepts: "padding-bottom, margin",
-      guidance: "不要覆盖 border-left，否则时间线会消失。",
-    },
-  ],
-  accessibility: [
-    "使用 ol / li 保留发布顺序语义。",
-    "日期使用 time 元素并提供 dateTime，机器和读屏器都能理解。",
-    "ChangelogTitle 是 h3，放在合适的页面标题层级下。",
-    "版本号只是视觉标签，颜色不承担唯一语义。",
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+    ],
+  },
   gotchas: [
-    "最新版本通常放在最前面，组件不会自动排序。",
-    "ChangelogEntry 的时间线和圆点依赖 border-left 与 before 伪元素，自定义 left 样式可能错位。",
-    "ChangelogContent 内用 p 分段，不要整段塞进一个 span。",
-  ],
-  patterns: [
-    {
-      title: "Breaking change release",
-      description: "在内容区域用高亮标出需要迁移的变更，并给出下一步。",
-      render: <ChangelogBreakingChangeReleaseDemo />,
-      code: exampleSources["changelog/breaking-change-release"],
-    },
+    "Put Header before Date in the markup. The grid shows the date first anyway, and screen readers hear the heading first.",
+    "Headings are yours: an h2 in MonthTitle and an h3 in each Title. Without months, use h2 titles.",
+    "MonthTitle is visually hidden and Marker is aria-hidden, so put the count in the MonthTitle text too.",
+    "Each Month with a Marker adds a 36px gutter at its inline start. To line the content column up with a page column, pull Root out by 236px on wide screens (lg:-ms-59).",
+    "Below a 36rem container width, the date moves above the title, tags take their own row, and the Marker and its gutter are hidden. Dates and the marker float only above that width, and never in print.",
+    "A month with one entry has no rail. A Month with no Entry hides itself, so filtering can leave empty months in place; show your own empty message outside Root.",
+    "Body is a Folium flow slot, so blocks follow Folium spacing inside .folium.",
+    "For a self link, put an a href=\"#id\" inside the title heading. It keeps the title color, like a heading anchor.",
+    "Keep date labels to one line in the two-column layout (160px column). A wrapping last date parks higher than the marker.",
+    "Sticky offset is var(--changelog-sticky-top, var(--header-height, 0px)) + 1rem. Set --header-height on html, or --changelog-sticky-top on Root or an ancestor; deep links use the same offset.",
+    "Paginate long changelogs: every floating date is a sticky element, and WebKit costs about 16ms per scroll step on a 1,000-entry page. Keep one tooltip per month, never per entry, inside one TooltipProvider.",
+    "Do not add content-visibility to entries; it shifts content while scrolling up in WebKit and Firefox.",
   ],
 })

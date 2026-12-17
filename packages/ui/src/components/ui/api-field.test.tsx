@@ -4,121 +4,117 @@ import { describe, expect, it } from "vitest"
 import {
   ApiField,
   ApiFieldBadges,
-  ApiFieldChildren,
+  ApiFieldCard,
+  ApiFieldChin,
+  ApiFieldClose,
+  ApiFieldContent,
   ApiFieldDescription,
-  ApiFieldDisclosure,
-  ApiFieldDisclosureContent,
-  ApiFieldDisclosureTrigger,
-  ApiFieldFooter,
   ApiFieldHeader,
-  ApiFieldMeta,
+  ApiFieldList,
   ApiFieldName,
+  ApiFieldNames,
+  ApiFieldPanel,
+  ApiFieldRequired,
+  ApiFieldSummary,
+  ApiFieldTrigger,
   ApiFieldType,
 } from "./api-field"
 
 function Demo() {
   return (
-    <ApiField>
-      <ApiFieldHeader>
-        <ApiFieldName>cursor</ApiFieldName>
-        <ApiFieldType>string</ApiFieldType>
-        <ApiFieldBadges>Optional</ApiFieldBadges>
-      </ApiFieldHeader>
-      <ApiFieldDescription>Pagination cursor returned by the API.</ApiFieldDescription>
-      <ApiFieldFooter>
-        <ApiFieldMeta label="Default">null</ApiFieldMeta>
-      </ApiFieldFooter>
-      <ApiFieldDisclosure>
-        <ApiFieldDisclosureTrigger>Show child fields</ApiFieldDisclosureTrigger>
-        <ApiFieldDisclosureContent>
-          <ApiFieldChildren>
+    <ApiFieldList>
+      <ApiField>
+        <ApiFieldCard>
+          <ApiFieldContent>
+            <ApiFieldHeader>
+              <ApiFieldName>
+                redirects
+                <ApiFieldRequired>required</ApiFieldRequired>
+              </ApiFieldName>
+              <ApiFieldType>object[], Body</ApiFieldType>
+              <ApiFieldBadges>Deprecated</ApiFieldBadges>
+            </ApiFieldHeader>
+            <ApiFieldDescription>Redirects to apply on publish.</ApiFieldDescription>
+          </ApiFieldContent>
+          <ApiFieldChin>Max 500 items</ApiFieldChin>
+          <ApiFieldSummary>
+            <ApiFieldNames>source*, destination*</ApiFieldNames>
+            <ApiFieldTrigger>Show 2 children</ApiFieldTrigger>
+          </ApiFieldSummary>
+        </ApiFieldCard>
+        <ApiFieldPanel aria-label="Children of redirects">
+          <ApiFieldList>
             <ApiField>
-              <ApiFieldHeader>
-                <ApiFieldName>id</ApiFieldName>
-                <ApiFieldType>string</ApiFieldType>
-              </ApiFieldHeader>
+              <ApiFieldCard>
+                <ApiFieldContent>
+                  <ApiFieldHeader>
+                    <ApiFieldName>source</ApiFieldName>
+                    <ApiFieldType>string</ApiFieldType>
+                  </ApiFieldHeader>
+                </ApiFieldContent>
+              </ApiFieldCard>
             </ApiField>
-          </ApiFieldChildren>
-        </ApiFieldDisclosureContent>
-      </ApiFieldDisclosure>
-    </ApiField>
+          </ApiFieldList>
+          <ApiFieldClose>Hide redirects</ApiFieldClose>
+        </ApiFieldPanel>
+      </ApiField>
+    </ApiFieldList>
   )
 }
 
 describe("ApiField", () => {
-  it("renders the card, header, description and footer strips", () => {
+  it("renders the field card and summary", () => {
     const { container } = render(<Demo />)
 
-    expect(container.querySelector('[data-slot="api-field"]')).toBeInTheDocument()
-    expect(
-      container.querySelector('[data-slot="api-field-header"]')
-    ).toBeInTheDocument()
-    expect(screen.getByText("cursor")).toHaveAttribute(
+    expect(container.querySelector('[data-slot="api-field-list"]')).toBeInTheDocument()
+    expect(container.querySelector('[data-slot="api-field-card"]')).toBeInTheDocument()
+    expect(screen.getByText(/redirects/)).toHaveAttribute(
       "data-slot",
       "api-field-name"
     )
-    expect(screen.getByText("string")).toHaveAttribute(
+    expect(
+      container.querySelector('[data-slot="api-field-required"]')
+    ).toHaveTextContent("required")
+    expect(screen.getByText("object[], Body")).toHaveAttribute(
       "data-slot",
       "api-field-type"
     )
-    expect(screen.getByText("Optional")).toHaveAttribute(
+    expect(screen.getByText("Deprecated")).toHaveAttribute(
       "data-slot",
       "api-field-badges"
     )
-    expect(
-      screen.getByText("Pagination cursor returned by the API.")
-    ).toHaveAttribute("data-slot", "api-field-description")
-    expect(container.querySelector('[data-slot="api-field-footer"]')).toBeInTheDocument()
-    expect(container.querySelector('[data-slot="api-field-meta"]')).toHaveTextContent(
-      "Defaultnull"
+    expect(screen.getByText("Redirects to apply on publish.")).toHaveAttribute(
+      "data-slot",
+      "api-field-description"
     )
+    expect(screen.getByText("Max 500 items")).toHaveAttribute(
+      "data-slot",
+      "api-field-chin"
+    )
+    expect(screen.getByText("source*, destination*")).toHaveAttribute(
+      "data-slot",
+      "api-field-names"
+    )
+    expect(screen.queryByText("source", { exact: true })).not.toBeInTheDocument()
   })
 
-  it("expands and collapses child fields with click and keyboard", async () => {
+  it("opens and closes the child panel", async () => {
     const user = userEvent.setup()
-    const { container } = render(<Demo />)
+    render(<Demo />)
 
-    const trigger = screen.getByRole("button", { name: "Show child fields" })
-    expect(trigger.tagName).toBe("BUTTON")
-    expect(trigger).toHaveAttribute("data-slot", "button")
-    expect(trigger).toHaveAttribute(
-      "data-component",
-      "api-field-disclosure-trigger"
-    )
+    const trigger = screen.getByRole("button", { name: "Show 2 children" })
     expect(trigger).toHaveAttribute("aria-expanded", "false")
-    expect(
-      container.querySelector(
-        '[data-slot="collapsible"][data-component="api-field-disclosure"]'
-      )
-    ).toBeInTheDocument()
-    expect(container.querySelector('[data-slot="api-field-children"]')).not.toBeInTheDocument()
 
     await user.click(trigger)
     expect(trigger).toHaveAttribute("aria-expanded", "true")
-    expect(trigger).toHaveAttribute("data-panel-open")
-    expect(screen.getByText("id")).toBeInTheDocument()
-    expect(container.querySelector('[data-slot="api-field-children"]')).toBeInTheDocument()
+    expect(screen.getByText("source", { exact: true })).toBeInTheDocument()
     expect(
-      container.querySelector(
-        '[data-slot="collapsible-content"][data-component="api-field-disclosure-content"]'
-      )
-    ).toBeInTheDocument()
-    expect(
-      container.querySelector('[data-slot="api-field-disclosure-inner"]')
-    ).toHaveAttribute("data-slot", "api-field-disclosure-inner")
+      document.querySelector('[data-slot="api-field-panel"]')
+    ).toHaveAttribute("aria-label", "Children of redirects")
 
-    await user.click(trigger)
-    expect(trigger).toHaveAttribute("aria-expanded", "false")
+    await user.click(screen.getByRole("button", { name: "Hide redirects" }))
     await waitFor(() =>
-      expect(screen.queryByText("id")).not.toBeInTheDocument()
+      expect(screen.queryByText("source", { exact: true })).not.toBeInTheDocument()
     )
-
-    trigger.focus()
-    await user.keyboard("{Enter}")
-    expect(trigger).toHaveAttribute("aria-expanded", "true")
-    expect(screen.getByText("id")).toBeInTheDocument()
-
-    await user.keyboard(" ")
-    expect(trigger).toHaveAttribute("aria-expanded", "false")
   })
 })

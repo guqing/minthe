@@ -1,149 +1,240 @@
-import { render, screen } from "@testing-library/react"
+import { fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it } from "vitest"
-import { Video } from "./video"
+import {
+  Video,
+  VideoCaption,
+  VideoControls,
+  VideoEmbed,
+  VideoEmbedCaption,
+  VideoEmbedError,
+  VideoEmbedLabel,
+  VideoEmbedPlay,
+  VideoEmbedPlayer,
+  VideoEmbedPoster,
+  VideoLabel,
+  VideoLoop,
+  VideoLoopCaption,
+  VideoLoopMedia,
+  VideoLoopPlayer,
+  VideoLoopShow,
+  VideoLoopToggle,
+  VideoMedia,
+  VideoPlay,
+  VideoPlayer,
+  VideoShow,
+  VideoTime,
+  VideoViewport,
+  embedUrl,
+  parseVideoUrl,
+} from "./video"
 
 describe("Video", () => {
-  it("renders a native controlled player with poster and caption", () => {
+  it("renders a player with media, controls, and caption", () => {
     const { container } = render(
-      <Video
-        src="https://example.com/demo.mp4"
-        title="Product demo"
-        poster="https://example.com/poster.jpg"
-        caption="Two minute walkthrough"
-      />
+      <Video>
+        <VideoPlayer aria-label="Big Buck Bunny">
+          <VideoViewport aspectRatio="4/3">
+            <VideoMedia poster="/poster.jpg">
+              <source src="/demo.mp4" type="video/mp4" />
+              <track kind="captions" label="Español" src="/demo.vtt" />
+            </VideoMedia>
+          </VideoViewport>
+          <VideoControls>
+            <VideoPlay>
+              <VideoShow when="paused">
+                <VideoLabel>Play</VideoLabel>
+              </VideoShow>
+              <VideoShow when="playing">
+                <VideoLabel>Pause</VideoLabel>
+              </VideoShow>
+            </VideoPlay>
+            <VideoTime />
+            <VideoTime type="duration" />
+          </VideoControls>
+        </VideoPlayer>
+        <VideoCaption>Big Buck Bunny by Blender Foundation.</VideoCaption>
+      </Video>
     )
 
-    const video = container.querySelector(
-      '[data-slot="video-player"]'
+    expect(container.querySelector('[data-slot="video"]')).toHaveAttribute(
+      "data-component-item",
+      "video"
+    )
+    expect(
+      screen.getByRole("group", { name: "Big Buck Bunny" })
+    ).toBeInTheDocument()
+    const media = container.querySelector(
+      '[data-slot="video-media"]'
     ) as HTMLVideoElement
-    expect(video).toHaveAttribute("src", "https://example.com/demo.mp4")
-    expect(video).toHaveAttribute("poster", "https://example.com/poster.jpg")
-    expect(video).toHaveAttribute("controls")
-    expect(video.autoplay).toBe(false)
-    expect(video.loop).toBe(false)
-    expect(video.muted).toBe(false)
-    expect(screen.getByText("Two minute walkthrough")).toHaveAttribute(
+    expect(media).toHaveAttribute("poster", "/poster.jpg")
+    expect(media).toHaveAttribute("preload", "none")
+    expect(media).toHaveAttribute("playsinline")
+    expect(media).not.toHaveAttribute("controls")
+    expect(
+      container.querySelector('source[src="/demo.mp4"]')
+    ).toBeInTheDocument()
+    expect(media).toHaveTextContent("")
+    expect(container.querySelector("track")).toHaveAttribute(
+      "kind",
+      "captions"
+    )
+    expect(screen.getByText("Play")).toBeInTheDocument()
+    expect(screen.getByText("Big Buck Bunny by Blender Foundation.")).toHaveAttribute(
       "data-slot",
       "video-caption"
     )
-  })
-
-  it("propagates explicit controls, autoPlay, loop, and muted props", () => {
-    const { container } = render(
-      <Video
-        src="https://example.com/demo.mp4"
-        title="Product demo"
-        controls={false}
-        autoPlay
-        loop
-        muted
-      />
-    )
-
-    const video = container.querySelector(
-      '[data-slot="video-player"]'
-    ) as HTMLVideoElement
-    expect(video).not.toHaveAttribute("controls")
-    expect(video.autoplay).toBe(true)
-    expect(video.loop).toBe(true)
-    expect(video.muted).toBe(true)
-  })
-
-  it("renders a muted GIF-style looping video", () => {
-    const { container } = render(
-      <Video
-        src="https://example.com/loop.mp4"
-        title="Ambient loop"
-        variant="loop"
-      />
-    )
-
     expect(
-      container.querySelector('[data-slot="video"]')
-    ).toHaveAttribute("data-variant", "loop")
-    const video = container.querySelector("video") as HTMLVideoElement
-    expect(video.loop).toBe(true)
-    expect(video.autoplay).toBe(true)
-    expect(video.muted).toBe(true)
-    expect(video).not.toHaveAttribute("controls")
-    expect(video.autoplay).toBe(true)
-    expect(video.loop).toBe(true)
-    expect(video).toHaveAttribute("playsinline")
+      container.querySelector('[data-slot="video-viewport"]')
+    ).toHaveStyle({ "--video-aspect": "4/3" })
   })
 
-  it("allows loop variants to opt out of defaults", () => {
+  it("switches the play button state on media events", () => {
     const { container } = render(
-      <Video
-        src="https://example.com/loop.mp4"
-        title="Ambient loop"
-        variant="loop"
-        autoPlay={false}
-        loop={false}
-        muted={false}
-        controls
-      />
+      <Video>
+        <VideoPlayer aria-label="States">
+          <VideoViewport>
+            <VideoMedia src="/demo.mp4" />
+          </VideoViewport>
+          <VideoControls>
+            <VideoPlay>
+              <VideoShow when="paused">
+                <VideoLabel>Play</VideoLabel>
+              </VideoShow>
+              <VideoShow when="playing">
+                <VideoLabel>Pause</VideoLabel>
+              </VideoShow>
+            </VideoPlay>
+          </VideoControls>
+        </VideoPlayer>
+      </Video>
     )
 
-    const video = container.querySelector(
-      '[data-slot="video-player"]'
-    ) as HTMLVideoElement
-    expect(video.autoplay).toBe(false)
-    expect(video.loop).toBe(false)
-    expect(video.muted).toBe(false)
-    expect(video).toHaveAttribute("controls")
+    const media = container.querySelector("video") as HTMLVideoElement
+    expect(screen.getByText("Play")).toBeInTheDocument()
+    fireEvent.play(media)
+    expect(screen.getByText("Pause")).toBeInTheDocument()
+    fireEvent.pause(media)
+    expect(screen.getByText("Play")).toBeInTheDocument()
   })
 
-  it("loads a YouTube facade only after click", async () => {
+  it("renders a muted GIF-style loop", () => {
+    const { container } = render(
+      <VideoLoop>
+        <VideoLoopPlayer aspectRatio="1/1">
+          <VideoLoopMedia aria-label="Drag a row" src="/loop.mp4" />
+          <VideoLoopToggle>
+            <VideoLoopShow when="paused">
+              <VideoLabel>Play animation</VideoLabel>
+            </VideoLoopShow>
+            <VideoLoopShow when="playing">
+              <VideoLabel>Pause animation</VideoLabel>
+            </VideoLoopShow>
+          </VideoLoopToggle>
+        </VideoLoopPlayer>
+        <VideoLoopCaption>Plays muted on a loop.</VideoLoopCaption>
+      </VideoLoop>
+    )
+
+    const media = container.querySelector(
+      '[data-slot="video-loop-media"]'
+    ) as HTMLVideoElement
+    expect(media).toHaveAttribute("src", "/loop.mp4")
+    expect(media).toHaveAttribute("aria-label", "Drag a row")
+    expect(media).toHaveAttribute("loop")
+    expect(media.muted).toBe(true)
+    expect(media).toHaveAttribute("playsinline")
+    expect(media).not.toHaveAttribute("controls")
+    expect(screen.getByText("Play animation")).toBeInTheDocument()
+    expect(screen.getByText("Plays muted on a loop.")).toHaveAttribute(
+      "data-slot",
+      "video-loop-caption"
+    )
+  })
+
+  it("loads the provider iframe only after the facade is clicked", async () => {
     const user = userEvent.setup()
     const { container } = render(
-      <Video
-        src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
-        title="Launch video"
-        variant="embed"
-      />
+      <VideoEmbed>
+        <VideoEmbedPlayer
+          src="https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+          title="Launch video"
+        >
+          <VideoEmbedPoster />
+          <VideoEmbedPlay>
+            <VideoEmbedLabel>Play</VideoEmbedLabel>
+          </VideoEmbedPlay>
+          <VideoEmbedError>Invalid video link.</VideoEmbedError>
+        </VideoEmbedPlayer>
+        <VideoEmbedCaption>Loads from YouTube.</VideoEmbedCaption>
+      </VideoEmbed>
     )
 
     expect(container.querySelector("iframe")).not.toBeInTheDocument()
-    await user.click(screen.getByRole("button", { name: "Play Launch video" }))
+    expect(
+      container.querySelector('[data-slot="video-embed-poster"]')
+    ).toHaveAttribute(
+      "src",
+      "https://i.ytimg.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
+    )
+    expect(
+      container.querySelector('[data-slot="video-embed-player"]')
+    ).toHaveAttribute("data-provider", "youtube")
 
-    const iframe = container.querySelector('[data-slot="video-embed"]')
+    await user.click(screen.getByRole("button", { name: "Play" }))
+    const iframe = container.querySelector("iframe")
     expect(iframe).toHaveAttribute(
       "src",
       "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?autoplay=1&rel=0"
     )
     expect(iframe).toHaveAttribute("title", "Launch video")
     expect(
-      screen.queryByRole("button", { name: "Play Launch video" })
+      screen.queryByRole("button", { name: "Play" })
     ).not.toBeInTheDocument()
   })
 
-  it("builds Vimeo and Loom embed URLs", async () => {
-    const user = userEvent.setup()
-    const { container, rerender } = render(
-      <Video
-        src="https://vimeo.com/76979871"
-        title="Vimeo clip"
-        variant="embed"
-      />
+  it("shows an error for unsupported links", () => {
+    render(
+      <VideoEmbed>
+        <VideoEmbedPlayer src="https://example.com/video" title="Unknown">
+          <VideoEmbedError>This link is not supported.</VideoEmbedError>
+        </VideoEmbedPlayer>
+      </VideoEmbed>
     )
 
-    await user.click(screen.getByRole("button", { name: "Play Vimeo clip" }))
-    expect(container.querySelector("iframe")).toHaveAttribute(
-      "src",
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "This link is not supported."
+    )
+  })
+})
+
+describe("parseVideoUrl", () => {
+  it("parses YouTube, Vimeo, and Loom links", () => {
+    expect(parseVideoUrl("https://youtu.be/abc123")).toMatchObject({
+      provider: "youtube",
+      id: "abc123",
+    })
+    expect(parseVideoUrl("https://vimeo.com/76979871")).toMatchObject({
+      provider: "vimeo",
+      id: "76979871",
+    })
+    expect(
+      parseVideoUrl("https://www.loom.com/share/abcdef123456")
+    ).toMatchObject({ provider: "loom", id: "abcdef123456" })
+    expect(parseVideoUrl("https://example.com/video")).toBeNull()
+  })
+
+  it("builds embed URLs with autoplay", () => {
+    const youtube = parseVideoUrl("https://www.youtube.com/watch?v=abc123")
+    expect(youtube && embedUrl(youtube)).toBe(
+      "https://www.youtube-nocookie.com/embed/abc123?autoplay=1&rel=0"
+    )
+    const vimeo = parseVideoUrl("https://vimeo.com/76979871")
+    expect(vimeo && embedUrl(vimeo)).toBe(
       "https://player.vimeo.com/video/76979871?autoplay=1"
     )
-
-    rerender(
-      <Video
-        src="https://www.loom.com/share/abcdef123456"
-        title="Loom clip"
-        variant="embed"
-      />
-    )
-    await user.click(screen.getByRole("button", { name: "Play Loom clip" }))
-    expect(container.querySelector("iframe")).toHaveAttribute(
-      "src",
+    const loom = parseVideoUrl("https://www.loom.com/share/abcdef123456")
+    expect(loom && embedUrl(loom)).toBe(
       "https://www.loom.com/embed/abcdef123456?autoplay=1"
     )
   })

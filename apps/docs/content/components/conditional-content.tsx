@@ -1,99 +1,155 @@
-import { ConditionalContentDefaultDemo } from "@/components/examples/conditional-content/default"
-import { ConditionalContentLabeledDemo } from "@/components/examples/conditional-content/labeled"
-import { ConditionalContentHeaderlessDemo } from "@/components/examples/conditional-content/headerless"
-import { ConditionalContentPlanGatedSectionDemo } from "@/components/examples/conditional-content/plan-gated-section"
+import { ConditionalContentMarkdownDemo } from "@/components/examples/conditional-content/markdown"
+import { ConditionalContentTitleOnlyDemo } from "@/components/examples/conditional-content/title-only"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { ConditionalContentPlayground } from "@/components/playgrounds/conditional-content"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "conditional-content",
   title: "Conditional content",
   description:
-    "带斜纹下沉背景的提示块，用来标记只对部分读者展示的内容。支持标题和受众徽章，视觉上明确区分条件区块。",
+    "A striped sunken block that marks content shown only to some readers, with a header that names the condition and the content on a dashed card. It only draws: it hides and enforces nothing.",
   group: "Components",
+  playground: <ConditionalContentPlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default block",
+      id: "title-only",
+      title: "Title only",
       description:
-        "不传 label 和 audience 时使用默认标题 “Conditional content”；正文直接放在 children 里。",
-      render: <ConditionalContentDefaultDemo />,
-      code: exampleSources["conditional-content/default"],
+        "The description is optional. Leave it out when the title says enough.",
+      render: <ConditionalContentTitleOnlyDemo />,
+      code: exampleSources["conditional-content/title-only"],
     },
     {
-      id: "labeled",
-      title: "Labeled audience",
+      id: "markdown",
+      title: "Markdown blocks",
       description:
-        "label 说明条件，audience 在标题栏右侧渲染为受众徽章，例如 Enterprise plan。",
-      render: <ConditionalContentLabeledDemo />,
-      code: exampleSources["conditional-content/labeled"],
-    },
-    {
-      id: "headerless",
-      title: "Headerless block",
-      description:
-        "label 和 audience 都传 null 时隐藏整个标题栏，只保留斜纹背景和正文。",
-      render: <ConditionalContentHeaderlessDemo />,
-      code: exampleSources["conditional-content/headerless"],
+        "Inside Folium, pass data-folium-flow on ConditionalContentContent so several Markdown blocks get their spacing.",
+      render: <ConditionalContentMarkdownDemo />,
+      code: exampleSources["conditional-content/markdown"],
     },
   ],
-  anatomy: `<ConditionalContent label="Internal only" audience="Enterprise plan">
-  <p>Private notes for this audience.</p>
+  anatomy: `<ConditionalContent aria-labelledby="deploy-humans">
+  <ConditionalContentHeader>
+    <ConditionalContentTitle id="deploy-humans">
+      Humans
+    </ConditionalContentTitle>
+    <ConditionalContentDescription>
+      Visible on the web, not in Markdown
+    </ConditionalContentDescription>
+  </ConditionalContentHeader>
+  <ConditionalContentContent data-folium-flow="">
+    <p>Click Deploy in the dashboard to publish your changes.</p>
+  </ConditionalContentContent>
 </ConditionalContent>`,
   props: [
     {
-      part: "ConditionalContent",
+      part: "Root",
       props: [
         {
-          name: "label",
-          type: "ReactNode | null",
-          default: '"Conditional content"',
-          description: "区块标题；传 null 可隐藏标题栏。",
+          name: "aria-labelledby, aria-label",
+          type: "string",
+          required: true,
+          description:
+            "The type requires one. Point aria-labelledby at the id on Title; use aria-label when there is no visible title.",
         },
         {
-          name: "audience",
-          type: "ReactNode | null",
-          description: "右侧受众徽章，例如 Enterprise plan。",
+          name: "...props",
+          type: 'ComponentProps<"div">',
+          description: 'Sets role="group" unless you pass role.',
+        },
+      ],
+    },
+    {
+      part: "Header",
+      props: [
+        {
+          name: "...props",
+          type: 'ComponentProps<"div">',
+          description: "Spread onto the header container.",
+        },
+      ],
+    },
+    {
+      part: "Title",
+      props: [
+        {
+          name: "...props",
+          type: 'ComponentProps<"div">',
+          description: 'Sets dir="auto" unless you pass dir.',
+        },
+      ],
+    },
+    {
+      part: "Description",
+      props: [
+        {
+          name: "...props",
+          type: 'ComponentProps<"div">',
+          description:
+            'Optional. Sets dir="auto" unless you pass dir.',
+        },
+      ],
+    },
+    {
+      part: "Content",
+      props: [
+        {
+          name: "data-folium-flow",
+          type: "string",
+          description:
+            'Pass "" for Markdown with several blocks; without it, blocks touch inside .folium. Forwarded to the inner element that holds the children.',
         },
         {
-          name: "children",
-          type: "ReactNode",
-          description: "条件内容正文。",
+          name: "...props",
+          type: 'ComponentProps<"div">',
+          description: "Spread onto the card, not the inner element.",
         },
       ],
     },
   ],
-  keys: [{ keys: "—", action: "无键盘交互，作为静态说明块阅读" }],
   stylingHooks: [
-    { name: 'data-slot="conditional-content"', description: "根元素，role=note。" },
-    { name: 'data-slot="conditional-content-header"', description: "标题栏。" },
-    { name: 'data-slot="conditional-content-label"', description: "条件标签。" },
-    { name: 'data-slot="conditional-content-audience"', description: "受众徽章。" },
-    { name: 'data-slot="conditional-content-body"', description: "内容容器。" },
-  ],
-  classNameContract: [
+    { name: "conditional-content", description: "Root block." },
+    { name: "conditional-content-header", description: "Header row." },
+    { name: "conditional-content-title", description: "Condition title." },
     {
-      part: "ConditionalContent",
-      accepts: "width, max-width, margin, placement",
-      guidance: "只改布局。斜纹背景、边框、圆角和内边距由组件决定。",
+      name: "conditional-content-description",
+      description: "Optional description beside the title.",
+    },
+    {
+      name: "conditional-content-content",
+      description: "Dashed card around the content.",
+    },
+    {
+      name: "conditional-content-stroke",
+      description: "The dashed SVG rect.",
+    },
+    {
+      name: "conditional-content-body",
+      description: "Holds the children inside the card.",
     },
   ],
-  accessibility: [
-    "根元素设置 role=\"note\"，让读屏器知道这是补充说明块。",
-    "条件受众要写在可见文字里，不要只靠斜纹背景表达。",
-    "斜纹背景来自语义 token 的重复线性渐变，暗色模式自动切换。",
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+    ],
+  },
   gotchas: [
-    "组件只负责呈现，不会根据用户身份隐藏或显示内容；条件判断必须由上层完成。",
-    "默认标题和受众徽章都是可见文本；如果周围文本已经说明条件，可以传 label={null}。",
-    "不要把这个区块放进表格单元格等受限布局，斜纹背景在小尺寸下会显得杂乱。",
-  ],
-  patterns: [
-    {
-      title: "Plan-gated section",
-      description: "只传 label 不传 audience 时标题栏只显示条件标签；正文再次写明 Enterprise plan，避免只靠徽章表达条件。",
-      render: <ConditionalContentPlanGatedSectionDemo />,
-      code: exampleSources["conditional-content/plan-gated-section"],
-    },
+    "It decides nothing. Check the condition and render the block only for readers who pass it; otherwise they see an empty labeled block.",
+    "There is no icon slot.",
+    "Keep the header out of exported Markdown with whatever attribute your exporter needs (e.g. data-markdown-ignore); props spread on Root, Header, and Content.",
+    "Edge margins of the children are trimmed, so a leading h2 starts at the card padding.",
+    "Nothing clips. Outside .folium, a wide pre or table needs its own scroller.",
+    "A long unbroken string widens a parent that sizes to content (an auto grid track); give that parent min-w-0.",
+    "Description hides when empty, and Content hides when it holds nothing. Whitespace text such as {\" \"} counts as content and draws an empty card.",
+    "Content takes no dangerouslySetInnerHTML; render the HTML in a child.",
+    "Title is not a heading, so blocks do not reach the heading list.",
+    "text-main-weak measures about 3.2:1 on the stripes in light mode, a known token issue; axe reports it as incomplete over a gradient, so tests will not fail.",
   ],
 })

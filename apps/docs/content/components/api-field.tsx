@@ -1,287 +1,202 @@
-import { ApiFieldParameterDemo } from "@/components/examples/api-field/parameter"
-import { ApiFieldResponseDemo } from "@/components/examples/api-field/response"
-import { ApiFieldOptionalDemo } from "@/components/examples/api-field/optional"
-import { ApiFieldNestedParameterDemo } from "@/components/examples/api-field/nested-object-parameter"
-import { ApiFieldResponseConstraintsDemo } from "@/components/examples/api-field/response-constraints"
+import { ApiFieldNestedDemo } from "@/components/examples/api-field/nested"
+import { ApiFieldOpenResponseDemo } from "@/components/examples/api-field/open-response"
+import { ApiFieldParametersDemo } from "@/components/examples/api-field/parameters"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { ApiFieldPlayground } from "@/components/playgrounds/api-field"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "api-field",
   title: "API field",
   description:
-    "API 参数或响应字段卡片：Header 放字段名、类型和 Badge，Description 写说明，多个 Footer strip 放默认值和约束，子字段用 Collapsible 折叠展示。",
+    "A card for one API parameter or response field: name, type, badges, description, footer strips (Chin) for rules and details, and a disclosure for its child fields.",
   group: "Components",
+  playground: <ApiFieldPlayground />,
   examples: [
     {
-      id: "parameter",
-      title: "Request parameter",
+      id: "parameters",
+      title: "Parameters",
       description:
-        "字段名用 mono code，类型放旁边，Badge 通过 ApiFieldBadges 排列；Footer 可重复多条；子字段放进 Collapsible 触发器。",
-      render: <ApiFieldParameterDemo />,
-      code: exampleSources["api-field/parameter"],
+        "Request parameters with their location in the type, a rule badge in ApiFieldChin, and a deprecated badge.",
+      render: <ApiFieldParametersDemo />,
+      code: exampleSources["api-field/parameters"],
     },
     {
-      id: "response",
-      title: "Response field",
+      id: "nested",
+      title: "Nested fields",
       description:
-        "响应字段用多个 ApiFieldFooter strip 分别展示枚举值和只读约束；每条 strip 自带顶部分隔线与 muted 底色。",
-      render: <ApiFieldResponseDemo />,
-      code: exampleSources["api-field/response"],
+        "A field with child fields. The summary lists their names, and the trigger opens them on a special-gray surface.",
+      render: <ApiFieldNestedDemo />,
+      code: exampleSources["api-field/nested"],
     },
     {
-      id: "optional",
-      title: "Optional field",
+      id: "open-response",
+      title: "Open response field",
       description:
-        "没有子字段和折叠面板时，只保留 Header、Description 和一条 Footer 即可。",
-      render: <ApiFieldOptionalDemo />,
-      code: exampleSources["api-field/optional"],
+        "A response field that starts open with defaultOpen. ApiFieldClose at the bottom folds it back.",
+      render: <ApiFieldOpenResponseDemo />,
+      code: exampleSources["api-field/open-response"],
     },
   ],
-  anatomy: `<ApiField>
-  <ApiFieldHeader>
-    <ApiFieldName>cursor</ApiFieldName>
-    <ApiFieldType>string</ApiFieldType>
-    <ApiFieldBadges><Badge size="small">Optional</Badge></ApiFieldBadges>
-  </ApiFieldHeader>
-  <ApiFieldDescription>Field description.</ApiFieldDescription>
-  <ApiFieldFooter>
-    <ApiFieldMeta label="Default">null</ApiFieldMeta>
-  </ApiFieldFooter>
-  <ApiFieldDisclosure>
-    <ApiFieldDisclosureTrigger>Show child fields</ApiFieldDisclosureTrigger>
-    <ApiFieldDisclosureContent>
-      <ApiFieldChildren>
-        <ApiField>...</ApiField>
-      </ApiFieldChildren>
-    </ApiFieldDisclosureContent>
-  </ApiFieldDisclosure>
-</ApiField>`,
+  anatomy: `<ApiFieldList>
+  <ApiField>
+    <ApiFieldCard>
+      <ApiFieldContent>
+        <ApiFieldHeader>
+          <ApiFieldName>
+            redirects<ApiFieldRequired>required</ApiFieldRequired>
+          </ApiFieldName>
+          <ApiFieldType>object[], Body</ApiFieldType>
+          <ApiFieldBadges>
+            <Badge variant="warning" size="small">Deprecated</Badge>
+          </ApiFieldBadges>
+        </ApiFieldHeader>
+        <ApiFieldDescription>
+          Redirects to apply on publish.
+        </ApiFieldDescription>
+      </ApiFieldContent>
+      <ApiFieldChin>
+        <Badge variant="secondary" size="small">Max 500 items</Badge>
+      </ApiFieldChin>
+      <ApiFieldSummary>
+        <ApiFieldNames>source*, destination*, permanent</ApiFieldNames>
+        <ApiFieldTrigger>Show 3 children</ApiFieldTrigger>
+      </ApiFieldSummary>
+    </ApiFieldCard>
+    <ApiFieldPanel aria-label="Children of redirects">
+      <ApiFieldList>{/* one ApiField per child */}</ApiFieldList>
+      <ApiFieldClose>Hide redirects</ApiFieldClose>
+    </ApiFieldPanel>
+  </ApiField>
+</ApiFieldList>`,
   props: [
     {
-      part: "ApiField",
+      part: "Root",
       props: [
         {
-          name: "className",
-          type: "string",
-          description: "只接受布局类；卡片边框、圆角、底色和阴影由组件控制。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldHeader",
-      props: [
-        {
-          name: "className",
-          type: "string",
-          description: "横向排列并自动换行；只接受布局类。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldName",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "参数或字段名，渲染为 <code> 并使用 14px mono。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldType",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "类型文本，使用 13px mono 和 muted 色。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldBadges",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "Badge 等状态标签容器；通常是 <Badge size=\"small\">。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldDescription",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "字段说明正文，14px muted。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldFooter",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description:
-            "底部信息条，可重复多条；每条带顶部分隔线和 muted 底色，常用于默认值、约束或枚举。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldMeta",
-      props: [
-        {
-          name: "label",
-          type: "ReactNode",
-          description: "必填。信息标签，例如 Default、Enum、Read only。",
-        },
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "信息值，使用 13px mono 前景色。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldDisclosure",
-      props: [
-        {
-          name: "open / defaultOpen",
+          name: "open, defaultOpen",
           type: "boolean",
           default: "false",
-          description: "受控或非受控展开状态，透传 Collapsible。",
+          description:
+            "Opens this field's children only; each level has its own state. Pair open with onOpenChange.",
         },
         {
           name: "onOpenChange",
           type: "(open, eventDetails) => void",
-          description: "展开变化回调，保留 Base UI eventDetails。",
-        },
-      ],
-    },
-    {
-      part: "ApiFieldDisclosureTrigger",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "触发器文字，例如 Show 1 child field；左侧自动带旋转箭头。",
-        },
-        {
-          name: "render",
-          type: "ReactElement | function",
           description:
-            "默认 render 到 Button ghost/small；替换成非按钮元素时传 nativeButton={false}。",
+            "Runs before the change, so eventDetails.cancel() keeps the state.",
+        },
+        {
+          name: "disabled",
+          type: "boolean",
+          description: "Disables the trigger and close buttons.",
+        },
+        {
+          name: "ref",
+          type: "Ref<HTMLElement>",
+          description:
+            "An li inside List, a div outside it.",
         },
       ],
     },
     {
-      part: "ApiFieldDisclosureContent",
+      part: "Panel",
       props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "展开面板内容，默认带顶部分隔线和 p-2 容器。",
+          name: "keepMounted",
+          type: "boolean",
+          default: "false",
+          description: "Keeps children in the DOM while closed.",
+        },
+        {
+          name: "hiddenUntilFound",
+          type: "boolean",
+          default: "false",
+          description:
+            "Children stay in the HTML, and find in page opens the field.",
+        },
+        {
+          name: "aria-label",
+          type: "string",
+          description:
+            "Names the group of children. Focus moves here after Trigger.",
         },
       ],
     },
     {
-      part: "ApiFieldChildren",
+      part: "Required",
       props: [
         {
           name: "children",
-          type: "ReactNode",
-          description: "子字段容器，纵向排列多个 ApiField。",
+          type: "string",
+          description:
+            "The word screen readers hear; Mentha draws the asterisk.",
         },
       ],
     },
   ],
   keys: [
-    { keys: "Tab", action: "聚焦 ApiFieldDisclosureTrigger" },
-    { keys: "Enter / Space", action: "展开或收起子字段" },
-    { keys: "Tab", action: "进入展开后的子字段内容" },
+    {
+      keys: "Enter Space on Trigger",
+      action: "Opens the children and focuses their group",
+    },
+    {
+      keys: "Enter Space on Close",
+      action: "Closes the children and focuses Trigger, scrolled back into view",
+    },
+    {
+      keys: "aria-label on Panel",
+      action:
+        "Names the group of children; set it on every Panel",
+    },
   ],
   stylingHooks: [
-    { name: 'data-slot="api-field"', description: "卡片根元素。" },
-    { name: 'data-slot="api-field-header"', description: "字段名、类型和 Badge 的横向容器。" },
-    { name: 'data-slot="api-field-name"', description: "字段名 code 元素。" },
-    { name: 'data-slot="api-field-type"', description: "类型文本。" },
-    { name: 'data-slot="api-field-badges"', description: "状态 Badge 容器。" },
-    { name: 'data-slot="api-field-description"', description: "字段说明。" },
-    { name: 'data-slot="api-field-footer"', description: "底部信息条。" },
-    { name: 'data-slot="api-field-meta"', description: "标签加值的 meta 组合。" },
-    { name: 'data-component="api-field-disclosure"', description: "子字段折叠容器（保留 Collapsible 的 data-slot=\"collapsible\"）。" },
-    { name: 'data-component="api-field-disclosure-trigger"', description: "子字段折叠触发按钮（保留 Button 的 data-slot=\"button\"）。" },
-    { name: 'data-component="api-field-disclosure-content"', description: "Collapsible 动画面板（保留 data-slot=\"collapsible-content\"）。" },
-    { name: 'data-slot="api-field-children"', description: "子字段列表容器。" },
-    { name: "data-panel-open", description: "触发器展开状态，箭头据此旋转 90 度。" },
-    { name: "--collapsible-panel-height", description: "Collapsible 面板高度动画变量。" },
+    { name: "api-field-list", description: "List of sibling fields." },
+    { name: "api-field", description: "One field level." },
+    { name: "api-field-card", description: "Surface around name, type, and description." },
+    { name: "api-field-content", description: "Padded content." },
+    { name: "api-field-header", description: "Name, type, and badges row." },
+    { name: "api-field-name", description: "Field name code." },
+    { name: "api-field-required", description: "Required asterisk." },
+    { name: "api-field-type", description: "Type and location." },
+    { name: "api-field-badges", description: "Badges at the end of the row." },
+    { name: "api-field-description", description: "Field description." },
+    { name: "api-field-chin", description: "Rule and detail strips." },
+    { name: "api-field-summary", description: "Child names and trigger row." },
+    { name: "api-field-names", description: "Child names preview." },
+    { name: "api-field-trigger", description: "Opens the children." },
+    { name: "api-field-panel", description: "Group of child fields." },
+    { name: "api-field-close", description: "Closes the children." },
+    { name: "data-open", description: "Present on an open api-field." },
   ],
-  classNameContract: [
-    {
-      part: "ApiField",
-      accepts: "width, max-w-*, margin, placement",
-      guidance: "只改卡片在页面中的布局；边框、圆角、阴影和内容分段由组件控制。",
-    },
-    {
-      part: "ApiFieldHeader",
-      accepts: "layout, wrap, gap-*, margin",
-      guidance: "类型和 Badge 的字号、颜色由子组件决定。",
-    },
-    {
-      part: "ApiFieldName / ApiFieldType / ApiFieldDescription",
-      accepts: "layout classes only",
-      guidance: "字号、mono 字体、颜色和内边距固定。",
-    },
-    {
-      part: "ApiFieldBadges",
-      accepts: "margin, placement, gap-*",
-      guidance: "常用 ml-auto 把 Badge 推到行尾；Badge 样式由 Badge variant/size 控制。",
-    },
-    {
-      part: "ApiFieldFooter",
-      accepts: "layout, gap-*, padding",
-      guidance: "底色、顶部分隔线和字号由组件控制。",
-    },
-    {
-      part: "ApiFieldDisclosureTrigger",
-      accepts: "width, justify-*, margin",
-      guidance:
-        "使用 Button ghost/small，高度、字号、内边距和颜色都由 Button 决定；className 只改布局，如 w-full justify-start。图标尺寸和旋转由组件控制。",
-    },
-    {
-      part: "ApiFieldDisclosureContent / ApiFieldChildren",
-      accepts: "layout classes only",
-      guidance: "面板高度动画和内边距由 Collapsible 与组件控制，不要覆盖 height 变量。",
-    },
-  ],
-  accessibility: [
-    "字段名渲染为 <code>，类型与说明保持独立节点；辅助技术可以分块读取字段名、类型和描述。",
-    "ApiFieldDisclosureTrigger 基于 CollapsibleTrigger 渲染为原生 Button，自动维护 aria-expanded 和 aria-controls。",
-    "展开箭头 aria-hidden，不进入按钮可访问名称；按钮文字应说明将展开什么，例如 Show 1 child field。",
-    "Badge 传递状态文字而不是只靠颜色；Required、Optional、Deprecated 等词本身可读。",
-    "Footer 的 label 与值在同一个 ApiFieldMeta 中；多组信息按从上到下阅读顺序排列。",
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+      {
+        part: "List",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+    ],
+  },
   gotchas: [
-    "ApiFieldDisclosureTrigger 默认 render 到 Button，按钮自带 variant/size；若传自定义 render 到非按钮元素，必须传 nativeButton={false}。",
-    "卡片根元素设置了 overflow-hidden 来裁切圆角；展开内容不要使用负 margin 溢出卡片。",
-    "每条 ApiFieldFooter 都是独立 strip，自带 border-t 和 muted 背景；不需要再手动加分隔线。",
-    "子字段必须放在 ApiFieldChildren 里并在外层用 ApiFieldDisclosureContent 包住，才能获得 Collapsible 的高度动画。",
-    "Badge 从 @minthe/ui/badge 引入并放进 ApiFieldBadges；ApiField 不内置状态变体，避免把 API 语义写死在组件里。",
-  ],
-  patterns: [
-    {
-      title: "Nested object parameter",
-      description: "有子字段的参数把子 ApiField 放进 ApiFieldChildren，用触发器描述数量。",
-      render: <ApiFieldNestedParameterDemo />,
-      code: exampleSources["api-field/nested-object-parameter"],
-    },
-    {
-      title: "Response constraints",
-      description: "响应字段用多条 Footer strip 拆开格式、只读等约束，保持每行一件事。",
-      render: <ApiFieldResponseConstraintsDemo />,
-      code: exampleSources["api-field/response-constraints"],
-    },
+    "Each Root holds one level. Nest by rendering an ApiFieldList of ApiFields inside Panel.",
+    "Side-by-side fields, as in MDX, can skip List: each Root renders a div and gets the 6px gap. Use List for a real group, such as children inside Panel, so screen readers hear a list.",
+    "Use hiddenUntilFound for small hand-written fields; leave it off for large schemas so children mount on first open.",
+    "Printing opens only panels already in the DOM (keepMounted or hiddenUntilFound); a lazy closed panel prints the child names.",
+    "ApiField does not read the URL hash. Drive open yourself to open the ancestors of a linked field.",
+    "Put the location in Type's text, like object[], Body. There is no location part.",
+    "Beta and Deprecated are icon-only Badges with size inline and an aria-label. Beta is color violet type color; without type color it renders gray. Gray label badges are color gray type color.",
+    "Text lines in Chin take the full width; badges flow in a row.",
+    "Names is aria-hidden because Trigger's count already reaches screen readers. With several fields on a page, add the parent name in an sr-only span inside Trigger.",
+    "A oneOf switch or other control goes first inside Panel, before the List.",
+    "Name, Type, and Names stay left to right in RTL layouts.",
+    "The card is surface-1 with shadow-weak-no-inset, the children chin is surface-0, and an open field wraps its card and children in special-gray, which stacks, so it darkens with each nested level.",
   ],
 })

@@ -1,175 +1,117 @@
-import { EmbedLinkCardDemo } from "@/components/examples/embed/link-card"
-import { EmbedFileCardDemo } from "@/components/examples/embed/file-card"
-import { EmbedExternalLinkDemo } from "@/components/examples/embed/external-link"
-import { EmbedDownloadableFileCardDemo } from "@/components/examples/embed/downloadable-file-card"
+import { EmbedBrokenDemo } from "@/components/examples/embed/broken"
+import { EmbedFileDemo } from "@/components/examples/embed/file"
+import { EmbedLinkDemo } from "@/components/examples/embed/link"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { EmbedPlayground } from "@/components/playgrounds/embed"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "embed",
   title: "Embed",
   description:
-    "链接卡片和文件卡片的低层组合件：Embed 作为容器，可渲染成 div 或通过 render 换成链接；其余部分负责图标、标题、描述、元信息和尾部操作。",
+    "Low-level parts for a link or file card. It has no logic: it does not fetch previews, read file sizes, or detect broken links.",
   group: "Components",
+  playground: <EmbedPlayground />,
   examples: [
     {
-      id: "link-card",
-      title: "Link card",
+      id: "link",
+      title: "Link preview",
       description:
-        "链接卡片用 render={<a href />} 加 interactive 获得悬停和焦点环；EmbedAction 只是视觉容器。",
-      render: <EmbedLinkCardDemo />,
-      code: exampleSources["embed/link-card"],
+        "The whole card is the link. Pass a thumbnail image, or an icon when the page has none.",
+      render: <EmbedLinkDemo />,
+      code: exampleSources["embed/link"],
     },
     {
-      id: "file-card",
-      title: "File card",
+      id: "file",
+      title: "File download",
       description:
-        "文件卡片保留普通 div，不假装可点击，用 meta 展示大小和格式。",
-      render: <EmbedFileCardDemo />,
-      code: exampleSources["embed/file-card"],
+        "It shows a file tile, the name, the type and size, and a download icon. The card link downloads the file.",
+      render: <EmbedFileDemo />,
+      code: exampleSources["embed/file"],
     },
     {
-      id: "external-link",
-      title: "External link",
+      id: "broken",
+      title: "Unavailable",
       description:
-        "外链同样通过 render 渲染为锚点，并用 target=\"_blank\" 与 rel=\"noreferrer\" 标注新窗口打开。",
-      render: <EmbedExternalLinkDemo />,
-      code: exampleSources["embed/external-link"],
+        "broken fades the card. Leave out the link and say what happened.",
+      render: <EmbedBrokenDemo />,
+      code: exampleSources["embed/broken"],
     },
   ],
-  anatomy: `<Embed interactive render={<a href="/docs" />}>
-  <EmbedIcon><FileText /></EmbedIcon>
+  anatomy: `<Embed>
   <EmbedContent>
-    <EmbedTitle>Getting started</EmbedTitle>
-    <EmbedDescription>A short description of the target.</EmbedDescription>
-    <EmbedMeta>minthe.dev/docs</EmbedMeta>
+    <EmbedTitle>
+      <EmbedLink href="https://mentha.com/brand">Mentha brand guidelines</EmbedLink>
+    </EmbedTitle>
+    <EmbedDescription>mentha.com/brand</EmbedDescription>
   </EmbedContent>
-  <EmbedAction><ArrowUpRight /></EmbedAction>
+  <EmbedThumbnail>
+    <img alt="" src={thumbnail} />
+  </EmbedThumbnail>
+</Embed>
+
+<Embed>
+  <EmbedTile />
+  <EmbedContent>
+    <EmbedTitle>
+      <EmbedLink download href="/guide.pdf">mentha-brand-guide.pdf</EmbedLink>
+    </EmbedTitle>
+    <EmbedMeta>
+      <EmbedKind>PDF file</EmbedKind>
+      2.4 MB
+    </EmbedMeta>
+  </EmbedContent>
+  <EmbedIcon>
+    <DownloadIcon />
+  </EmbedIcon>
 </Embed>`,
   props: [
     {
-      part: "Embed",
+      part: "Root",
       props: [
         {
-          name: "render",
-          type: "ReactElement | render function",
-          description:
-            "Base UI render prop，用来把容器换成 a 或路由 Link；传入可访问元素时不需要 nativeButton。",
-        },
-        {
-          name: "interactive",
+          name: "broken",
           type: "boolean",
           default: "false",
-          description: "启用悬停背景和 focus-visible 焦点环，通常与 render 成链接一起使用。",
+          description:
+            'Fades the card to 65% opacity. Pass short "unavailable" text yourself and leave out Link.',
         },
       ],
     },
     {
-      part: "EmbedIcon",
+      part: "Link",
       props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "40px 图标容器，图标自动 16px，可放 lucide 图标或缩略图。",
+          name: "...props",
+          type: 'ComponentProps<"a">',
+          description:
+            "Spread onto the a stretched over the card, including href.",
         },
-      ],
-    },
-    {
-      part: "EmbedContent",
-      props: [
         {
-          name: "children",
-          type: "ReactNode",
-          description: "纵向内容列，自动占满剩余宽度并允许截断。",
-        },
-      ],
-    },
-    {
-      part: "EmbedTitle",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "单行截断的标题文字。",
-        },
-      ],
-    },
-    {
-      part: "EmbedDescription",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "最多两行的描述文本。",
-        },
-      ],
-    },
-    {
-      part: "EmbedMeta",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "域名、文件大小或格式等次要信息。",
-        },
-      ],
-    },
-    {
-      part: "EmbedAction",
-      props: [
-        {
-          name: "children",
-          type: "ReactNode",
-          description: "尾部视觉操作区，通常放箭头或外链图标。",
+          name: "render",
+          type: "ReactElement",
+          description: "A router link, e.g. render={<NextLink href=\"/x\" />}.",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "Tab", action: "聚焦链接卡片（当根元素是 a / Link）" },
-    { keys: "Enter", action: "打开链接卡片的地址" },
-  ],
-  stylingHooks: [
-    { name: 'data-slot="embed"', description: "根元素，带 group/embed。" },
-    { name: 'data-interactive', description: "启用 interactive 时存在。" },
-    { name: 'data-slot="embed-icon"', description: "左侧图标容器。" },
-    { name: 'data-slot="embed-content"', description: "中间内容列。" },
-    { name: 'data-slot="embed-title"', description: "标题。" },
-    { name: 'data-slot="embed-description"', description: "描述。" },
-    { name: 'data-slot="embed-meta"', description: "元信息。" },
-    { name: 'data-slot="embed-action"', description: "右侧操作区。" },
-  ],
-  classNameContract: [
-    {
-      part: "Embed",
-      accepts: "width, max-width, margin, placement",
-      guidance: "只改布局和尺寸。背景、边框、圆角、阴影由组件决定。",
-    },
-    {
-      part: "EmbedContent",
-      accepts: "flex, min-width, gap",
-      guidance: "通常不需要修改；不要覆盖 truncate / min-w-0 负责的截断行为。",
-    },
-  ],
-  accessibility: [
-    "链接卡片必须通过 render 渲染为真正的 <a> 或路由 Link，保留 href 和键盘可达性。",
-    "interactive 只负责视觉悬停和焦点环，不会自己添加链接语义或 href。",
-    "不要在链接根元素内部再放 button 或嵌套 a，浏览器不允许交互元素嵌套。",
-    "文件卡片不可点击时保持 div 根元素，不要假装可点击；需要下载时改用真实链接或按钮。",
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["w-*", "min-w-*", "max-w-*", "m-*", "order-*", "self-*", "col-*"],
+        lookWith: [],
+      },
+    ],
+  },
   gotchas: [
-    "Embed 使用 Base UI useRender，让 render 的属性和内部 className 正确合并；render 不是 button，因此不需要 nativeButton。",
-    "EmbedAction 是视觉容器，不是按钮；箭头图标建议加 aria-hidden=\"true\"。",
-    "EmbedTitle 默认白空间 truncate，长链接需要给父容器宽度或 max-width。",
-    "文件卡片没有内置下载逻辑，需要下载时用 render 换成带 download 属性的 a。",
-  ],
-  patterns: [
-    {
-      title: "Downloadable file card",
-      description:
-        "文件卡片用 render 渲染成带 download 的链接，interactive 提供悬停反馈。",
-      render: <EmbedDownloadableFileCardDemo />,
-      code: exampleSources["embed/downloadable-file-card"],
-    },
+    "Without a thumbnail image, pass an icon as the child of Thumbnail; it is sized to 20px and colored.",
+    "The tile radius follows --mint-border-radius but caps at 4px, and the card's inline-start corners follow the tile.",
+    "Hover and focus turn on only when the card holds a Link. Text under the link cannot be selected with the mouse.",
+    "Icon is aria-hidden with no click of its own; the card link does the action, so the link name must say what happens.",
+    "The card grows up to 720px. Title and second line are cut to one line, so add a title attribute when names run long.",
+    "Inside .folium, title and second line take the surrounding size; Meta stays 14/20.",
   ],
 })

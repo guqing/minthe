@@ -13,7 +13,8 @@ describe("Frame", () => {
     const frame = document.querySelector('[data-slot="frame"]')
     expect(frame?.tagName).toBe("FIGURE")
     const content = document.querySelector('[data-slot="frame-content"]')
-    expect(content).toHaveClass("bg-muted", "border-border")
+    expect(content?.className).toContain("rounded-[calc(var(--corner-box-10)-4px)]")
+    expect(content?.className).toContain("p-3")
     expect(content).toContainElement(screen.getByTestId("example"))
 
     const caption = screen.getByText("Dashboard overview")

@@ -1,130 +1,165 @@
-import { MiddleTruncationDefaultDemo } from "@/components/examples/middle-truncation/default"
-import { MiddleTruncationEllipsisDemo } from "@/components/examples/middle-truncation/ellipsis"
-import { MiddleTruncationListDemo } from "@/components/examples/middle-truncation/list"
-import { MiddleTruncationIdentifierDemo } from "@/components/examples/middle-truncation/identifier-display"
-import { MiddleTruncationDenseKeyListDemo } from "@/components/examples/middle-truncation/dense-key-list"
+import { MiddleTruncationFileListDemo } from "@/components/examples/middle-truncation/file-list"
+import { MiddleTruncationIdentifiersDemo } from "@/components/examples/middle-truncation/identifiers"
+import { MiddleTruncationTooltipDemo } from "@/components/examples/middle-truncation/tooltip"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { MiddleTruncationPlayground } from "@/components/playgrounds/middle-truncation"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "middle-truncation",
   title: "Middle truncation",
   description:
-    "单行中间截断文本：保留开头和结尾的可见字符，中间用省略号替换；悬停 title 显示完整值。",
+    "One line of text cut in the middle, so the start and the end stay visible: `invoice-hist…-final.tsx`.",
   group: "Components",
+  playground: <MiddleTruncationPlayground />,
   examples: [
     {
-      id: "default",
-      title: "Default",
+      id: "file-list",
+      title: "File list",
       description:
-        "按字符数截断：start 和 end 分别保留开头和结尾的字符，超出阈值时插入省略号。",
-      render: <MiddleTruncationDefaultDemo />,
-      code: exampleSources["middle-truncation/default"],
+        "In a flex row, the text takes the space left after the icon and the size, and keeps both ends of the file name.",
+      render: <MiddleTruncationFileListDemo />,
+      code: exampleSources["middle-truncation/file-list"],
     },
     {
-      id: "ellipsis",
-      title: "Custom ellipsis",
+      id: "identifiers",
+      title: "Keys, emails, and URLs",
       description:
-        "ellipsis 可替换省略号文本；长度未超过 start + end + ellipsis 时保持原样。",
-      render: <MiddleTruncationEllipsisDemo />,
-      code: exampleSources["middle-truncation/ellipsis"],
+        "Type classes work as is: the cut is measured on the rendered text, so mono keys and emails need nothing extra.",
+      render: <MiddleTruncationIdentifiersDemo />,
+      code: exampleSources["middle-truncation/identifiers"],
     },
     {
-      id: "list",
-      title: "Key list",
+      id: "tooltip",
+      title: "Tooltip only when cut",
       description:
-        "长 API key 和路径放在 mono 容器中，只截断字符串本身，字体和颜色继承父元素。",
-      render: <MiddleTruncationListDemo />,
-      code: exampleSources["middle-truncation/list"],
+        "onTruncatedChange reports the cut, so the tooltip with the full text opens only when the text is cut.",
+      render: <MiddleTruncationTooltipDemo />,
+      code: exampleSources["middle-truncation/tooltip"],
     },
   ],
-  anatomy: `<MiddleTruncation
-  value="sk_sample_51H8xQ2eZvKYlo2C9p4nR7tW3yB6vM1q"
-  start={8}
-  end={8}
-  ellipsis="…"
-/>`,
+  anatomy: `<div className="flex items-center gap-2">
+  <FileIcon className="size-4 shrink-0" />
+  <MiddleTruncation className="text-14-regular text-text-main-strong">
+    {file.path}
+  </MiddleTruncation>
+  <span className="ms-auto shrink-0">{file.size}</span>
+</div>`,
   props: [
     {
       part: "MiddleTruncation",
       props: [
         {
-          name: "value",
+          name: "children",
           type: "string",
-          description: "必填。要显示的完整字符串。",
+          required: true,
+          description: "The full text. Plain string only.",
         },
         {
-          name: "start",
-          type: "number",
-          default: "8",
-          description: "开头保留的字符数；负数按 0 处理，正小数向下取整。",
-        },
-        {
-          name: "end",
-          type: "number",
-          default: "8",
-          description: "结尾保留的字符数；负数按 0 处理，正小数向下取整。",
-        },
-        {
-          name: "ellipsis",
-          type: "string",
-          default: '"…"',
-          description: "替换中间部分的省略号文本。",
-        },
-        {
-          name: "title",
-          type: "string",
-          description: "悬停提示；未传时在截断状态下自动使用完整 value。",
+          name: "onTruncatedChange",
+          type: "(truncated: boolean) => void",
+          description:
+            "Fires when the cut appears or goes away, and with true on mount if already cut. A new callback does not re-send the state; remount with key.",
         },
         {
           name: "className",
           type: "string",
-          description: "只接受布局类；字体、颜色继承父元素。",
+          description: "Lands on the root span.",
+        },
+        {
+          name: "...props",
+          type: 'ComponentProps<"span">',
+          description: 'Spread onto the root. dir defaults to "auto".',
+        },
+      ],
+    },
+    {
+      part: "MiddleTruncationScript",
+      props: [
+        {
+          name: "nonce",
+          type: "string",
+          description: "For apps with a strict CSP.",
         },
       ],
     },
   ],
-  keys: [
-    { keys: "—", action: "文本本身不可聚焦，也不拦截键盘操作" },
-    { keys: "Tab", action: "只跳过或进入外层包裹的可交互元素" },
-  ],
   stylingHooks: [
-    { name: 'data-slot="middle-truncation"', description: "span 根元素。" },
-    { name: "data-truncated", description: "发生截断时存在。" },
-    { name: "whitespace-nowrap", description: "强制单行显示。" },
-    { name: "title", description: "截断时提供完整值悬停提示。" },
-  ],
-  classNameContract: [
+    { name: "middle-truncation", description: "Root span." },
     {
-      part: "MiddleTruncation",
-      accepts: "width, max-w-*, margin, placement, align-*",
-      guidance:
-        "只改布局和宽度。字号、字体和颜色继承父元素；不要用 className 改 white-space 或 text-overflow。",
+      name: "data-truncated",
+      description: "Present while the text is cut.",
+    },
+    {
+      name: "data-measured",
+      description:
+        "Present once measured; before that, server-rendered text shows an end ellipsis.",
+    },
+    {
+      name: "inner spans",
+      description:
+        "Have no styling hook of their own: restyling them throws off the measurement.",
     },
   ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "MiddleTruncation",
+        accepts: [
+          "w-*",
+          "min-w-*",
+          "max-w-*",
+          "m-*",
+          "order-*",
+          "self-*",
+          "col-*",
+          "text-1*",
+          "text-h*",
+          "text-text-*",
+          "font-*",
+          "tracking-*",
+          "uppercase",
+          "lowercase",
+          "capitalize",
+          "normal-case",
+          "tabular-nums",
+          "align-*",
+        ],
+        lookWith: [],
+      },
+    ],
+  },
   accessibility: [
-    "组件渲染的是截断后的可见文本；屏幕阅读器默认读到的也是截断文本，需要完整值时可给外层提供 aria-label 或配合复制按钮。",
-    "title 提供鼠标悬停提示，但不是唯一的无障碍手段；关键标识符应同时提供完整值或可复制入口。",
-    "截断阈值按字符数计算，不依赖屏幕宽度；不同用户看到的保留字符数一致。",
+    "Screen readers, copy, find-in-page, and textContent get the full string; the ellipsis is not announced. Do not add an aria-label or title with the same text.",
   ],
   gotchas: [
-    "只有 value.length > start + end + ellipsis.length 时才截断；刚好等于阈值时保持原样。",
-    "这是字符数截断，不做像素测量；容器很窄时仍可能被父级 overflow 或 CSS 再次裁切。",
-    "title 只在截断时自动补全；传入自定义 title 会始终使用你的值。",
-    "start 或 end 为 0 时对应一侧不保留；两者都为 0 时只剩省略号。",
+    "Give it a width limit. In a flex row it shrinks on its own (no min-w-0 needed); in a block it fills at most its parent. With unlimited room it shows the whole string.",
+    'It is a Client Component: onTruncatedChange needs a "use client" caller. Without that prop it renders from Server Components.',
+    'The cut splits the width evenly and never splits a grapheme. There is no "keep the extension" or "keep N characters" option.',
+    "Full-text tooltip only when cut: keep onTruncatedChange in state and pass disabled={!truncated} to the tooltip root. The trigger is the interactive parent, not the text.",
+    "Hidden containers keep their last cut and re-measure when shown; late web fonts re-measure on their own.",
+    "Each visible instance costs about 4 µs per resize frame. Virtualize or use content-visibility: auto for thousands.",
+    "The root is an inline grid with clipped overflow and the cut is measured against it, so display, overflow, wrapping, and end-ellipsis classes are refused; wrap it to lay it out differently. Type, color, tracking, case, placement, and width classes are fine.",
   ],
   patterns: [
     {
-      title: "Identifier display",
-      description: "API key、令牌和长路径适合中间截断；保留前后缀便于用户辨认。",
-      render: <MiddleTruncationIdentifierDemo />,
-      code: exampleSources["middle-truncation/identifier-display"],
-    },
-    {
-      title: "Dense key list",
-      description: "列表里每行保持单行，父容器负责 min-w-0 和字体样式。",
-      render: <MiddleTruncationDenseKeyListDemo />,
-      code: exampleSources["middle-truncation/dense-key-list"],
+      title: "Full text in a tooltip only when cut",
+      description:
+        "Keep the truncated state and disable the tooltip when the text fits.",
+      code: `"use client";
+
+const [truncated, setTruncated] = useState(false);
+
+<Tooltip disabled={!truncated}>
+  <TooltipTrigger render={<Link href={url} />}>
+    <MiddleTruncation onTruncatedChange={setTruncated}>
+      {branch}
+    </MiddleTruncation>
+  </TooltipTrigger>
+  <TooltipContent>{branch}</TooltipContent>
+</Tooltip>;`,
     },
   ],
 })

@@ -1,7 +1,27 @@
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { beforeEach, describe, expect, it, vi } from "vitest"
-import { Mermaid } from "./mermaid"
+import {
+  Mermaid,
+  MermaidActions,
+  MermaidCanvas,
+  MermaidDialogCanvas,
+  MermaidDialogClose,
+  MermaidDialogHeader,
+  MermaidDialogRoot,
+  MermaidDialogTitle,
+  MermaidDialogToolbar,
+  MermaidDialogZoom,
+  MermaidDialogZoomLevel,
+  MermaidError,
+  MermaidErrorMessage,
+  MermaidExpand,
+  MermaidHeader,
+  MermaidLabel,
+  MermaidTitle,
+  MermaidZoomIn,
+  MermaidZoomOut,
+} from "./mermaid"
 
 const mermaidMock = vi.hoisted(() => ({
   initialize: vi.fn(),
@@ -10,7 +30,48 @@ const mermaidMock = vi.hoisted(() => ({
 
 vi.mock("mermaid", () => ({ default: mermaidMock }))
 
-const sampleCode = "graph TD\n  A[Start] --> B[End]"
+const source = "graph TD\n  A[Start] --> B[End]"
+
+function Demo() {
+  return (
+    <Mermaid source={source}>
+      <MermaidHeader>
+        <MermaidTitle>Release flow</MermaidTitle>
+        <MermaidActions>
+          <MermaidZoomOut>
+            <MermaidLabel>Zoom out</MermaidLabel>
+          </MermaidZoomOut>
+          <MermaidZoomIn>
+            <MermaidLabel>Zoom in</MermaidLabel>
+          </MermaidZoomIn>
+          <MermaidExpand>
+            <MermaidLabel>Open full screen</MermaidLabel>
+          </MermaidExpand>
+        </MermaidActions>
+      </MermaidHeader>
+      <MermaidCanvas aria-label="Release flow" />
+      <MermaidError>
+        This diagram could not be rendered.
+        <MermaidErrorMessage />
+      </MermaidError>
+      <MermaidDialogRoot>
+        <MermaidDialogHeader>
+          <MermaidDialogTitle>Release flow</MermaidDialogTitle>
+          <MermaidDialogClose>
+            <MermaidLabel>Close</MermaidLabel>
+          </MermaidDialogClose>
+        </MermaidDialogHeader>
+        <MermaidDialogCanvas aria-label="Release flow">
+          <MermaidDialogToolbar>
+            <MermaidDialogZoom>
+              <MermaidDialogZoomLevel />
+            </MermaidDialogZoom>
+          </MermaidDialogToolbar>
+        </MermaidDialogCanvas>
+      </MermaidDialogRoot>
+    </Mermaid>
+  )
+}
 
 beforeEach(() => {
   mermaidMock.initialize.mockReset()
@@ -21,111 +82,88 @@ beforeEach(() => {
 })
 
 describe("Mermaid", () => {
-  it("shows the source fallback before the diagram renders", () => {
-    render(<Mermaid code={sampleCode} title="Flow" />)
+  it("renders the source into a named card and canvas", async () => {
+    const { container } = render(<Demo />)
 
-    expect(screen.getByText("Flow")).toBeInTheDocument()
-    const source = document.querySelector('[data-slot="mermaid-source"]')
-    expect(source).toHaveTextContent("graph TD")
-    expect(
-      document.querySelector('[data-slot="mermaid"]')
-    ).toHaveAttribute("data-state", "pending")
-  })
-
-  it("renders the diagram with the mermaid library", async () => {
-    const { container } = render(<Mermaid code={sampleCode} title="Flow" />)
-
+    expect(screen.getByText("Release flow")).toHaveAttribute(
+      "data-slot",
+      "mermaid-title"
+    )
+    await waitFor(() => expect(mermaidMock.render).toHaveBeenCalled())
     await waitFor(() =>
       expect(
-        container.querySelector('[data-slot="mermaid"]')
-      ).toHaveAttribute("data-state", "ready")
+        container.querySelector('[data-component-item="mermaid-stage"] svg')
+      ).toBeInTheDocument()
     )
+    expect(
+      screen.getByRole("group", { name: "Release flow" })
+    ).toHaveAttribute("data-slot", "mermaid-canvas")
     expect(mermaidMock.initialize).toHaveBeenCalled()
-    expect(mermaidMock.render).toHaveBeenCalled()
-    expect(
-      container.querySelector('[data-slot="mermaid-diagram"] svg')
-    ).toBeInTheDocument()
-    expect(
-      document.querySelector('[data-slot="mermaid-source"]')
-    ).not.toBeInTheDocument()
   })
 
-  it("zooms and resets the diagram", async () => {
+  it("zooms the card in and out", async () => {
     const user = userEvent.setup()
-    const { container } = render(<Mermaid code={sampleCode} />)
-
+    const { container } = render(<Demo />)
     await waitFor(() =>
-      expect(screen.getByRole("button", { name: "Zoom in" })).toBeInTheDocument()
+      expect(
+        container.querySelector('[data-component-item="mermaid-stage"]')
+      ).toBeInTheDocument()
     )
 
-    const label = container.querySelector('[data-slot="mermaid-zoom-label"]')
-    expect(label).toHaveTextContent("100%")
+    const stage = container.querySelector(
+      '[data-component-item="mermaid-stage"]'
+    ) as HTMLElement
+    expect(stage.style.scale).toBe("1")
 
     await user.click(screen.getByRole("button", { name: "Zoom in" }))
-    expect(label).toHaveTextContent("125%")
-    expect(
-      container.querySelector('[data-slot="mermaid-diagram"]')
-    ).toHaveStyle({ transform: "scale(1.25)" })
-
+    expect(stage.style.scale).toBe("1.25")
     await user.click(screen.getByRole("button", { name: "Zoom out" }))
-    expect(label).toHaveTextContent("100%")
-
-    await user.click(screen.getByRole("button", { name: "Zoom out" }))
-    expect(label).toHaveTextContent("75%")
-    await user.click(screen.getByRole("button", { name: "Reset zoom" }))
-    expect(label).toHaveTextContent("100%")
+    expect(stage.style.scale).toBe("1")
   })
 
-  it("opens a fullscreen dialog with the diagram", async () => {
+  it("opens the full-screen dialog and closes it", async () => {
     const user = userEvent.setup()
-    render(<Mermaid code={sampleCode} title="Flow" />)
+    render(<Demo />)
+    await waitFor(() =>
+      expect(
+        document.querySelector('[data-component-item="mermaid-stage"]')
+      ).toBeInTheDocument()
+    )
 
-    const fullscreen = await screen.findByRole("button", {
-      name: "Fullscreen",
-    })
-    await user.click(fullscreen)
+    await user.click(
+      screen.getByRole("button", { name: "Open full screen" })
+    )
+    expect(await screen.findByRole("dialog")).toBeInTheDocument()
+    expect(screen.getByText("100%")).toHaveAttribute(
+      "data-component-item",
+      "mermaid-zoom-level"
+    )
 
-    const dialog = await screen.findByRole("dialog")
-    expect(dialog).toBeInTheDocument()
-    expect(
-      dialog.querySelector('[data-slot="mermaid-fullscreen-diagram"] svg')
-    ).toBeInTheDocument()
-    expect(
-      document.querySelectorAll('[data-slot="mermaid-diagram"]')
-    ).toHaveLength(0)
-    expect(
-      document.querySelectorAll('[data-slot="mermaid-fullscreen-diagram"] svg')
-    ).toHaveLength(1)
-
-    await user.keyboard("{Escape}")
+    await user.click(screen.getByRole("button", { name: "Close" }))
     await waitFor(() =>
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument()
     )
   })
 
-  it("falls back to source when rendering fails", async () => {
-    const user = userEvent.setup()
+  it("shows the error and disables the buttons when rendering fails", async () => {
     mermaidMock.render.mockRejectedValueOnce(new Error("bad diagram"))
-    const onRenderError = vi.fn()
-    render(
-      <Mermaid code={sampleCode} title="Broken" onRenderError={onRenderError} />
-    )
+    render(<Demo />)
 
     await waitFor(() =>
       expect(
-        document.querySelector('[data-slot="mermaid"]')
-      ).toHaveAttribute("data-state", "error")
+        document.querySelector('[data-component-item="mermaid-error"]')
+      ).toBeInTheDocument()
     )
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "This diagram could not be rendered."
+    )
+    expect(screen.getByText("bad diagram")).toHaveAttribute(
+      "data-slot",
+      "mermaid-error-message"
+    )
+    expect(screen.getByRole("button", { name: "Zoom in" })).toBeDisabled()
     expect(
-      document.querySelector('[data-slot="mermaid-source"]')
-    ).toHaveTextContent("graph TD")
-    expect(
-      screen.getByText(/Unable to render diagram/)
-    ).toBeInTheDocument()
-    expect(onRenderError).toHaveBeenCalledWith(expect.any(Error))
-    expect(
-      screen.queryByRole("button", { name: "Zoom in" })
+      screen.queryByRole("group", { name: "Release flow" })
     ).not.toBeInTheDocument()
-    await user.keyboard("{Escape}")
   })
 })

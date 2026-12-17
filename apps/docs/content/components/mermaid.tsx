@@ -1,133 +1,259 @@
-import { MermaidFlowchartDemo } from "@/components/examples/mermaid/flowchart"
-import { MermaidSequenceDemo } from "@/components/examples/mermaid/sequence"
-import { MermaidWithoutZoomDemo } from "@/components/examples/mermaid/without-zoom"
-import { MermaidExplainFlowInDocsDemo } from "@/components/examples/mermaid/explain-a-flow-in-docs"
+import { MermaidErrorDemo } from "@/components/examples/mermaid/error"
+import { MermaidFullScreenDemo } from "@/components/examples/mermaid/full-screen"
+import { MermaidNoTitleDemo } from "@/components/examples/mermaid/no-title"
 import { exampleSources } from "@/components/examples/generated-sources"
+import { MermaidPlayground } from "@/components/playgrounds/mermaid"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
   slug: "mermaid",
   title: "Mermaid",
   description:
-    "在文档卡片里渲染 Mermaid 图，支持缩放和全屏查看。Mermaid 在客户端懒加载；SSR 和渲染失败时显示原始 Mermaid 源码。",
+    "A card that shows a Mermaid diagram rendered to SVG on the server, with zoom buttons and a full-screen view.",
   group: "Components",
+  playground: <MermaidPlayground />,
   examples: [
     {
-      id: "flowchart",
-      title: "Flowchart",
+      id: "full-screen",
+      title: "Title and full screen",
       description:
-        "常用 flow 图；标题栏提供缩小、百分比、放大、重置和全屏，图形区域可滚动。",
-      render: <MermaidFlowchartDemo />,
-      code: exampleSources["mermaid/flowchart"],
+        "Mermaid.Expand opens the diagram full screen, with its own zoom and reset.",
+      render: <MermaidFullScreenDemo />,
+      code: exampleSources["mermaid/full-screen"],
     },
     {
-      id: "sequence",
-      title: "Sequence diagram",
+      id: "no-title",
+      title: "Without a title",
       description:
-        "所有 Mermaid 图类型共用同一套卡片、缩放和全屏交互；源码作为常量传入，便于维护和复用。",
-      render: <MermaidSequenceDemo />,
-      code: exampleSources["mermaid/sequence"],
+        "Leave out Mermaid.Title. The accTitle and accDescr lines still name the diagram for screen readers.",
+      render: <MermaidNoTitleDemo />,
+      code: exampleSources["mermaid/no-title"],
     },
     {
-      id: "without-zoom",
-      title: "Without zoom controls",
+      id: "error",
+      title: "Invalid source",
       description:
-        "zoomable={false} 和 fullscreen={false} 会隐藏缩放与全屏按钮，只保留标题栏和静态图形。",
-      render: <MermaidWithoutZoomDemo />,
-      code: exampleSources["mermaid/without-zoom"],
+        "renderMermaid returns an error instead of throwing. The card shows Mermaid.Error and disables its buttons.",
+      render: <MermaidErrorDemo />,
+      code: exampleSources["mermaid/error"],
     },
   ],
-  anatomy: `<Mermaid
-  title="Publishing flow"
-  code={diagramSource}
-/>`,
+  anatomy: `<Mermaid className="w-full" source={SOURCE}>
+  <MermaidHeader>
+    <MermaidTitle>Release flow</MermaidTitle>
+    <MermaidActions>
+      <MermaidZoomOut>
+        <ZoomOutIcon />
+        <MermaidLabel>Zoom out</MermaidLabel>
+      </MermaidZoomOut>
+      <MermaidZoomIn>
+        <ZoomInIcon />
+        <MermaidLabel>Zoom in</MermaidLabel>
+      </MermaidZoomIn>
+      <MermaidExpand>
+        <ExpandIcon />
+        <MermaidLabel>Open full screen</MermaidLabel>
+      </MermaidExpand>
+    </MermaidActions>
+  </MermaidHeader>
+  <MermaidCanvas aria-label="Release flow" />
+  <MermaidError>
+    This diagram could not be rendered.
+    <MermaidErrorMessage />
+  </MermaidError>
+  <MermaidDialogRoot>
+    <MermaidDialogHeader>
+      <MermaidDialogTitle>Release flow</MermaidDialogTitle>
+      <MermaidDialogClose>
+        <CloseIcon />
+        <MermaidLabel>Close</MermaidLabel>
+      </MermaidDialogClose>
+    </MermaidDialogHeader>
+    <MermaidDialogCanvas aria-label="Release flow">
+      <MermaidDialogToolbar>
+        <MermaidDialogZoom>
+          <MermaidZoomOut>
+            <MinusIcon />
+            <MermaidLabel>Zoom out</MermaidLabel>
+          </MermaidZoomOut>
+          <MermaidDialogZoomLevel />
+          <MermaidZoomIn>
+            <PlusIcon />
+            <MermaidLabel>Zoom in</MermaidLabel>
+          </MermaidZoomIn>
+        </MermaidDialogZoom>
+        <MermaidDialogReset>
+          <MermaidDialogResetIcon>
+            <UndoIcon />
+          </MermaidDialogResetIcon>
+          Reset
+        </MermaidDialogReset>
+      </MermaidDialogToolbar>
+    </MermaidDialogCanvas>
+  </MermaidDialogRoot>
+</Mermaid>`,
   props: [
     {
-      part: "Mermaid",
+      part: "renderMermaid",
       props: [
         {
-          name: "code",
+          name: "source",
           type: "string",
-          description: "必填。完整的 Mermaid 源码，不包含 fenced code block 标记。",
+          required: true,
+          description:
+            "Mermaid text. Returns { svg, width, height, type } or { error } and never throws.",
         },
         {
-          name: "title",
-          type: "ReactNode",
-          default: '"Mermaid"',
-          description: "标题栏和全屏对话框标题。",
-        },
-        {
-          name: "ariaLabel",
+          name: "id",
           type: "string",
-          description: "根 article 的可访问名称。",
+          required: true,
+          description:
+            "Unique per diagram on the page; prefixes the SVG ids.",
         },
         {
-          name: "zoomable",
+          name: "measurer",
+          type: "TextMeasurer",
+          description:
+            "Text widths for layout. Pass createFontMeasurer with the site font.",
+        },
+        {
+          name: "now",
+          type: "Date | number",
+          description:
+            'Fixes "today" in Gantt charts so cached output stays stable.',
+        },
+      ],
+    },
+    {
+      part: "createFontMeasurer",
+      props: [
+        {
+          name: "regular",
+          type: "ArrayBuffer | Uint8Array",
+          required: true,
+          description:
+            "TTF, OTF, WOFF, or WOFF2 bytes of the font the page shows diagram text in.",
+        },
+        {
+          name: "bold, mono",
+          type: "ArrayBuffer | Uint8Array",
+          description:
+            "Without bold, bold text uses regular widths.",
+        },
+      ],
+    },
+    {
+      part: "Root",
+      props: [
+        {
+          name: "svg",
+          type: "string",
+          description: "From renderMermaid. Ignored while error is set.",
+        },
+        {
+          name: "error",
+          type: "{ message }",
+          description:
+            "Shows Error instead of Canvas and disables the buttons.",
+        },
+        {
+          name: "open, defaultOpen",
           type: "boolean",
-          default: "true",
-          description: "显示 −、百分比、+ 和重置缩放控件，范围 50%–250%。",
+          default: "false",
+          description: "Full-screen dialog state.",
         },
         {
-          name: "fullscreen",
-          type: "boolean",
-          default: "true",
-          description: "显示全屏按钮并使用 Dialog 打开大尺寸预览。",
+          name: "onOpenChange",
+          type: "(open: boolean) => void",
+          description: "Runs when the full-screen dialog opens or closes.",
         },
+      ],
+    },
+    {
+      part: "Shared by several parts",
+      props: [
         {
-          name: "onRenderError",
-          type: "(error: unknown) => void",
-          description: "Mermaid 渲染失败时回调；界面同时回退到源码。",
-        },
-        {
-          name: "className",
+          name: "aria-label",
           type: "string",
-          description: "只用于外层布局。",
+          description: "Name of the focusable diagram region.",
+        },
+        {
+          name: "onClick",
+          type: "MouseEventHandler<HTMLButtonElement>",
+          description:
+            "Present on ZoomIn. Calling preventDefault() skips the zoom.",
         },
       ],
     },
   ],
   keys: [
-    { keys: "Tab", action: "在缩放、重置和全屏按钮之间移动" },
-    { keys: "Enter / Space", action: "触发当前按钮；全屏打开后焦点进入 Dialog" },
-    { keys: "Escape", action: "关闭全屏 Dialog 并返回触发按钮" },
+    {
+      keys: "↑ ↓ ← →",
+      action: "Pans the focused canvas; hold ⇧ for bigger steps",
+    },
+    { keys: "+ -", action: "Zooms in or out" },
+    { keys: "0", action: "Fits the diagram again" },
+    { keys: "Esc", action: "Closes the full-screen dialog" },
   ],
   stylingHooks: [
-    { name: 'data-slot="mermaid"', description: "根卡片，带 data-state=\"pending | ready | error\"。" },
-    { name: 'data-slot="mermaid-header"', description: "标题和工具栏。" },
-    { name: 'data-slot="mermaid-actions"', description: "缩放与全屏按钮组。" },
-    { name: 'data-slot="mermaid-diagram"', description: "SVG 容器，带 data-zoom。" },
-    { name: 'data-slot="mermaid-fallback"', description: "源码回退容器。" },
-    { name: 'data-slot="mermaid-source"', description: "Mermaid 源码 <pre>。" },
-    { name: 'data-slot="mermaid-fullscreen"', description: "全屏 Dialog 内的预览区域。" },
-    { name: 'data-component="mermaid"', description: "组件级选择器。" },
+    { name: "mermaid", description: "The card." },
+    { name: "mermaid-header", description: "Title and actions row." },
+    { name: "mermaid-title", description: "Diagram title." },
+    { name: "mermaid-actions", description: "Zoom and expand buttons." },
+    { name: "mermaid-zoom-out", description: "Zoom out button." },
+    { name: "mermaid-zoom-in", description: "Zoom in button." },
+    { name: "mermaid-expand", description: "Full-screen button." },
+    { name: "mermaid-canvas", description: "Focusable, pannable diagram region." },
+    { name: "mermaid-stage", description: "Transformed SVG wrapper." },
+    { name: "mermaid-error", description: "Error box." },
+    { name: "mermaid-error-message", description: "Raw error message." },
+    { name: "mermaid-dialog", description: "Full-screen popup." },
+    { name: "mermaid-dialog-header", description: "Dialog title and close row." },
+    { name: "mermaid-dialog-title", description: "Dialog title." },
+    { name: "mermaid-close", description: "Dialog close button." },
+    { name: "mermaid-dialog-canvas", description: "Pannable dialog canvas." },
+    { name: "mermaid-toolbar", description: "Floating zoom toolbar." },
+    { name: "mermaid-zoom", description: "Zoom button group." },
+    { name: "mermaid-zoom-level", description: "Current zoom percentage." },
+    { name: "mermaid-reset", description: "Reset button." },
   ],
-  classNameContract: [
-    {
-      part: "Mermaid",
-      accepts: "width, max-w-*, margin, position, grid placement",
-      guidance:
-        "只改卡片占位。内部标题栏、边框、滚动区域和缩放行为不接受视觉覆盖。",
-    },
-  ],
+  lintContract: {
+    intro:
+      "Each part checks its className against this table. Anything else fails, and the message names what to change.",
+    rows: [
+      {
+        part: "Root",
+        accepts: ["*"],
+        lookWith: [],
+      },
+    ],
+  },
   accessibility: [
-    "根元素使用 <article>，标题栏文字和 onRenderError 提供失败上下文；可通过 ariaLabel 覆盖名称。",
-    "缩放按钮都有 aria-label（Zoom in / Zoom out / Reset zoom），百分比区域带 aria-live=\"polite\"。",
-    "全屏使用 Dialog 并带 DialogTitle，支持 Escape 关闭和焦点管理。",
-    "SSR 时直接渲染 <pre> 源码；客户端渲染成功后才替换成 SVG，失败时保留源码并显示说明。",
+    "Screen readers get the node text, not the connections. Have authors add accTitle and accDescr to the Mermaid source; they become the SVG's title and description. They should say what the diagram shows (the path through a flowchart), not how it looks.",
   ],
   gotchas: [
-    "Mermaid 在客户端动态 import，SSR 输出总是源码回退；不要用服务端快照检查渲染结果。",
-    "主题变量在每次渲染时从当前 CSS token 读取一次；切换深浅色后需要重新挂载或改 code 才会重新取色。",
-    "securityLevel 固定为 strict；不要把用户输入直接当作 Mermaid 源码渲染。",
-    "缩放只作用于图形容器，不会修改 SVG 的内联尺寸；超出卡片时在 mermaid-body 内滚动。",
-    "渲染失败时错误可能来自 Mermaid 语法；先修正源码，onRenderError 只用于上报。",
+    "Render on the server and cache the result; the browser never loads the diagram renderer (the card is about 5 KB gzipped on top of Button). Import mermaid/dialog only where full screen is offered; its popup (about 21 KB gzipped) downloads when Expand is hovered, focused, or clicked.",
+    "Always render MermaidDialog.Title, visually hidden if needed; it names the dialog.",
+    "Pass svg only from renderMermaid, because Mentha inserts it as HTML.",
+    "Measure with the font the page shows. With another font, labels overflow or float in wide boxes.",
+    "id must be unique on the page; the dialog copy renames the SVG ids itself.",
+    "ZoomIn, ZoomOut, ZoomLevel and Reset act on the dialog inside MermaidDialog.Root, and on the card everywhere else.",
+    "In the card, a plain wheel scrolls the page and ⌘ with the wheel or a pinch zooms; in the dialog the wheel pans. On touch, the card lets vertical swipes scroll the page, so pinching is reliable only full screen.",
+    "Wide diagrams shrink to fit the card, never below half size; users drag to see the rest.",
+    "Mermaid themes and themeVariables are ignored. Colors come from Mentha tokens and follow dark mode without a re-render.",
+    "A %%{init}%% block with flowchart settings replaces Mentha's default step-shaped edges.",
   ],
   patterns: [
     {
-      title: "Explain a flow in docs",
-      description: "标题写明流程名，图内节点保持短标签；复杂图让用户用全屏查看。",
-      render: <MermaidExplainFlowInDocsDemo />,
-      code: exampleSources["mermaid/explain-a-flow-in-docs"],
+      title: "Card without a title",
+      code: `<Mermaid className="w-full" source={SOURCE}>
+  <MermaidHeader>
+    <MermaidActions>
+      {/* ZoomOut, ZoomIn, Expand */}
+    </MermaidActions>
+  </MermaidHeader>
+  <MermaidCanvas aria-label="Diagram" />
+</Mermaid>`,
     },
   ],
 })
