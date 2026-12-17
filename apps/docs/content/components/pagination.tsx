@@ -12,7 +12,7 @@ export default defineComponentDoc({
   title: "Pagination",
   description:
     "语义 <nav> 分页控件：编号页码、上一页/下一页按钮和 aria-live 计数；远距离页码折叠为省略号。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "default",

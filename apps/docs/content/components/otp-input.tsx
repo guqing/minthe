@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "OTP input",
   description:
     "基于 Base UI OTP Field 的一次性验证码输入：按 length 生成等宽字符槽，支持粘贴、自动前进、校验类型和完成回调。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

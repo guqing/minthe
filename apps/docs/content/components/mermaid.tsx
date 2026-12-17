@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Mermaid",
   description:
     "在文档卡片里渲染 Mermaid 图，支持缩放和全屏查看。Mermaid 在客户端懒加载；SSR 和渲染失败时显示原始 Mermaid 源码。",
-  group: "Media",
+  group: "Components",
   examples: [
     {
       id: "flowchart",

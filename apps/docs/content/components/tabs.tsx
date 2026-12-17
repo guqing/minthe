@@ -10,7 +10,7 @@ import { defineComponentDoc } from "../component-doc-types"
 export default defineComponentDoc({
   slug: "tabs",
   title: "Tabs",
-  group: "Navigation",
+  group: "Components",
   description:
     "在同一区域切换多个视图，基于 Base UI Tabs。支持默认分段样式和 line 下划线样式，键盘方向键切换标签。",
   playground: <TabsPlayground />,

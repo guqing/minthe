@@ -1,0 +1,238 @@
+[
+  {
+    "slug": "accordion",
+    "title": "Accordion"
+  },
+  {
+    "slug": "alert",
+    "title": "Alert"
+  },
+  {
+    "slug": "alert-dialog",
+    "title": "Alert dialog"
+  },
+  {
+    "slug": "api-field",
+    "title": "API field"
+  },
+  {
+    "slug": "avatar",
+    "title": "Avatar"
+  },
+  {
+    "slug": "badge",
+    "title": "Badge"
+  },
+  {
+    "slug": "button",
+    "title": "Button"
+  },
+  {
+    "slug": "button-group",
+    "title": "Button group"
+  },
+  {
+    "slug": "card",
+    "title": "Card"
+  },
+  {
+    "slug": "changelog",
+    "title": "Changelog"
+  },
+  {
+    "slug": "chart",
+    "title": "Chart"
+  },
+  {
+    "slug": "checkbox",
+    "title": "Checkbox"
+  },
+  {
+    "slug": "code-block",
+    "title": "Code block"
+  },
+  {
+    "slug": "collapsible",
+    "title": "Collapsible"
+  },
+  {
+    "slug": "color-palette",
+    "title": "Color palette"
+  },
+  {
+    "slug": "color-picker",
+    "title": "Color picker"
+  },
+  {
+    "slug": "combobox",
+    "title": "Combobox"
+  },
+  {
+    "slug": "command",
+    "title": "Command"
+  },
+  {
+    "slug": "conditional-content",
+    "title": "Conditional content"
+  },
+  {
+    "slug": "context-menu",
+    "title": "Context menu"
+  },
+  {
+    "slug": "date-picker",
+    "title": "Date picker"
+  },
+  {
+    "slug": "date-range-picker",
+    "title": "Date range picker"
+  },
+  {
+    "slug": "dialog",
+    "title": "Dialog"
+  },
+  {
+    "slug": "divider",
+    "title": "Divider"
+  },
+  {
+    "slug": "docs-table",
+    "title": "Docs table"
+  },
+  {
+    "slug": "drawer",
+    "title": "Drawer"
+  },
+  {
+    "slug": "embed",
+    "title": "Embed"
+  },
+  {
+    "slug": "formula",
+    "title": "Formula"
+  },
+  {
+    "slug": "frame",
+    "title": "Frame"
+  },
+  {
+    "slug": "highlight",
+    "title": "Highlight"
+  },
+  {
+    "slug": "image",
+    "title": "Image"
+  },
+  {
+    "slug": "input",
+    "title": "Input"
+  },
+  {
+    "slug": "kbd",
+    "title": "Kbd"
+  },
+  {
+    "slug": "link",
+    "title": "Link"
+  },
+  {
+    "slug": "list",
+    "title": "List"
+  },
+  {
+    "slug": "menu",
+    "title": "Menu"
+  },
+  {
+    "slug": "mermaid",
+    "title": "Mermaid"
+  },
+  {
+    "slug": "middle-truncation",
+    "title": "Middle truncation"
+  },
+  {
+    "slug": "number-input",
+    "title": "Number input"
+  },
+  {
+    "slug": "otp-input",
+    "title": "OTP input"
+  },
+  {
+    "slug": "pagination",
+    "title": "Pagination"
+  },
+  {
+    "slug": "popover",
+    "title": "Popover"
+  },
+  {
+    "slug": "prompt",
+    "title": "Prompt"
+  },
+  {
+    "slug": "quote",
+    "title": "Quote"
+  },
+  {
+    "slug": "radio",
+    "title": "Radio"
+  },
+  {
+    "slug": "scroll-area",
+    "title": "Scroll area"
+  },
+  {
+    "slug": "segmented-control",
+    "title": "Segmented control"
+  },
+  {
+    "slug": "select",
+    "title": "Select"
+  },
+  {
+    "slug": "skeleton",
+    "title": "Skeleton"
+  },
+  {
+    "slug": "spinner",
+    "title": "Spinner"
+  },
+  {
+    "slug": "steps",
+    "title": "Steps"
+  },
+  {
+    "slug": "switch",
+    "title": "Switch"
+  },
+  {
+    "slug": "table",
+    "title": "Table"
+  },
+  {
+    "slug": "tabs",
+    "title": "Tabs"
+  },
+  {
+    "slug": "textarea",
+    "title": "Textarea"
+  },
+  {
+    "slug": "toast",
+    "title": "Toast"
+  },
+  {
+    "slug": "tooltip",
+    "title": "Tooltip"
+  },
+  {
+    "slug": "tree",
+    "title": "Tree"
+  },
+  {
+    "slug": "video",
+    "title": "Video"
+  }
+]

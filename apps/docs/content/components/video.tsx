@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Video",
   description:
     "视频播放器卡片：带控件的播放器、GIF 风格的静音循环，以及点击后才加载 iframe 的 YouTube / Vimeo / Loom 门面。",
-  group: "Media",
+  group: "Components",
   examples: [
     {
       id: "player",

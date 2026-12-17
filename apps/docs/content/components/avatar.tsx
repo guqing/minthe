@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Avatar",
   description:
     "基于 Base UI Avatar 的方形头像，提供 16–48px 五档尺寸、图片加载、字母或图标兜底、加载 shimmer 和 AvatarGroup 叠放。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

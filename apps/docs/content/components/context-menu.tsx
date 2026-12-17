@@ -9,7 +9,7 @@ export default defineComponentDoc({
   title: "Context menu",
   description:
     "在右键或长按时打开、跟随指针定位的菜单，基于 Base UI Context Menu，菜单项能力与 Menu 一致。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

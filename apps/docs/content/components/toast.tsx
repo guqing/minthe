@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Toast",
   description:
     "基于 Base UI Toast 的通知栈：在应用根部挂载一次 ToastProvider 和 Toaster，再用 toast API 或 useToastManager 发出消息。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

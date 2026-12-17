@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Middle truncation",
   description:
     "单行中间截断文本：保留开头和结尾的可见字符，中间用省略号替换；悬停 title 显示完整值。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "default",

@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Frame",
   description:
     "用灰色下沉背景包住示例、截图或视频的容器，可选图注。适合展示 UI 片段和媒体预览，与正文保持视觉间距。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

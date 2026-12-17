@@ -6,6 +6,8 @@ import {
   componentsIndexMarkdown,
   forAgentsMarkdown,
   foundationDocToMarkdown,
+  howItWorksMarkdown,
+  installMarkdown,
   introductionMarkdown,
   registryMarkdown,
   siteOrigin,
@@ -38,11 +40,30 @@ export async function GET(
   if (parts.length === 1 && parts[0] === "docs") {
     return markdownResponse(introductionMarkdown({ origin }))
   }
+  if (
+    parts.length === 2 &&
+    parts[0] === "get-started" &&
+    parts[1] === "install"
+  ) {
+    return markdownResponse(installMarkdown({ origin }))
+  }
+  if (
+    parts.length === 2 &&
+    parts[0] === "get-started" &&
+    parts[1] === "how-it-works"
+  ) {
+    return markdownResponse(howItWorksMarkdown({ origin }))
+  }
+  if (
+    (parts.length === 2 &&
+      parts[0] === "get-started" &&
+      parts[1] === "for-agents") ||
+    (parts.length === 1 && parts[0] === "for-agents")
+  ) {
+    return markdownResponse(forAgentsMarkdown({ origin }))
+  }
   if (parts.length === 1 && parts[0] === "components") {
     return markdownResponse(componentsIndexMarkdown({ origin }))
-  }
-  if (parts.length === 1 && parts[0] === "for-agents") {
-    return markdownResponse(forAgentsMarkdown({ origin }))
   }
   if (parts.length === 1 && parts[0] === "changelog") {
     return markdownResponse(changelogMarkdown({ origin }))

@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Chart",
   description:
     "用语义 SVG 和 chart-1…5 token 手绘的时间序列、漏斗和 Sankey 图表；不引入图表库，适合文档里的轻量数据摘要。",
-  group: "Media",
+  group: "Components",
   examples: [
     {
       id: "time-series",

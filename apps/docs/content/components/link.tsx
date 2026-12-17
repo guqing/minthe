@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Link",
   description:
     "15px 正文链接：固定 1px 下划线、可选的左右图标，以及 external 模式下的新窗口属性和外链图标。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "default",

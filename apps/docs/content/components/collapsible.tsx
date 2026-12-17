@@ -12,7 +12,7 @@ export default defineComponentDoc({
   title: "Collapsible",
   description:
     "基于 Base UI Collapsible 的单项展开面板：Root、Trigger 和 Content 分开导出，触发器保持无样式，通常用 Button 组合。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "default",

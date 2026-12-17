@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Bot, Palette, Puzzle, Terminal } from "lucide-react"
+import { Bot, Palette, Puzzle, Terminal } from "lucide-react"
 import {
   Card,
   CardDescription,
@@ -12,6 +12,25 @@ import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
 import { docsHomeSections } from "@/content/page-sections"
 import { introductionDescription } from "@/content/reference-content"
+
+function ProseLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <Link
+      href={href}
+      className="rounded-sm text-foreground underline decoration-1 underline-offset-[3px] decoration-border transition-colors outline-none hover:decoration-foreground focus-visible:shadow-focus-ring"
+    >
+      {children}
+    </Link>
+  )
+}
+
+function Code({ children }: { children: React.ReactNode }) {
+  return (
+    <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-code-sm text-foreground">
+      {children}
+    </code>
+  )
+}
 
 function WhereToGoCard({
   href,
@@ -51,25 +70,59 @@ export default function DocsPage() {
     <DocsPageShell toc={[...docsHomeSections]}>
       <PageHeader
         eyebrow="Get started"
-        title="Minthe"
+        title="Minthe Design System"
         description={introductionDescription}
         copyPage={{ markdownUrl: "/docs.md", pageUrl: "/docs" }}
       />
 
       <section className="flex flex-col gap-4">
-        <p className="max-w-prose text-body text-muted-foreground">
-          Minthe 把 Mintlify Mentha 的设计语言做成可安装的 shadcn 组件：行为层只有
-          Base UI 1.9.0，样式层是 Tailwind CSS v4 和 Mentha 语义 token。组件源码通过
-          registry 复制到你的项目里，文档和组件使用同一套 token。
+        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+          Import a component, pass props such as <Code>variant</Code> or{" "}
+          <Code>size</Code>, and it renders with Mentha&apos;s colors, spacing,
+          radius, and type in light and dark mode. You write no CSS for a
+          button, a dialog, or a table.
         </p>
+        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+          Base UI handles focus, keyboard, and screen readers, so a Dialog
+          traps focus and closes on Esc by itself. For that behavior without
+          Mentha&apos;s look, use Base UI directly.
+        </p>
+        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+          The package contains:
+        </p>
+        <ul className="flex max-w-[680px] list-disc flex-col gap-2 pl-5 text-body-lg text-muted-foreground marker:text-icon">
+          <li>Every component, installed from the shadcn registry with its own source file</li>
+          <li>
+            A Tailwind CSS v4 theme with the color, radius, shadow, and type
+            tokens the components use, which your own layout can use too
+          </li>
+          <li>
+            An ESLint preset whose <Code>minthe/no-restyle</Code> rule catches
+            restyled components
+          </li>
+          <li>
+            <Code>createTheme</Code> and <Code>themeToCss</Code>, which build a
+            theme in your brand color
+          </li>
+        </ul>
+        <p className="max-w-[680px] text-body-lg text-muted-foreground">
+          <ProseLink href="/docs/get-started/how-it-works">How it works</ProseLink>{" "}
+          explains how these pieces fit together.{" "}
+          <ProseLink href="/docs/get-started/for-agents">For agents</ProseLink>{" "}
+          covers the rules and <Code>llms.txt</Code> for coding agents, which
+          come from this site, not the package.
+        </p>
+      </section>
+
+      <section className="flex flex-col gap-4">
         <Heading as="h2" id="where-to-go">
           Where to go
         </Heading>
         <div className="grid gap-3 sm:grid-cols-2">
           <WhereToGoCard
-            href="/docs/settings/registry"
-            title="Install registry"
-            description="添加 @minthe 命名空间，导入一次 theme，然后按组件安装源码。"
+            href="/docs/get-started/install"
+            title="Install"
+            description="The registry, one CSS import, and the root layout."
             icon={<Terminal />}
             visual={
               <code className="rounded-md bg-card px-2.5 py-1.5 font-mono text-code-sm text-foreground shadow-weak">
@@ -78,9 +131,9 @@ export default function DocsPage() {
             }
           />
           <WhereToGoCard
-            href="/docs/for-agents"
+            href="/docs/get-started/for-agents"
             title="For agents"
-            description="AGENTS.md 规则、ESLint 插件和 llms.txt，让 agent 直接读取页面 Markdown。"
+            description="The rules, the lint preset, and llms.txt."
             icon={<Bot />}
             visual={
               <span className="flex items-center gap-2 font-mono text-code-sm text-foreground">
@@ -96,7 +149,7 @@ export default function DocsPage() {
           <WhereToGoCard
             href="/docs/foundations/color"
             title="Foundations"
-            description="颜色、字体、圆角和阴影的语义 token、实时色板与视觉样本。"
+            description="Color, type, radius, shadows, and more."
             icon={<Palette />}
             visual={
               <span className="flex items-center gap-1.5">
@@ -108,59 +161,21 @@ export default function DocsPage() {
             }
           />
           <WhereToGoCard
-            href="/docs/components"
+            href="/docs/components/accordion"
             title="Components"
-            description="按分类浏览全部组件，每个页面都有交互 playground、示例和 Props。"
+            description="Every component, with props and examples."
             icon={<Puzzle />}
             visual={
               <code className="rounded-md bg-card px-2.5 py-1.5 font-mono text-code-sm text-foreground shadow-weak">
-                {'<Dialog.Popup />'}
+                {'<Dialog />'}
               </code>
             }
           />
         </div>
       </section>
 
-      <section className="flex flex-col gap-3">
-        <Heading as="h2" id="principles">
-          Principles
-        </Heading>
-        <ul className="flex flex-col gap-2 text-body text-muted-foreground">
-          <li>
-            <span className="text-foreground">组件只使用语义 token。</span>
-            原始 Mentha scale 只存在于 packages/theme/src/tokens.css。
-          </li>
-          <li>
-            <span className="text-foreground">行为层只有 Base UI。</span>
-            不引入 Radix 或第二套 headless 库。
-          </li>
-          <li>
-            <span className="text-foreground">className 只做布局。</span>
-            视觉重设走 variant、size、surface 或 shape。
-          </li>
-        </ul>
-        <p className="text-body text-muted-foreground">
-          从{" "}
-          <Link
-            href="/docs/components/button"
-            className="inline-flex items-center gap-1 text-foreground underline underline-offset-2"
-          >
-            Button
-            <ArrowRight aria-hidden="true" className="size-3.5" />
-          </Link>{" "}
-          开始，或者直接读{" "}
-          <Link
-            href="/llms.txt"
-            className="text-foreground underline underline-offset-2"
-          >
-            /llms.txt
-          </Link>
-          。
-        </p>
-      </section>
-
       <PrevNext
-        next={{ title: "Components", href: "/docs/components" }}
+        next={{ title: "Install", href: "/docs/get-started/install" }}
       />
     </DocsPageShell>
   )

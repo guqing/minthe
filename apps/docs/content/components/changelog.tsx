@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Changelog",
   description:
     "发布说明时间线，使用有序列表组织版本号、日期、标题和内容。适合产品更新日志和组件库变更页。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

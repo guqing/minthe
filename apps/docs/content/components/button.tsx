@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Button",
   description:
     "Mentha 的唯一按钮原语：label、可选图标、loading 状态和六种强调层级。导航用 render 换成链接，不要用 onClick 跳转。",
-  group: "Form controls",
+  group: "Components",
   playground: <ButtonPlayground />,
   examples: [
     {

@@ -1,5 +1,6 @@
 import { foundationManifest } from "./component-manifest"
 import { generatedComponentManifest } from "./generated-component-manifest"
+import mintlifyComponentOrder from "./mintlify-component-order.json"
 
 export type NavItem = {
   title: string
@@ -11,70 +12,70 @@ export type NavGroup = {
   items: NavItem[]
 }
 
-export const componentGroupOrder = [
-  "Form controls",
-  "Overlays",
-  "Navigation",
-  "Content",
-  "Media",
-  "Blocks",
-] as const
+export const getStartedNav: NavItem[] = [
+  { title: "Introduction", href: "/docs" },
+  { title: "Install", href: "/docs/get-started/install" },
+  { title: "How it works", href: "/docs/get-started/how-it-works" },
+  { title: "For agents", href: "/docs/get-started/for-agents" },
+]
+
+export const foundationNav: NavItem[] = foundationManifest.map((foundation) => ({
+  title: foundation.title,
+  href: `/docs/foundations/${foundation.slug}`,
+}))
+
+const generatedBySlug = new Map(
+  generatedComponentManifest.map((item) => [item.slug, item])
+)
+
+export const componentNav: NavItem[] = mintlifyComponentOrder
+  .map(({ slug, title }) => {
+    const doc = generatedBySlug.get(slug)
+    if (!doc) return null
+    return {
+      title,
+      href: `/docs/components/${slug}`,
+    }
+  })
+  .filter((item): item is NavItem => item !== null)
 
 export function getComponentNavEntries() {
-  return generatedComponentManifest.map((item) => ({
-    slug: item.slug,
-    title: item.title,
-    group: item.group,
-  }))
+  return mintlifyComponentOrder
+    .map(({ slug, title }) => {
+      const doc = generatedBySlug.get(slug)
+      if (!doc) return null
+      return {
+        slug,
+        title,
+        group: "Components",
+      }
+    })
+    .filter((item): item is NonNullable<typeof item> => item !== null)
 }
 
 export function getDocsNav(): NavGroup[] {
-  const groups: NavGroup[] = [
+  return [
     {
       title: "Get started",
-      items: [
-        { title: "Introduction", href: "/docs" },
-        { title: "Components", href: "/docs/components" },
-        { title: "For agents", href: "/docs/for-agents" },
-        { title: "Changelog", href: "/docs/changelog" },
-        { title: "Registry", href: "/docs/settings/registry" },
-      ],
+      items: getStartedNav,
     },
     {
       title: "Foundations",
-      items: foundationManifest.map((foundation) => ({
-        title: foundation.title,
-        href: `/docs/foundations/${foundation.slug}`,
-      })),
+      items: foundationNav,
+    },
+    {
+      title: "Components",
+      items: componentNav,
     },
   ]
+}
 
-  const byGroup = new Map<string, NavItem[]>()
-  for (const item of getComponentNavEntries()) {
-    const list = byGroup.get(item.group) ?? []
-    list.push({
-      title: item.title,
-      href: `/docs/components/${item.slug}`,
-    })
-    byGroup.set(item.group, list)
+export function getDocsNavItem(href: string) {
+  const items = getDocsNav().flatMap((group) => group.items)
+  const index = items.findIndex((item) => item.href === href)
+  if (index === -1) return { prev: undefined, next: undefined }
+  return {
+    prev: items[index - 1],
+    next: items[index + 1],
   }
-
-  const groupNames = [
-    ...componentGroupOrder,
-    ...[...byGroup.keys()].filter(
-      (name) =>
-        !(componentGroupOrder as readonly string[]).includes(name)
-    ),
-  ]
-
-  for (const groupName of groupNames) {
-    const items = byGroup.get(groupName)
-    if (!items?.length) continue
-    groups.push({
-      title: groupName,
-      items: items.sort((a, b) => a.title.localeCompare(b.title, "en")),
-    })
-  }
-
-  return groups
 }

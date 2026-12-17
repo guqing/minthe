@@ -12,7 +12,7 @@ export default defineComponentDoc({
   title: "Input",
   description:
     "抬升表面上的单行字段，基于 Base UI Input，带 Mentha 焦点环、invalid 状态，以及 align / font 两个排版 prop。",
-  group: "Form controls",
+  group: "Components",
   playground: <InputPlayground />,
   examples: [
     {

@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Command",
   description:
     "从输入框过滤并选择动作或页面的轻量命令列表，基于 Base UI Autocomplete：支持空状态、图标、快捷键提示、受控展开和选择回调。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "basic",

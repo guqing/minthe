@@ -1,11 +1,17 @@
 export const introductionDescription =
-  "Mintlify Mentha 设计系统的 shadcn 组件库。行为层是 Base UI 1.9.0，样式是 Tailwind CSS v4 和 Mentha 语义 token。"
+  "Minthe is the Mintlify Mentha design system for shadcn: the React components, tokens, and guidelines that power Minthe apps and docs."
+
+export const installDescription =
+  "The shadcn registry, one CSS import, and a few lines in your root layout."
+
+export const howItWorksDescription =
+  "Layout stays yours, the brand comes from a theme, agents follow the same rules, and you ship only what you import."
 
 export const componentsIndexDescription =
   "按分类浏览全部 Minthe 组件。每个组件页都有交互 playground、示例、Props 卡片和 className 合同。"
 
 export const forAgentsDescription =
-  "Minthe 的 agent 规则、@minthe/eslint-plugin 的 5 条规则与 flat config 示例，以及如何通过 llms.txt 读取页面 Markdown。"
+  "Minthe provides repository rules, a lint preset, and plain-Markdown docs, so an agent builds UI by the same rules you do."
 
 export const changelogDescription =
   "Minthe 从 Phase 0 到 Phase 4 和 docs platform 的阶段里程碑：token 基础、核心控件、浮层与选择器、内容与媒体组件、registry 与工具链、agent 文档。"
@@ -96,33 +102,34 @@ export const agentDocEndpoints: AgentDocEndpoint[] = [
   {
     path: "/llms.txt",
     description:
-      "所有页面的 Markdown 索引，按 Getting started、Foundations、Components 分组，列出 URL 和一句说明。",
+      "Index of every page as Markdown, grouped into Get started, Foundations, and Components, with a one-line description per URL.",
   },
   {
     path: "/llms-full.txt",
     description:
-      "所有组件、foundations 和指南页面的完整 Markdown，适合一次性喂给 agent。",
+      "Every Get started, Foundations, and component page in one Markdown file, ready to paste into an agent.",
   },
   {
     path: "/docs/components/<slug>.md",
     description:
-      "单个组件页面的 Markdown：安装命令、Examples、Anatomy、Props、键盘、styling hooks、className 合同和无障碍说明。",
+      "A component page as Markdown: install command, Examples, Anatomy, Props, keyboard, styling hooks, className contract, and accessibility notes.",
   },
   {
     path: "/docs/foundations/<slug>.md",
-    description: "单个 foundation 页面的 Markdown：color、typography、radius、shadows。",
+    description:
+      "A foundation page as Markdown: color, typography, radius, shadows, and the other Minthe foundations.",
   },
   {
-    path: "/docs/for-agents.md",
-    description: "本页的 Markdown 版本。",
+    path: "/docs/get-started/install.md",
+    description: "Install steps, code snippets, pitfalls, and root layout parts.",
   },
   {
-    path: "/docs/changelog.md",
-    description: "Minthe 阶段里程碑的 Markdown 版本。",
+    path: "/docs/get-started/how-it-works.md",
+    description: "How layout, theming, agents, and imports fit together.",
   },
   {
-    path: "/docs/settings/registry.md",
-    description: "registry 安装步骤、分组和计数的 Markdown 版本。",
+    path: "/docs/get-started/for-agents.md",
+    description: "This page as Markdown.",
   },
 ]
 

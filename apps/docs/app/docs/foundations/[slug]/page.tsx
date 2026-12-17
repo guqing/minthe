@@ -2,6 +2,7 @@ import { notFound } from "next/navigation"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
+import { getDocsNavItem } from "@/content/docs-nav"
 import { foundationDocs } from "@/content/foundation-docs"
 
 export function generateStaticParams() {
@@ -14,15 +15,13 @@ export default async function FoundationPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const index = foundationDocs.findIndex((item) => item.slug === slug)
+  const doc = foundationDocs.find((item) => item.slug === slug)
 
-  if (index === -1) {
+  if (!doc) {
     notFound()
   }
 
-  const doc = foundationDocs[index]
-  const prev = foundationDocs[index - 1]
-  const next = foundationDocs[index + 1]
+  const { prev, next } = getDocsNavItem(`/docs/foundations/${doc.slug}`)
 
   return (
     <DocsPageShell toc={doc.sections}>
@@ -36,24 +35,7 @@ export default async function FoundationPage({
         }}
       />
       {doc.content}
-      <PrevNext
-        prev={
-          prev
-            ? {
-                title: prev.title,
-                href: `/docs/foundations/${prev.slug}`,
-              }
-            : undefined
-        }
-        next={
-          next
-            ? {
-                title: next.title,
-                href: `/docs/foundations/${next.slug}`,
-              }
-            : undefined
-        }
-      />
+      <PrevNext prev={prev} next={next} />
     </DocsPageShell>
   )
 }

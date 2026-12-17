@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Button group",
   description:
     "把相邻的操作按钮拼成一组 segmented 按钮，接缝使用 1px 细线，支持水平和垂直方向、role=\"group\" 语义以及 render 换元素。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "horizontal",

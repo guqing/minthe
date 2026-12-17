@@ -9,7 +9,7 @@ export default defineComponentDoc({
   title: "Textarea",
   description:
     "多行文本字段，共享 Input 的抬升表面、焦点环和 invalid 状态；高度随内容自动增长，并与 Label / Field 结构配合。",
-  group: "Form controls",
+  group: "Components",
   examples: [
     {
       id: "basic",

@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Spinner",
   description:
     "16px 的不确定进度指示器（旋转 Loader2），默认 role=\"status\"、aria-label=\"Loading\"，颜色继承 currentColor。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "sizes",

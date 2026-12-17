@@ -1516,6 +1516,23 @@
       ]
     },
     {
+      "name": "divider",
+      "type": "registry:ui",
+      "title": "Divider",
+      "description": "0.5px hairline rule, horizontal or vertical, optionally with a centered text label.",
+      "registryDependencies": [
+        "@minthe/utils",
+        "@minthe/theme"
+      ],
+      "files": [
+        {
+          "path": "packages/ui/src/components/ui/divider.tsx",
+          "type": "registry:ui",
+          "target": "@ui/divider.tsx"
+        }
+      ]
+    },
+    {
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",

@@ -13,7 +13,7 @@ export default defineComponentDoc({
   title: "Accordion",
   description:
     "基于 Base UI Accordion 的纵向折叠分组：标题区、触发器和可动画内容，支持单项或多项同时展开。",
-  group: "Navigation",
+  group: "Components",
   playground: <AccordionPlayground />,
   examples: [
     {

@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Image",
   description:
     "内容图片组件：默认圆角、可选灰色 frame、图注，以及点击后打开 Dialog 的缩放查看。默认开启 zoom，可用 zoom={false} 关闭。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

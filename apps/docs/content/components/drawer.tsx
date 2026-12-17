@@ -9,7 +9,7 @@ export default defineComponentDoc({
   title: "Drawer",
   description:
     "从屏幕边缘滑出的面板，基于 Base UI Drawer，支持多种边缘、滑动关闭、标题说明和可选关闭按钮。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "side",

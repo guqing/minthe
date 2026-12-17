@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Card",
   description:
     "内容卡片容器，提供 header、title、description、action、media、icon 和 footer 等扁平部分。支持图标卡、顶部图片、底部 CTA 以及整卡可点的 stretched title link。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

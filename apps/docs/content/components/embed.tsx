@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Embed",
   description:
     "链接卡片和文件卡片的低层组合件：Embed 作为容器，可渲染成 div 或通过 render 换成链接；其余部分负责图标、标题、描述、元信息和尾部操作。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "link-card",

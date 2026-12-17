@@ -9,7 +9,7 @@ export default defineComponentDoc({
   title: "Combobox",
   description:
     "可输入过滤的下拉选择控件，基于 Base UI Combobox，支持键盘导航、空状态、清除和受控值。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

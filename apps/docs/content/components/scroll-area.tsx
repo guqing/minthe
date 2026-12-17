@@ -9,7 +9,7 @@ export default defineComponentDoc({
   title: "Scroll area",
   description:
     "基于 Base UI Scroll Area 的滚动容器，自带细圆角滚动条和可聚焦视口；必须给容器明确高度或最大高度才会出现滚动。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "basic",

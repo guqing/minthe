@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Number input",
   description:
     "基于 Base UI Number Field 的数值输入：支持加减按钮、键盘步进、格式化和可选的拖拽 scrub 区域。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "controlled",

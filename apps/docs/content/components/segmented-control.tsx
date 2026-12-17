@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Segmented control",
   description:
     "基于 Base UI Toggle Group 的一排分段按钮，用于视图切换或互斥筛选；pressed 状态写入 data-pressed。",
-  group: "Form controls",
+  group: "Components",
   examples: [
     {
       id: "basic",

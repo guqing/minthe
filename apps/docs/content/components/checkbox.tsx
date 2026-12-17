@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Checkbox",
   description:
     "16px 的 Base UI 复选框，带 3px 圆角、Mentha 勾选标记、扩展点击热区和 checked / unchecked / indeterminate 状态。",
-  group: "Form controls",
+  group: "Components",
   playground: <CheckboxPlayground />,
   examples: [
     {

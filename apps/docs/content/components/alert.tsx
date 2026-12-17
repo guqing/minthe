@@ -12,7 +12,7 @@ export default defineComponentDoc({
   title: "Alert",
   description:
     "行内状态提示，支持 default、destructive、success、warning、info 五种语义变体和 banner 通栏样式。用 AlertAction 放一个轻量操作，不要让提示承担主要导航。",
-  group: "Content",
+  group: "Components",
   playground: <AlertPlayground />,
   examples: [
     {

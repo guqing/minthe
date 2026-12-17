@@ -12,7 +12,7 @@ export default defineComponentDoc({
   title: "Date picker",
   description:
     "基于 @internationalized/date 和 Popover 的单月日期选择器：自建语义表格网格，支持 roving tabindex、方向键和 PageUp/PageDown 键盘导航。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

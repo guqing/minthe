@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Popover",
   description:
     "锚定在触发器上的非模态浮层，基于 Base UI Popover，支持标题与描述、受控展开、表单内容和任意交互。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

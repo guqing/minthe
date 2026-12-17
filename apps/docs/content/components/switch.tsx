@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Switch",
   description:
     "两态开关：default 高 28px、宽 48px，sm 高 20px、宽 36px；选中轨道使用 brand 色，滑块带轻阴影。",
-  group: "Form controls",
+  group: "Components",
   playground: <SwitchPlayground />,
   examples: [
     {

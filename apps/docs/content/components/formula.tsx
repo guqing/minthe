@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Formula",
   description:
     "行内数学公式和块级公式卡片。KaTeX 懒加载；加载中或 TeX 解析失败时回退到可读的原始源码。",
-  group: "Media",
+  group: "Components",
   examples: [
     {
       id: "inline",

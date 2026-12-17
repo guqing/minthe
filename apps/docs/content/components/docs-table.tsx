@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Docs table",
   description:
     "文档内容表：原生 table 基础上支持表头行与行标题列、Badge、Link、可复制值，以及可选的基于 Pagination 的分页器。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "default",

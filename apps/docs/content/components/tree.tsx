@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Tree",
   description:
     "用 Collapsible 和 Button 组合的导航树：支持展开/收起、选中项、链接项、禁用项、图标、行尾操作和方向键导航。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "basic",

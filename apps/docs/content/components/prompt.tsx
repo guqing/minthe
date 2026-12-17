@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Prompt",
   description:
     "AI prompt 卡片：标题、四行截断的正文、复制按钮，以及一键打开 Claude、ChatGPT 或 Cursor 的链接。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Date range picker",
   description:
     "基于 @internationalized/date 和 Popover 的单月范围选择器：左侧预设列表与单月范围日历并排，支持两次点击选范围、悬停预览、roving tabindex 和键盘导航。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

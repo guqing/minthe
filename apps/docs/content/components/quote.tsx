@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Quote",
   description:
     "带可选署名的引用块，提供竖线 rule、卡片 card 和花饰 ornament 三种变体，使用语义 figure / blockquote / figcaption 结构。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

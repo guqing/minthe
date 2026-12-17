@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "API field",
   description:
     "API 参数或响应字段卡片：Header 放字段名、类型和 Badge，Description 写说明，多个 Footer strip 放默认值和约束，子字段用 Collapsible 折叠展示。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "parameter",

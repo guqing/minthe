@@ -9,7 +9,7 @@ export default defineComponentDoc({
   title: "Skeleton",
   description:
     "带循环 pulse 动画的占位块，使用 muted 背景；高度、宽度和圆角由调用方通过 className 决定。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "text",

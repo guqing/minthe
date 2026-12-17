@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Color picker",
   description:
     "原生 input[type=color] 与 Popover 的组合：提供色块触发器、原生取色、十六进制输入规范化和可选的预设色板，不引入重量级颜色库。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

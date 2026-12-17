@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Table",
   description:
     "语义数据表：TableHeader/Body/Footer、TableRow、TableHead、TableCell 和 TableCaption；Base UI 没有 table entry，这里用原生 table 加 Mentha token。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "default",

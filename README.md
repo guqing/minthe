@@ -8,7 +8,7 @@ Mintlify Mentha 设计系统的 shadcn 组件库。行为层用 [Base UI](https:
 
 ```text
 packages/theme           @minthe/theme：Mentha 原始 scale、shadcn 语义别名、字体、主题生成
-packages/ui              @minthe/ui：60 个基础组件、15 个写作台 blocks
+packages/ui              @minthe/ui：基础组件、写作台 blocks 与 registry 条目
 packages/ui/registry*.json  shadcn registry 分组条目（合并为根 registry.json）
 packages/eslint-plugin   @minthe/eslint-plugin：no-restyle 等 5 条规则
 apps/docs                Next.js 文档、实时预览、llms.txt 和 registry 托管
@@ -33,18 +33,17 @@ node scripts/lint.mjs   # 如果 pnpm 的脚本进程被系统内存限制杀掉
 
 ## 文档
 
-- `/docs`：组件与 Foundations，每页包含 Examples、Anatomy、Props、Keys、Styling hooks、className contract、Accessibility、Gotchas、Patterns。
+- `/docs`：Introduction、Get started（Install / How it works / For agents）、12 个 Foundations 和 Mintlify 的 59 个组件，每页都有 Markdown 版本。
 - `/llms.txt`、`/llms-full.txt`：给 agent 的文档索引和合集。
-- `/docs/components/<slug>.md`：组件页 Markdown。
-- `/docs/for-agents`：仓库规则和 ESLint 配置。
-- `/docs/settings/registry`：registry 安装与 item 分组。
+- `/docs/get-started/install`、`/docs/get-started/for-agents`：registry 安装步骤、仓库规则、ESLint 配置和 llms.txt 用法。
+- `/docs/components/<slug>.md`、`/docs/foundations/<slug>.md`：页面 Markdown。
 
 ## 给消费方
 
 ```bash
 pnpm dlx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json
 pnpm dlx shadcn@latest add @minthe/button
-pnpm dlx shadcn@latest add @minthe/editor-shell
+pnpm dlx shadcn@latest add @minthe/accordion
 ```
 
 ```css

@@ -6,6 +6,9 @@ import { fileURLToPath } from "node:url"
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const docsDir = path.join(repoRoot, "apps/docs/content")
 const dir = path.join(docsDir, "components")
+const canonical = JSON.parse(
+  fs.readFileSync(path.join(docsDir, "mintlify-component-order.json"), "utf8")
+)
 
 const files = fs.existsSync(dir)
   ? fs
@@ -14,11 +17,30 @@ const files = fs.existsSync(dir)
       .sort()
   : []
 
+const fileBySlug = new Map(files.map((file) => [file.replace(/\.tsx$/, ""), file]))
+const canonicalSlugs = new Set(canonical.map((item) => item.slug))
+const extraSlugs = files
+  .map((file) => file.replace(/\.tsx$/, ""))
+  .filter((slug) => !canonicalSlugs.has(slug))
+const missingSlugs = canonical
+  .map((item) => item.slug)
+  .filter((slug) => !fileBySlug.has(slug))
+
+if (extraSlugs.length > 0) {
+  throw new Error(
+    `Component docs not documented by Mintlify: ${extraSlugs.join(", ")}`
+  )
+}
+if (missingSlugs.length > 0) {
+  throw new Error(`Missing Mintlify component docs: ${missingSlugs.join(", ")}`)
+}
+
 const manifestRows = []
 const imports = []
 const entries = []
 
-for (const [index, file] of files.entries()) {
+for (const [index, expected] of canonical.entries()) {
+  const file = fileBySlug.get(expected.slug)
   const name = file.replace(/\.tsx$/, "")
   const source = fs.readFileSync(path.join(dir, file), "utf8")
   const slug = source.match(/slug:\s*["']([^"']+)["']/)?.[1]
@@ -28,6 +50,11 @@ for (const [index, file] of files.entries()) {
   if (!slug || !title || !group) {
     throw new Error(
       `Component docs ${file} must start with slug, title, and group fields.`
+    )
+  }
+  if (slug !== expected.slug || title !== expected.title) {
+    throw new Error(
+      `Component docs ${file} must use Mintlify slug "${expected.slug}" and title "${expected.title}".`
     )
   }
 
@@ -67,7 +94,7 @@ ${entries.join(",\n")}
 `
 )
 
-console.log(`Generated manifest with ${files.length} component docs`)
+console.log(`Generated manifest with ${canonical.length} component docs`)
 
 // Keep generated example sources in sync with docs builds.
 const examples = spawnSync(

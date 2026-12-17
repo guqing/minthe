@@ -1,15 +1,34 @@
 import type { ComponentDoc } from "@/content/component-doc-types"
 import { foundationDocs, type FoundationDoc } from "@/content/foundation-docs"
 import {
-  agentDocEndpoints,
+  agentClientTabs,
+  agentNetworkRows,
+  agentsLintConfig,
+  agentsMdSnippet,
+  brandThemeCode,
+  installAddCommands,
+  installCnCode,
+  installCssCode,
+  installFontCode,
+  installFontCommand,
+  installImportCode,
+  installLayoutCode,
+  installPitfalls,
+  installRegistryCommands,
+  refusedClassSteps,
+  rootLayoutParts,
+  themeDirectionRows,
+  thisSiteRows,
+} from "@/content/get-started-content"
+import {
   agentLintRules,
   agentsFileRules,
   changelogDescription,
   changelogEntries,
   componentsIndexDescription,
-  eslintFlatConfig,
-  eslintRestyleAllowConfig,
   forAgentsDescription,
+  howItWorksDescription,
+  installDescription,
   introductionDescription,
   registryDescription,
 } from "@/content/reference-content"
@@ -278,7 +297,7 @@ export function componentsIndexMarkdown(options: MarkdownOptions = {}): string {
         {
           title: "Components",
           description: componentsIndexDescription,
-          group: "Get started",
+          group: "Components",
           url,
         },
         true
@@ -288,24 +307,6 @@ export function componentsIndexMarkdown(options: MarkdownOptions = {}): string {
   }
 
   const docs = sortedComponentDocs()
-  const groupOrder = [
-    "Form controls",
-    "Overlays",
-    "Navigation",
-    "Content",
-    "Media",
-    "Blocks",
-  ]
-  const groups = new Map<string, ComponentDoc[]>()
-  for (const doc of docs) {
-    const list = groups.get(doc.group) ?? []
-    list.push(doc)
-    groups.set(doc.group, list)
-  }
-  const groupNames = [
-    ...groupOrder,
-    ...[...groups.keys()].filter((name) => !groupOrder.includes(name)),
-  ].filter((name) => groups.has(name))
 
   lines.push(
     indexNote(base),
@@ -316,15 +317,12 @@ export function componentsIndexMarkdown(options: MarkdownOptions = {}): string {
     ""
   )
 
-  for (const groupName of groupNames) {
-    lines.push(`## ${groupName}`, "")
-    for (const doc of groups.get(groupName) ?? []) {
-      lines.push(
-        `- [${doc.title}](${pageUrl(base, `/docs/components/${doc.slug}.md`)}): ${shortDescription(doc.description)}`
-      )
-    }
-    lines.push("")
+  for (const doc of docs) {
+    lines.push(
+      `- [${doc.title}](${pageUrl(base, `/docs/components/${doc.slug}.md`)}): ${shortDescription(doc.description)}`
+    )
   }
+  lines.push("")
 
   return `${lines.join("\n").trimEnd()}\n`
 }
@@ -339,9 +337,9 @@ export function introductionMarkdown(options: MarkdownOptions = {}): string {
     lines.push(
       frontmatterBlock(
         {
-          title: "Minthe",
+          title: "Minthe Design System",
           description: introductionDescription,
-          group: "Getting started",
+          group: "Get started",
           url,
         },
         true
@@ -353,26 +351,179 @@ export function introductionMarkdown(options: MarkdownOptions = {}): string {
   lines.push(
     indexNote(base),
     "",
-    "# Minthe",
+    "# Minthe Design System",
     "",
     introductionDescription,
     "",
-    "## Principles",
+    "Import a component, pass props such as `variant` or `size`, and it renders with Mentha's colors, spacing, radius, and type in light and dark mode. You write no CSS for a button, a dialog, or a table.",
     "",
-    "- 组件只使用语义 token。原始 Mentha scale 只存在于 packages/theme/src/tokens.css。",
-    "- 行为层只有 Base UI，不引入 Radix 或第二套 headless 库。",
-    "- className 只做布局；视觉重设走 variant、size、surface 或 shape。",
+    "Base UI handles focus, keyboard, and screen readers, so a Dialog traps focus and closes on Esc by itself. For that behavior without Mentha's look, use Base UI directly.",
     "",
-    "## Start here",
+    "The package contains:",
     "",
-    `- [For agents](${pageUrl(base, "/docs/for-agents.md")}): ${oneLine(forAgentsDescription)}`,
-    `- [Registry](${pageUrl(base, "/docs/settings/registry.md")}): ${oneLine(registryDescription)}`,
-    `- [Changelog](${pageUrl(base, "/docs/changelog.md")}): ${oneLine(changelogDescription)}`,
-    `- [Component index](${pageUrl(base, "/llms.txt")}): 所有页面和一行说明。`,
+    "- Every component, installed from the shadcn registry with its own source file",
+    "- A Tailwind CSS v4 theme with the color, radius, shadow, and type tokens the components use, which your own layout can use too",
+    "- An ESLint preset whose `minthe/no-restyle` rule catches restyled components",
+    "- `createTheme` and `themeToCss`, which build a theme in your brand color",
     "",
-    "## Model",
+    `[How it works](${pageUrl(base, "/docs/get-started/how-it-works.md")}) explains how these pieces fit together. [For agents](${pageUrl(base, "/docs/get-started/for-agents.md")}) covers the rules and \`llms.txt\` for coding agents, which come from this site, not the package.`,
     "",
-    "行为层是 Base UI 1.9.0；样式层是 Tailwind CSS v4 + Mentha 语义 token。公开 token 名称采用 shadcn 约定，Mentha 原始 scale 只作为内部实现。",
+    "## Where to go",
+    "",
+    `- [Install](${pageUrl(base, "/docs/get-started/install.md")}): The registry, one CSS import, and the root layout.`,
+    `- [For agents](${pageUrl(base, "/docs/get-started/for-agents.md")}): The rules, the lint preset, and llms.txt.`,
+    `- [Foundations](${pageUrl(base, "/docs/foundations/color.md")}): Color, type, radius, shadows, and more.`,
+    `- [Components](${pageUrl(base, "/docs/components/accordion.md")}): Every component, with props and examples.`,
+    ""
+  )
+
+  return `${lines.join("\n").trimEnd()}\n`
+}
+
+export function installMarkdown(options: MarkdownOptions = {}): string {
+  const { origin = "", frontmatter = true } = options
+  const base = normalizeOrigin(origin)
+  const url = pageUrl(base, "/docs/get-started/install")
+  const lines: string[] = []
+
+  if (frontmatter) {
+    lines.push(
+      frontmatterBlock(
+        {
+          title: "Install",
+          description: installDescription,
+          group: "Get started",
+          url,
+        },
+        true
+      ).trimEnd()
+    )
+    lines.push("")
+  }
+
+  lines.push(
+    indexNote(base),
+    "",
+    "# Install",
+    "",
+    oneLine(installDescription),
+    "",
+    "## Install the registry",
+    "",
+    "Minthe is distributed through a shadcn registry. Register the `@minthe` namespace once with your shadcn setup. In local development the domain is `http://localhost:3000`.",
+    "",
+    codeBlock(installRegistryCommands[0].code, "bash"),
+    "",
+    "Then add a component. Its source is copied into your project, so there is no runtime package to import.",
+    "",
+    codeBlock(installAddCommands[0].code, "bash"),
+    "",
+    "## Add the CSS",
+    "",
+    "The JavaScript imports no CSS. Import the Minthe theme entry in your global stylesheet, after Tailwind, and enable the class-based dark variant.",
+    "",
+    codeBlock(installCssCode, "css"),
+    "",
+    "## Load the fonts",
+    "",
+    "Minthe ships no font files. The theme imports Inter and Paper Mono from `@fontsource-variable` and exposes them as `--font-inter` and `--font-paper-mono`. Install the two packages once:",
+    "",
+    codeBlock(installFontCommand, "bash"),
+    "",
+    "Or load the same two variables yourself with `next/font` and set them on `<html>`:",
+    "",
+    codeBlock(installFontCode, "tsx"),
+    "",
+    "## Add the root layout",
+    "",
+    "A small theme script runs before the first paint, one toast provider serves the whole app, and a single tooltip provider shares its open delay.",
+    "",
+    codeBlock(installLayoutCode, "tsx"),
+    "",
+    "## Use Minthe's cn",
+    "",
+    "A standard `cn` built on `clsx` and `tailwind-merge` can mistake token classes such as `text-body` for color utilities and drop them. The registry installs a preconfigured version in `lib/cn.ts`. Re-export it instead of writing your own:",
+    "",
+    codeBlock(installCnCode, "ts"),
+    "",
+    "## Import",
+    "",
+    "Import each component from the copied source path so your bundle gets only what you use. Inside the Minthe workspace, use `@minthe/ui/<name>` instead.",
+    "",
+    codeBlock(installImportCode, "tsx"),
+    "",
+    "## Pitfalls",
+    "",
+    "Each of these fails silently, with nothing in the console.",
+    "",
+    markdownTable(["Setting", "What goes wrong"], installPitfalls),
+    "",
+    "## Root layout parts",
+    "",
+    "The last two rows are optional additions for RTL layouts and strict CSP setups.",
+    "",
+    markdownTable(["Part", "What it does"], rootLayoutParts),
+    "",
+    "## Theme and direction",
+    "",
+    "Set these once, on `<html>`.",
+    "",
+    markdownTable(["Setting", "Effect"], themeDirectionRows),
+    "",
+    "## Versioning",
+    "",
+    "Minthe is distributed as source through the registry. Pin the registry URL or commit the installed component files: updating the library does not overwrite code you copied. See [For agents](" + pageUrl(base, "/docs/get-started/for-agents.md") + ") for the rules that keep installed code compatible.",
+    ""
+  )
+
+  return `${lines.join("\n").trimEnd()}\n`
+}
+
+export function howItWorksMarkdown(options: MarkdownOptions = {}): string {
+  const { origin = "", frontmatter = true } = options
+  const base = normalizeOrigin(origin)
+  const url = pageUrl(base, "/docs/get-started/how-it-works")
+  const lines: string[] = []
+
+  if (frontmatter) {
+    lines.push(
+      frontmatterBlock(
+        {
+          title: "How it works",
+          description: howItWorksDescription,
+          group: "Get started",
+          url,
+        },
+        true
+      ).trimEnd()
+    )
+    lines.push("")
+  }
+
+  lines.push(
+    indexNote(base),
+    "",
+    "# How it works",
+    "",
+    oneLine(howItWorksDescription),
+    "",
+    "## Layout is yours",
+    "",
+    "On a component, `className` takes width, margins, and position. Padding, color, or radius classes fail the `minthe/no-restyle` rule, and the error names exactly what that part accepts.",
+    "",
+    "## Your brand is a theme",
+    "",
+    "To change the brand color, build a theme with `createTheme` and write it out with `themeToCss`. You never override a component's classes to do it.",
+    "",
+    codeBlock(brandThemeCode, "tsx"),
+    "",
+    "## Agents follow the same rules",
+    "",
+    "`AGENTS.md` and the agent docs teach coding agents the rules, read the component docs from this site, and review the result. Agents run the same lint, so their code passes the same checks as yours.",
+    "",
+    "## Import what you use",
+    "",
+    "Each component is its own registry item, such as `@minthe/accordion`, so you install and import only what you use. `@minthe/theme/index.css` builds one stylesheet with the tokens for every component, while the component source lives in your project after install. See [Install](" + pageUrl(base, "/docs/get-started/install.md") + ") for the full setup.",
     ""
   )
 
@@ -382,7 +533,7 @@ export function introductionMarkdown(options: MarkdownOptions = {}): string {
 export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
   const { origin = "", frontmatter = true } = options
   const base = normalizeOrigin(origin)
-  const url = pageUrl(base, "/docs/for-agents")
+  const url = pageUrl(base, "/docs/get-started/for-agents")
   const lines: string[] = []
 
   if (frontmatter) {
@@ -391,7 +542,7 @@ export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
         {
           title: "For agents",
           description: forAgentsDescription,
-          group: "Getting started",
+          group: "Get started",
           url,
         },
         true
@@ -407,49 +558,66 @@ export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
     "",
     oneLine(forAgentsDescription),
     "",
-    "## AGENTS.md 规则",
+    "## Add one line to AGENTS.md",
+    "",
+    "Agents read `AGENTS.md` on every task, so the note makes them open the rules and the agent docs before they write UI.",
+    "",
+    codeBlock(agentsMdSnippet, "md"),
+    "",
+    "The repository rules list the component boundaries: component source lives in `packages/ui`, only packages/ui imports Base UI, only semantic tokens are allowed, and `className` accepts layout classes only. The full list is in `AGENTS.md`:",
     "",
     ...agentsFileRules.map((rule) => `- ${rule}`),
     "",
-    "## ESLint 插件",
+    "## Load the docs",
     "",
-    "Minthe 提供 `@minthe/eslint-plugin`。错误信息会说明组件接受什么，agent 可以据此修改自己的代码，不要 fork 或绕过组件。",
+    "Every page is also plain Markdown, so an agent can read the docs without a browser. Allow the docs domain in your agent's configuration:",
+    "",
+    ...agentClientTabs.map(
+      (tab) => `### ${tab.label}\n\n${codeBlock(tab.code, tab.language)}`
+    ),
+    "",
+    "## Turn on the lint",
+    "",
+    "Add the `@minthe/eslint-plugin` preset to your flat config. Each error names what the part accepts, so the agent can fix its own code.",
+    "",
+    codeBlock(agentsLintConfig, "ts"),
+    "",
+    "## How the docs stay current",
+    "",
+    "The docs site is the source of truth. It holds the rules and a page for each component; the agent fetches the page it needs, so a docs fix reaches every project on its next task. Nobody reinstalls anything.",
+    "",
+    "- The agent fetches pages with `curl` from `/docs/<page>.md`. A browsing tool would hand back a summary, and a summary drops the prop tables.",
+    "- With no network, the agent reads `/llms-full.txt` saved when the task started.",
+    "- Each component page documents the installed source and its props; the types in your project win if you have an older copy.",
+    "",
+    "Some agents block the network or ask before each fetch. Allow the docs domain, or the agent works from the saved copy:",
+    "",
+    markdownTable(["Agent", "Setting"], agentNetworkRows),
+    "",
+    "## Lint rules",
+    "",
+    "The preset turns on five rules. These are the ones agents hit most.",
     "",
     markdownTable(
-      ["Rule", "捕获的问题"],
+      ["Rule", "What it catches"],
       agentLintRules.map((rule) => [rule.name, rule.catches])
     ),
     "",
-    "## Flat config 示例",
+    "## Refused classes",
     "",
-    codeBlock(eslintFlatConfig, "ts"),
+    "When a part refuses a class, the agent works down this list. It never forks or patches a component and never silences the rule.",
     "",
-    "`minthe/no-restyle` 接受 `allow` 选项，用来放行少量额外的布局类：",
+    ...refusedClassSteps.flatMap((step, index) => [
+      `### ${index + 1}. ${step.title}`,
+      "",
+      step.description,
+      "",
+    ]),
+    "## This site",
     "",
-    codeBlock(eslintRestyleAllowConfig, "ts"),
+    "Every page is also plain Markdown, so an agent can read these docs without a browser.",
     "",
-    "## 通过 llms.txt 阅读文档",
-    "",
-    "不需要浏览器或 HTML 解析。页面 Markdown 保留 Install、Examples、Anatomy、Props 等完整结构。",
-    "",
-    markdownTable(
-      ["地址", "返回内容"],
-      agentDocEndpoints.map((endpoint) => [
-        `\`${endpoint.path}\``,
-        endpoint.description,
-      ])
-    ),
-    "",
-    "```bash",
-    `curl -fsSL ${pageUrl(base, "/llms.txt")}`,
-    "```",
-    "",
-    "## 工作顺序",
-    "",
-    "1. 先读 `AGENTS.md` 和本页，确认使用 `@minthe/ui/*`，不手写组件副本。",
-    "2. 从 `/llms.txt` 找到需要的组件，再读取 `/docs/components/<slug>.md` 的 Props 和 className 合同。",
-    "3. 按 flat config 启用 `@minthe/eslint-plugin`，提交前修复所有规则报错。",
-    "4. 不要用视觉类覆盖组件样式；缺 prop 或 variant 时先报告缺口。",
+    markdownTable(["Address", "What it returns"], thisSiteRows),
     ""
   )
 
@@ -468,7 +636,7 @@ export function changelogMarkdown(options: MarkdownOptions = {}): string {
         {
           title: "Changelog",
           description: changelogDescription,
-          group: "Getting started",
+          group: "Get started",
           url,
         },
         true
@@ -541,16 +709,6 @@ export function registryMarkdown(options: MarkdownOptions = {}): string {
     `Registry 清单共 ${registryItemCount} 个 item，分为 ${registryGroups.length} 个分组：`,
     "",
     markdownTable(["Type", "Group", "Count", "Description"], groupRows),
-    ""
-  )
-
-  for (const group of registryGroups) {
-    lines.push(
-      `- ${group.label}（${group.count}）：${group.names.join("、")}`
-    )
-  }
-
-  lines.push(
     "",
     "## 1. Add the namespace",
     "",
@@ -560,8 +718,6 @@ pnpm dlx shadcn@latest add @minthe/button`,
       "bash"
     ),
     "",
-    "本地开发时把域名换成 `http://localhost:3000`。",
-    "",
     "## 2. Import the theme once",
     "",
     codeBlock(
@@ -569,8 +725,6 @@ pnpm dlx shadcn@latest add @minthe/button`,
 @import "@minthe/theme/index.css";`,
       "css"
     ),
-    "",
-    "theme 包提供 Tailwind v4 的 @theme 字号、语义颜色和 Inter / Paper Mono 字体。不要在应用里再写一份 token。",
     "",
     "## 3. Verify",
     "",
@@ -594,20 +748,21 @@ function sortedComponentDocs() {
 
 export function llmsTxt(origin = ""): string {
   const base = normalizeOrigin(origin)
-  const docs = sortedComponentDocs()
+  const docs = [...allComponentDocs()].sort((a, b) =>
+    a.title.localeCompare(b.title, "en")
+  )
   const lines = [
     "# Minthe",
     "",
     `> ${oneLine(introductionDescription)}`,
     "",
-    `所有页面都提供 Markdown。完整内容见 ${pageUrl(base, "/llms-full.txt")}；agent 规则见 ${pageUrl(base, "/docs/for-agents.md")}。`,
+    `Every page is also plain Markdown. Full content: ${pageUrl(base, "/llms-full.txt")}. Agent rules: ${pageUrl(base, "/docs/get-started/for-agents.md")}.`,
     "",
-    "## Getting started",
+    "## Get started",
     `- [Introduction](${pageUrl(base, "/docs.md")}): ${shortDescription(introductionDescription)}`,
-    `- [Components](${pageUrl(base, "/docs/components.md")}): ${shortDescription(componentsIndexDescription)}`,
-    `- [For agents](${pageUrl(base, "/docs/for-agents.md")}): ${shortDescription(forAgentsDescription)}`,
-    `- [Changelog](${pageUrl(base, "/docs/changelog.md")}): ${shortDescription(changelogDescription)}`,
-    `- [Registry](${pageUrl(base, "/docs/settings/registry.md")}): ${shortDescription(registryDescription)}`,
+    `- [Install](${pageUrl(base, "/docs/get-started/install.md")}): ${shortDescription(installDescription)}`,
+    `- [How it works](${pageUrl(base, "/docs/get-started/how-it-works.md")}): ${shortDescription(howItWorksDescription)}`,
+    `- [For agents](${pageUrl(base, "/docs/get-started/for-agents.md")}): ${shortDescription(forAgentsDescription)}`,
     "",
     "## Foundations",
     ...foundationDocs.map(
@@ -629,14 +784,13 @@ export function llmsFullTxt(origin = ""): string {
   const base = normalizeOrigin(origin)
   const sections = [
     introductionMarkdown({ origin: base, frontmatter: false }),
-    componentsIndexMarkdown({ origin: base, frontmatter: false }),
+    installMarkdown({ origin: base, frontmatter: false }),
+    howItWorksMarkdown({ origin: base, frontmatter: false }),
     forAgentsMarkdown({ origin: base, frontmatter: false }),
-    changelogMarkdown({ origin: base, frontmatter: false }),
-    registryMarkdown({ origin: base, frontmatter: false }),
     ...foundationDocs.map((doc) =>
       foundationDocToMarkdown(doc, { origin: base, frontmatter: false })
     ),
-    ...sortedComponentDocs().map((doc) =>
+    ...allComponentDocs().map((doc) =>
       componentDocToMarkdown(doc, {
         origin: base,
         frontmatter: false,

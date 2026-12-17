@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Badge",
   description:
     "13px 的静态标签，用语义 variant 表达状态、分类或计数；支持 base / small 两种高度和可选图标。",
-  group: "Content",
+  group: "Components",
   playground: <BadgePlayground />,
   examples: [
     {

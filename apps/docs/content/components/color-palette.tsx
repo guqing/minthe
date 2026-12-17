@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "Color palette",
   description:
     "展示颜色样本：grid 是紧凑的填充色块网格，rows 是带标题和说明列的行表格。颜色值通过 props 传入 CSS 颜色或语义 token 变量，组件不硬编码 hex。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

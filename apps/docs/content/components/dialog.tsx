@@ -10,7 +10,7 @@ import { defineComponentDoc } from "../component-doc-types"
 export default defineComponentDoc({
   slug: "dialog",
   title: "Dialog",
-  group: "Overlays",
+  group: "Components",
   description:
     "模态对话框：由 Base UI Dialog 驱动，带遮罩、焦点陷阱、Escape 关闭和可访问标题。用于确认、表单和需要打断当前任务的流程。",
   playground: <DialogPlayground />,

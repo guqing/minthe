@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Conditional content",
   description:
     "带斜纹下沉背景的提示块，用来标记只对部分读者展示的内容。支持标题和受众徽章，视觉上明确区分条件区块。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

@@ -1,16 +1,15 @@
 import { foundationDocs } from "@/content/foundation-docs"
 import {
-  changelogSections,
-  componentsIndexSections,
   docsHomeSections,
   forAgentsSections,
-  registrySections,
+  howItWorksSections,
+  installSections,
 } from "@/content/page-sections"
 import {
-  introductionDescription,
-  changelogDescription,
   forAgentsDescription,
-  registryDescription,
+  howItWorksDescription,
+  installDescription,
+  introductionDescription,
 } from "@/content/reference-content"
 import { allComponentDocs } from "@/utils/component-docs"
 import { getComponentDocToc } from "@/utils/component-doc-sections"
@@ -74,36 +73,28 @@ export function buildSearchIndex(): SearchEntry[] {
     sections: docsHomeSections,
   })
   addPageWithSections(entries, {
-    key: "components-index",
-    title: "Components",
+    key: "get-started/install",
+    title: "Install",
     group: "Get started",
-    description: "Browse every Minthe component by category.",
-    href: "/docs/components",
-    sections: componentsIndexSections,
+    description: installDescription,
+    href: "/docs/get-started/install",
+    sections: installSections,
   })
   addPageWithSections(entries, {
-    key: "for-agents",
+    key: "get-started/how-it-works",
+    title: "How it works",
+    group: "Get started",
+    description: howItWorksDescription,
+    href: "/docs/get-started/how-it-works",
+    sections: howItWorksSections,
+  })
+  addPageWithSections(entries, {
+    key: "get-started/for-agents",
     title: "For agents",
     group: "Get started",
     description: forAgentsDescription,
-    href: "/docs/for-agents",
+    href: "/docs/get-started/for-agents",
     sections: forAgentsSections,
-  })
-  addPageWithSections(entries, {
-    key: "changelog",
-    title: "Changelog",
-    group: "Get started",
-    description: changelogDescription,
-    href: "/docs/changelog",
-    sections: changelogSections,
-  })
-  addPageWithSections(entries, {
-    key: "registry",
-    title: "Registry",
-    group: "Get started",
-    description: registryDescription,
-    href: "/docs/settings/registry",
-    sections: registrySections,
   })
 
   for (const foundation of foundationDocs) {
@@ -123,13 +114,12 @@ export function buildSearchIndex(): SearchEntry[] {
     addPageWithSections(entries, {
       key: `components/${doc.slug}`,
       title: doc.title,
-      group: doc.group,
+      group: "Components",
       description: doc.description,
       href: `/docs/components/${doc.slug}`,
       sections: toc,
       keywords: [
         doc.slug,
-        doc.group,
         ...doc.examples.map((example) => example.title),
         ...(doc.patterns?.map((pattern) => pattern.title) ?? []),
       ].join(" "),

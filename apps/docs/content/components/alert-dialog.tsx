@@ -8,7 +8,7 @@ export default defineComponentDoc({
   title: "Alert dialog",
   description:
     "要求用户明确确认或取消的模态对话框，基于 Base UI Alert Dialog，用于破坏性操作和不可撤销决定。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "confirm",

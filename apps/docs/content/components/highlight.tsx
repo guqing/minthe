@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Highlight",
   description:
     "行内 <mark> 高亮，用 color 控制文字色、background 控制背景，支持六种语义色和透明背景选项。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "default",

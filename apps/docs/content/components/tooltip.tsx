@@ -9,7 +9,7 @@ import { defineComponentDoc } from "../component-doc-types"
 export default defineComponentDoc({
   slug: "tooltip",
   title: "Tooltip",
-  group: "Overlays",
+  group: "Components",
   description:
     "悬停或聚焦时显示的简短说明，基于 Base UI Tooltip。TooltipProvider 统一延迟，触发器用 render 渲染按钮。",
   playground: <TooltipPlayground />,

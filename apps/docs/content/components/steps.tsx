@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Steps",
   description:
     "把有序步骤渲染成时间线 timeline 或分隔行 divided 两种布局，支持 pending、current、complete、error 状态和自动编号。",
-  group: "Content",
+  group: "Components",
   examples: [
     {
       id: "timeline",

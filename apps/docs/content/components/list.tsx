@@ -11,7 +11,7 @@ export default defineComponentDoc({
   title: "List",
   description:
     "语义列表：bullet 用 ul、numbered 用 ol、checked 用 ul 加 CSS 伪元素勾选标记；列表项统一使用 ListItem。",
-  group: "Navigation",
+  group: "Components",
   examples: [
     {
       id: "variants",

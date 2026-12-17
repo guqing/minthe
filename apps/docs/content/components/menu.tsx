@@ -10,7 +10,7 @@ export default defineComponentDoc({
   title: "Menu",
   description:
     "下拉动作菜单，基于 Base UI Menu，支持分组、分隔线、复选/单选菜单项、链接项和子菜单。",
-  group: "Overlays",
+  group: "Components",
   examples: [
     {
       id: "basic",

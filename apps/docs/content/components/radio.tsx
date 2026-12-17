@@ -9,7 +9,7 @@ export default defineComponentDoc({
   title: "Radio",
   description:
     "RadioGroup + RadioGroupItem，基于 Base UI Radio，16px 圆形控件并保证同组内互斥单选。",
-  group: "Form controls",
+  group: "Components",
   examples: [
     {
       id: "group",
