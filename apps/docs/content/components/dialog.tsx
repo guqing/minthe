@@ -1,5 +1,10 @@
-import { DialogDemo } from "@/components/examples/dialog-demo"
+import { DialogDefaultDemo } from "@/components/examples/dialog/default"
+import { DialogControlledDemo } from "@/components/examples/dialog/controlled"
+import { DialogWithoutCloseButtonDemo } from "@/components/examples/dialog/without-close-button"
+import { DialogPublishConfirmationDemo } from "@/components/examples/dialog/publish-confirmation"
+import { DialogInviteTeammateDemo } from "@/components/examples/dialog/invite-teammate"
 import { DialogPlayground } from "@/components/playgrounds/dialog"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -14,41 +19,25 @@ export default defineComponentDoc({
       id: "default",
       title: "Default",
       description:
-        "DialogTrigger 用 render 渲染 Button；DialogContent 自带关闭按钮和遮罩。",
-      render: <DialogDemo />,
-      code: `<Dialog>
-  <DialogTrigger render={<Button variant="primary" size="base" />}>
-    Open dialog
-  </DialogTrigger>
-  <DialogContent>
-    <DialogHeader>
-      <DialogTitle>Publish this page?</DialogTitle>
-      <DialogDescription>
-        Readers will see the new version as soon as it is published.
-      </DialogDescription>
-    </DialogHeader>
-    <DialogFooter>
-      <DialogClose render={<Button variant="secondary" size="base" />}>
-        Cancel
-      </DialogClose>
-      <DialogClose render={<Button variant="primary" size="base" />}>
-        Publish
-      </DialogClose>
-    </DialogFooter>
-  </DialogContent>
-</Dialog>`,
+        "DialogTrigger 用 render 渲染 Button；DialogContent 自带关闭按钮和遮罩。底部按钮用 DialogClose 关闭并记录结果。",
+      render: <DialogDefaultDemo />,
+      code: exampleSources["dialog/default"],
+    },
+    {
+      id: "controlled",
+      title: "Controlled dialog",
+      description:
+        "把 open 和 onOpenChange 交给外部状态管理，适合从顶栏或其他按钮触发；关闭后状态和结果同步更新。",
+      render: <DialogControlledDemo />,
+      code: exampleSources["dialog/controlled"],
     },
     {
       id: "without-close-button",
       title: "Without close button",
       description:
-        "需要自定义头部操作时可以关掉默认关闭按钮，但必须保留 DialogTitle 和显式关闭方式。",
-      code: `<DialogContent showCloseButton={false}>
-  <DialogHeader>
-    <DialogTitle>Invite teammate</DialogTitle>
-    <DialogDescription>They will receive an email invitation.</DialogDescription>
-  </DialogHeader>
-</DialogContent>`,
+        "不需要右上角关闭按钮时传 showCloseButton={false}，同时保留 DialogTitle 和显式关闭方式。",
+      render: <DialogWithoutCloseButtonDemo />,
+      code: exampleSources["dialog/without-close-button"],
     },
   ],
   anatomy: `<Dialog>
@@ -89,7 +78,13 @@ export default defineComponentDoc({
         {
           name: "render",
           type: "ReactElement | function",
-          description: "替换触发元素，通常是 Button；不是原生 button 时传 nativeButton={false}。",
+          description:
+            "替换触发元素，通常是 Button；不是原生 button 时传 nativeButton={false}。",
+        },
+        {
+          name: "nativeButton",
+          type: "boolean",
+          description: "render 的目标不是原生 button 时设为 false。",
         },
       ],
     },
@@ -100,12 +95,48 @@ export default defineComponentDoc({
           name: "showCloseButton",
           type: "boolean",
           default: "true",
-          description: "右上角是否渲染关闭按钮。",
+          description: "是否在右上角渲染默认关闭按钮；关闭后需要提供显式关闭方式。",
+        },
+        {
+          name: "children",
+          type: "ReactNode",
+          description: "通常包含 DialogHeader、正文内容和 DialogFooter。",
         },
         {
           name: "className",
           type: "string",
-          description: "只接受布局类，例如 max-w-md 或 p-0。",
+          description: "只接受布局类，例如 max-w-md 或位置调整。",
+        },
+      ],
+    },
+    {
+      part: "DialogOverlay / DialogPortal",
+      props: [
+        {
+          name: "children",
+          type: "ReactNode",
+          description:
+            "DialogContent 内部已自动包裹 DialogPortal 和 DialogOverlay；只有需要自定义遮罩或挂载位置时才直接使用这两个 part。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类，例如 position、margin。",
+        },
+      ],
+    },
+    {
+      part: "DialogHeader / DialogFooter",
+      props: [
+        {
+          name: "children",
+          type: "ReactNode",
+          description: "头部放标题和说明；底部放关闭或确认按钮。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类，例如 margin、gap 或 grid 排列。",
         },
       ],
     },
@@ -127,6 +158,11 @@ export default defineComponentDoc({
           type: "ReactElement | function",
           description: "渲染按钮或链接来关闭对话框。",
         },
+        {
+          name: "children",
+          type: "ReactNode",
+          description: "关闭按钮的可见文字或图标。",
+        },
       ],
     },
   ],
@@ -137,20 +173,23 @@ export default defineComponentDoc({
   ],
   stylingHooks: [
     { name: 'data-slot="dialog"', description: "Dialog 根。" },
+    { name: 'data-slot="dialog-trigger"', description: "触发按钮。" },
     { name: 'data-slot="dialog-content"', description: "弹层容器。" },
     { name: 'data-slot="dialog-overlay"', description: "遮罩层。" },
+    { name: 'data-slot="dialog-close"', description: "关闭按钮或操作。" },
     { name: "data-open / data-closed", description: "打开和关闭动画状态。" },
   ],
   classNameContract: [
     {
       part: "DialogContent",
-      accepts: "max-w-*, width, p-*, gap-*, margin",
-      guidance: "圆角、背景、阴影和内边距由组件控制；默认 p-4。",
+      accepts: "width, max-width, margin, position, grid layout",
+      guidance:
+        "宽度和位置可以调整；圆角、背景、阴影、内边距和动画由组件决定。",
     },
     {
-      part: "DialogFooter",
-      accepts: "margin, gap-*, grid layout",
-      guidance: "按钮排列方向由组件控制。",
+      part: "DialogHeader / DialogFooter",
+      accepts: "margin, gap, flex or grid layout",
+      guidance: "只改排列和间距，不要重设按钮的视觉样式。",
     },
   ],
   accessibility: [
@@ -166,18 +205,16 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Publish confirmation",
-      description: "短标题加一句影响说明，主操作放右侧。",
-      render: <DialogDemo />,
-      code: `<DialogContent>
-  <DialogHeader>
-    <DialogTitle>Publish this page?</DialogTitle>
-    <DialogDescription>Readers will see the new version now.</DialogDescription>
-  </DialogHeader>
-  <DialogFooter>
-    <DialogClose render={<Button variant="secondary" size="base" />}>Cancel</DialogClose>
-    <DialogClose render={<Button variant="primary" size="base" />}>Publish</DialogClose>
-  </DialogFooter>
-</DialogContent>`,
+      description: "先说明影响范围，再列出将要发布的变更，主操作放右侧。",
+      render: <DialogPublishConfirmationDemo />,
+      code: exampleSources["dialog/publish-confirmation"],
+    },
+    {
+      title: "Invite teammate",
+      description:
+        "表单放进 DialogContent；提交后关闭弹层，并在外部显示最近邀请的邮箱。",
+      render: <DialogInviteTeammateDemo />,
+      code: exampleSources["dialog/invite-teammate"],
     },
   ],
 })

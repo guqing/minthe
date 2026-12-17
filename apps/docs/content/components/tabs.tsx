@@ -1,40 +1,11 @@
-import { TabsDemo, TabsLineDemo } from "@/components/examples/tabs-demo"
+import { TabsDefaultDemo } from "@/components/examples/tabs/default"
+import { TabsLineDemo } from "@/components/examples/tabs/line"
+import { TabsControlledDemo } from "@/components/examples/tabs/controlled"
+import { TabsVerticalDemo } from "@/components/examples/tabs/vertical"
+import { TabsPageViewsDemo } from "@/components/examples/tabs/page-views"
 import { TabsPlayground } from "@/components/playgrounds/tabs"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
-
-const defaultTabsCode = `<Tabs defaultValue="overview" className="w-full max-w-md">
-  <TabsList>
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
-    <TabsTrigger value="settings">Settings</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview" className="text-body text-muted-foreground">
-    Traffic, rankings, and assistant activity in one place.
-  </TabsContent>
-  <TabsContent value="activity" className="text-body text-muted-foreground">
-    Recent edits, comments, and suggestions.
-  </TabsContent>
-  <TabsContent value="settings" className="text-body text-muted-foreground">
-    Project details, domains, and access.
-  </TabsContent>
-</Tabs>`
-
-const lineTabsCode = `<Tabs defaultValue="overview" className="w-full max-w-md">
-  <TabsList variant="line">
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
-    <TabsTrigger value="settings">Settings</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview" className="text-body text-muted-foreground">
-    Traffic, rankings, and assistant activity in one place.
-  </TabsContent>
-  <TabsContent value="activity" className="text-body text-muted-foreground">
-    Recent edits, comments, and suggestions.
-  </TabsContent>
-  <TabsContent value="settings" className="text-body text-muted-foreground">
-    Project details, domains, and access.
-  </TabsContent>
-</Tabs>`
 
 export default defineComponentDoc({
   slug: "tabs",
@@ -47,16 +18,34 @@ export default defineComponentDoc({
     {
       id: "default",
       title: "Default",
-      description: "TabsList 默认使用灰底分段样式，选中项抬升并带弱阴影。",
-      render: <TabsDemo />,
-      code: defaultTabsCode,
+      description:
+        "TabsList 默认使用灰底分段样式，选中项抬升并带弱阴影；onValueChange 同步当前标签。",
+      render: <TabsDefaultDemo />,
+      code: exampleSources["tabs/default"],
     },
     {
       id: "line",
       title: "Line",
-      description: "TabsList 传 variant=\"line\" 时使用下划线指示器，适合页面级视图切换。",
+      description:
+        "TabsList 传 variant=\"line\" 时使用下划线指示器，适合页面级视图切换。",
       render: <TabsLineDemo />,
-      code: lineTabsCode,
+      code: exampleSources["tabs/line"],
+    },
+    {
+      id: "controlled",
+      title: "Controlled tabs",
+      description:
+        "通过 value 和 onValueChange 接管当前标签；外部 Previous / Next view 按钮也能切换面板。",
+      render: <TabsControlledDemo />,
+      code: exampleSources["tabs/controlled"],
+    },
+    {
+      id: "vertical",
+      title: "Vertical tabs",
+      description:
+        "orientation=\"vertical\" 时标签纵向排列，方向键改为上下移动，适合设置分区。",
+      render: <TabsVerticalDemo />,
+      code: exampleSources["tabs/vertical"],
     },
   ],
   anatomy: `<Tabs defaultValue="overview">
@@ -98,6 +87,11 @@ export default defineComponentDoc({
           default: '"default"',
           description: "分段背景样式或下划线样式。",
         },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类，例如宽度、margin 或位置。",
+        },
       ],
     },
     {
@@ -134,26 +128,38 @@ export default defineComponentDoc({
     },
   ],
   keys: [
-    { keys: "← / →", action: "在标签之间切换并激活" },
+    { keys: "← / →", action: "横向标签之间切换并激活" },
+    { keys: "↑ / ↓", action: "纵向标签之间切换并激活" },
     { keys: "Home / End", action: "跳到第一个或最后一个标签" },
     { keys: "Tab", action: "进入当前面板内容" },
   ],
   stylingHooks: [
-    { name: 'data-slot="tabs"', description: "根容器。" },
-    { name: 'data-slot="tabs-list"', description: "标签列表，带 data-variant。" },
-    { name: 'data-slot="tabs-trigger"', description: "标签按钮，带 data-active。" },
+    { name: 'data-slot="tabs"', description: "根容器，带 data-orientation。" },
+    {
+      name: 'data-slot="tabs-list"',
+      description: "标签列表，带 data-variant 和 data-orientation。",
+    },
+    {
+      name: 'data-slot="tabs-trigger"',
+      description: "标签按钮，选中时带 data-active。",
+    },
     { name: 'data-slot="tabs-content"', description: "内容面板。" },
   ],
   classNameContract: [
     {
       part: "Tabs",
-      accepts: "width, max-w-*, margin, grid placement",
-      guidance: "布局方向与间距由组件控制。",
+      accepts: "width, max-width, margin, grid placement",
+      guidance: "只改容器布局；方向、间距和标签样式由组件决定。",
+    },
+    {
+      part: "TabsList",
+      accepts: "width, margin, position",
+      guidance: "样式由 variant 决定，不要用 className 重设背景或圆角。",
     },
     {
       part: "TabsContent",
-      accepts: "width, margin, padding, text-* alignment",
-      guidance: "面板字号和颜色由内容决定，组件只设置 text-body。",
+      accepts: "width, margin, padding, grid placement",
+      guidance: "面板字号由组件设置；文字颜色放在内部元素上。",
     },
   ],
   accessibility: [
@@ -169,9 +175,10 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Page views",
-      description: "页面级切换用 line 变体，内容区保持同一宽度。",
-      render: <TabsLineDemo />,
-      code: lineTabsCode,
+      description:
+        "页面级切换用 line 变体，内容区保持同一宽度；每个面板的面板内容用卡片承载。",
+      render: <TabsPageViewsDemo />,
+      code: exampleSources["tabs/page-views"],
     },
   ],
 })

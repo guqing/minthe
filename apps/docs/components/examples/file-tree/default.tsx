@@ -25,11 +25,17 @@ const baseItems: FileTreeItem[] = [
   },
 ]
 
-export function FileTreeDemo() {
+function labelOf(item: FileTreeItem) {
+  return typeof item.label === "string" ? item.label : item.id
+}
+
+export function FileTreeDefaultDemo() {
   const [items, setItems] = React.useState<FileTreeItem[]>(baseItems)
-  const [selected, setSelected] = React.useState("introduction")
+  const [selectedId, setSelectedId] = React.useState("introduction")
+  const [selected, setSelected] = React.useState("Introduction")
   const [added, setAdded] = React.useState(0)
-  const [lastMore, setLastMore] = React.useState("None")
+  const [sidebarOpen, setSidebarOpen] = React.useState(true)
+  const [lastAction, setLastAction] = React.useState("None")
 
   const addPage = (target?: FileTreeItem) => {
     const next = added + 1
@@ -39,23 +45,37 @@ export function FileTreeDemo() {
       label: `New page ${next}`,
     }
     setItems((current) =>
-      current.map((item) =>
-        target && item.id === target.id
-          ? { ...item, children: [...(item.children ?? []), page] }
-          : item
-      )
+      target
+        ? current.map((item) =>
+            item.id === target.id
+              ? { ...item, children: [...(item.children ?? []), page] }
+              : item
+          )
+        : [...current, page]
     )
-    setSelected(page.id)
+    setSelectedId(page.id)
+    setSelected(labelOf(page))
+    setLastAction(`added ${labelOf(page)}${target ? ` to ${labelOf(target)}` : ""}`)
   }
 
   return (
     <div className="flex h-[420px] w-full max-w-2xl overflow-hidden rounded-lg border border-border bg-background">
       <FileTree
         items={items}
-        selectedId={selected}
-        onSelect={(item) => setSelected(item.id)}
+        selectedId={selectedId}
+        defaultSelectedId="introduction"
+        onSelect={(item) => {
+          setSelectedId(item.id)
+          setSelected(labelOf(item))
+          setLastAction(`selected ${labelOf(item)}`)
+        }}
+        open={sidebarOpen}
+        onOpenChange={(next) => {
+          setSidebarOpen(next)
+          setLastAction(next ? "sidebar expanded" : "sidebar collapsed")
+        }}
         onAdd={addPage}
-        onMore={(item) => setLastMore(item.label as string)}
+        onMore={(item) => setLastAction(`more: ${labelOf(item)}`)}
       />
       <div className="flex min-w-0 flex-1 flex-col gap-2 p-6">
         <p className="text-meta text-muted-foreground">Selected page</p>
@@ -66,28 +86,8 @@ export function FileTreeDemo() {
           and re-expand the sidebar.
         </p>
         <p className="mt-auto text-meta-sm text-muted-foreground">
-          More action: {lastMore}
+          Added pages: {added} · Last action: {lastAction}
         </p>
-      </div>
-    </div>
-  )
-}
-
-export function FileTreeCollapsedDemo() {
-  const [selected, setSelected] = React.useState("introduction")
-
-  return (
-    <div className="flex h-[360px] w-full max-w-2xl overflow-hidden rounded-lg border border-border bg-background">
-      <FileTree
-        items={baseItems}
-        selectedId={selected}
-        onSelect={(item) => setSelected(item.id)}
-        onAdd={() => undefined}
-        onMore={() => undefined}
-        defaultOpen={false}
-      />
-      <div className="flex flex-1 items-center justify-center p-6 text-meta-sm text-muted-foreground">
-        Expanded page: {selected}. Use the expand button on the left edge.
       </div>
     </div>
   )

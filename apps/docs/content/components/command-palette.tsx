@@ -1,7 +1,8 @@
-import {
-  CommandPaletteDemo,
-  CommandPaletteOpenDemo,
-} from "@/components/examples/command-palette-demos"
+import { CommandPaletteDefaultDemo } from "@/components/examples/command-palette/default"
+import { CommandPaletteControlledDemo } from "@/components/examples/command-palette/controlled"
+import { CommandPaletteCustomCommandsDemo } from "@/components/examples/command-palette/custom-commands"
+import { CommandPaletteWorkspaceActionsDemo } from "@/components/examples/command-palette/workspace-actions"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,37 +16,34 @@ export default defineComponentDoc({
       id: "default",
       title: "Search pages and actions",
       description:
-        "点击按钮或按 ⌘K / Ctrl K 打开；输入过滤，方向键移动，Enter 选择，Escape 关闭。",
-      render: <CommandPaletteDemo />,
-      code: `<CommandPalette
-  trigger={<Button variant="secondary" size="base">Open command palette</Button>}
-  commands={commands}
-  onSelect={(command) => runCommand(command)}
-/>`,
+        "点击按钮或按 ⌘K / Ctrl K 打开；输入过滤，方向键移动，Enter 选择，Escape 关闭；选中命令后画布显示结果。",
+      render: <CommandPaletteDefaultDemo />,
+      code: exampleSources["command-palette/default"],
     },
     {
       id: "controlled",
       title: "Controlled open state",
-      description: "通过 open 和 onOpenChange 接管开关状态，适合由顶栏 Search 按钮或外部快捷键触发。",
-      render: <CommandPaletteOpenDemo />,
-      code: `<CommandPalette
-  open={open}
-  onOpenChange={setOpen}
-  commands={commands}
-  enableShortcut={false}
-/>`,
+      description:
+        "通过 open 和 onOpenChange 接管开关状态，适合由顶栏 Search 按钮触发；enableShortcut={false} 避免全局快捷键重复监听。",
+      render: <CommandPaletteControlledDemo />,
+      code: exampleSources["command-palette/controlled"],
+    },
+    {
+      id: "custom-commands",
+      title: "Custom commands",
+      description:
+        "自定义 commands 分组和文案、placeholder、emptyLabel 与屏幕阅读器标题；适合只暴露工作区动作的场景。",
+      render: <CommandPaletteCustomCommandsDemo />,
+      code: exampleSources["command-palette/custom-commands"],
     },
   ],
-  anatomy: `<Dialog open={open} onOpenChange={setOpen}>
-  <DialogContent showCloseButton={false}>
-    <DialogTitle className="sr-only">Command palette</DialogTitle>
-    <Command items={[]} open={false} placeholder="Search pages or actions" />
-    <div role="listbox" aria-label="Commands">
-      <div role="group" aria-label="Pages">...</div>
-      <div role="group" aria-label="Actions">...</div>
-    </div>
-  </DialogContent>
-</Dialog>`,
+  anatomy: `<CommandPalette
+  trigger={<Button variant="secondary" size="base">Open command palette</Button>}
+  commands={commands}
+  placeholder="Search pages or actions"
+  emptyLabel="No commands found"
+  onSelect={(command) => runCommand(command)}
+/>`,
   props: [
     {
       part: "CommandPalette",
@@ -58,7 +56,8 @@ export default defineComponentDoc({
         {
           name: "trigger",
           type: "ReactElement",
-          description: "可选触发器，通常传 Button；DialogTrigger 会用 render 合并。",
+          description:
+            "可选触发器，通常传 Button；DialogTrigger 会用 render 合并。",
         },
         {
           name: "commands",
@@ -74,13 +73,20 @@ export default defineComponentDoc({
         {
           name: "placeholder / emptyLabel / title / description",
           type: "string",
-          description: "搜索框占位、空状态文案和仅供读屏使用的对话框标题说明。",
+          description:
+            "搜索框占位、空状态文案和仅供读屏使用的对话框标题说明。",
         },
         {
           name: "enableShortcut",
           type: "boolean",
           default: "true",
           description: "监听 ⌘K / Ctrl K 打开面板。",
+        },
+        {
+          name: "ariaLabel / className",
+          type: "string / string",
+          description:
+            "结果 listbox 的可访问名称；className 只接受布局类。",
         },
       ],
     },
@@ -93,12 +99,23 @@ export default defineComponentDoc({
   ],
   stylingHooks: [
     { name: 'data-slot="command-palette"', description: "面板内容容器。" },
-    { name: 'data-slot="command-palette-group"', description: "结果分组。" },
-    { name: 'data-slot="command-palette-item"', description: "单条命令，当前项带 data-active。" },
+    {
+      name: 'data-slot="command-palette-group"',
+      description: "结果分组。",
+    },
+    {
+      name: 'data-slot="command-palette-item"',
+      description: "单条命令，当前项带 data-active。",
+    },
     { name: "aria-selected", description: "当前高亮项，供读屏和样式使用。" },
-    { name: "aria-controls", description: "搜索输入指向结果 listbox 的 id。" },
-    { name: "aria-activedescendant", description: "搜索输入指向当前高亮选项的 id，方向键切换时同步更新。" },
-    { name: 'data-slot="command-palette-footer"', description: "底部键盘提示条。" },
+    {
+      name: "aria-controls / aria-activedescendant",
+      description: "搜索输入指向结果 listbox 和当前高亮选项。",
+    },
+    {
+      name: 'data-slot="command-palette-footer"',
+      description: "底部键盘提示条。",
+    },
   ],
   classNameContract: [
     {
@@ -119,16 +136,15 @@ export default defineComponentDoc({
     "当前 Command 组件的列表是带 Portal 的扁平列表，不支持分组标题；CommandPalette 用 Command 的搜索输入捕获查询，再在 Dialog 内渲染真正的分组结果。",
     "Command 在面板里以 open={false} 使用，避免它的 Portal 列表和 Dialog 的焦点陷阱冲突；不要手动把 Command 的列表打开。",
     "commands 的 group 按首次出现顺序分组；同一组请写在相邻位置。查询同时匹配 label、group 和 keywords。",
+    "同一页面放多个实例时只保留一个默认开启 enableShortcut，其余传 enableShortcut={false}，否则 ⌘K 会同时打开多个面板。",
   ],
   patterns: [
     {
       title: "Workspace actions",
-      description: "把页面、动作和设置分成三组，给常用动作补 shortcut 字符串，底部键盘提示由组件统一提供。",
-      code: `const commands: CommandPaletteCommand[] = [
-  { id: "intro", label: "Getting Started", group: "Pages" },
-  { id: "shortcuts", label: "Keyboard shortcuts", group: "Actions", shortcut: "?" },
-  { id: "site", label: "Site settings", group: "Settings" },
-]`,
+      description:
+        "把页面、动作和设置分成三组，给常用动作补 shortcut 字符串，底部键盘提示由组件统一提供；主按钮触发快速操作。",
+      render: <CommandPaletteWorkspaceActionsDemo />,
+      code: exampleSources["command-palette/workspace-actions"],
     },
   ],
 })

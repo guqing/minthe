@@ -1,7 +1,8 @@
-import {
-  ShortcutDialogDemo,
-  ShortcutDialogOpenDemo,
-} from "@/components/examples/shortcut-dialog-demos"
+import { ShortcutDialogDefaultDemo } from "@/components/examples/shortcut-dialog/default"
+import { ShortcutDialogOpenDemo } from "@/components/examples/shortcut-dialog/open"
+import { ShortcutDialogCustomSectionsDemo } from "@/components/examples/shortcut-dialog/custom-sections"
+import { ShortcutDialogSearchByKeyDemo } from "@/components/examples/shortcut-dialog/search-by-key"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -14,28 +15,33 @@ export default defineComponentDoc({
     {
       id: "default",
       title: "Shortcut reference",
-      description: "点击按钮或按 ? 打开；搜索框会同时匹配快捷键名称和按键组合。",
-      render: <ShortcutDialogDemo />,
-      code: `<ShortcutDialog
-  trigger={<Button variant="secondary" size="base">Keyboard shortcuts</Button>}
-/>`,
+      description:
+        "点击按钮或按 ? 打开；搜索框会同时匹配快捷键名称和按键组合，状态文案反馈开关。",
+      render: <ShortcutDialogDefaultDemo />,
+      code: exampleSources["shortcut-dialog/default"],
     },
     {
       id: "open",
       title: "Open preview",
-      description: "defaultOpen 用于文档预览或截图；enableShortcut={false} 可以关闭全局 ? 监听。",
+      description:
+        "defaultOpen 用于文档预览或截图；enableShortcut={false} 关闭全局 ? 监听，关闭后仍可用触发器重新打开。",
       render: <ShortcutDialogOpenDemo />,
-      code: `<ShortcutDialog
-  defaultOpen
-  enableShortcut={false}
-  title="Keyboard shortcuts"
-  description="Search across General, Sidebar, Editor, and Formatting."
-/>`,
+      code: exampleSources["shortcut-dialog/open"],
+    },
+    {
+      id: "custom-sections",
+      title: "Custom sections",
+      description:
+        "替换 sections、title、description、placeholder 和 emptyLabel，让对话框只列出当前工作区的快捷键。",
+      render: <ShortcutDialogCustomSectionsDemo />,
+      code: exampleSources["shortcut-dialog/custom-sections"],
     },
   ],
   anatomy: `<ShortcutDialog
   trigger={<Button variant="secondary" size="base">Keyboard shortcuts</Button>}
-  sections={defaultShortcutSections}
+  sections={sections}
+  title="Keyboard shortcuts"
+  description="Search shortcuts by name or key combination."
   placeholder="Search shortcuts"
 />`,
   props: [
@@ -74,6 +80,11 @@ export default defineComponentDoc({
           default: "true",
           description: "在非输入元素上按 ? 打开对话框。",
         },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类，例如 top、max-height、margin。",
+        },
       ],
     },
   ],
@@ -84,9 +95,15 @@ export default defineComponentDoc({
   ],
   stylingHooks: [
     { name: 'data-slot="shortcut-list"', description: "可滚动的快捷键列表。" },
-    { name: 'data-slot="shortcut-row"', description: "单条快捷键行，左侧标签右侧 KbdGroup。" },
+    {
+      name: 'data-slot="shortcut-row"',
+      description: "单条快捷键行，左侧标签右侧 KbdGroup。",
+    },
     { name: 'data-slot="kbd-group"', description: "按键组合容器。" },
-    { name: 'aria-labelledby="shortcut-section-*"', description: "分组标题关联。" },
+    {
+      name: 'aria-labelledby="shortcut-section-*"',
+      description: "分组标题关联。",
+    },
   ],
   classNameContract: [
     {
@@ -105,24 +122,16 @@ export default defineComponentDoc({
   gotchas: [
     "按 ? 打开时如果焦点在输入框里不会触发，这是有意避免与输入问号冲突。",
     "keys 是字符串数组，每个元素渲染成一个独立 Kbd；多键组合请拆成多个元素。",
-    "默认 16 条编辑器快捷键较多，对话框内部滚动，外部不用再包一层滚动容器。",
+    "搜索时如果分组标题命中会保留整组，否则按 label 和 keys 过滤行。",
+    "同一页面放多个实例时只保留一个默认开启 enableShortcut，其余传 enableShortcut={false}。",
   ],
   patterns: [
     {
       title: "Search by key",
-      description: "输入 ⌘ K 会匹配包含这两个按键的快捷键行；输入 section 标题会保留整组。",
-      code: `<ShortcutDialog
-  sections={[
-    {
-      id: "formatting",
-      title: "Formatting",
-      rows: [
-        { label: "Bold", keys: ["⌘", "B"] },
-        { label: "Inline code", keys: ["⌘", "E"] },
-      ],
-    },
-  ]}
-/>`,
+      description:
+        "输入 ⌘ K 或 ⌘ ⇧ S 会匹配包含这些按键的快捷键行；适合在快捷键较多的编辑器里按组合键查找。",
+      render: <ShortcutDialogSearchByKeyDemo />,
+      code: exampleSources["shortcut-dialog/search-by-key"],
     },
   ],
 })

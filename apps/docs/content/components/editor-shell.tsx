@@ -1,7 +1,8 @@
-import {
-  EditorShellDemo,
-  EditorShellMinimalDemo,
-} from "@/components/examples/editor-shell-demos"
+import { EditorShellDefaultDemo } from "@/components/examples/editor-shell/default"
+import { EditorShellMinimalDemo } from "@/components/examples/editor-shell/minimal"
+import { EditorShellCustomMoreMenuDemo } from "@/components/examples/editor-shell/custom-more-menu"
+import { EditorShellWithAssistantPanelDemo } from "@/components/examples/editor-shell/with-assistant-panel"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -15,33 +16,25 @@ export default defineComponentDoc({
       id: "default",
       title: "Workspace editor",
       description:
-        "顶栏包含 Ask agent、Search、Edited、Preview、Publish 和 More；标题可直接编辑，正文通过 body 或 children 传入。",
-      render: <EditorShellDemo />,
-      code: `<EditorShell
-  title={title}
-  onTitleChange={setTitle}
-  previewActive={preview}
-  onPreview={togglePreview}
-  onAskAgent={openAgent}
-  onSearch={openCommandPalette}
-  onPublish={publish}
-  onMoreAction={handleMore}
-  body={<PageBody />}
-/>`,
+        "顶栏包含 Ask agent、Search、Edited、Preview、Publish 和 More；标题可直接编辑，Preview 切换正文形态，所有动作在 body 反馈。",
+      render: <EditorShellDefaultDemo />,
+      code: exampleSources["editor-shell/default"],
     },
     {
       id: "minimal",
       title: "Minimal canvas",
       description:
-        "showTrialBar={false} 去掉试用条；sidebarProps 可以配置默认收起的侧栏。",
+        "showTrialBar={false} 去掉试用条；sidebarProps 配置默认收起的侧栏，标题编辑结果同步到正文。",
       render: <EditorShellMinimalDemo />,
-      code: `<EditorShell
-  defaultTitle="Quickstart"
-  showTrialBar={false}
-  editedLabel="Edited just now"
-  sidebarProps={{ defaultOpen: false }}
-  body={<p>Page content</p>}
-/>`,
+      code: exampleSources["editor-shell/minimal"],
+    },
+    {
+      id: "custom-more-menu",
+      title: "Custom more menu",
+      description:
+        "moreItems 替换顶栏 More 菜单，支持 icon、shortcut、danger 和回调 id；onMoreAction 记录选择结果。",
+      render: <EditorShellCustomMoreMenuDemo />,
+      code: exampleSources["editor-shell/custom-more-menu"],
     },
   ],
   anatomy: `<EditorShell
@@ -63,7 +56,8 @@ export default defineComponentDoc({
         {
           name: "title / defaultTitle / onTitleChange",
           type: "string / string / (title: string) => void",
-          description: "可编辑页面标题；传 title 为受控，否则用 defaultTitle 初始化内部状态。",
+          description:
+            "可编辑页面标题；传 title 为受控，否则用 defaultTitle 初始化内部状态。",
         },
         {
           name: "body / children",
@@ -73,7 +67,8 @@ export default defineComponentDoc({
         {
           name: "rail / sidebar",
           type: "ReactNode",
-          description: "替换默认的 Rail 和 FileTree；传 null 或 false 可隐藏对应区域。",
+          description:
+            "替换默认的 Rail 和 FileTree；传 null 可隐藏对应区域。",
         },
         {
           name: "sidebarProps",
@@ -83,27 +78,41 @@ export default defineComponentDoc({
         {
           name: "trialBar / showTrialBar",
           type: "ReactNode | false / boolean",
-          description: "自定义试用条、传 false 关闭，或保留默认 TrialBar。",
+          default: "true",
+          description:
+            "自定义试用条、传 false 关闭，或保留默认 TrialBar。",
         },
         {
           name: "onAskAgent / onSearch / onPreview / onPublish / onMoreAction",
-          type: "回调",
+          type: "() => void / (id: string) => void",
           description: "顶栏动作回调；onMoreAction 收到更多菜单项的 id。",
+        },
+        {
+          name: "onExplorePlans / onDismissTrial",
+          type: "() => void",
+          description: "默认 TrialBar 的 Explore plans 和 Dismiss 回调。",
         },
         {
           name: "editedLabel / previewActive",
           type: "ReactNode / boolean",
+          default: '"Edited 2h ago" / false',
           description: "Edited 状态文案和预览按钮的 aria-pressed 状态。",
         },
         {
           name: "moreItems",
           type: "EditorMoreItem[]",
-          description: "更多菜单项，支持 icon、href、shortcut、disabled、danger、onSelect。",
+          description:
+            "更多菜单项，支持 icon、href、shortcut、disabled、danger、onSelect。",
         },
         {
           name: "agentPanel",
           type: "ReactNode",
           description: "右侧助手面板插槽，通常放 AgentPanel。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类，例如 height、min-height、overflow。",
         },
       ],
     },
@@ -112,21 +121,27 @@ export default defineComponentDoc({
     { keys: "Tab", action: "在顶栏按钮、标题和正文之间移动焦点" },
     { keys: "Enter", action: "提交可编辑标题并退出编辑" },
     { keys: "Enter / Space", action: "触发顶栏按钮或打开菜单" },
-    { keys: "Escape", action: "关闭 More 菜单或试用条上的浮层" },
+    { keys: "Escape", action: "关闭 More 菜单并把焦点还给触发按钮" },
   ],
   stylingHooks: [
-    { name: 'data-slot="editor-shell"', description: "根容器，h-dvh、bg-background。" },
+    {
+      name: 'data-slot="editor-shell"',
+      description: "根容器，h-dvh、bg-background。",
+    },
     { name: 'data-slot="editor-topbar"', description: "sticky 顶栏，z-20。" },
-    { name: 'data-slot="editor-title"', description: "contentEditable 页面标题。" },
+    {
+      name: 'data-slot="editor-title"',
+      description: "contentEditable 页面标题。",
+    },
     { name: 'data-slot="editor-body"', description: "正文插槽。" },
     { name: 'data-slot="editor-edited"', description: "Edited 状态文字。" },
   ],
   classNameContract: [
     {
       part: "EditorShell",
-      accepts: "height, min-height, position, border, radius, overflow",
+      accepts: "height, min-height, position, margin, overflow",
       guidance:
-        "只改外框布局。内部 rail、sidebar、顶栏和正文间距由组件决定，明暗主题通过语义 token 自动切换。",
+        "只改外框布局，例如嵌入文档时覆盖高度。内部 rail、sidebar、顶栏和正文间距由组件决定，明暗主题通过语义 token 自动切换。",
     },
   ],
   accessibility: [
@@ -143,20 +158,10 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "With assistant panel",
-      description: "把 AgentPanel 传给 agentPanel；它作为 flex 兄弟节点固定在画布右侧。",
-      code: `<EditorShell
-  defaultTitle="Getting Started"
-  agentPanel={
-    <AgentPanel
-      messages={messages}
-      pending={pending}
-      onSend={send}
-      onClose={closeAgent}
-    />
-  }
->
-  <PageBody />
-</EditorShell>`,
+      description:
+        "把 AgentPanel 传给 agentPanel；它作为 flex 兄弟节点固定在画布右侧。关闭后可用顶栏 Ask agent 重新打开。",
+      render: <EditorShellWithAssistantPanelDemo />,
+      code: exampleSources["editor-shell/with-assistant-panel"],
     },
   ],
 })

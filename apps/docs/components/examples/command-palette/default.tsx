@@ -14,7 +14,7 @@ const commands: CommandPaletteCommand[] = [
     label: "Getting Started",
     group: "Pages",
     icon: <FileText />,
-    keywords: "introduction",
+    keywords: "introduction home",
   },
   {
     id: "quickstart",
@@ -46,7 +46,7 @@ const commands: CommandPaletteCommand[] = [
   },
 ]
 
-export function CommandPaletteDemo() {
+export function CommandPaletteDefaultDemo() {
   const [lastSelected, setLastSelected] = React.useState("None")
 
   return (
@@ -62,31 +62,6 @@ export function CommandPaletteDemo() {
       />
       <p className="text-meta-sm text-muted-foreground">
         Press ⌘K or Ctrl K to open. Selected: {lastSelected}
-      </p>
-    </div>
-  )
-}
-
-export function CommandPaletteOpenDemo() {
-  const [open, setOpen] = React.useState(true)
-
-  return (
-    <div className="flex flex-col gap-3">
-      <Button
-        variant="secondary"
-        size="base"
-        onClick={() => setOpen(true)}
-      >
-        Show palette
-      </Button>
-      <CommandPalette
-        open={open}
-        onOpenChange={setOpen}
-        commands={commands}
-        enableShortcut={false}
-      />
-      <p className="text-meta-sm text-muted-foreground">
-        Controlled open state with search, grouped results, and keyboard hints.
       </p>
     </div>
   )

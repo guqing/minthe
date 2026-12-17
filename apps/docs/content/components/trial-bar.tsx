@@ -1,7 +1,8 @@
-import {
-  TrialBarCustomDemo,
-  TrialBarDemo,
-} from "@/components/examples/trial-bar-demos"
+import { TrialBarDefaultDemo } from "@/components/examples/trial-bar/default"
+import { TrialBarCustomDemo } from "@/components/examples/trial-bar/custom"
+import { TrialBarControlledDemo } from "@/components/examples/trial-bar/controlled"
+import { TrialBarInPageHeaderDemo } from "@/components/examples/trial-bar/in-page-header"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -14,29 +15,33 @@ export default defineComponentDoc({
     {
       id: "default",
       title: "Dismissible trial strip",
-      description: "点击 Dismiss 后组件自行隐藏，并同时触发 onDismiss；可以恢复显示或受控管理 visible。",
-      render: <TrialBarDemo />,
-      code: `<TrialBar
-  onExplorePlans={openPlans}
-  onDismiss={dismissTrial}
-/>`,
+      description:
+        "点击 Dismiss 后组件隐藏并触发 onVisibleChange；通过 visible 恢复显示，画布同时记录 Explore plans 和关闭动作。",
+      render: <TrialBarDefaultDemo />,
+      code: exampleSources["trial-bar/default"],
     },
     {
       id: "custom",
       title: "Custom copy",
-      description: "message、actionLabel 和 dismissLabel 都可以替换，适合不同试用状态。",
+      description:
+        "message、actionLabel、dismissLabel、icon 和 ariaLabel 都可以替换，适合不同试用状态；关闭后显示恢复入口。",
       render: <TrialBarCustomDemo />,
-      code: `<TrialBar
-  message="Your trial ends in 3 days. Compare plans to keep your docs online."
-  actionLabel="Compare plans"
-  dismissLabel="Not now"
-/>`,
+      code: exampleSources["trial-bar/custom"],
+    },
+    {
+      id: "controlled",
+      title: "Controlled visibility",
+      description:
+        "传 visible 并监听 onVisibleChange 完全接管显示状态；外部按钮也能切换显示，事件流同步到状态文案。",
+      render: <TrialBarControlledDemo />,
+      code: exampleSources["trial-bar/controlled"],
     },
   ],
   anatomy: `<TrialBar
   message="You're on a trial. Explore plans to keep publishing."
   actionLabel="Explore plans"
   dismissLabel="Dismiss"
+  icon={<Sparkles />}
   onExplorePlans={openPlans}
   onDismiss={dismissTrial}
 />`,
@@ -47,12 +52,15 @@ export default defineComponentDoc({
         {
           name: "message",
           type: "ReactNode",
+          default:
+            '"You\'re on a trial. Explore plans to keep publishing."',
           description: "提示正文。",
         },
         {
           name: "actionLabel / dismissLabel",
           type: "string",
-          description: "两个按钮的文案，默认 Explore plans / Dismiss。",
+          default: '"Explore plans" / "Dismiss"',
+          description: "两个按钮的文案。",
         },
         {
           name: "onExplorePlans / onDismiss",
@@ -62,12 +70,19 @@ export default defineComponentDoc({
         {
           name: "visible / defaultVisible / onVisibleChange",
           type: "boolean / boolean / (visible: boolean) => void",
-          description: "受控或非受控的显示状态；关闭后组件返回 null。",
+          description:
+            "受控或非受控的显示状态；关闭后组件返回 null。",
         },
         {
           name: "icon / ariaLabel",
           type: "ReactNode / string",
-          description: "替换默认 Sparkles 图标和 region 的可访问名称。",
+          default: "Sparkles / \"Trial\"",
+          description: "替换默认图标和 region 的可访问名称。",
+        },
+        {
+          name: "className",
+          type: "string",
+          description: "只接受布局类，例如 width、margin、position。",
         },
       ],
     },
@@ -77,15 +92,19 @@ export default defineComponentDoc({
     { keys: "Enter / Space", action: "触发对应按钮" },
   ],
   stylingHooks: [
-    { name: 'data-slot="trial-bar"', description: "根元素，bg-card 加底部分隔线。" },
+    {
+      name: 'data-slot="trial-bar"',
+      description: "根元素，bg-card 加底部分隔线。",
+    },
     { name: 'data-component="trial-bar"', description: "块级选择器。" },
     { name: "role=\"region\"", description: "带 aria-label 的提示区域。" },
   ],
   classNameContract: [
     {
       part: "TrialBar",
-      accepts: "width, margin, position, border, radius",
-      guidance: "只改布局和外框；背景、边框、内边距和按钮样式由组件决定。",
+      accepts: "width, margin, position",
+      guidance:
+        "只改布局和外框位置；背景、边框、内边距和按钮样式由组件决定。",
     },
   ],
   accessibility: [
@@ -94,27 +113,17 @@ export default defineComponentDoc({
     "图标设置 aria-hidden，避免重复朗读。",
   ],
   gotchas: [
-    "默认在点击 Dismiss 后自行隐藏；如果同时受控传了 visible，请通过 onVisibleChange 更新 visible，否则不会关闭。",
+    "受控传 visible 时必须在 onVisibleChange 里写回 visible，否则点击 Dismiss 不会隐藏；非受控模式组件会自行隐藏。",
     "提示条自身只有 min-h-10，不设置固定高度；内容变长时会自然换行增高。",
     "放在 EditorShell 里时会自动显示在顶栏上方；不需要时用 showTrialBar={false} 或 trialBar={false} 关闭。",
   ],
   patterns: [
     {
-      title: "Restore after dismiss",
-      description: "需要可恢复时把 visible 交给外部状态管理，关闭后提供恢复入口。",
-      code: `const [visible, setVisible] = useState(true)
-
-{visible ? (
-  <TrialBar
-    visible={visible}
-    onVisibleChange={setVisible}
-    onExplorePlans={openPlans}
-  />
-) : (
-  <Button variant="secondary" size="small" onClick={() => setVisible(true)}>
-    Restore
-  </Button>
-)}`,
+      title: "Trial bar in page header",
+      description:
+        "试用条停靠在页面头部上方并把内容下推；关闭后在顶栏提供恢复入口，不遮挡工具栏。",
+      render: <TrialBarInPageHeaderDemo />,
+      code: exampleSources["trial-bar/in-page-header"],
     },
   ],
 })

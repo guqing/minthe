@@ -1,5 +1,9 @@
-import { TooltipDemo, TooltipIconDemo } from "@/components/examples/tooltip-demo"
+import { TooltipDefaultDemo } from "@/components/examples/tooltip/default"
+import { TooltipPlacementDemo } from "@/components/examples/tooltip/placement"
+import { TooltipKeyboardDemo } from "@/components/examples/tooltip/keyboard"
+import { TooltipIconButtonDemo } from "@/components/examples/tooltip/icon-button"
 import { TooltipPlayground } from "@/components/playgrounds/tooltip"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -14,24 +18,25 @@ export default defineComponentDoc({
       id: "default",
       title: "Default",
       description:
-        "TooltipTrigger 用 render 渲染 Button；TooltipContent 自动挂在反色表面上。",
-      render: <TooltipDemo />,
-      code: `<TooltipProvider>
-  <Tooltip>
-    <TooltipTrigger render={<Button variant="secondary" size="base" />}>
-      Hover me
-    </TooltipTrigger>
-    <TooltipContent>Tooltips use the inverse surface.</TooltipContent>
-  </Tooltip>
-</TooltipProvider>`,
+        "TooltipTrigger 用 render 渲染 Button；TooltipContent 自动挂在反色表面上，onOpenChange 反馈显示状态。",
+      render: <TooltipDefaultDemo />,
+      code: exampleSources["tooltip/default"],
     },
     {
-      id: "side",
+      id: "placement",
       title: "Placement",
-      description: "side 控制出现方向，默认 top；对齐方式由 align 控制。",
-      code: `<TooltipContent side="bottom" align="start">
-  Opens below the trigger.
-</TooltipContent>`,
+      description:
+        "side 控制出现方向（top / right / bottom / left），默认 top；align 控制沿触发器边缘的对齐方式。",
+      render: <TooltipPlacementDemo />,
+      code: exampleSources["tooltip/placement"],
+    },
+    {
+      id: "keyboard",
+      title: "Keyboard focus",
+      description:
+        "Tab 聚焦触发器时显示提示，Escape 关闭；TooltipProvider 的 delay 统一控制打开延迟。",
+      render: <TooltipKeyboardDemo />,
+      code: exampleSources["tooltip/keyboard"],
     },
   ],
   anatomy: `<TooltipProvider>
@@ -75,7 +80,13 @@ export default defineComponentDoc({
         {
           name: "render",
           type: "ReactElement | function",
-          description: "替换触发元素，通常是 Button；不是原生 button 时传 nativeButton={false}。",
+          description:
+            "替换触发元素，通常是 Button；不是原生 button 时传 nativeButton={false}。",
+        },
+        {
+          name: "nativeButton",
+          type: "boolean",
+          description: "render 的目标不是原生 button 时设为 false。",
         },
       ],
     },
@@ -100,14 +111,21 @@ export default defineComponentDoc({
           default: '"center"',
           description: "沿触发器边缘的对齐方式。",
         },
+        {
+          name: "alignOffset",
+          type: "number",
+          default: "0",
+          description: "沿对齐轴偏移。",
+        },
       ],
     },
   ],
   keys: [
     { keys: "Tab", action: "聚焦触发器并显示提示" },
-    { keys: "Escape", action: "关闭提示" },
+    { keys: "Escape", action: "关闭提示并保留焦点" },
   ],
   stylingHooks: [
+    { name: 'data-slot="tooltip-provider"', description: "TooltipProvider 根。" },
     { name: 'data-slot="tooltip"', description: "Tooltip 根。" },
     { name: 'data-slot="tooltip-trigger"', description: "触发元素。" },
     { name: 'data-slot="tooltip-content"', description: "提示气泡。" },
@@ -116,8 +134,9 @@ export default defineComponentDoc({
   classNameContract: [
     {
       part: "TooltipContent",
-      accepts: "max-w-*, width, margin",
-      guidance: "背景使用 foreground 反色，不要改文字颜色。",
+      accepts: "width, max-width, margin, position",
+      guidance:
+        "气泡宽度可以限制；背景使用 foreground 反色，不要用 className 改文字颜色或圆角。",
     },
   ],
   accessibility: [
@@ -133,16 +152,10 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Icon button hint",
-      description: "图标按钮用 Tooltip 补充说明，同时保留 aria-label。",
-      render: <TooltipIconDemo />,
-      code: `<TooltipProvider>
-  <Tooltip>
-    <TooltipTrigger render={<Button variant="ghost" size="small" shape="square" aria-label="Copy" />}>
-      <Copy />
-    </TooltipTrigger>
-    <TooltipContent>Copy</TooltipContent>
-  </Tooltip>
-</TooltipProvider>`,
+      description:
+        "图标按钮用 Tooltip 补充说明，同时保留 aria-label；点击后可在外部显示状态反馈。",
+      render: <TooltipIconButtonDemo />,
+      code: exampleSources["tooltip/icon-button"],
     },
   ],
 })
