@@ -14,7 +14,7 @@ export function DocsSidebar({ groups }: { groups: NavGroup[] }) {
         Every page is plain Markdown for agents. The index is at{" "}
         <Link
           href="/llms.txt"
-          className="text-foreground underline-offset-2 outline-none hover:underline focus-visible:shadow-focus-ring"
+          className="text-foreground underline underline-offset-2 outline-none focus-visible:shadow-focus-ring"
         >
           /llms.txt
         </Link>

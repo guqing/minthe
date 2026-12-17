@@ -49,18 +49,24 @@ export function TokenPlayground() {
     strokeOptions.find((option) => option.value === stroke) ??
     strokeOptions[0]
 
-  const code = `<div
-  className="${cn(
-    "rounded-lg border p-4 shadow-weak",
+  const outerClassName = cn(
+    "flex w-full max-w-sm flex-col gap-2 rounded-lg border p-4 shadow-weak",
     surfaceOption.className,
     textOption.className,
     showBorder ? strokeOption.className : "border-transparent"
-  )}"
->
-  <div className="text-label">Token preview</div>
+  )
+
+  const code = `<div className="${outerClassName}">
+  <span className="text-label">Token preview</span>
   <p className="text-body opacity-80">
     Surface, text and stroke tokens update live.
   </p>
+  <div className="mt-1 flex items-center gap-2">
+    <span className="inline-flex h-8 items-center rounded-md bg-primary px-2.5 text-label text-primary-foreground">
+      Primary
+    </span>
+    <span className="text-meta-sm opacity-80">Mentha tokens</span>
+  </div>
 </div>`
 
   return (
@@ -68,14 +74,7 @@ export function TokenPlayground() {
       language="tsx"
       code={code}
       preview={
-        <div
-          className={cn(
-            "flex w-full max-w-sm flex-col gap-2 rounded-lg border p-4 shadow-weak",
-            surfaceOption.className,
-            textOption.className,
-            showBorder ? strokeOption.className : "border-transparent"
-          )}
-        >
+        <div className={outerClassName}>
           <span className="text-label">Token preview</span>
           <p className="text-body opacity-80">
             Surface, text and stroke tokens update live.

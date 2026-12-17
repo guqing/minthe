@@ -1,4 +1,4 @@
-import { TooltipDemo } from "@/components/examples/tooltip-demo"
+import { TooltipDemo, TooltipIconDemo } from "@/components/examples/tooltip-demo"
 import { TooltipPlayground } from "@/components/playgrounds/tooltip"
 import { defineComponentDoc } from "../component-doc-types"
 
@@ -134,7 +134,7 @@ export default defineComponentDoc({
     {
       title: "Icon button hint",
       description: "图标按钮用 Tooltip 补充说明，同时保留 aria-label。",
-      render: <TooltipDemo />,
+      render: <TooltipIconDemo />,
       code: `<TooltipProvider>
   <Tooltip>
     <TooltipTrigger render={<Button variant="ghost" size="small" shape="square" aria-label="Copy" />}>

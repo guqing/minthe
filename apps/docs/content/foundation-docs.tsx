@@ -310,27 +310,47 @@ const colorContent = (
           <Alert>
             <Info />
             <AlertTitle>Default alert</AlertTitle>
-            <AlertDescription>Use for neutral notes and context.</AlertDescription>
+            <AlertDescription>
+              <span className="text-foreground">
+                Use for neutral notes and context.
+              </span>
+            </AlertDescription>
           </Alert>
           <Alert variant="destructive">
             <CircleAlert />
             <AlertTitle>Deployment failed</AlertTitle>
-            <AlertDescription>Check the build logs before retrying.</AlertDescription>
+            <AlertDescription>
+              <span className="text-foreground">
+                Check the build logs before retrying.
+              </span>
+            </AlertDescription>
           </Alert>
           <Alert variant="success">
             <CircleCheck />
             <AlertTitle>Published</AlertTitle>
-            <AlertDescription>Readers can see the new version now.</AlertDescription>
+            <AlertDescription>
+              <span className="text-foreground">
+                Readers can see the new version now.
+              </span>
+            </AlertDescription>
           </Alert>
           <Alert variant="warning">
             <TriangleAlert />
             <AlertTitle>Needs review</AlertTitle>
-            <AlertDescription>Two links point to missing pages.</AlertDescription>
+            <AlertDescription>
+              <span className="text-foreground">
+                Two links point to missing pages.
+              </span>
+            </AlertDescription>
           </Alert>
           <Alert variant="info">
             <Info />
             <AlertTitle>New version</AlertTitle>
-            <AlertDescription>A component update is available.</AlertDescription>
+            <AlertDescription>
+              <span className="text-foreground">
+                A component update is available.
+              </span>
+            </AlertDescription>
           </Alert>
         </div>
       </PreviewCard>

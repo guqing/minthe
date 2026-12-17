@@ -3,6 +3,7 @@ import { componentDocBySlug } from "@/utils/component-docs"
 import {
   changelogMarkdown,
   componentDocToMarkdown,
+  componentsIndexMarkdown,
   forAgentsMarkdown,
   foundationDocToMarkdown,
   introductionMarkdown,
@@ -36,6 +37,9 @@ export async function GET(
 
   if (parts.length === 1 && parts[0] === "docs") {
     return markdownResponse(introductionMarkdown({ origin }))
+  }
+  if (parts.length === 1 && parts[0] === "components") {
+    return markdownResponse(componentsIndexMarkdown({ origin }))
   }
   if (parts.length === 1 && parts[0] === "for-agents") {
     return markdownResponse(forAgentsMarkdown({ origin }))

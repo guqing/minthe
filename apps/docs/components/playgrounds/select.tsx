@@ -19,19 +19,33 @@ const frameworks = [
   { label: "Astro", value: "astro" },
 ]
 
+const itemLines = frameworks.map(
+  (framework) =>
+    `      <SelectItem value="${framework.value}">${framework.label}</SelectItem>`
+)
+
 export function SelectPlayground() {
   const [disabled, setDisabled] = useState(false)
   const [grouped, setGrouped] = useState(false)
 
   const code = [
-    '<Select items={frameworks} defaultValue="next"' + (disabled ? " disabled" : "") + ">",
+    '<Select items={frameworks} defaultValue="next"' +
+      (disabled ? " disabled" : "") +
+      ">",
     '  <SelectTrigger aria-label="Framework" className="w-56">',
     '    <SelectValue placeholder="Choose framework" />',
     "  </SelectTrigger>",
     "  <SelectContent>",
-    grouped
-      ? "    <SelectGroup>\n      <SelectLabel>Frameworks</SelectLabel>\n      <SelectItem value=\"next\">Next.js</SelectItem>\n    </SelectGroup>"
-      : "    <SelectItem value=\"next\">Next.js</SelectItem>",
+    ...(grouped
+      ? [
+          "    <SelectGroup>",
+          "      <SelectLabel>Frameworks</SelectLabel>",
+          ...itemLines,
+          "    </SelectGroup>",
+          "    <SelectSeparator />",
+          '    <SelectItem value="vite">Vite</SelectItem>',
+        ]
+      : itemLines.map((line) => line.slice(2))),
     "  </SelectContent>",
     "</Select>",
   ].join("\n")

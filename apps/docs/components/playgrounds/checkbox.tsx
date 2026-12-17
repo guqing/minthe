@@ -9,14 +9,29 @@ export function CheckboxPlayground() {
   const [disabled, setDisabled] = useState(false)
   const [label, setLabel] = useState(true)
 
-  const code = [
-    "<label className=\"flex items-center gap-2 text-body\">",
-    `  <Checkbox${checked ? " defaultChecked" : ""}${disabled ? " disabled" : ""} />`,
-    label ? "  Accept terms" : null,
-    "</label>",
-  ]
-    .filter((line): line is string => line !== null)
-    .join("\n")
+  const checkboxLines = [
+    "<Checkbox",
+    "  checked={checked}",
+    "  onCheckedChange={setChecked}",
+    disabled ? "  disabled" : null,
+    label ? null : '  aria-label="Accept terms"',
+    "/>",
+  ].filter((line): line is string => line !== null)
+
+  const code = label
+    ? [
+        "const [checked, setChecked] = useState(true)",
+        "",
+        '<label className="flex items-center gap-2 text-body text-foreground">',
+        ...checkboxLines.map((line) => `  ${line}`),
+        "  Accept terms",
+        "</label>",
+      ].join("\n")
+    : [
+        "const [checked, setChecked] = useState(true)",
+        "",
+        ...checkboxLines,
+      ].join("\n")
 
   return (
     <PlaygroundPanel
@@ -26,7 +41,7 @@ export function CheckboxPlayground() {
         <label className="flex items-center gap-2 text-body text-foreground">
           <Checkbox
             checked={checked}
-            onCheckedChange={(value) => setChecked(Boolean(value))}
+            onCheckedChange={setChecked}
             disabled={disabled}
             aria-label={label ? undefined : "Accept terms"}
           />

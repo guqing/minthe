@@ -1,6 +1,9 @@
 export const introductionDescription =
   "Mintlify Mentha 设计系统的 shadcn 组件库。行为层是 Base UI 1.9.0，样式是 Tailwind CSS v4 和 Mentha 语义 token。"
 
+export const componentsIndexDescription =
+  "按分类浏览全部 Minthe 组件。每个组件页都有交互 playground、示例、Props 卡片和 className 合同。"
+
 export const forAgentsDescription =
   "Minthe 的 agent 规则、@minthe/eslint-plugin 的 5 条规则与 flat config 示例，以及如何通过 llms.txt 读取页面 Markdown。"
 

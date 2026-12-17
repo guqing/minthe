@@ -24,6 +24,13 @@ const variantOptions = [
   { label: "info", value: "info" },
 ]
 
+function alertIconName(variant: AlertVariant) {
+  if (variant === "destructive") return "CircleAlert"
+  if (variant === "success") return "CircleCheck"
+  if (variant === "warning") return "TriangleAlert"
+  return "Info"
+}
+
 function AlertIcon({ variant }: { variant: AlertVariant }) {
   if (variant === "destructive") return <CircleAlert />
   if (variant === "success") return <CircleCheck />
@@ -38,7 +45,7 @@ export function AlertPlayground() {
 
   const code = [
     `<Alert variant="${variant}"${banner ? " banner" : ""}>`,
-    "  <Info />",
+    `  <${alertIconName(variant)} />`,
     "  <AlertTitle>Deployment complete</AlertTitle>",
     "  <AlertDescription>Readers can see the new version now.</AlertDescription>",
     action ? "  <AlertAction>Dismiss</AlertAction>" : null,

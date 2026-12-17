@@ -75,7 +75,7 @@ export function SiteHeader({
             <button
               type="button"
               aria-haspopup="dialog"
-              aria-label="Search documentation"
+              aria-label="Search ⌘K"
               onClick={() => setSearchOpen(true)}
               className="flex h-8 w-9 items-center justify-center rounded-md border border-input bg-surface-raised text-body text-muted-foreground shadow-weak outline-none transition-colors hover:bg-accent hover:text-foreground focus-visible:shadow-focus-ring sm:w-[200px] sm:justify-between sm:px-2.5"
             >
@@ -83,7 +83,7 @@ export function SiteHeader({
                 <Search aria-hidden="true" className="size-4" />
                 <span className="hidden sm:inline">Search</span>
               </span>
-              <KbdGroup className="hidden sm:flex">
+              <KbdGroup className="hidden sm:flex" aria-hidden="true">
                 <Kbd>⌘</Kbd>
                 <Kbd>K</Kbd>
               </KbdGroup>

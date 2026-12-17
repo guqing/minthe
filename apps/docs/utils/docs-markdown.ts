@@ -6,6 +6,7 @@ import {
   agentsFileRules,
   changelogDescription,
   changelogEntries,
+  componentsIndexDescription,
   eslintFlatConfig,
   eslintRestyleAllowConfig,
   forAgentsDescription,
@@ -262,6 +263,69 @@ export function foundationDocToMarkdown(
   }
 
   lines.push(indexNote(base), "", doc.markdown.trimEnd(), "")
+  return `${lines.join("\n").trimEnd()}\n`
+}
+
+export function componentsIndexMarkdown(options: MarkdownOptions = {}): string {
+  const { origin = "", frontmatter = true } = options
+  const base = normalizeOrigin(origin)
+  const url = pageUrl(base, "/docs/components")
+  const lines: string[] = []
+
+  if (frontmatter) {
+    lines.push(
+      frontmatterBlock(
+        {
+          title: "Components",
+          description: componentsIndexDescription,
+          group: "Get started",
+          url,
+        },
+        true
+      ).trimEnd()
+    )
+    lines.push("")
+  }
+
+  const docs = sortedComponentDocs()
+  const groupOrder = [
+    "Form controls",
+    "Overlays",
+    "Navigation",
+    "Content",
+    "Media",
+    "Blocks",
+  ]
+  const groups = new Map<string, ComponentDoc[]>()
+  for (const doc of docs) {
+    const list = groups.get(doc.group) ?? []
+    list.push(doc)
+    groups.set(doc.group, list)
+  }
+  const groupNames = [
+    ...groupOrder,
+    ...[...groups.keys()].filter((name) => !groupOrder.includes(name)),
+  ].filter((name) => groups.has(name))
+
+  lines.push(
+    indexNote(base),
+    "",
+    "# Components",
+    "",
+    oneLine(componentsIndexDescription),
+    ""
+  )
+
+  for (const groupName of groupNames) {
+    lines.push(`## ${groupName}`, "")
+    for (const doc of groups.get(groupName) ?? []) {
+      lines.push(
+        `- [${doc.title}](${pageUrl(base, `/docs/components/${doc.slug}.md`)}): ${shortDescription(doc.description)}`
+      )
+    }
+    lines.push("")
+  }
+
   return `${lines.join("\n").trimEnd()}\n`
 }
 
@@ -540,6 +604,7 @@ export function llmsTxt(origin = ""): string {
     "",
     "## Getting started",
     `- [Introduction](${pageUrl(base, "/docs.md")}): ${shortDescription(introductionDescription)}`,
+    `- [Components](${pageUrl(base, "/docs/components.md")}): ${shortDescription(componentsIndexDescription)}`,
     `- [For agents](${pageUrl(base, "/docs/for-agents.md")}): ${shortDescription(forAgentsDescription)}`,
     `- [Changelog](${pageUrl(base, "/docs/changelog.md")}): ${shortDescription(changelogDescription)}`,
     `- [Registry](${pageUrl(base, "/docs/settings/registry.md")}): ${shortDescription(registryDescription)}`,
@@ -564,6 +629,7 @@ export function llmsFullTxt(origin = ""): string {
   const base = normalizeOrigin(origin)
   const sections = [
     introductionMarkdown({ origin: base, frontmatter: false }),
+    componentsIndexMarkdown({ origin: base, frontmatter: false }),
     forAgentsMarkdown({ origin: base, frontmatter: false }),
     changelogMarkdown({ origin: base, frontmatter: false }),
     registryMarkdown({ origin: base, frontmatter: false }),

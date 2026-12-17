@@ -63,6 +63,13 @@ const languageOptions = [
   { label: "css", value: "css" },
 ]
 
+function escapeTemplateLiteral(value: string) {
+  return value
+    .replace(/\\/g, "\\\\")
+    .replace(/`/g, "\\`")
+    .replace(/\$\{/g, "\\${")
+}
+
 export function CodeBlockPlayground() {
   const [language, setLanguage] = useState("tsx")
   const [showTitle, setShowTitle] = useState(true)
@@ -72,11 +79,14 @@ export function CodeBlockPlayground() {
   const sample = samples[language]
   const title = showTitle ? sample.title : undefined
   const code = [
+    `const source = \`${escapeTemplateLiteral(sample.code)}\``,
+    "",
     "<CodeBlock",
     `  language="${language}"`,
     title ? `  title="${title}"` : null,
     marks ? "  lineMarks={[2, 3]}" : null,
     collapsible ? "  collapsible" : null,
+    collapsible ? "  defaultCollapsed" : null,
     "  code={source}",
     "/>",
   ]

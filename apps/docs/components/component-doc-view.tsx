@@ -7,7 +7,7 @@ import { PageHeader } from "@/components/page-header"
 import { PreviewCard } from "@/components/preview-card"
 import { PrevNext } from "@/components/prev-next"
 import { getComponentDocToc } from "@/utils/component-doc-sections"
-import { slugifyHeading } from "@/utils/slug"
+import { createHeadingIdFactory } from "@/utils/slug"
 
 function Section({
   id,
@@ -104,11 +104,13 @@ function PropCard({ prop }: { prop: PropRow }) {
 }
 
 function ExampleBody({
+  id,
   title,
   description,
   render,
   code,
 }: {
+  id: string
   title: string
   description?: string
   render?: React.ReactNode
@@ -117,7 +119,7 @@ function ExampleBody({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-col gap-1">
-        <Heading as="h3" id={slugifyHeading(title)}>
+        <Heading as="h3" id={id}>
           {title}
         </Heading>
         {description ? (
@@ -147,6 +149,16 @@ export function ComponentDocView({
   next?: ComponentDoc
 }) {
   const toc = getComponentDocToc(doc)
+  const nextHeadingId = createHeadingIdFactory(toc.map((item) => item.id))
+  const exampleIds = doc.examples.map((example) =>
+    nextHeadingId(example.id || example.title, "example-")
+  )
+  const partIds = (doc.props ?? []).map((part) =>
+    nextHeadingId(part.part, "part-")
+  )
+  const patternIds = (doc.patterns ?? []).map((pattern) =>
+    nextHeadingId(pattern.title, "pattern-")
+  )
 
   return (
     <DocsPageShell toc={toc}>
@@ -168,9 +180,10 @@ export function ComponentDocView({
 
       {doc.examples.length > 0 && (
         <Section id="examples" title="Examples">
-          {doc.examples.map((example) => (
+          {doc.examples.map((example, index) => (
             <ExampleBody
               key={example.id}
+              id={exampleIds[index]}
               title={example.title}
               description={example.description}
               render={example.render}
@@ -202,9 +215,9 @@ export function ComponentDocView({
 
       {doc.props?.length ? (
         <Section id="props" title="Props">
-          {doc.props.map((part) => (
+          {doc.props.map((part, partIndex) => (
             <div key={part.part} className="flex flex-col gap-2">
-              <Heading as="h3" id={slugifyHeading(part.part)}>
+              <Heading as="h3" id={partIds[partIndex]}>
                 {part.part}
               </Heading>
               <div className="flex flex-col gap-2">
@@ -302,9 +315,10 @@ export function ComponentDocView({
 
       {doc.patterns?.length ? (
         <Section id="patterns" title="Patterns">
-          {doc.patterns.map((pattern) => (
+          {doc.patterns.map((pattern, index) => (
             <ExampleBody
               key={pattern.title}
+              id={patternIds[index]}
               title={pattern.title}
               description={pattern.description}
               render={pattern.render}

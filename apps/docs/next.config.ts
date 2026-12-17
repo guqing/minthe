@@ -6,6 +6,11 @@ const nextConfig: NextConfig = {
     return [
       { source: "/docs.md", destination: "/api/markdown/docs" },
       { source: "/docs/index.md", destination: "/api/markdown/docs" },
+      { source: "/docs/components.md", destination: "/api/markdown/components" },
+      {
+        source: "/docs/components/index.md",
+        destination: "/api/markdown/components",
+      },
       { source: "/docs/for-agents.md", destination: "/api/markdown/for-agents" },
       { source: "/docs/changelog.md", destination: "/api/markdown/changelog" },
       {

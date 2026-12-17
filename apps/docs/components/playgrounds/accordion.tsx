@@ -38,16 +38,19 @@ export function AccordionPlayground() {
 
   const code = [
     "<Accordion",
+    '  className="w-full max-w-lg"',
     multiple ? "  multiple" : null,
     disabled ? "  disabled" : null,
     openFirst ? '  defaultValue={["getting-started"]}' : null,
     ">",
-    '  <AccordionItem value="getting-started">',
-    "    <AccordionHeader>",
-    "      <AccordionTrigger>What is Minthe?</AccordionTrigger>",
-    "    </AccordionHeader>",
-    "    <AccordionContent>Minthe is the shadcn component library.</AccordionContent>",
-    "  </AccordionItem>",
+    ...items.flatMap((item) => [
+      `  <AccordionItem value="${item.value}">`,
+      "    <AccordionHeader>",
+      `      <AccordionTrigger>${item.trigger}</AccordionTrigger>`,
+      "    </AccordionHeader>",
+      `    <AccordionContent>${item.content}</AccordionContent>`,
+      "  </AccordionItem>",
+    ]),
     "</Accordion>",
   ]
     .filter((line): line is string => line !== null)

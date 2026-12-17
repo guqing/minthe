@@ -10,11 +10,18 @@ export function SwitchPlayground() {
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    "<Switch",
-    checked ? "  defaultChecked" : null,
-    size === "sm" ? '  size="sm"' : null,
-    disabled ? "  disabled" : null,
-    "/>",
+    "const [checked, setChecked] = useState(true)",
+    "",
+    '<label className="flex items-center gap-3 text-body text-foreground">',
+    "  <Switch",
+    "    checked={checked}",
+    "    onCheckedChange={setChecked}",
+    size === "sm" ? '    size="sm"' : null,
+    disabled ? "    disabled" : null,
+    '    aria-label="Assistant"',
+    "  />",
+    "  <span>Assistant</span>",
+    "</label>",
   ]
     .filter((line): line is string => line !== null)
     .join("\n")
@@ -27,7 +34,7 @@ export function SwitchPlayground() {
         <label className="flex items-center gap-3 text-body text-foreground">
           <Switch
             checked={checked}
-            onCheckedChange={(value) => setChecked(Boolean(value))}
+            onCheckedChange={setChecked}
             size={size}
             disabled={disabled}
             aria-label="Assistant"

@@ -35,6 +35,18 @@
   background-position: 0 0;
 }
 
+/* Docs code blocks reuse Minthe Shiki tokens through semantic color variables.
+   Override the low-contrast scale tokens inside docs only. */
+.docs-code-block {
+  --chart-1: var(--info);
+  --chart-2: var(--muted-foreground);
+}
+
+.docs-code-block [data-slot="code-block-scroll"]:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus-ring);
+}
+
 /* Mintlify-style hairline inset frame for docs code blocks. */
 .docs-code-block [data-slot="code-block"] {
   border-color: transparent;
@@ -58,7 +70,7 @@
   width: 1.75rem;
   margin-right: 0.75rem;
   text-align: right;
-  color: var(--icon-muted);
+  color: var(--muted-foreground);
   user-select: none;
   -webkit-user-select: none;
 }
@@ -77,7 +89,7 @@
   width: 1.75rem;
   margin-right: 0.75rem;
   text-align: right;
-  color: var(--icon-muted);
+  color: var(--muted-foreground);
   user-select: none;
   -webkit-user-select: none;
 }

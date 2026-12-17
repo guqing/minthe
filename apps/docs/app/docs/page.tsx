@@ -36,11 +36,11 @@ function WhereToGoCard({
           <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-border bg-muted text-icon [&_svg]:size-3.5">
             {icon}
           </span>
-          <CardTitle href={href} stretched className="text-heading-sm">
+          <CardTitle href={href} stretched>
             {title}
           </CardTitle>
         </div>
-        <CardDescription className="text-body">{description}</CardDescription>
+        <CardDescription>{description}</CardDescription>
       </div>
     </Card>
   )

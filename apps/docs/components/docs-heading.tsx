@@ -17,7 +17,7 @@ export function Heading({
     <Tag
       id={id}
       className={cn(
-        "group scroll-mt-20 flex scroll-mt-20 items-center gap-1.5",
+        "group flex scroll-mt-20 items-center gap-1.5",
         Tag === "h2" ? "text-heading" : "text-subheading",
         className
       )}

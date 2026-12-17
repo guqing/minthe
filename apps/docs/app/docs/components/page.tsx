@@ -8,12 +8,13 @@ import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
 import { componentGroupOrder } from "@/content/docs-nav"
+import { componentsIndexDescription } from "@/content/reference-content"
 import { allComponentDocs } from "@/utils/component-docs"
 import { slugifyHeading } from "@/utils/slug"
 
 export const metadata = {
   title: "Components — Minthe",
-  description: "按分类浏览全部 Minthe 组件。",
+  description: componentsIndexDescription,
 }
 
 export default function ComponentsIndexPage() {
@@ -46,6 +47,10 @@ export default function ComponentsIndexPage() {
         eyebrow="Get started"
         title="Components"
         description={`${docs.length} 个组件，按类别组织。每个组件页都有交互 playground、示例、Props 卡片和 className 合同。`}
+        copyPage={{
+          markdownUrl: "/docs/components.md",
+          pageUrl: "/docs/components",
+        }}
       />
 
       {orderedGroupNames.map((groupName) => {
@@ -64,21 +69,14 @@ export default function ComponentsIndexPage() {
                     <CardTitle
                       href={`/docs/components/${doc.slug}`}
                       stretched
-                      className="text-label"
                     >
                       {doc.title}
                     </CardTitle>
-                    <Badge
-                      variant="secondary"
-                      size="small"
-                      className="shrink-0 font-mono"
-                    >
+                    <Badge variant="secondary" size="small" className="shrink-0">
                       @minthe/{doc.slug}
                     </Badge>
                   </div>
-                  <CardDescription className="line-clamp-2 text-meta-sm">
-                    {doc.description}
-                  </CardDescription>
+                  <CardDescription>{doc.description}</CardDescription>
                 </Card>
               ))}
             </div>

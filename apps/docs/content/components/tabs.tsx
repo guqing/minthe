@@ -1,6 +1,40 @@
-import { TabsDemo } from "@/components/examples/tabs-demo"
+import { TabsDemo, TabsLineDemo } from "@/components/examples/tabs-demo"
 import { TabsPlayground } from "@/components/playgrounds/tabs"
 import { defineComponentDoc } from "../component-doc-types"
+
+const defaultTabsCode = `<Tabs defaultValue="overview" className="w-full max-w-md">
+  <TabsList>
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+    <TabsTrigger value="settings">Settings</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview" className="text-body text-muted-foreground">
+    Traffic, rankings, and assistant activity in one place.
+  </TabsContent>
+  <TabsContent value="activity" className="text-body text-muted-foreground">
+    Recent edits, comments, and suggestions.
+  </TabsContent>
+  <TabsContent value="settings" className="text-body text-muted-foreground">
+    Project details, domains, and access.
+  </TabsContent>
+</Tabs>`
+
+const lineTabsCode = `<Tabs defaultValue="overview" className="w-full max-w-md">
+  <TabsList variant="line">
+    <TabsTrigger value="overview">Overview</TabsTrigger>
+    <TabsTrigger value="activity">Activity</TabsTrigger>
+    <TabsTrigger value="settings">Settings</TabsTrigger>
+  </TabsList>
+  <TabsContent value="overview" className="text-body text-muted-foreground">
+    Traffic, rankings, and assistant activity in one place.
+  </TabsContent>
+  <TabsContent value="activity" className="text-body text-muted-foreground">
+    Recent edits, comments, and suggestions.
+  </TabsContent>
+  <TabsContent value="settings" className="text-body text-muted-foreground">
+    Project details, domains, and access.
+  </TabsContent>
+</Tabs>`
 
 export default defineComponentDoc({
   slug: "tabs",
@@ -15,28 +49,14 @@ export default defineComponentDoc({
       title: "Default",
       description: "TabsList 默认使用灰底分段样式，选中项抬升并带弱阴影。",
       render: <TabsDemo />,
-      code: `<Tabs defaultValue="overview" className="w-full max-w-md">
-  <TabsList>
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
-    <TabsTrigger value="settings">Settings</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">Traffic, rankings, and activity.</TabsContent>
-  <TabsContent value="activity">Recent edits and comments.</TabsContent>
-  <TabsContent value="settings">Project details and access.</TabsContent>
-</Tabs>`,
+      code: defaultTabsCode,
     },
     {
       id: "line",
       title: "Line",
       description: "TabsList 传 variant=\"line\" 时使用下划线指示器，适合页面级视图切换。",
-      code: `<Tabs defaultValue="overview">
-  <TabsList variant="line">
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">...</TabsContent>
-</Tabs>`,
+      render: <TabsLineDemo />,
+      code: lineTabsCode,
     },
   ],
   anatomy: `<Tabs defaultValue="overview">
@@ -150,14 +170,8 @@ export default defineComponentDoc({
     {
       title: "Page views",
       description: "页面级切换用 line 变体，内容区保持同一宽度。",
-      render: <TabsDemo />,
-      code: `<Tabs defaultValue="overview">
-  <TabsList variant="line">
-    <TabsTrigger value="overview">Overview</TabsTrigger>
-    <TabsTrigger value="activity">Activity</TabsTrigger>
-  </TabsList>
-  <TabsContent value="overview">...</TabsContent>
-</Tabs>`,
+      render: <TabsLineDemo />,
+      code: lineTabsCode,
     },
   ],
 })
