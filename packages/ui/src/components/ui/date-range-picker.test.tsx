@@ -1,5 +1,6 @@
 import * as React from "react"
 import { parseDate } from "@internationalized/date"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
@@ -50,7 +51,8 @@ describe("DateRangePicker", () => {
     const trigger = screen.getByRole("button", {
       name: "Mar 10, 2026 – Mar 16, 2026",
     })
-    expect(trigger).toHaveAttribute("data-slot", "date-range-picker-trigger")
+    expect(trigger).toHaveAttribute("data-slot", "popover-trigger")
+    expect(trigger).toHaveAttribute("data-component", "date-range-picker-trigger")
     expect(screen.queryByRole("grid")).not.toBeInTheDocument()
 
     await user.click(trigger)
@@ -61,9 +63,16 @@ describe("DateRangePicker", () => {
     expect(
       screen.getByRole("group", { name: "Presets" })
     ).toBeInTheDocument()
+    const activePreset = screen.getByRole("button", { name: "Fixed week" })
+    expect(activePreset).toHaveAttribute("aria-pressed", "true")
+    expect(activePreset).toHaveAttribute("data-slot", "button")
+    expect(activePreset).toHaveAttribute(
+      "data-component",
+      "date-range-picker-preset"
+    )
     expect(
-      screen.getByRole("button", { name: "Fixed week" })
-    ).toHaveAttribute("aria-pressed", "true")
+      document.querySelector('[data-component="date-range-picker-content"]')
+    ).toHaveAttribute("data-slot", "popover-content")
 
     const start = screen.getByRole("button", { name: /March 10, 2026/ })
     const middle = screen.getByRole("button", { name: /March 12, 2026/ })
@@ -168,6 +177,42 @@ describe("DateRangePicker", () => {
       expect(screen.queryByRole("grid")).not.toBeInTheDocument()
     )
     expect(trigger).toHaveTextContent("Mar 20, 2026")
+  })
+
+  it("focuses the roving focused date cell when opened", async () => {
+    const user = userEvent.setup()
+    render(<Demo />)
+
+    await user.click(screen.getByRole("button", { name: /Mar 10, 2026/ }))
+    const day = await screen.findByRole("button", {
+      name: /March 10, 2026/,
+    })
+    await waitFor(() => expect(day).toHaveFocus())
+  })
+
+  it("swaps horizontal arrow keys in RTL", async () => {
+    const user = userEvent.setup()
+    render(
+      <DirectionProvider direction="rtl">
+        <Demo />
+      </DirectionProvider>
+    )
+
+    await user.click(screen.getByRole("button", { name: /Mar 10, 2026/ }))
+    const day = await screen.findByRole("button", {
+      name: /March 10, 2026/,
+    })
+    await waitFor(() => expect(day).toHaveFocus())
+
+    await user.keyboard("{ArrowLeft}")
+    expect(
+      screen.getByRole("button", { name: /March 11, 2026/ })
+    ).toHaveFocus()
+
+    await user.keyboard("{ArrowRight}")
+    expect(
+      screen.getByRole("button", { name: /March 10, 2026/ })
+    ).toHaveFocus()
   })
 
   it("supports keyboard roving and keyboard range selection", async () => {

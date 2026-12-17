@@ -1,5 +1,6 @@
 import * as React from "react"
 import { parseDate, type CalendarDate } from "@internationalized/date"
+import { DirectionProvider } from "@base-ui/react/direction-provider"
 import { render, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { describe, expect, it, vi } from "vitest"
@@ -27,12 +28,16 @@ describe("DatePicker", () => {
     render(<Demo />)
 
     const trigger = screen.getByRole("button", { name: "Mar 15, 2026" })
-    expect(trigger).toHaveAttribute("data-slot", "date-picker-trigger")
+    expect(trigger).toHaveAttribute("data-slot", "popover-trigger")
+    expect(trigger).toHaveAttribute("data-component", "date-picker-trigger")
     expect(screen.queryByRole("grid")).not.toBeInTheDocument()
 
     await user.click(trigger)
     const grid = await screen.findByRole("grid", { name: "March 2026" })
     expect(grid).toBeInTheDocument()
+    expect(
+      document.querySelector('[data-component="date-picker-content"]')
+    ).toHaveAttribute("data-slot", "popover-content")
     expect(screen.getByText("March 2026")).toBeInTheDocument()
 
     const selected = screen.getByRole("button", { name: /March 15, 2026/ })
@@ -46,6 +51,42 @@ describe("DatePicker", () => {
     await waitFor(() =>
       expect(screen.queryByRole("grid")).not.toBeInTheDocument()
     )
+  })
+
+  it("focuses the roving focused date cell when opened", async () => {
+    const user = userEvent.setup()
+    render(<Demo />)
+
+    await user.click(screen.getByRole("button", { name: "Mar 15, 2026" }))
+    const day = await screen.findByRole("button", {
+      name: /March 15, 2026/,
+    })
+    await waitFor(() => expect(day).toHaveFocus())
+  })
+
+  it("swaps horizontal arrow keys in RTL", async () => {
+    const user = userEvent.setup()
+    render(
+      <DirectionProvider direction="rtl">
+        <Demo />
+      </DirectionProvider>
+    )
+
+    await user.click(screen.getByRole("button", { name: "Mar 15, 2026" }))
+    const day = await screen.findByRole("button", {
+      name: /March 15, 2026/,
+    })
+    await waitFor(() => expect(day).toHaveFocus())
+
+    await user.keyboard("{ArrowLeft}")
+    expect(
+      screen.getByRole("button", { name: /March 16, 2026/ })
+    ).toHaveFocus()
+
+    await user.keyboard("{ArrowRight}")
+    expect(
+      screen.getByRole("button", { name: /March 15, 2026/ })
+    ).toHaveFocus()
   })
 
   it("navigates months with the header buttons", async () => {

@@ -117,8 +117,7 @@ function ColorPickerTrigger({
 
   return (
     <PopoverTrigger
-      data-slot="color-picker-trigger"
-      data-component="color-picker"
+      data-component="color-picker-trigger"
       disabled={isDisabled}
       className={cn(
         "inline-flex h-8 w-full items-center gap-2 rounded-md border border-input bg-surface-raised px-2.5 text-body text-foreground shadow-weak transition-[color,box-shadow,border-color] outline-none",
@@ -153,7 +152,7 @@ function ColorPickerContent({
 }: React.ComponentProps<typeof PopoverContent>) {
   return (
     <PopoverContent
-      data-slot="color-picker-content"
+      data-component="color-picker-content"
       className={cn("w-auto p-3", className)}
       {...props}
     >

@@ -5,14 +5,22 @@ import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field
 import { MinusIcon, PlusIcon } from "lucide-react"
 import { cn } from "@/lib/cn"
 
-function NumberInput({ className, ...props }: NumberFieldPrimitive.Root.Props) {
+const NumberInputContext = React.createContext<{ invalid?: boolean }>({})
+
+function NumberInput({
+  className,
+  invalid,
+  ...props
+}: NumberFieldPrimitive.Root.Props & { invalid?: boolean }) {
   return (
-    <NumberFieldPrimitive.Root
-      data-slot="number-input"
-      data-component="number-input"
-      className={cn("flex w-full flex-col gap-1.5", className)}
-      {...props}
-    />
+    <NumberInputContext.Provider value={{ invalid }}>
+      <NumberFieldPrimitive.Root
+        data-slot="number-input"
+        data-component="number-input"
+        className={cn("flex w-full flex-col gap-1.5", className)}
+        {...props}
+      />
+    </NumberInputContext.Provider>
   )
 }
 
@@ -20,13 +28,17 @@ function NumberInputGroup({
   className,
   ...props
 }: NumberFieldPrimitive.Group.Props) {
+  const context = React.useContext(NumberInputContext)
   return (
     <NumberFieldPrimitive.Group
       data-slot="number-input-group"
+      data-invalid={context.invalid ? "" : undefined}
+      aria-invalid={context.invalid || undefined}
       className={cn(
         "inline-flex h-8 w-full items-stretch overflow-hidden rounded-md border border-input bg-surface-raised shadow-weak transition-[color,box-shadow,border-color]",
         "focus-within:border-ring focus-within:shadow-focus-ring",
         "data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "data-invalid:border-destructive data-invalid:shadow-weak-destructive",
         "aria-invalid:border-destructive aria-invalid:shadow-weak-destructive",
         className
       )}
@@ -37,11 +49,14 @@ function NumberInputGroup({
 
 function NumberInputInput({
   className,
+  "aria-invalid": ariaInvalid,
   ...props
 }: NumberFieldPrimitive.Input.Props) {
+  const context = React.useContext(NumberInputContext)
   return (
     <NumberFieldPrimitive.Input
       data-slot="number-input-input"
+      aria-invalid={context.invalid ? true : ariaInvalid}
       className={cn(
         "h-full min-w-0 flex-1 bg-transparent px-2.5 text-left text-body tabular-nums text-foreground outline-none",
         "placeholder:text-muted-foreground",

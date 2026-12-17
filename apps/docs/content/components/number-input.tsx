@@ -132,6 +132,12 @@ export default defineComponentDoc({
           description: "滚轮改值、步进吸附，以及输入时不立即钳制越界值。",
         },
         {
+          name: "invalid",
+          type: "boolean",
+          default: "false",
+          description: "错误状态；同步设置组合容器的 data-invalid 和 aria-invalid，并使用 destructive 边框。",
+        },
+        {
           name: "render",
           type: "ReactElement | function",
           description: "替换根元素；非按钮语义时按 Base UI 约定处理 nativeButton。",
@@ -215,6 +221,7 @@ export default defineComponentDoc({
     { name: 'data-slot="number-input-input"', description: "原生输入元素。" },
     { name: 'data-slot="number-input-increment" / "number-input-decrement"', description: "加减按钮。" },
     { name: "data-disabled", description: "禁用状态。" },
+    { name: "data-invalid", description: "组合容器和根节点上的错误状态；组合容器同步 aria-invalid，并使用 destructive 边框和阴影。" },
     { name: "focus-within:shadow-focus-ring", description: "组合容器上的 1px 内环 + 2px 外环。" },
   ],
   classNameContract: [
@@ -237,7 +244,7 @@ export default defineComponentDoc({
   accessibility: [
     "始终用 Label 的 htmlFor 关联 NumberInput 的 id，或给 NumberInputInput 提供 aria-label。",
     "加减按钮默认带 Increase/Decrease 的 aria-label；替换为自定义内容时保留可访问名称。",
-    "错误状态通过 aria-invalid 透传，并自动显示 destructive 边框和阴影。",
+    "错误状态通过 invalid prop 或外层 Field 的 invalid 传入；组合容器输出 data-invalid 和 aria-invalid，并显示 destructive 边框和阴影。",
     "只读和禁用状态由 Base UI 同步到原生输入与按钮。",
   ],
   gotchas: [

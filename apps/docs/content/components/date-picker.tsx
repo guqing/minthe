@@ -150,6 +150,11 @@ const [value, setValue] = React.useState<CalendarDate | null>(
           description: "透传 PopoverContent 的定位参数。",
         },
         {
+          name: "initialFocus",
+          type: "Popover 的 initialFocus",
+          description: "默认打开时聚焦当前 roving 焦点所在的日期单元格；可覆盖。",
+        },
+        {
           name: "children",
           type: "ReactNode",
           description: "不传时默认渲染 DatePickerCalendar。",
@@ -178,8 +183,8 @@ const [value, setValue] = React.useState<CalendarDate | null>(
     { keys: "Tab / Shift+Tab", action: "在弹层内焦点可及元素间移动" },
   ],
   stylingHooks: [
-    { name: 'data-slot="date-picker-trigger"', description: "触发按钮，带 data-component=\"date-picker\" 和 data-placeholder。" },
-    { name: 'data-slot="date-picker-content"', description: "Popover 弹出层。" },
+    { name: 'data-slot="popover-trigger" / data-component="date-picker-trigger"', description: "触发按钮，保留 PopoverTrigger 的 data-slot 并带 data-placeholder。" },
+    { name: 'data-slot="popover-content" / data-component="date-picker-content"', description: "Popover 弹出层，保留 PopoverContent 的 data-slot。" },
     { name: 'data-slot="date-picker-calendar"', description: "日历容器。" },
     { name: 'data-slot="date-picker-title"', description: "月份和年份标题，带 aria-live=\"polite\"。" },
     { name: 'data-slot="date-picker-day"', description: "日期按钮；带 data-date、data-selected、data-today、data-outside-month。" },
@@ -211,7 +216,8 @@ const [value, setValue] = React.useState<CalendarDate | null>(
     "日历使用 role=\"grid\" 和带 aria-label 的完整日期按钮；表格标题用 abbr 提供星期全称。",
     "同月只有一个日期按钮 tabIndex=0，其余为 -1，方向键移动焦点并同步月份。",
     "选中的日期单元格带 aria-selected=\"true\"；选中状态同时通过 data-selected 暴露。",
-    "弹层由 Popover 管理，打开时焦点进入日历，关闭后回到触发器；按 Escape 关闭。",
+    "弹层由 Popover 管理，打开时焦点直接进入当前 roving 焦点所在的日期单元格，关闭后回到触发器；按 Escape 关闭。",
+    "放在 DirectionProvider direction=\"rtl\" 中时，左右方向键按 RTL 布局交换。",
     "触发器本身是可访问按钮，显示当前格式化日期或 placeholder；页面上的可见 label 可通过 aria-labelledby 关联。",
   ],
   gotchas: [

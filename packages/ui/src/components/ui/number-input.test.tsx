@@ -94,6 +94,20 @@ describe("NumberInput", () => {
     expect(input).toHaveValue("10")
   })
 
+  it("applies error styling and syncs invalid state to group and input", () => {
+    render(<Demo invalid />)
+
+    const group = document.querySelector(
+      '[data-slot="number-input-group"]'
+    ) as HTMLElement
+    const input = screen.getByRole("textbox", { name: "Quantity" })
+
+    expect(group).toHaveAttribute("data-invalid", "")
+    expect(group).toHaveAttribute("aria-invalid", "true")
+    expect(group.className).toContain("data-invalid:border-destructive")
+    expect(input).toHaveAttribute("aria-invalid", "true")
+  })
+
   it("disables inputs and buttons when disabled", async () => {
     const user = userEvent.setup()
     render(<Demo disabled />)

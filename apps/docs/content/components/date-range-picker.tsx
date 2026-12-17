@@ -177,6 +177,11 @@ const [range, setRange] = React.useState({
           description: "透传 PopoverContent 的定位参数。",
         },
         {
+          name: "initialFocus",
+          type: "Popover 的 initialFocus",
+          description: "默认打开时聚焦当前 roving 焦点所在的日期单元格；可覆盖。",
+        },
+        {
           name: "children",
           type: "ReactNode",
           description:
@@ -215,9 +220,10 @@ const [range, setRange] = React.useState({
     { keys: "Escape", action: "关闭弹层并恢复触发器焦点" },
   ],
   stylingHooks: [
-    { name: 'data-slot="date-range-picker-trigger"', description: "触发按钮，带 data-component=\"date-range-picker\" 和 data-placeholder。" },
-    { name: 'data-slot="date-range-picker-content"', description: "Popover 弹出层。" },
-    { name: 'data-slot="date-range-picker-presets"', description: "预设列表容器；预设按钮带 aria-pressed 和 data-slot=\"date-range-picker-preset\"。" },
+    { name: 'data-slot="popover-trigger" / data-component="date-range-picker-trigger"', description: "触发按钮，保留 PopoverTrigger 的 data-slot 并带 data-placeholder。" },
+    { name: 'data-slot="popover-content" / data-component="date-range-picker-content"', description: "Popover 弹出层，保留 PopoverContent 的 data-slot。" },
+    { name: 'data-slot="date-range-picker-presets"', description: "预设列表容器。" },
+    { name: 'data-slot="button" / data-component="date-range-picker-preset"', description: "预设按钮，保留 Button 的 data-slot，带 aria-pressed 和 data-active。" },
     { name: 'data-slot="date-range-picker-day"', description: "日期按钮；带 data-date、data-in-range、data-range-start、data-range-end、data-selected、data-today、data-outside-month。" },
     { name: "aria-selected", description: "范围内日期单元格为 true。" },
     { name: 'data-slot="date-range-picker-title"', description: "月份标题，带 aria-live=\"polite\"。" },
@@ -240,7 +246,7 @@ const [range, setRange] = React.useState({
     },
     {
       part: "DateRangePickerPresets",
-      accepts: "width, min-width, gap, padding, border 布局相关",
+      accepts: "width, min-width, gap, padding",
       guidance: "默认 min-w-32 并带右侧分隔线。",
     },
     {
@@ -254,6 +260,7 @@ const [range, setRange] = React.useState({
     "日历使用 role=\"grid\"，范围开始、结束和范围内日期单元格 aria-selected=\"true\"。",
     "同月只有一个日期按钮 tabIndex=0，方向键和 PageUp/PageDown 会移动焦点并切换月份。",
     "触发按钮显示完整范围文本，可访问名称随选择更新；placeholder 用 muted 文本提示未选择。",
+    "打开弹层时焦点直接进入当前 roving 焦点所在的日期单元格；在 DirectionProvider direction=\"rtl\" 中左右方向键按 RTL 布局交换。",
   ],
   gotchas: [
     "第一次点击后 onValueChange 收到 { start, end: null } 且弹层保持打开；第二次点击才补齐 end 并关闭。",

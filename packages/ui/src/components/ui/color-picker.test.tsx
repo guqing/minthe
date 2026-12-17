@@ -38,7 +38,8 @@ describe("ColorPicker", () => {
     render(<Demo />)
 
     const trigger = screen.getByRole("button", { name: /#336699/ })
-    expect(trigger).toHaveAttribute("data-slot", "color-picker-trigger")
+    expect(trigger).toHaveAttribute("data-slot", "popover-trigger")
+    expect(trigger).toHaveAttribute("data-component", "color-picker-trigger")
     expect(screen.queryByLabelText("Hex color")).not.toBeInTheDocument()
 
     await user.click(trigger)
@@ -133,7 +134,7 @@ describe("ColorPicker", () => {
     await user.keyboard("{Enter}")
     await waitFor(() => expect(onValueChange).toHaveBeenLastCalledWith("#ff0000"))
     expect(
-      document.querySelector('[data-slot="color-picker-trigger"]')
+      document.querySelector('[data-component="color-picker-trigger"]')
     ).toHaveTextContent("#ff0000")
   })
 
@@ -145,7 +146,7 @@ describe("ColorPicker", () => {
     )
 
     const trigger = document.querySelector(
-      '[data-slot="color-picker-trigger"]'
+      '[data-component="color-picker-trigger"]'
     ) as HTMLElement
     expect(trigger).toHaveTextContent("#112233")
     await user.click(trigger)

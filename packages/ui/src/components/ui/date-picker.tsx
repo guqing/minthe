@@ -14,6 +14,7 @@ import {
   startOfWeek,
   today,
 } from "@internationalized/date"
+import { useDirection } from "@base-ui/react/direction-provider"
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 import { cn } from "@/lib/cn"
 import { Button } from "@/components/ui/button"
@@ -97,6 +98,7 @@ type DatePickerContextValue = {
   disabled: boolean
   locale: string
   weekStartsOn: DayOfWeek
+  calendarRef: React.RefObject<HTMLDivElement | null>
 }
 
 const DatePickerContext = React.createContext<DatePickerContextValue | null>(
@@ -145,6 +147,7 @@ function DatePicker({
   )
   const [internalOpen, setInternalOpen] = React.useState(defaultOpen)
   const actionsRef = React.useRef<PopoverActions | null>(null)
+  const calendarRef = React.useRef<HTMLDivElement | null>(null)
 
   const selected = value !== undefined ? value : internalValue
   const isOpen = open ?? internalOpen
@@ -186,6 +189,7 @@ function DatePicker({
         disabled,
         locale,
         weekStartsOn,
+        calendarRef,
       }}
     >
       <Popover
@@ -219,8 +223,7 @@ function DatePickerTrigger({
 
   return (
     <PopoverTrigger
-      data-slot="date-picker-trigger"
-      data-component="date-picker"
+      data-component="date-picker-trigger"
       data-placeholder={context.value ? undefined : ""}
       disabled={isDisabled}
       className={cn(
@@ -258,14 +261,23 @@ function DatePickerContent({
   children,
   align = "start",
   sideOffset = 4,
+  initialFocus,
   ...props
 }: Omit<PopoverContentProps, "align" | "sideOffset"> &
   Pick<PopoverContentProps, "align" | "sideOffset">) {
+  const context = useDatePickerContext()
   return (
     <PopoverContent
-      data-slot="date-picker-content"
+      data-component="date-picker-content"
       align={align}
       sideOffset={sideOffset}
+      initialFocus={
+        initialFocus ??
+        (() =>
+          context.calendarRef.current?.querySelector<HTMLElement>(
+            '[data-slot="date-picker-day"][tabindex="0"]'
+          ) ?? null)
+      }
       className={cn("w-auto p-3", className)}
       {...props}
     >
@@ -277,6 +289,7 @@ function DatePickerContent({
 function DatePickerCalendar({ className }: { className?: string }) {
   const context = useDatePickerContext()
   const { value, minValue, maxValue, disabled, locale, weekStartsOn } = context
+  const direction = useDirection()
   const todayDate = React.useMemo(() => today(getLocalTimeZone()), [])
   const [focusedDate, setFocusedDate] = React.useState<CalendarDate>(() =>
     clampDate(value ?? todayDate, minValue, maxValue)
@@ -338,11 +351,19 @@ function DatePickerCalendar({ className }: { className?: string }) {
     switch (event.key) {
       case "ArrowLeft":
         event.preventDefault()
-        moveFocus(day.subtract({ days: 1 }))
+        moveFocus(
+          direction === "rtl"
+            ? day.add({ days: 1 })
+            : day.subtract({ days: 1 })
+        )
         break
       case "ArrowRight":
         event.preventDefault()
-        moveFocus(day.add({ days: 1 }))
+        moveFocus(
+          direction === "rtl"
+            ? day.subtract({ days: 1 })
+            : day.add({ days: 1 })
+        )
         break
       case "ArrowUp":
         event.preventDefault()
@@ -379,6 +400,7 @@ function DatePickerCalendar({ className }: { className?: string }) {
 
   return (
     <div
+      ref={context.calendarRef}
       data-slot="date-picker-calendar"
       className={cn("flex w-fit flex-col gap-2", className)}
     >

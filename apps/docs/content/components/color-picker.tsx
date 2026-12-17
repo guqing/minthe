@@ -172,7 +172,7 @@ export default defineComponentDoc({
         {
           name: "onFocus / onBlur / onKeyDown",
           type: "原生事件回调",
-          description: "在组件行为之后调用；Enter 会提交当前草稿。",
+          description: "在组件行为之后调用；Enter 会提交当前草稿，合法十六进制在输入时立即生效。",
         },
       ],
     },
@@ -196,14 +196,14 @@ export default defineComponentDoc({
     { keys: "Enter / Space / ArrowDown", action: "在触发器上打开 Popover" },
     { keys: "Escape", action: "关闭 Popover 并把焦点还给触发器" },
     { keys: "Tab / Shift+Tab", action: "在原生取色器、十六进制输入和预设色板间移动" },
-    { keys: "Enter", action: "在十六进制输入框中提交草稿值" },
+    { keys: "Enter", action: "提交当前草稿并校验非法输入" },
     { keys: "ArrowLeft / ArrowRight / ArrowUp / ArrowDown", action: "在预设色板中移动 roving 焦点" },
     { keys: "Home / End", action: "跳到预设色板的第一个或最后一个颜色" },
   ],
   stylingHooks: [
-    { name: 'data-slot="color-picker-trigger"', description: "触发按钮，带 data-component=\"color-picker\"。" },
+    { name: 'data-slot="popover-trigger" / data-component="color-picker-trigger"', description: "触发按钮，保留 PopoverTrigger 的 data-slot 并带组件级 data-component。" },
     { name: 'data-slot="color-picker-swatch"', description: "触发器里的色块预览。" },
-    { name: 'data-slot="color-picker-content"', description: "Popover 弹出层。" },
+    { name: 'data-slot="popover-content" / data-component="color-picker-content"', description: "Popover 弹出层，保留 PopoverContent 的 data-slot。" },
     { name: 'data-slot="color-picker-input"', description: "原生 input[type=color]。" },
     { name: 'data-slot="color-picker-hex-input"', description: "十六进制文本输入。" },
     { name: 'data-slot="color-picker-preset"', description: "预设色块按钮；带 data-color 和 data-selected。" },
@@ -239,7 +239,7 @@ export default defineComponentDoc({
   accessibility: [
     "触发器是按钮语义，带 aria-haspopup 和 aria-expanded；打开后按 Escape 会关闭并恢复焦点。",
     "原生取色器和十六进制输入都有默认 aria-label，可在嵌入表单时替换成更具体的名称。",
-    "十六进制输入在失焦或按 Enter 时校验；非法值设置 aria-invalid 且不会触发 onValueChange。",
+    "十六进制输入在输入合法值（3 位或 6 位）时立即规范化并触发 onValueChange；非法草稿在失焦或按 Enter 时标记 aria-invalid 且不会触发 onValueChange。",
     "预设色块使用 group + roving tabindex，按 Enter/Space 应用颜色，aria-pressed 表示当前选中项。",
   ],
   gotchas: [
