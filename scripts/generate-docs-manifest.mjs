@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process"
 import fs from "node:fs"
 import path from "node:path"
 import { fileURLToPath } from "node:url"
@@ -67,3 +68,11 @@ ${entries.join(",\n")}
 )
 
 console.log(`Generated manifest with ${files.length} component docs`)
+
+// Keep generated example sources in sync with docs builds.
+const examples = spawnSync(
+  process.execPath,
+  [path.join(repoRoot, "scripts/generate-doc-examples.mjs")],
+  { stdio: "inherit" }
+)
+if (examples.status !== 0) process.exit(examples.status ?? 1)

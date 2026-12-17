@@ -1,7 +1,8 @@
 import { ButtonPlayground } from "@/components/playgrounds/button"
 import { Plus } from "lucide-react"
 import { Button } from "@minthe/ui/button"
-import { ButtonDemo } from "@/components/examples/phase1-demos"
+import { ButtonVariantsDemo } from "@/components/examples/button/variants"
+import { exampleSources } from "@/components/examples/generated-sources"
 import { defineComponentDoc } from "../component-doc-types"
 
 export default defineComponentDoc({
@@ -17,10 +18,8 @@ export default defineComponentDoc({
       title: "Variants",
       description:
         "按强调层级选 variant，不按颜色选。一个屏幕只放一个 primary。",
-      render: <ButtonDemo />,
-      code: `<Button variant="primary" size="base">Publish</Button>
-<Button variant="secondary" size="base">Preview</Button>
-<Button variant="ghost" size="base">Cancel</Button>`,
+      render: <ButtonVariantsDemo />,
+      code: exampleSources["button/variants"],
     },
     {
       id: "loading",
