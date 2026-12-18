@@ -39,17 +39,7 @@ const Sunset = () => (
   </svg>
 )
 
-const code = `import {
-  ApiField,
-  ApiFieldCard,
-  ApiFieldContent,
-  ApiFieldDescription,
-  ApiFieldHeader,
-  ApiFieldList,
-  ApiFieldName,
-  ApiFieldRequired,
-  ApiFieldType,
-} from "@minthe/ui/api-field";
+const code = `import { ApiField, ApiFieldCard, ApiFieldContent, ApiFieldDescription, ApiFieldHeader, ApiFieldList, ApiFieldName, ApiFieldRequired, ApiFieldType } from "@minthe/ui/api-field";
 
 <ApiFieldList className="w-full max-w-120">
   <ApiField>

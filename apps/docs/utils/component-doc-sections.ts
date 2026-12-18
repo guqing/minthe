@@ -6,9 +6,7 @@ export type TocItem = {
 }
 
 export function hasLintContract(doc: ComponentDoc) {
-  return Boolean(
-    doc.lintContract?.rows.length || doc.classNameContract?.length
-  )
+  return Boolean(doc.lintContract || doc.classNameContract?.length)
 }
 
 export function getComponentDocToc(

@@ -27,21 +27,7 @@ const variantOptions = [
 ]
 
 const imports = `import { Button } from "@minthe/ui/button";
-import {
-  Dialog,
-  DialogBackdrop,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogDismiss,
-  DialogFooter,
-  DialogHeader,
-  DialogPopup,
-  DialogPortal,
-  DialogTitle,
-  DialogTrigger,
-  DialogViewport,
-} from "@minthe/ui/dialog";`
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogDismiss, DialogFooter, DialogHeader, DialogPopup, DialogPortal, DialogTitle, DialogTrigger, DialogViewport } from "@minthe/ui/dialog";`
 
 function defaultCode() {
   return `${imports}

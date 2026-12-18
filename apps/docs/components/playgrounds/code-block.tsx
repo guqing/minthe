@@ -25,7 +25,16 @@ export function CodeBlockPlayground() {
   const code = [
     'import { CodeBlock } from "@minthe/ui/code-block"',
     "",
-    `<CodeBlock layout="${layout}" scheme="${scheme}" className="w-full">`,
+    "const source = `const res = await fetch(url);",
+    "const page = await res.json();",
+    "console.log(page.title);`;",
+    "",
+    "<CodeBlock",
+    '  className="w-full"',
+    `  layout="${layout}"`,
+    `  lineNumbers={${lineNumbers}}`,
+    `  scheme="${scheme}"`,
+    ">",
     layout === "default" ? "  <CodeBlockHeader>" : null,
     layout === "default"
       ? "    <CodeBlockTitle>fetch.ts</CodeBlockTitle>"

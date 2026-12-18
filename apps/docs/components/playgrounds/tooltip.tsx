@@ -45,14 +45,7 @@ function Pencil() {
 function buildCode(side: string) {
   const sideAttr = side !== "top" ? ` side="${side}"` : ""
   return `import { Button } from "@minthe/ui/button";
-import {
-  Tooltip,
-  TooltipPopup,
-  TooltipPortal,
-  TooltipPositioner,
-  TooltipTitle,
-  TooltipTrigger,
-} from "@minthe/ui/tooltip";
+import { Tooltip, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipTitle, TooltipTrigger } from "@minthe/ui/tooltip";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

@@ -79,15 +79,7 @@ function buildCode(side: string, align: string) {
     align !== "center" ? ` align="${align}"` : "",
   ].join("")
   return `import { Button } from "@minthe/ui/button";
-import {
-  Menu,
-  MenuItem,
-  MenuPopup,
-  MenuPortal,
-  MenuPositioner,
-  MenuSeparator,
-  MenuTrigger,
-} from "@minthe/ui/menu";
+import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from "@minthe/ui/menu";
 
 <Menu>
   <MenuTrigger

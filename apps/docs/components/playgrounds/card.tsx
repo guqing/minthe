@@ -42,14 +42,7 @@ export function CardPlayground() {
   const [variant, setVariant] = useState<CardVariant>("background")
   const [orientation, setOrientation] = useState<CardOrientation>("vertical")
 
-  const code = `import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardIcon,
-  CardLink,
-  CardTitle,
-} from "@minthe/ui/card";
+  const code = `import { Card, CardContent, CardDescription, CardIcon, CardLink, CardTitle } from "@minthe/ui/card";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

@@ -129,14 +129,7 @@ const LinkIcon = () => (
     thumbnail === "icon"
       ? `    <LinkIcon />`
       : `    <img alt="" loading="lazy" src="/dialog/announcement.jpg" />`
-  return `import {
-  Embed,
-  EmbedContent,
-  EmbedDescription,
-  EmbedLink,
-  EmbedThumbnail,
-  EmbedTitle,
-} from "@minthe/ui/embed";
+  return `import { Embed, EmbedContent, EmbedDescription, EmbedLink, EmbedThumbnail, EmbedTitle } from "@minthe/ui/embed";
 ${iconHelpers}
 <Embed>
   <EmbedContent>

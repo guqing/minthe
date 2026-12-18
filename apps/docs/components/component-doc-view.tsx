@@ -64,7 +64,7 @@ function ApiField({ prop }: { prop: PropRow }) {
   const badges = prop.badges ?? []
   const badgeClass =
     "inline-block w-fit max-w-57.5 items-center justify-center rounded-4 bg-surface-special-gray px-1 py-px align-middle text-13-bold whitespace-nowrap text-text-special-gray"
-  const badgeLabelClass = "truncate px-0.5"
+  const badgeLabelClass = "inline-block max-w-[min(13.875rem,100%)] truncate px-0.5 align-top"
 
   return (
     <li
@@ -247,6 +247,7 @@ function LintContractTable({ doc }: { doc: ComponentDoc }) {
               </p>
             </div>
           )}
+          {rows.length > 0 ? (
           <table
             aria-labelledby="lint-contract"
             className="w-full border-separate border-spacing-0 text-14-regular text-text-main-base max-md:block md:table-fixed"
@@ -328,6 +329,7 @@ function LintContractTable({ doc }: { doc: ComponentDoc }) {
               })}
             </tbody>
           </table>
+          ) : null}
         </div>
       </div>
     </section>
@@ -487,7 +489,7 @@ export function ComponentDocView({
                     <table
                       data-component-item="markdown-table"
                       data-variant="text"
-                      className="block w-full text-14-regular text-text-main-base"
+                      className="block w-full text-14-regular text-text-main-base [&_code]:text-[0.8667em]"
                     >
                       <thead className="sr-only select-none">
                         <tr>
@@ -518,8 +520,8 @@ export function ComponentDocView({
                               <td
                                 className="block min-w-0 text-start [&_code]:box-decoration-clone [&_code]:wrap-anywhere [&_code]:whitespace-normal"
                                 style={
-                                  row.length > 1
-                                    ? { gridRow: `span ${row.length}` }
+                                  row.length > 2
+                                    ? { gridRow: `span ${row.length - 1}` }
                                     : undefined
                                 }
                               >

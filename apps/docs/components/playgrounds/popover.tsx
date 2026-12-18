@@ -35,16 +35,7 @@ function buildCode(side: string, align: string) {
     align !== "center" ? ` align="${align}"` : "",
   ].join("")
   return `import { Button } from "@minthe/ui/button";
-import {
-  Popover,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverPopup,
-  PopoverPortal,
-  PopoverPositioner,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@minthe/ui/popover";
+import { Popover, PopoverDescription, PopoverHeader, PopoverPopup, PopoverPortal, PopoverPositioner, PopoverTitle, PopoverTrigger } from "@minthe/ui/popover";
 
 <Popover>
   <PopoverTrigger

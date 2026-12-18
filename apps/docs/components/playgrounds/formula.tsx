@@ -2,6 +2,7 @@
 
 import { FormulaBlock } from "@minthe/ui/formula"
 import { renderToString } from "katex"
+import { KatexStyles } from "@/components/examples/katex-styles"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const PYTHAGORAS = renderToString(String.raw`a^2 + b^2 = c^2`, {
@@ -11,15 +12,24 @@ const PYTHAGORAS = renderToString(String.raw`a^2 + b^2 = c^2`, {
 const code = `import { FormulaBlock } from "@minthe/ui/formula";
 import { renderToString } from "katex";
 
+import { KatexStyles } from "./katex-styles";
+
 const PYTHAGORAS = renderToString(String.raw\`a^2 + b^2 = c^2\`, {
   displayMode: true,
 });
 
-<FormulaBlock
-  aria-label="Pythagorean theorem"
-  className="w-full max-w-120"
-  dangerouslySetInnerHTML={{ __html: PYTHAGORAS }}
-/>`
+const FormulaExample = () => (
+  <>
+    <KatexStyles />
+    <FormulaBlock
+      aria-label="Pythagorean theorem"
+      className="w-full max-w-120"
+      dangerouslySetInnerHTML={{ __html: PYTHAGORAS }}
+    />
+  </>
+);
+
+export default FormulaExample;`
 
 export function FormulaPlayground() {
   return (
@@ -28,11 +38,14 @@ export function FormulaPlayground() {
       language="tsx"
       code={code}
       preview={
-        <FormulaBlock
-          aria-label="Pythagorean theorem"
-          className="w-full max-w-120"
-          dangerouslySetInnerHTML={{ __html: PYTHAGORAS }}
-        />
+        <>
+          <KatexStyles />
+          <FormulaBlock
+            aria-label="Pythagorean theorem"
+            className="w-full max-w-120"
+            dangerouslySetInnerHTML={{ __html: PYTHAGORAS }}
+          />
+        </>
       }
     />
   )

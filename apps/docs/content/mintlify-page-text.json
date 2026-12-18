@@ -127,7 +127,7 @@
         "title": "Joined with the icon at the end"
       },
       {
-        "description": "`size=\"small\"` is the default, for dashboards. With `variant=\"simple\"` , items have no box.",
+        "description": "`size=\"small\"` is the default, for dashboards. With `variant=\"simple\"`, items have no box.",
         "id": "small",
         "title": "Small"
       }
@@ -250,7 +250,7 @@
     ],
     "examples": [
       {
-        "description": "Each variant sets the surface, the text color, and the built-in icon. Pass the same `variant` to `Alert.Root` and `Alert.Title` .",
+        "description": "Each variant sets the surface, the text color, and the built-in icon. Pass the same `variant` to `Alert.Root` and `Alert.Title`.",
         "id": "variants",
         "title": "Variants"
       },
@@ -426,7 +426,7 @@
         "title": "Destructive confirm"
       },
       {
-        "description": "The confirm is a plain Button with `loading` , and the dialog closes once the request finishes.",
+        "description": "The confirm is a plain Button with `loading`, and the dialog closes once the request finishes.",
         "id": "async-confirm",
         "title": "Async confirm"
       },
@@ -437,7 +437,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "Modal confirmation card ( `role=\"alertdialog\"` ) that blocks until the user picks an action. It has no close X, and a backdrop click does not dismiss it.",
+    "lead": "Modal confirmation card (`role=\"alertdialog\"`) that blocks until the user picks an action. It has no close X, and a backdrop click does not dismiss it.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -596,7 +596,7 @@
     ],
     "examples": [
       {
-        "description": "Request parameters with their location in the type, a rule badge in `ApiField.Chin` , and a deprecated badge.",
+        "description": "Request parameters with their location in the type, a rule badge in `ApiField.Chin`, and a deprecated badge.",
         "id": "parameters",
         "title": "Parameters"
       },
@@ -606,13 +606,13 @@
         "title": "Nested fields"
       },
       {
-        "description": "A response field that starts open with `defaultOpen` . `ApiField.Close` at the bottom folds it back.",
+        "description": "A response field that starts open with `defaultOpen`. `ApiField.Close` at the bottom folds it back.",
         "id": "open-response",
         "title": "Open response field"
       }
     ],
     "hasApi": true,
-    "lead": "A card for one API parameter or response field: name, type, badges, description, footer strips ( `Chin` ) for rules and details, and a disclosure for its child fields.",
+    "lead": "A card for one API parameter or response field: name, type, badges, description, footer strips (`Chin`) for rules and details, and a disclosure for its child fields.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -890,7 +890,7 @@
         "title": "Alert colors"
       },
       {
-        "description": "Palette colors stay neutral until you pass `type=\"color\"` , and show no icon unless you pass one.",
+        "description": "Palette colors stay neutral until you pass `type=\"color\"`, and show no icon unless you pass one.",
         "id": "palette",
         "title": "Palette colors"
       },
@@ -900,7 +900,7 @@
         "title": "Inline in text"
       },
       {
-        "description": "A Spinner in the icon slot marks a pending state. Without children, the badge turns square and needs an `aria-label` .",
+        "description": "A Spinner in the icon slot marks a pending state. Without children, the badge turns square and needs an `aria-label`.",
         "id": "pending-and-icon-only",
         "title": "Pending and icon-only"
       }
@@ -1020,7 +1020,7 @@
         "title": "Variants"
       },
       {
-        "description": "Two sizes, icons on either side, and a square icon-only shape that needs an `aria-label` .",
+        "description": "Two sizes, icons on either side, and a square icon-only shape that needs an `aria-label`.",
         "id": "sizes-and-icons",
         "title": "Sizes and icons"
       },
@@ -1030,7 +1030,7 @@
         "title": "Loading"
       },
       {
-        "description": "A Kbd in the shortcut slot. It only shows the key: bind the shortcut yourself and add `aria-keyshortcuts` .",
+        "description": "A Kbd in the shortcut slot. It only shows the key: bind the shortcut yourself and add `aria-keyshortcuts`.",
         "id": "shortcut",
         "title": "Shortcut"
       }
@@ -1088,7 +1088,7 @@
         "title": "Filter chips"
       },
       {
-        "description": "Square icon buttons that belong together. Each one is its own tab stop and needs its own `aria-label` .",
+        "description": "Square icon buttons that belong together. Each one is its own tab stop and needs its own `aria-label`.",
         "id": "pagination",
         "title": "Previous and next"
       }
@@ -1486,12 +1486,12 @@
         "title": "Distribution"
       },
       {
-        "description": "Conversion from stage to stage as one tapered shape. Pass the stages to `Chart.Root` ; the funnel draws its own legend.",
+        "description": "Conversion from stage to stage as one tapered shape. Pass the stages to `Chart.Root`; the funnel draws its own legend.",
         "id": "funnel",
         "title": "Funnel"
       },
       {
-        "description": "Flows between pages drawn as ribbons. Pass columns and links to `Chart.Root` . Long paths truncate from the start.",
+        "description": "Flows between pages drawn as ribbons. Pass columns and links to `Chart.Root`. Long paths truncate from the start.",
         "id": "sankey",
         "title": "Sankey"
       }
@@ -1663,7 +1663,7 @@
         "title": "Label and description"
       },
       {
-        "description": "With `variant=\"card\"` , the whole card toggles and tints when checked.",
+        "description": "With `variant=\"card\"`, the whole card toggles and tints when checked.",
         "id": "cards",
         "title": "Cards"
       },
@@ -1924,12 +1924,12 @@
     ],
     "examples": [
       {
-        "description": "Highlighted on the server with `createHighlighter` , so the page ships colored HTML.",
+        "description": "Highlighted on the server with `createHighlighter`, so the page ships colored HTML.",
         "id": "server",
         "title": "Server highlighting"
       },
       {
-        "description": "One block per language. Tabs and panels share a `value` , and Copy copies the open panel.",
+        "description": "One block per language. Tabs and panels share a `value`, and Copy copies the open panel.",
         "id": "tabs",
         "title": "Tabs"
       },
@@ -2084,7 +2084,7 @@
         "title": "With an icon"
       },
       {
-        "description": "A Switch controls `open` , so the extra field shows only while the setting is on.",
+        "description": "A Switch controls `open`, so the extra field shows only while the setting is on.",
         "id": "switch",
         "title": "Revealed by a switch"
       }
@@ -2151,7 +2151,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "Filled color tiles with a name and a value, in a grid ( `variant=\"compact\"` ) or in titled rows ( `variant=\"table\"` ). It has no copy action.",
+    "lead": "Filled color tiles with a name and a value, in a grid (`variant=\"compact\"`) or in titled rows (`variant=\"table\"`). It has no copy action.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -2299,14 +2299,18 @@
             "description": "`null` drops it.",
             "name": "icon",
             "required": false,
-            "type": "ReactNode"
+            "type": "ReactNode",
+            "badges": [
+              "Description",
+              "Error"
+            ]
           }
         ]
       }
     ],
     "examples": [
       {
-        "description": "The text control takes any CSS color and turns it into uppercase hex. Say so in `ColorPicker.Description` .",
+        "description": "The text control takes any CSS color and turns it into uppercase hex. Say so in `ColorPicker.Description`.",
         "id": "labeled",
         "title": "Any CSS color"
       },
@@ -2317,7 +2321,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A hex color field built on Input's parts: a swatch that opens a picking popup, plus a text control that accepts any CSS color and normalizes it to `#RRGGBB` .",
+    "lead": "A hex color field built on Input's parts: a swatch that opens a picking popup, plus a text control that accepts any CSS color and normalizes it to `#RRGGBB`.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -2612,12 +2616,12 @@
     ],
     "examples": [
       {
-        "description": "Type to filter, move with the arrow keys, and pick with Enter . The clear button shows only while there is a value.",
+        "description": "Type to filter, move with the arrow keys, and pick with Enter. The clear button shows only while there is a value.",
         "id": "labeled",
         "title": "Search and pick"
       },
       {
-        "description": "With `multiple` , picks become chips. Backspace in the empty input removes the last one.",
+        "description": "With `multiple`, picks become chips. Backspace in the empty input removes the last one.",
         "id": "chips",
         "title": "Multiple with chips"
       },
@@ -3323,7 +3327,7 @@
     ],
     "examples": [
       {
-        "description": "The menu opens at the pointer. The card has `tabIndex={0}` , so on Windows and Linux ⇧Shift+F10 opens it from the keyboard.",
+        "description": "The menu opens at the pointer. The card has `tabIndex={0}`, so on Windows and Linux ⇧Shift+F10 opens it from the keyboard.",
         "id": "page-card",
         "title": "On a card"
       },
@@ -3339,7 +3343,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A menu that opens at the pointer on right-click or long-press; every item part is the same component as `Menu.*` .",
+    "lead": "A menu that opens at the pointer on right-click or long-press; every item part is the same component as `Menu.*`.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -4053,7 +4057,7 @@
     ],
     "examples": [
       {
-        "description": "A short form. Cancel is a `Dialog.Close` , and the confirm is a plain Button that closes the dialog through state.",
+        "description": "A short form. Cancel is a `Dialog.Close`, and the confirm is a plain Button that closes the dialog through state.",
         "id": "rename",
         "title": "Form"
       }
@@ -4328,7 +4332,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A static content table built from a native `<table>` , with an optional header row, an optional header column, text, badges, links, a value to copy, and an optional pager.",
+    "lead": "A static content table built from a native `<table>`, with an optional header row, an optional header column, text, badges, links, a value to copy, and an optional pager.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -4467,7 +4471,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "Modal side panel on Base UI `Drawer` : a 550px panel from the inline-end edge at 640px and wider, and a full-width bottom sheet with swipe-to-dismiss below that. Header and Footer stay pinned; only Content scrolls.",
+    "lead": "Modal side panel on Base UI `Drawer`: a 550px panel from the inline-end edge at 640px and wider, and a full-width bottom sheet with swipe-to-dismiss below that. Header and Footer stay pinned; only Content scrolls.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -5071,7 +5075,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "Single-line text field built on Base UI `Field` and `Input` : a label row, a boxed control with optional addons, a suffix icon or Kbd shortcut, and helper text that swaps to an error.",
+    "lead": "Single-line text field built on Base UI `Field` and `Input`: a label row, a boxed control with optional addons, a suffix icon or Kbd shortcut, and helper text that swaps to an error.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -5239,7 +5243,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "Keyboard shortcut hint: one `<kbd>` that renders modifier icons on Mac and words ( `Ctrl+K` ) on Windows and Linux. It does not bind the shortcut.",
+    "lead": "Keyboard shortcut hint: one `<kbd>` that renders modifier icons on Mac and words (`Ctrl+K`) on Windows and Linux. It does not bind the shortcut.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -5316,12 +5320,12 @@
     ],
     "examples": [
       {
-        "description": "A link wraps with the text around it. External links take `target` , `rel` , and `iconRight` .",
+        "description": "A link wraps with the text around it. External links take `target`, `rel`, and `iconRight`.",
         "id": "prose",
         "title": "In text"
       },
       {
-        "description": "Outside Folium, a link does not inherit the paragraph size. Pass the same type token in `className` .",
+        "description": "Outside Folium, a link does not inherit the paragraph size. Pass the same type token in `className`.",
         "id": "sizes",
         "title": "Matching the text size"
       }
@@ -5402,17 +5406,17 @@
         "title": "Bulleted"
       },
       {
-        "description": "`marker=\"number\"` renders an `<ol>` . Nested levels count `1.` , `a.` , and `i.`",
+        "description": "`marker=\"number\"` renders an `<ol>`. Nested levels count `1.`, `a.`, and `i.`",
         "id": "numbered",
         "title": "Numbered"
       },
       {
-        "description": "Boxed numbers, here continuing from step 4 with `start` .",
+        "description": "Boxed numbers, here continuing from step 4 with `start`.",
         "id": "boxed",
         "title": "Boxed numbers"
       },
       {
-        "description": "A read-only Checkbox in `List.Marker` . Checked items switch to weak text.",
+        "description": "A read-only Checkbox in `List.Marker`. Checked items switch to weak text.",
         "id": "checklist",
         "title": "Checklist"
       }
@@ -5632,7 +5636,7 @@
         "title": "Radio items with descriptions"
       },
       {
-        "description": "A submenu repeats `Menu.Portal` , `Menu.Positioner` , and `Menu.Popup` , and its trigger gets a chevron by default.",
+        "description": "A submenu repeats `Menu.Portal`, `Menu.Positioner`, and `Menu.Popup`, and its trigger gets a chevron by default.",
         "id": "submenu",
         "title": "Submenu"
       }
@@ -5885,7 +5889,7 @@
         "title": "Title and full screen"
       },
       {
-        "description": "Leave out `Mermaid.Title` . The `accTitle` and `accDescr` lines still name the diagram for screen readers.",
+        "description": "Leave out `Mermaid.Title`. The `accTitle` and `accDescr` lines still name the diagram for screen readers.",
         "id": "no-title",
         "title": "Without a title"
       },
@@ -5971,7 +5975,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "One line of text cut in the middle, so the start and the end stay visible: `invoice-hist…-final.tsx` .",
+    "lead": "One line of text cut in the middle, so the start and the end stay visible: `invoice-hist…-final.tsx`.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -6193,7 +6197,11 @@
             "description": "",
             "name": "icon",
             "required": false,
-            "type": "ReactNode"
+            "type": "ReactNode",
+            "badges": [
+              "Description",
+              "Error"
+            ]
           }
         ]
       }
@@ -6210,7 +6218,7 @@
         "title": "Scrub area"
       },
       {
-        "description": "`invalid` shows the destructive ring and the error. The value is below `min` , so the decrement button is disabled.",
+        "description": "`invalid` shows the destructive ring and the error. The value is below `min`, so the decrement button is disabled.",
         "id": "invalid",
         "title": "Invalid"
       },
@@ -6221,7 +6229,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A Base UI NumberField styled like `Input` . With steppers, the value sits centered between hairline dividers; without them, it looks like an `Input` and can take `Addon` , `Suffix` , `Shortcut` , `Action` , or a `ScrubArea` (drag left or right to change the value).",
+    "lead": "A Base UI NumberField styled like `Input`. With steppers, the value sits centered between hairline dividers; without them, it looks like an `Input` and can take `Addon`, `Suffix`, `Shortcut`, `Action`, or a `ScrubArea` (drag left or right to change the value).",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -6402,7 +6410,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A Base UI OTP field built on Input's parts: one square box per character of a one-time code, with the whole code submitted under one `name` .",
+    "lead": "A Base UI OTP field built on Input's parts: one square box per character of a one-time code, with the whole code submitted under one `name`.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -6526,7 +6534,12 @@
             "description": "Set `false` when `render` is not a `<button>`.",
             "name": "nativeButton",
             "required": false,
-            "type": "boolean"
+            "type": "boolean",
+            "badges": [
+              "Page",
+              "Previous",
+              "Next"
+            ]
           }
         ]
       }
@@ -6709,7 +6722,7 @@
         "title": "Settings"
       },
       {
-        "description": "A popup without a `Popover.Title` needs an `aria-label` . This one opens toward the inline end of an icon button.",
+        "description": "A popup without a `Popover.Title` needs an `aria-label`. This one opens toward the inline end of an icon button.",
         "id": "status",
         "title": "Without a title"
       }
@@ -6957,7 +6970,7 @@
         "title": "Plain with a quote mark"
       },
       {
-        "description": "Pass paragraphs as children for a longer passage, and the source URL in `cite` .",
+        "description": "Pass paragraphs as children for a longer passage, and the source URL in `cite`.",
         "id": "paragraphs",
         "title": "Several paragraphs"
       }
@@ -7112,18 +7125,18 @@
         "title": "Legend and descriptions"
       },
       {
-        "description": "With `variant=\"card\"` , the whole card selects, and a disabled card says why in its description.",
+        "description": "With `variant=\"card\"`, the whole card selects, and a disabled card says why in its description.",
         "id": "cards",
         "title": "Cards with a disabled option"
       },
       {
-        "description": "Short options can sit in one row with `flex-row` on the group. Without a `Radio.Legend` , the group needs an `aria-label` .",
+        "description": "Short options can sit in one row with `flex-row` on the group. Without a `Radio.Legend`, the group needs an `aria-label`.",
         "id": "horizontal",
         "title": "Horizontal"
       }
     ],
     "hasApi": true,
-    "lead": "15px radio group built on Base UI `RadioGroup` and `Radio` , wrapped in Base UI `Field` and `Fieldset` so each label wires to its own radio.",
+    "lead": "15px radio group built on Base UI `RadioGroup` and `Radio`, wrapped in Base UI `Field` and `Fieldset` so each label wires to its own radio.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -7472,7 +7485,7 @@
         "title": "Basic"
       },
       {
-        "description": "Each icon-only segment needs an `aria-label` , and TypeScript enforces it.",
+        "description": "Each icon-only segment needs an `aria-label`, and TypeScript enforces it.",
         "id": "icon-only",
         "title": "Icon only"
       },
@@ -7740,7 +7753,11 @@
             "description": "`null` drops it.",
             "name": "icon",
             "required": false,
-            "type": "ReactNode"
+            "type": "ReactNode",
+            "badges": [
+              "Description",
+              "Error"
+            ]
           }
         ]
       }
@@ -7757,7 +7774,7 @@
         "title": "Invalid"
       },
       {
-        "description": "With `multiple` , every pick toggles and the popup stays open. A function in `Select.Value` formats the array.",
+        "description": "With `multiple`, every pick toggles and the popup stays open. A function in `Select.Value` formats the array.",
         "id": "multiple",
         "title": "Multiple values"
       },
@@ -8186,13 +8203,13 @@
         "title": "Disabled"
       },
       {
-        "description": "Without a Field, the switch needs an `aria-label` . `size=\"base\"` is the 18px-tall track; `size=\"small\"` is the 15px-tall one.",
+        "description": "Without a Field, the switch needs an `aria-label`. `size=\"base\"` is the 18px-tall track; `size=\"small\"` is the 15px-tall one.",
         "id": "sizes",
         "title": "Bare switch sizes"
       }
     ],
     "hasApi": true,
-    "lead": "An on-and-off control on a sunken track 28px wide; the thumb slides 14px, and the checked track fills with `surface-brand-base` .",
+    "lead": "An on-and-off control on a sunken track 28px wide; the thumb slides 14px, and the checked track fills with `surface-brand-base`.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -8410,7 +8427,7 @@
           },
           {
             "default": null,
-            "description": "Called by select cells. Write the row back: `rows.map((r) => (r.id === row.id ? row : r))`.",
+            "description": "Called by select cells. Write the row back: `rows.map((r) => (r.id === row.id? row: r))`.",
             "name": "onRowChange",
             "required": false,
             "type": "(row, previous) => void"
@@ -8542,12 +8559,12 @@
             "Use for Dates, numbers, badges, actions"
           ],
           [
-            "``${n}fr`` (default `\"1fr\"`)",
+            "`${n}fr` (default `\"1fr\"`)",
             "Track `minmax(minSize ?? 0, maxSize ?? fr)`; text truncates instead of pushing the column wider",
             "Use for The main text column; add `minSize` so it cannot collapse"
           ],
           [
-            "``${n}%``",
+            "`${n}%`",
             "Track Share of the table width",
             "Use for Rare; prefer `fr`"
           ],
@@ -8578,7 +8595,7 @@
         "title": "Selection and row actions"
       },
       {
-        "description": "A select cell edits one field in place. The pick comes back through `onRowChange` ; write it into your rows.",
+        "description": "A select cell edits one field in place. The pick comes back through `onRowChange`; write it into your rows.",
         "id": "select-cell",
         "title": "Select cell"
       },
@@ -8589,7 +8606,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A data table built on Base UI Mosaic. Pass typed `columns` and `rows` ; Table renders the card, header, cell kinds, sort icons, checkbox column, pager, skeletons, and empty state.",
+    "lead": "A data table built on Base UI Mosaic. Pass typed `columns` and `rows`; Table renders the card, header, cell kinds, sort icons, checkbox column, pager, skeletons, and empty state.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -8740,7 +8757,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A horizontal tab strip with one panel visible at a time, in two looks: `variant=\"underline\"` (default) has a 1px underline that slides to the active tab; `variant=\"segmented\"` puts the tabs in a gray track with a raised card under the active tab. Both are real tabs ( `tablist` , `tab` , `tabpanel` ).",
+    "lead": "A horizontal tab strip with one panel visible at a time, in two looks: `variant=\"underline\"` (default) has a 1px underline that slides to the active tab; `variant=\"segmented\"` puts the tabs in a gray track with a raised card under the active tab. Both are real tabs (`tablist`, `tab`, `tabpanel`).",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -8941,7 +8958,7 @@
         "title": "Label and description"
       },
       {
-        "description": "With `autosize` , the field grows from `minRows` as you type, then scrolls past `maxRows` .",
+        "description": "With `autosize`, the field grows from `minRows` as you type, then scrolls past `maxRows`.",
         "id": "autosize",
         "title": "Autosize"
       },
@@ -8952,7 +8969,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "Multi-line text field on the Input anatomy, with the same Label, Optional, Description, and Error parts. There is no resize handle: the height starts at `minRows` , grows with `autosize` up to `maxRows` , and scrolls past that.",
+    "lead": "Multi-line text field on the Input anatomy, with the same Label, Optional, Description, and Error parts. There is no resize handle: the height starts at `minRows`, grows with `autosize` up to `maxRows`, and scrolls past that.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -9110,7 +9127,7 @@
         "props": [
           {
             "default": null,
-            "description": "The hook returns these. `add({ message, ...opts })` takes the same options, with `message` inside the object.",
+            "description": "The hook returns these. `add({ message,...opts })` takes the same options, with `message` inside the object.",
             "name": "add, update, close, toasts",
             "required": false,
             "type": "ToastManager"
@@ -9162,7 +9179,7 @@
     ],
     "examples": [
       {
-        "description": "An action adds an action button and a Dismiss button. Pass a `timeout` , or the toast stays until someone closes it.",
+        "description": "An action adds an action button and a Dismiss button. Pass a `timeout`, or the toast stays until someone closes it.",
         "id": "action",
         "title": "With an action"
       },
@@ -9364,7 +9381,7 @@
     ],
     "examples": [
       {
-        "description": "Icon buttons share one `Tooltip.Provider` , so moving between them switches tooltips with no delay. Each button carries its own `aria-label` .",
+        "description": "Icon buttons share one `Tooltip.Provider`, so moving between them switches tooltips with no delay. Each button carries its own `aria-label`.",
         "id": "toolbar",
         "title": "Toolbar with shortcuts"
       },
@@ -9374,7 +9391,7 @@
         "title": "Title and description"
       },
       {
-        "description": "A string trigger gets a dashed underline. With `type=\"description\"` , screen readers hear the tip, and a tap opens it.",
+        "description": "A string trigger gets a dashed underline. With `type=\"description\"`, screen readers hear the tip, and a tap opens it.",
         "id": "inline-term",
         "title": "Inline term"
       },
@@ -9555,7 +9572,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A file or navigation tree ( `role=\"tree\"` ) with folders that open in place, indent guides, and an optional highlighted branch.",
+    "lead": "A file or navigation tree (`role=\"tree\"`) with folders that open in place, indent guides, and an optional highlighted branch.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [

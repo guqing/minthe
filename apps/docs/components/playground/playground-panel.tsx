@@ -59,6 +59,11 @@ export function PlaygroundPanel({
   ariaLabel?: string
 }) {
   const controlIdBase = useId()
+  // Reference demo playgrounds ("… demo") collapse long code to ten lines;
+  // "… playground preview" pages show the full snippet.
+  const collapseCode =
+    !ariaLabel.endsWith("playground preview") &&
+    code.split("\n").length > 11
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-1 rounded-8 bg-surface-main-surface-sunken-1 p-1">
@@ -153,8 +158,8 @@ export function PlaygroundPanel({
         className="-m-1 max-w-none"
         code={code}
         language={language}
-        collapsible
-        maxLines={12}
+        collapsible={collapseCode}
+        maxLines={10}
         showCopy={false}
         aria-label={`${ariaLabel.replace(/ (?:demo|preview)$/u, "")} code`}
       />

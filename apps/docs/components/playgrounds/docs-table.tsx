@@ -15,15 +15,7 @@ import {
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 function buildCode(variant: DocsTableVariant, layout: DocsTableLayout) {
-  return `import {
-  DocsTable,
-  DocsTableBody,
-  DocsTableCell,
-  DocsTableContent,
-  DocsTableHeader,
-  DocsTableHeaderCell,
-  DocsTableRow,
-} from "@minthe/ui/docs-table";
+  return `import { DocsTable, DocsTableBody, DocsTableCell, DocsTableContent, DocsTableHeader, DocsTableHeaderCell, DocsTableRow } from "@minthe/ui/docs-table";
 
 <DocsTable variant="${variant}">
   <DocsTableContent aria-label="Rate limits" layout="${layout}">

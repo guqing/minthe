@@ -46,6 +46,41 @@ function useActiveHeading(items: TocItem[]) {
   return activeId
 }
 
+/** Reading progress through the whole page, 0 at the top and 1 at the end. */
+function useScrollProgress() {
+  const [progress, setProgress] = useState(0)
+
+  useEffect(() => {
+    let frame = 0
+
+    const update = () => {
+      frame = 0
+      const max =
+        document.documentElement.scrollHeight - window.innerHeight
+      const next = Math.min(1, Math.max(0, max > 0 ? window.scrollY / max : 0))
+      setProgress((previous) =>
+        next === 0 || next === 1 || Math.abs(previous - next) >= 0.005
+          ? next
+          : previous
+      )
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+      if (frame) cancelAnimationFrame(frame)
+    }
+  }, [])
+
+  return progress
+}
+
 export function TableOfContents({ items }: { items: TocItem[] }) {
   const activeId = useActiveHeading(items)
 
@@ -95,12 +130,7 @@ export function MobileToc({ items }: { items: TocItem[] }) {
     [activeId, items]
   )
 
-  const activeIndex = Math.max(
-    0,
-    items.findIndex((item) => item.id === activeId)
-  )
-  const progress =
-    items.length > 1 ? activeIndex / items.length : 0
+  const progress = useScrollProgress()
   const circumference = 6 * 2 * Math.PI
 
   return (
@@ -126,7 +156,13 @@ export function MobileToc({ items }: { items: TocItem[] }) {
             cy="8"
             r="6"
             stroke="var(--text-main-strong)"
-            strokeDasharray={`${progress * circumference} ${circumference}`}
+            strokeDasharray={
+              progress === 0
+                ? `0 ${circumference}`
+                : progress >= 1
+                  ? undefined
+                  : `${progress * circumference} ${circumference}`
+            }
             strokeLinecap="round"
             strokeWidth="1.5"
             transform="rotate(-90 8 8)"
