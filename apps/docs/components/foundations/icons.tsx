@@ -10,12 +10,17 @@ import {
   InlineCode,
   Prose,
   ProseCodeBlock,
+  Swatch,
   TextTable,
 } from "@/components/foundations/foundation-primitives"
 
-const iconCode = `<Button aria-label="Settings" variant="ghost" size="base" shape="square">
-  <Settings />
-</Button>`
+const iconCode = `<Button
+  aria-label="Settings"
+  iconLeft={<IconSettingsGear1 />}
+  shape="square"
+  size="base"
+  variant="ghost"
+/>`
 
 function Glyph({
   children,
@@ -242,7 +247,7 @@ export function IconsFoundation() {
               </Alert>
             </div>
             <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
-              16 in an alert
+              20 in an alert
             </span>
           </div>
         </div>
@@ -251,21 +256,24 @@ export function IconsFoundation() {
         head={["Prop", "Use"]}
         rows={[
           [
-            <Fragment key="button">
-              Button children, <code>SegmentedControl.Item</code> children
+            <Fragment key="sides">
+              <code>iconLeft</code> <code>iconRight</code>
             </Fragment>,
-            "16px, sized by the host slot",
-          ],
-          [<Fragment key="badge">Badge children</Fragment>, "12px, sized by the badge"],
-          [
-            <Fragment key="rows">
-              Menu, Select, Combobox rows
+            <Fragment key="sides-use">
+              Button and <code>SegmentedControl.Item</code>, 16px
             </Fragment>,
-            "16px, with an 8px gap to the label",
           ],
           [
-            <Fragment key="alert">Alert first SVG child</Fragment>,
-            "16px, sized by the alert",
+            <code key="icon">icon</code>,
+            <Fragment key="icon-use">
+              Badge and <code>Input.Description</code>, 16px
+            </Fragment>,
+          ],
+          [
+            <Fragment key="alert">
+              <code>icon</code> on <code>Alert.Title</code>
+            </Fragment>,
+            "A filled icon, 20px",
           ],
         ]}
       />
@@ -282,18 +290,21 @@ export function IconsFoundation() {
         rows={[
           [
             <>
+              <Swatch token="icon-main-base" />
               <code>text-icon-main-base</code>
             </>,
             "Icons that carry meaning",
           ],
           [
             <>
+              <Swatch token="icon-main-weak" />
               <code>text-icon-main-weak</code>
             </>,
             "Quiet icons next to a label",
           ],
           [
             <>
+              <Swatch token="icon-main-weaker" />
               <code>text-icon-main-weaker</code>
             </>,
             "Decorative only",
@@ -312,7 +323,7 @@ export function IconsFoundation() {
         code={iconCode}
         language="tsx"
         title="toolbar.tsx"
-        lineNumbers={false}
+        lineNumbers
       />
       <TextTable
         head={["Name", "Use"]}

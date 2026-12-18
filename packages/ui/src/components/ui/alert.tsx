@@ -199,7 +199,7 @@ function AlertTitle({
       {icon === null ? null : (
         <span
           aria-hidden="true"
-          className="flex shrink-0 items-center justify-center py-0.5 text-(--alert-icon) [--spinner-arc:var(--alert-ink,var(--text-main-base))] [--spinner-track:var(--alert-stroke-strong,var(--stroke-main-strong))] [&_svg]:size-4"
+          className="flex shrink-0 items-center justify-center py-0.5 text-(--alert-icon) [--spinner-arc:var(--alert-ink,var(--text-main-base))] [--spinner-track:var(--alert-stroke-strong,var(--stroke-main-strong))] [&_svg]:size-5"
           data-component-item="alert-icon"
           data-slot="alert-icon"
         >

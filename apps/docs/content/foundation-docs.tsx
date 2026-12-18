@@ -662,10 +662,9 @@ ${mdTable(["Name", "Use"], [
     markdown: `Components size and color the icons you pass. Inside a slot, add no classes.
 
 ${mdTable(["Prop", "Use"], [
-  ["Button children, SegmentedControl.Item children", "16px, sized by the host slot"],
-  ["Badge children", "12px, sized by the badge"],
-  ["Menu, Select, Combobox rows", "16px, with an 8px gap to the label"],
-  ["Alert first SVG child", "16px, sized by the alert"],
+  ["iconLeft iconRight", "Button and SegmentedControl.Item, 16px"],
+  ["icon", "Badge and Input.Description, 16px"],
+  ["icon on Alert.Title", "A filled icon, 20px"],
 ])}`,
   },
   {
