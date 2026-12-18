@@ -269,10 +269,50 @@ export function ColorFoundation() {
       <TextTable
         head={["Class", "Use"]}
         rows={[
-          ["border-stroke-main-weak", "Nearly invisible, decorative only"],
-          ["border-stroke-main-base", "Dividers and table rules"],
-          ["border-stroke-main-strong", "Link underlines"],
-          ["border-stroke-main-stronger", "The active tab indicator"],
+          [
+            <>
+              <span
+                aria-hidden="true"
+                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
+                style={{ borderColor: "var(--stroke-main-weak)" }}
+              />
+              <code>border-stroke-main-weak</code>
+            </>,
+            "Nearly invisible, decorative only",
+          ],
+          [
+            <>
+              <span
+                aria-hidden="true"
+                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
+                style={{ borderColor: "var(--stroke-main-base)" }}
+              />
+              <code>border-stroke-main-base</code>
+            </>,
+            "Dividers and table rules",
+          ],
+          [
+            <>
+              <span
+                aria-hidden="true"
+                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
+                style={{ borderColor: "var(--stroke-main-strong)" }}
+              />
+              <code>border-stroke-main-strong</code>
+            </>,
+            "Link underlines",
+          ],
+          [
+            <>
+              <span
+                aria-hidden="true"
+                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
+                style={{ borderColor: "var(--stroke-main-stronger)" }}
+              />
+              <code>border-stroke-main-stronger</code>
+            </>,
+            "The active tab indicator",
+          ],
         ]}
       />
 

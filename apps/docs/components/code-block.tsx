@@ -168,12 +168,15 @@ function tokenizeShellLine(line: string): Token[] {
     let j = i
     while (j < line.length && !/[\s'"`$;|&]/.test(line[j] ?? "")) j += 1
     const word = line.slice(i, j)
-    if (atCommandStart && SHELL_KEYWORDS.has(word)) {
-      push(word, "text-violet-11")
+    if (atCommandStart) {
+      push(
+        word,
+        SHELL_KEYWORDS.has(word) ? "text-violet-11" : "text-text-main-strong"
+      )
     } else if (word.startsWith("-") && word.length > 1) {
       push(word, "text-text-main-weak")
     } else {
-      push(word)
+      push(word, "text-brand-11")
     }
     atCommandStart = false
     i = j
@@ -558,7 +561,7 @@ export function CodeBlock({
               role="tablist"
               aria-label={title ?? "Code tabs"}
               onKeyDown={handleTabKeyDown}
-              className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto"
+              className="flex min-w-0 flex-1 items-center gap-2.5 overflow-x-auto"
             >
               {tabs?.map((tab, index) => {
                 const active = tab.id === activeTab?.id
@@ -577,13 +580,13 @@ export function CodeBlock({
                     tabIndex={active ? 0 : -1}
                     onClick={() => setActiveTabId(tab.id)}
                     className={cn(
-                      "flex h-7 shrink-0 items-center rounded-6 px-2 text-14-regular outline-hidden hover:bg-surface-hover-base focus-visible:shadow-focus-ring",
+                      "relative z-1 flex h-9 shrink-0 items-center justify-center rounded-6 px-0.5 py-1 text-14-bold whitespace-nowrap outline-hidden transition-colors duration-150 hover:text-text-main-base focus-visible:shadow-focus-ring motion-reduce:transition-none",
                       active
-                        ? "text-text-main-strong"
-                        : "text-text-main-base"
+                        ? "text-text-main-strong after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-stroke-main-stronger after:content-['']"
+                        : "text-text-main-weak"
                     )}
                   >
-                    {tab.label}
+                    <span className="px-1">{tab.label}</span>
                   </button>
                 )
               })}
