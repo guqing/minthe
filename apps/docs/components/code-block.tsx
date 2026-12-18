@@ -338,7 +338,13 @@ export function CodeBlock({
     : undefined
   const activeCode = activeTab ? activeTab.code : code
   const activeLanguage = activeTab?.language ?? language
-  const lines = useMemo(() => activeCode.split("\n"), [activeCode])
+  // Source files end with a newline; the reference renders the last code line,
+  // not an extra empty one, and counts that line for "Show all N lines".
+  const displayCode = useMemo(
+    () => activeCode.replace(/\r\n/g, "\n").replace(/\n$/, ""),
+    [activeCode]
+  )
+  const lines = useMemo(() => displayCode.split("\n"), [displayCode])
   const lineCount = Math.max(1, lines.length)
   const canCollapse = collapsible && lineCount > maxLines
   const [collapsed, setCollapsed] = useState(
@@ -434,7 +440,7 @@ export function CodeBlock({
 
   async function handleCopy() {
     try {
-      await copyText(activeCode)
+      await copyText(displayCode)
       setCopyState("copied")
     } catch {
       setCopyState("error")
@@ -561,7 +567,7 @@ export function CodeBlock({
               role="tablist"
               aria-label={title ?? "Code tabs"}
               onKeyDown={handleTabKeyDown}
-              className="flex min-w-0 flex-1 items-center gap-2.5 overflow-x-auto"
+              className="flex min-w-0 flex-1 items-center gap-2.5 overflow-x-auto ps-1.5"
             >
               {tabs?.map((tab, index) => {
                 const active = tab.id === activeTab?.id
@@ -577,6 +583,7 @@ export function CodeBlock({
                     role="tab"
                     aria-selected={active}
                     aria-controls={controlsId}
+                    data-component-item="code-block-tab"
                     tabIndex={active ? 0 : -1}
                     onClick={() => setActiveTabId(tab.id)}
                     className={cn(
@@ -645,10 +652,13 @@ export function CodeBlock({
               ref={contentRef}
               tabIndex={0}
               data-component-item="code-block-code"
-              className="m-0 block w-full rounded-(--corner-box-8-inset) py-1 font-mono text-13-mono tab-4 whitespace-pre text-text-main-base outline-hidden focus-visible:shadow-focus-ring forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2"
+              className={cn(
+                "m-0 block w-full rounded-(--corner-box-8-inset) py-1 font-mono text-13-mono tab-4 whitespace-pre text-text-main-base outline-hidden focus-visible:shadow-focus-ring forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2",
+                lineNumbers ? "pe-3" : "px-3"
+              )}
               style={{ lineHeight: "1.75rem" }}
             >
-              <code className="block w-max min-w-full pe-10">
+              <code className="block w-max min-w-full">
                 {lines.map((line, index) => {
                   const lineNumber = index + 1
                   const marked = marks.has(lineNumber)

@@ -36,6 +36,17 @@ const agentLintRows: [string, string][] = [
   ["minthe/no-list-child-spacing", "A margin on a child of a Menu, Context menu, Select, or Combobox row or trigger, which breaks the columns"],
 ]
 
+/** Render backticked tokens as the reference's inline code chips. */
+function inlineCodeText(text: string) {
+  return text.split(/(`[^`]+`)/g).map((part, index) =>
+    part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
+      <InlineCode key={index}>{part.slice(1, -1)}</InlineCode>
+    ) : (
+      part
+    )
+  )
+}
+
 export const metadata = {
   title: "For agents — Minthe",
   description: forAgentsDescription,
@@ -63,7 +74,7 @@ export default function ForAgentsPage() {
                 Add one line to AGENTS.md
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               Agents read <InlineCode>AGENTS.md</InlineCode> on every task, so
               the note makes them open the rules and the agent docs before they
@@ -97,7 +108,7 @@ export default function ForAgentsPage() {
                 Load the docs
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               Every page is also plain Markdown, so an agent can read the docs
               without a browser. Allow the docs domain in your agent&apos;s
@@ -121,7 +132,7 @@ export default function ForAgentsPage() {
                 Turn on the lint
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               Add <InlineCode>@minthe/eslint-plugin</InlineCode> to your flat
               config and turn on the five rules. Each error names what the part
@@ -213,7 +224,7 @@ export default function ForAgentsPage() {
                     </Heading>
                   </StepsTitle>
                   <div>
-                    <p>{step.description}</p>
+                    <p>{inlineCodeText(step.description)}</p>
                   </div>
                 </StepsContent>
               </StepsItem>

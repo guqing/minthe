@@ -1,13 +1,7 @@
 "use client"
 
 import { useState, type CSSProperties, type ReactNode } from "react"
-import {
-  CircleAlert,
-  CircleCheck,
-  Info,
-  TriangleAlert,
-} from "lucide-react"
-import { Alert, AlertTitle } from "@minthe/ui/alert"
+import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 import { Checkbox } from "@minthe/ui/checkbox"
 import { Switch } from "@minthe/ui/switch"
 import { cn } from "@minthe/ui/cn"
@@ -88,21 +82,61 @@ function ScaleRow({ name }: { name: "gray" | "brand" }) {
 
 function AlertRow({
   variant,
-  icon,
   children,
 }: {
   variant: "destructive" | "success" | "warning" | "info"
-  icon: ReactNode
   children: ReactNode
 }) {
   return (
     <Alert
       variant={variant}
-      className="grid min-h-0 grid-cols-[1.25rem_1fr] items-start gap-2.5 rounded-box-6 border-0 px-3 py-2.5 [&>svg]:size-5"
+      className="min-h-0 items-start rounded-box-6 px-3"
     >
-      {icon}
-      <AlertTitle className="text-15-bold">{children}</AlertTitle>
+      <AlertContent>
+        <AlertTitle variant={variant} className="text-15-bold">
+          {children}
+        </AlertTitle>
+      </AlertContent>
     </Alert>
+  )
+}
+
+const alertKinds = ["destructive", "success", "warning", "info"] as const
+
+/** Four mini chips, one per alert kind, for the `*-alert-*` token rows. */
+function AlertSwatch({
+  kind,
+}: {
+  kind: "surface" | "text" | "icon" | "stroke"
+}) {
+  return (
+    <span
+      aria-hidden="true"
+      className="me-2 inline-flex size-4 shrink-0 flex-wrap gap-0.5 rounded-4 forced-color-adjust-none print:[print-color-adjust:exact]"
+    >
+      {alertKinds.map((name) => (
+        <span
+          key={name}
+          aria-hidden="true"
+          className="size-[7px] rounded-2"
+          style={{ background: `var(--${kind}-alert-${name})` }}
+        />
+      ))}
+    </span>
+  )
+}
+
+/** A chip that shows a 1px stroke token as a ring on a raised tile. */
+function StrokeSwatch({ token }: { token: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className="me-2 inline-block size-4 shrink-0 rounded-4 forced-color-adjust-none print:[print-color-adjust:exact]"
+      style={{
+        background: "var(--surface-main-surface-2)",
+        boxShadow: `inset 0 0 0 1px var(--stroke-main-${token})`,
+      }}
+    />
   )
 }
 
@@ -271,44 +305,28 @@ export function ColorFoundation() {
         rows={[
           [
             <>
-              <span
-                aria-hidden="true"
-                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
-                style={{ borderColor: "var(--stroke-main-weak)" }}
-              />
+              <StrokeSwatch token="weak" />
               <code>border-stroke-main-weak</code>
             </>,
             "Nearly invisible, decorative only",
           ],
           [
             <>
-              <span
-                aria-hidden="true"
-                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
-                style={{ borderColor: "var(--stroke-main-base)" }}
-              />
+              <StrokeSwatch token="base" />
               <code>border-stroke-main-base</code>
             </>,
             "Dividers and table rules",
           ],
           [
             <>
-              <span
-                aria-hidden="true"
-                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
-                style={{ borderColor: "var(--stroke-main-strong)" }}
-              />
+              <StrokeSwatch token="strong" />
               <code>border-stroke-main-strong</code>
             </>,
             "Link underlines",
           ],
           [
             <>
-              <span
-                aria-hidden="true"
-                className="me-2 inline-block size-4 shrink-0 align-middle rounded-4 border bg-surface-main-surface-0"
-                style={{ borderColor: "var(--stroke-main-stronger)" }}
-              />
+              <StrokeSwatch token="stronger" />
               <code>border-stroke-main-stronger</code>
             </>,
             "The active tab indicator",
@@ -354,8 +372,20 @@ export function ColorFoundation() {
       <TextTable
         head={["Class", "Use"]}
         rows={[
-          ["bg-surface-brand-base", "Brand buttons and checked controls"],
-          ["shadow-focus-ring", <>The focus ring: a 1px <InlineCode>stroke-brand-focus</InlineCode> line inside a 2px halo</>],
+          [
+            <>
+              <Swatch token="surface-brand-base" />
+              <code>bg-surface-brand-base</code>
+            </>,
+            "Brand buttons and checked controls",
+          ],
+          [
+            <>
+              <Swatch token="stroke-brand-focus" />
+              <code>shadow-focus-ring</code>
+            </>,
+            <>The focus ring: a 1px <InlineCode>stroke-brand-focus</InlineCode> line inside a 2px halo</>,
+          ],
         ]}
       />
 
@@ -367,16 +397,16 @@ export function ColorFoundation() {
       </Prose>
       <FoundationStage label="Alert colors" minHeight="min-h-70">
         <div className="flex w-105 max-w-full flex-col gap-2">
-          <AlertRow variant="destructive" icon={<CircleAlert />}>
+          <AlertRow variant="destructive">
             The domain could not be verified.
           </AlertRow>
-          <AlertRow variant="success" icon={<CircleCheck />}>
+          <AlertRow variant="success">
             Your domain is verified.
           </AlertRow>
-          <AlertRow variant="warning" icon={<TriangleAlert />}>
+          <AlertRow variant="warning">
             Your plan renews in 3 days.
           </AlertRow>
-          <AlertRow variant="info" icon={<Info />}>
+          <AlertRow variant="info">
             Preview links now use the new name.
           </AlertRow>
         </div>
@@ -384,10 +414,34 @@ export function ColorFoundation() {
       <TextTable
         head={["Class", "Use"]}
         rows={[
-          ["bg-surface-alert-*", "The tint behind the message"],
-          ["text-text-alert-*", "The message"],
-          ["text-icon-alert-*", "The icon"],
-          ["border-stroke-alert-*", "The hairline around the tint"],
+          [
+            <>
+              <AlertSwatch kind="surface" />
+              <code>bg-surface-alert-*</code>
+            </>,
+            "The tint behind the message",
+          ],
+          [
+            <>
+              <AlertSwatch kind="text" />
+              <code>text-text-alert-*</code>
+            </>,
+            "The message",
+          ],
+          [
+            <>
+              <AlertSwatch kind="icon" />
+              <code>text-icon-alert-*</code>
+            </>,
+            "The icon",
+          ],
+          [
+            <>
+              <AlertSwatch kind="stroke" />
+              <code>border-stroke-alert-*</code>
+            </>,
+            "The hairline around the tint",
+          ],
         ]}
       />
 

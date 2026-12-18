@@ -1,13 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { Settings } from "lucide-react"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,
   FoundationStage,
   InlineCode,
   Prose,
+  Swatch,
   TextTable,
 } from "@/components/foundations/foundation-primitives"
 import { FoundationPlayground } from "@/components/foundations/foundation-playground"
@@ -18,6 +18,25 @@ const stateClass: Record<(typeof stateOptions)[number], string> = {
   rest: "shadow-weak",
   focus: "shadow-weak-focus",
   invalid: "shadow-weak-destructive",
+}
+
+/** The settings glyph used by the ghost-button focus sample. */
+function SettingsGlyph() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-4 text-icon-main-base"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+    >
+      <path d="M18.98 6.926L12.98 3.552C12.372 3.209 11.628 3.209 11.02 3.552L5.019 6.926C4.39 7.281 4 7.947 4 8.67V15.331C4 16.053 4.39 16.719 5.02 17.074L11.02 20.448C11.628 20.791 12.372 20.791 12.98 20.448L18.98 17.073C19.61 16.719 20 16.053 20 15.33V8.67C20 7.947 19.61 7.281 18.98 6.926Z" />
+      <path d="M15 12C15 13.657 13.657 15 12 15C10.343 15 9 13.657 9 12C9 10.343 10.343 9 12 9C13.657 9 15 10.343 15 12Z" />
+    </svg>
+  )
 }
 
 export function FocusFoundation() {
@@ -74,7 +93,7 @@ export function FocusFoundation() {
           </div>
           <div className="flex flex-col items-center gap-3">
             <span className="flex size-8 items-center justify-center rounded-6 shadow-focus-ring">
-              <Settings aria-hidden="true" className="size-4 text-icon-main-base" />
+              <SettingsGlyph />
             </span>
             <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
               ghost
@@ -85,8 +104,20 @@ export function FocusFoundation() {
       <TextTable
         head={["Name", "Use"]}
         rows={[
-          ["--shadow-part-focus-ring", <>The 1px line, in <InlineCode>stroke-brand-focus</InlineCode></>],
-          ["--shadow-part-select-ring", <>The 2px halo, in <InlineCode>stroke-brand-base</InlineCode></>],
+          [
+            <>
+              <Swatch token="stroke-brand-focus" />
+              <code>--shadow-part-focus-ring</code>
+            </>,
+            <>The 1px line, in <InlineCode>stroke-brand-focus</InlineCode></>,
+          ],
+          [
+            <>
+              <Swatch token="stroke-brand-base" />
+              <code>--shadow-part-select-ring</code>
+            </>,
+            <>The 2px halo, in <InlineCode>stroke-brand-base</InlineCode></>,
+          ],
           ["shadow-focus-ring", "Flat parts such as links and ghost buttons"],
           ["shadow-weak-focus", "Raised controls such as buttons and fields"],
         ]}

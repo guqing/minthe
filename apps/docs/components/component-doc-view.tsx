@@ -61,6 +61,10 @@ function ApiField({ prop }: { prop: PropRow }) {
   const hasDefault =
     defaultValue !== "" &&
     prop.default !== "—"
+  const badges = prop.badges ?? []
+  const badgeClass =
+    "inline-block w-fit max-w-57.5 items-center justify-center rounded-4 bg-surface-special-gray px-1 py-px align-middle text-13-bold whitespace-nowrap text-text-special-gray"
+  const badgeLabelClass = "truncate px-0.5"
 
   return (
     <li
@@ -102,31 +106,52 @@ function ApiField({ prop }: { prop: PropRow }) {
               {prop.type}
             </span>
           </div>
-          <div
-            data-component-item="api-field-description"
-            className="min-w-0 wrap-anywhere text-15-regular text-text-main-base"
-            dir="auto"
-          >
-            <span className="folium [--folium-size:1em]"><InlineMarkdown text={description} /></span>
-          </div>
+          {description ? (
+            <div
+              data-component-item="api-field-description"
+              className="min-w-0 wrap-anywhere text-15-regular text-text-main-base"
+              dir="auto"
+            >
+              <span className="folium [--folium-size:1em]"><InlineMarkdown text={description} /></span>
+            </div>
+          ) : null}
         </div>
         {hasDefault ? (
           <div
             data-component-item="api-field-chin"
             className="flex min-w-0 flex-wrap items-center gap-2 border-t border-stroke-main-base py-2.5 ps-3 pe-2 wrap-anywhere text-15-regular text-text-main-weak"
           >
-            <span
-              data-component-item="badge"
-              className="inline-block w-fit max-w-57.5 items-center justify-center rounded-4 bg-surface-special-gray px-1 py-px align-middle text-13-bold whitespace-nowrap text-text-special-gray"
-            >
+            <span data-component-item="badge" className={badgeClass}>
               <span
                 data-component-item="badge-label"
-                className="truncate px-0.5"
+                className={badgeLabelClass}
                 dir="auto"
               >
                 Default <code className="font-mono">{defaultValue}</code>
               </span>
             </span>
+          </div>
+        ) : null}
+        {badges.length > 0 ? (
+          <div
+            data-component-item="api-field-chin"
+            className="flex min-w-0 flex-wrap items-center gap-2 border-t border-stroke-main-base py-2.5 ps-3 pe-2 wrap-anywhere text-15-regular text-text-main-weak"
+          >
+            {badges.map((badge) => (
+              <span
+                key={badge}
+                data-component-item="badge"
+                className={badgeClass}
+              >
+                <span
+                  data-component-item="badge-label"
+                  className={badgeLabelClass}
+                  dir="auto"
+                >
+                  {badge}
+                </span>
+              </span>
+            ))}
           </div>
         ) : null}
       </div>
@@ -135,9 +160,11 @@ function ApiField({ prop }: { prop: PropRow }) {
 }
 
 function ContractChips({ items }: { items: string[] }) {
+  const values = items.filter((item) => item.trim().length > 0)
+  if (values.length === 0) return null
   return (
     <ul className="flex flex-wrap gap-1">
-      {items.map((item) => (
+      {values.map((item) => (
         <li key={item} className="max-w-full min-w-0">
           <code
             className="box-decoration-clone rounded-4 bg-surface-main-surface-2 px-1 py-[1.5px] font-mono text-13-mono wrap-anywhere text-text-main-strong shadow-[inset_0_0_0_1px_var(--stroke-main-weak)] forced-colors:border"
@@ -280,16 +307,21 @@ function LintContractTable({ doc }: { doc: ComponentDoc }) {
                       )}
                     </td>
                     <td className="text-start align-baseline max-md:flex max-md:flex-col max-md:gap-1.5 max-md:empty:hidden md:py-2 md:shadow-[inset_0_-1px_0_var(--stroke-main-weak)] md:last:ps-3 md:first-of-type:px-3 forced-colors:md:border-b">
-                      <span
-                        aria-hidden="true"
-                        className="text-13-regular text-text-main-weak select-none md:hidden"
-                      >
-                        Change the look with
-                      </span>
-                      <ContractCellContent
-                        items={row.lookWith}
-                        fallbackText={row.lookText}
-                      />
+                      {row.lookWith.some((item) => item.trim().length > 0) ||
+                      row.lookText ? (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="text-13-regular text-text-main-weak select-none md:hidden"
+                          >
+                            Change the look with
+                          </span>
+                          <ContractCellContent
+                            items={row.lookWith}
+                            fallbackText={row.lookText}
+                          />
+                        </>
+                      ) : null}
                     </td>
                   </tr>
                 )
@@ -451,7 +483,7 @@ export function ComponentDocView({
                     </p>
                   </div>
                 ) : (
-                  <div className="folium" key={noteIndex}>
+                  <div key={noteIndex}>
                     <table
                       data-component-item="markdown-table"
                       data-variant="text"
@@ -471,27 +503,64 @@ export function ComponentDocView({
                         </tr>
                       </thead>
                       <tbody className="block">
-                        {note.rows.map((row, rowIndex) => (
-                          <tr
-                            key={rowIndex}
-                            className="flex flex-col gap-1 py-3 shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] md:grid md:items-start md:gap-x-4 md:gap-y-1.5"
-                            style={{
-                              gridTemplateColumns: `${note.termWidth} minmax(0,1fr)`,
-                            }}
-                          >
-                            <td className="block min-w-0 text-start md:row-span-2">
-                              <InlineMarkdown text={row[0] ?? ""} />
-                            </td>
-                            {row.slice(1).map((cell, cellIndex) => (
+                        {note.rows.map((row, rowIndex) => {
+                          const labels = note.head.map((head) =>
+                            head.replace(/`/g, "").trim()
+                          )
+                          return (
+                            <tr
+                              key={rowIndex}
+                              className="flex flex-col gap-1 py-3 shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] md:grid md:items-start md:gap-x-4 md:gap-y-1.5"
+                              style={{
+                                gridTemplateColumns: `${note.termWidth} minmax(0,1fr)`,
+                              }}
+                            >
                               <td
-                                key={cellIndex}
-                                className="block min-w-0 md:col-start-2"
+                                className="block min-w-0 text-start [&_code]:box-decoration-clone [&_code]:wrap-anywhere [&_code]:whitespace-normal"
+                                style={
+                                  row.length > 1
+                                    ? { gridRow: `span ${row.length}` }
+                                    : undefined
+                                }
                               >
-                                <InlineMarkdown text={cell} />
+                                <InlineMarkdown text={row[0] ?? ""} />
                               </td>
-                            ))}
-                          </tr>
-                        ))}
+                              {row.slice(1).map((cell, cellIndex) => {
+                                const label = labels[cellIndex + 1]
+                                const hasLabel =
+                                  Boolean(label) && cell.startsWith(label)
+                                return (
+                                  <td
+                                    key={cellIndex}
+                                    className="block min-w-0 text-start [&_code]:box-decoration-clone [&_code]:wrap-anywhere [&_code]:whitespace-normal md:col-start-2"
+                                  >
+                                    {hasLabel ? (
+                                      <span className="md:grid md:grid-cols-[6.5rem_minmax(0,1fr)] md:items-baseline md:gap-x-2">
+                                        <span
+                                          aria-hidden="true"
+                                          className="me-2 text-13-regular text-text-main-weak select-none md:me-0"
+                                        >
+                                          {label}
+                                        </span>
+                                        <span className="min-w-0">
+                                          <InlineMarkdown
+                                            text={cell
+                                              .slice(label.length)
+                                              .trimStart()}
+                                          />
+                                        </span>
+                                      </span>
+                                    ) : (
+                                      <span className="min-w-0">
+                                        <InlineMarkdown text={cell} />
+                                      </span>
+                                    )}
+                                  </td>
+                                )
+                              })}
+                            </tr>
+                          )
+                        })}
                       </tbody>
                     </table>
                   </div>

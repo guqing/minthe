@@ -10,8 +10,10 @@
   overflow-wrap: break-word;
 }
 
+/* Reset block margins only: components such as the numeric table rely on
+ * negative inline margins to line their scroller up with the column bleed. */
 .content > * {
-  margin: 0;
+  margin-block: 0;
 }
 
 .content > * + * {
@@ -84,7 +86,7 @@
   margin-block-start: 0;
 }
 
-.content :where(p, li) a[href] {
+.content :where(p, li) a[href]:not([data-component-item="heading-anchor"]):not([data-component-item="card-link"]) {
   color: var(--text-main-strong);
   border-block-end: 1px solid var(--stroke-main-strong);
   text-decoration: none;
@@ -93,7 +95,7 @@
   -webkit-box-decoration-break: clone;
 }
 
-.content :where(p, li) a[href]:hover {
+.content :where(p, li) a[href]:not([data-component-item="heading-anchor"]):not([data-component-item="card-link"]):hover {
   color: color-mix(
     in srgb,
     rgb(from var(--surface-hover-inverse) r g b / 1) 32%,
@@ -130,6 +132,7 @@
 }
 
 .content pre code {
+  color: inherit;
   border: 0;
   border-radius: 0;
   background: transparent;
@@ -140,7 +143,8 @@
 
 /* A swatch and the class name beside it sit on the same line box. */
 .content table td > span[aria-hidden="true"],
-.content table td > span[aria-hidden="true"] + code {
+.content table td > span[aria-hidden="true"] + code,
+.content table td code {
   vertical-align: middle;
 }
 

@@ -8,6 +8,7 @@ import {
   FoundationStage,
   Prose,
   ProseCodeBlock,
+  Swatch,
   TextTable,
 } from "@/components/foundations/foundation-primitives"
 import { FoundationPlayground } from "@/components/foundations/foundation-playground"
@@ -98,8 +99,20 @@ export function HoverFoundation() {
         caption="Flat overlay"
         head={["Class", "Use"]}
         rows={[
-          ["bg-surface-hover-base", "Ghost buttons and list rows, 2%"],
-          ["bg-surface-hover-base-strong", "A stronger overlay, 5% in light and 4% in dark"],
+          [
+            <>
+              <Swatch token="surface-hover-base" />
+              <code>bg-surface-hover-base</code>
+            </>,
+            "Ghost buttons and list rows, 2%",
+          ],
+          [
+            <>
+              <Swatch token="surface-hover-base-strong" />
+              <code>bg-surface-hover-base-strong</code>
+            </>,
+            "A stronger overlay, 5% in light and 4% in dark",
+          ],
         ]}
       />
 

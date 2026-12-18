@@ -4,6 +4,7 @@ export type PropRow = {
   name: string
   type: string
   default?: string
+  badges?: string[]
   required?: boolean
   description: string
 }

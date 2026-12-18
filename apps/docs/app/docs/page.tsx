@@ -5,6 +5,7 @@ import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
 import { FoundationContent } from "@/components/foundations/foundation-primitives"
+import { Kbd } from "@minthe/ui/kbd"
 import { docsHomeSections } from "@/content/page-sections"
 import { introductionDescription } from "@/content/reference-content"
 
@@ -85,6 +86,7 @@ function RouteCard({
       <div className="flex flex-col gap-0.5 px-4 pt-3.5 pb-4">
         <h3 className="m-0 text-15-bold text-text-main-strong">
           <Link
+            data-component-item="card-link"
             className="text-inherit no-underline after:absolute after:inset-0 after:rounded-10 focus-visible:outline-hidden"
             href={href}
           >
@@ -117,8 +119,8 @@ export default function DocsPage() {
         </p>
         <p>
           Base UI handles focus, keyboard, and screen readers, so a Dialog
-          traps focus and closes on Esc by itself. For that behavior without
-          Minthe&apos;s look, use Base UI directly.
+          traps focus and closes on <Kbd>Esc</Kbd> by itself. For that behavior
+          without Minthe&apos;s look, use Base UI directly.
         </p>
         <p>
           The package contains:

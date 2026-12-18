@@ -239,7 +239,7 @@ export const refusedClassSteps: {
     title: "Look for a prop",
     id: "look-for-a-prop",
     description:
-      "Check for a prop such as variant, size, surface, shape, or active.",
+      "Check for a prop such as `variant`, `size`, `surface`, `shape`, or `active`.",
   },
   {
     title: "Use a wrapper",

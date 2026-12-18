@@ -73,7 +73,7 @@ export default function InstallPage() {
                 Install the package
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               Minthe is distributed through a shadcn registry. Register the{" "}
               <InlineCode>@minthe</InlineCode> namespace once with your shadcn
@@ -108,7 +108,7 @@ export default function InstallPage() {
                 Add the CSS
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               The theme entry includes Tailwind and Minthe&apos;s tokens. Import it
               once in your global stylesheet, then enable the class-based dark
@@ -131,7 +131,7 @@ export default function InstallPage() {
                 Load the fonts
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               Minthe ships no font files. The theme imports Inter and Paper Mono
               from <InlineCode>@fontsource-variable</InlineCode> and exposes
@@ -166,7 +166,7 @@ export default function InstallPage() {
                 Add the root layout
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               A small theme script runs before the first paint, one toast
               provider serves the whole app, and a single tooltip provider
@@ -190,7 +190,7 @@ export default function InstallPage() {
                 Use Minthe&apos;s cn
               </Heading>
             </StepsTitle>
-            <FoundationContent tone="weak">
+            <FoundationContent tone="weak" flow>
             <Prose>
               A standard <InlineCode>cn</InlineCode> built on{" "}
               <InlineCode>clsx</InlineCode> and{" "}

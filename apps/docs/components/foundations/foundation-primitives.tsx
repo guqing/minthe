@@ -7,16 +7,20 @@ import styles from "@/components/foundations/foundations.module.css"
 export function FoundationContent({
   children,
   tone = "base",
+  flow = false,
 }: {
   children: ReactNode
   tone?: "base" | "weak"
+  /** Join the parent's flow (for step columns) instead of adding a block box. */
+  flow?: boolean
 }) {
   return (
     <div
       className={styles.content}
-      style={
-        tone === "weak" ? { color: "var(--text-main-weak)" } : undefined
-      }
+      style={{
+        ...(tone === "weak" ? { color: "var(--text-main-weak)" } : {}),
+        ...(flow ? { display: "contents" } : {}),
+      }}
     >
       {children}
     </div>

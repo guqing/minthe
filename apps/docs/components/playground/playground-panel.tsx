@@ -153,7 +153,8 @@ export function PlaygroundPanel({
         className="-m-1 max-w-none"
         code={code}
         language={language}
-        collapsible={false}
+        collapsible
+        maxLines={12}
         showCopy={false}
         aria-label={`${ariaLabel.replace(/ (?:demo|preview)$/u, "")} code`}
       />

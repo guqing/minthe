@@ -3,11 +3,13 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@minthe/ui/dialog"
+  Drawer,
+  DrawerBackdrop,
+  DrawerContent,
+  DrawerPopup,
+  DrawerPortal,
+  DrawerViewport,
+} from "@minthe/ui/drawer"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { NavList } from "@/components/nav-list"
 import { SearchDialog } from "@/components/search-dialog"
@@ -175,23 +177,26 @@ export function SiteHeader({
         </div>
       </header>
 
-      <Dialog open={navOpen} onOpenChange={setNavOpen}>
-        <DialogContent
-          className="flex flex-col gap-0 overflow-hidden bg-surface-main-surface-1 p-0 shadow-stronger max-sm:inset-x-0 max-sm:top-auto max-sm:bottom-0 max-sm:h-auto max-sm:max-h-[calc(100dvh-2rem)] max-sm:w-full max-sm:max-w-none max-sm:translate-x-0 max-sm:translate-y-0 max-sm:rounded-t-box-10 sm:inset-y-4 sm:right-4 sm:left-auto sm:h-[calc(100dvh-2rem)] sm:w-137.5 sm:max-w-137.5 sm:translate-x-0 sm:translate-y-0 sm:rounded-box-10"
-        >
-          <DialogTitle className="sr-only">Navigation</DialogTitle>
-          <DialogDescription className="sr-only">
-            Browse all pages and components.
-          </DialogDescription>
-          <div
-            aria-hidden="true"
-            className="mx-auto mt-2 h-1 w-12 shrink-0 rounded-full bg-stroke-main-strong sm:hidden"
-          />
-          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-4 base-ui-disable-scrollbar">
-            <NavList groups={navGroups} onNavigate={() => setNavOpen(false)} />
-          </div>
-        </DialogContent>
-      </Dialog>
+      <Drawer open={navOpen} onOpenChange={setNavOpen}>
+        <DrawerPortal>
+          <DrawerBackdrop />
+          <DrawerViewport>
+            <DrawerPopup aria-label="Navigation">
+              <DrawerContent>
+                <nav
+                  aria-label="Docs"
+                  className="-mx-3 pt-2 pb-3.5 sm:-mx-2 sm:pb-0"
+                >
+                  <NavList
+                    groups={navGroups}
+                    onNavigate={() => setNavOpen(false)}
+                  />
+                </nav>
+              </DrawerContent>
+            </DrawerPopup>
+          </DrawerViewport>
+        </DrawerPortal>
+      </Drawer>
 
       <SearchDialog
         open={searchOpen}
