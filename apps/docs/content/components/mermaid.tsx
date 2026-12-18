@@ -1,6 +1,6 @@
-import { MermaidErrorDemo } from "@/components/examples/mermaid/error"
-import { MermaidFullScreenDemo } from "@/components/examples/mermaid/full-screen"
-import { MermaidNoTitleDemo } from "@/components/examples/mermaid/no-title"
+import ErrorExample from "@/components/examples/mermaid/error"
+import FullScreenExample from "@/components/examples/mermaid/full-screen"
+import NoTitleExample from "@/components/examples/mermaid/no-title"
 import { exampleSources } from "@/components/examples/generated-sources"
 import { MermaidPlayground } from "@/components/playgrounds/mermaid"
 import { defineComponentDoc } from "../component-doc-types"
@@ -18,7 +18,7 @@ export default defineComponentDoc({
       title: "Title and full screen",
       description:
         "Mermaid.Expand opens the diagram full screen, with its own zoom and reset.",
-      render: <MermaidFullScreenDemo />,
+      render: <FullScreenExample />,
       code: exampleSources["mermaid/full-screen"],
     },
     {
@@ -26,7 +26,7 @@ export default defineComponentDoc({
       title: "Without a title",
       description:
         "Leave out Mermaid.Title. The accTitle and accDescr lines still name the diagram for screen readers.",
-      render: <MermaidNoTitleDemo />,
+      render: <NoTitleExample />,
       code: exampleSources["mermaid/no-title"],
     },
     {
@@ -34,7 +34,7 @@ export default defineComponentDoc({
       title: "Invalid source",
       description:
         "renderMermaid returns an error instead of throwing. The card shows Mermaid.Error and disables its buttons.",
-      render: <MermaidErrorDemo />,
+      render: <ErrorExample />,
       code: exampleSources["mermaid/error"],
     },
   ],

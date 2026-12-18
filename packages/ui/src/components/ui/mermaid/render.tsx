@@ -1,1 +1,1 @@
-export { renderMermaid } from "../mermaid"
+export { renderMermaid, type MermaidRenderResult } from "../mermaid-render"

@@ -1,7 +1,69 @@
-"use client"
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
-import { ZoomInIcon, ZoomOutIcon } from "./icons"
-import { Mermaid } from "@minthe/ui/mermaid"
+import { Mermaid } from "@minthe/ui/mermaid";
+import { createFontMeasurer } from "@minthe/ui/mermaid/font";
+import { renderMermaid } from "@minthe/ui/mermaid/render";
+
+const ZoomInIcon = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M10.75 10.75L13.33 13.33M10.75 10.75C11.63 9.88 12.17 8.67 12.17 7.33C12.17 4.66 10 2.5 7.33 2.5C4.66 2.5 2.5 4.66 2.5 7.33C2.5 10 4.66 12.17 7.33 12.17C8.67 12.17 9.88 11.63 10.75 10.75Z"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+    <path
+      d="M7.33 5.17V9.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+    <path
+      d="M9.5 7.33H5.17"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
+
+const ZoomOutIcon = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M10.75 10.75L13.33 13.33M10.75 10.75C11.63 9.88 12.17 8.67 12.17 7.33C12.17 4.66 10 2.5 7.33 2.5C4.66 2.5 2.5 4.66 2.5 7.33C2.5 10 4.66 12.17 7.33 12.17C8.67 12.17 9.88 11.63 10.75 10.75Z"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+    <path
+      d="M9.5 7.33H5.17"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);
+
+const MEASURER = createFontMeasurer({
+  regular: readFileSync(
+    path.join(process.cwd(), "app/fonts/InterVariable.woff2")
+  ),
+});
 
 const SOURCE = `sequenceDiagram
   accTitle: Sign-in flow
@@ -9,11 +71,15 @@ const SOURCE = `sequenceDiagram
   Browser->>API: Sign in
   API->>IdP: Check credentials
   IdP-->>API: Token
-  API-->>Browser: Session cookie`
+  API-->>Browser: Session cookie`;
 
-export function MermaidNoTitleDemo() {
+const NoTitleExample = async () => {
+  const result = await renderMermaid(SOURCE, {
+    id: "mermaid-sign-in",
+    measurer: MEASURER,
+  });
   return (
-    <Mermaid.Root className="w-full" source={SOURCE}>
+    <Mermaid.Root className="w-full" error={result.error} svg={result.svg}>
       <Mermaid.Header>
         <Mermaid.Actions>
           <Mermaid.ZoomOut>
@@ -28,5 +94,7 @@ export function MermaidNoTitleDemo() {
       </Mermaid.Header>
       <Mermaid.Canvas aria-label="Sign-in flow" />
     </Mermaid.Root>
-  )
-}
+  );
+};
+
+export default NoTitleExample;

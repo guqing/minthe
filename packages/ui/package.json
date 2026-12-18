@@ -25,7 +25,8 @@
     "clsx": "catalog:",
     "katex": "catalog:",
     "lucide-react": "catalog:",
-    "mermaid": "catalog:",
+    "pele": "catalog:",
+    "fontkit": "catalog:",
     "shiki": "catalog:",
     "tailwind-merge": "catalog:"
   },

@@ -63,10 +63,11 @@
       "name": "mermaid",
       "type": "registry:ui",
       "title": "Mermaid",
-      "description": "Mermaid diagram card with lazy rendering, zoom controls, fullscreen dialog, and SSR source fallback.",
+      "description": "Mermaid diagram card rendered to themeable SVG with pele, zoom controls, and full-screen dialog.",
       "dependencies": [
-        "lucide-react",
-        "mermaid"
+        "@base-ui/react@1.9.0",
+        "fontkit",
+        "pele"
       ],
       "registryDependencies": [
         "@minthe/button",
@@ -79,6 +80,36 @@
           "path": "src/components/ui/mermaid.tsx",
           "type": "registry:ui",
           "target": "@ui/mermaid.tsx"
+        },
+        {
+          "path": "src/components/ui/mermaid-client.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mermaid-client.tsx"
+        },
+        {
+          "path": "src/components/ui/mermaid-render.ts",
+          "type": "registry:ui",
+          "target": "@ui/mermaid-render.ts"
+        },
+        {
+          "path": "src/components/ui/mermaid-font.ts",
+          "type": "registry:ui",
+          "target": "@ui/mermaid-font.ts"
+        },
+        {
+          "path": "src/components/ui/mermaid/dialog.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mermaid/dialog.tsx"
+        },
+        {
+          "path": "src/components/ui/mermaid/font.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mermaid/font.tsx"
+        },
+        {
+          "path": "src/components/ui/mermaid/render.tsx",
+          "type": "registry:ui",
+          "target": "@ui/mermaid/render.tsx"
         }
       ]
     },

@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR || ".next",
   transpilePackages: ["@minthe/ui", "@minthe/theme"],
+  serverExternalPackages: ["fontkit"],
   async redirects() {
     return [
       {

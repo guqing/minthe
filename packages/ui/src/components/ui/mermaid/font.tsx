@@ -1,1 +1,1 @@
-export { createFontMeasurer, type TextMeasurer } from "../mermaid"
+export { createFontMeasurer, type TextMeasurer } from "../mermaid-font"

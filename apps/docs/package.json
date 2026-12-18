@@ -18,7 +18,8 @@
     "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",
-    "react-dom": "catalog:"
+    "react-dom": "catalog:",
+    "fontkit": "catalog:"
   },
   "devDependencies": {
     "@eslint/eslintrc": "catalog:",

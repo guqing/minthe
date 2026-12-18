@@ -23,12 +23,11 @@ import {
   MermaidZoomOut,
 } from "./mermaid"
 
-const mermaidMock = vi.hoisted(() => ({
-  initialize: vi.fn(),
+const peleMock = vi.hoisted(() => ({
   render: vi.fn(),
 }))
 
-vi.mock("mermaid", () => ({ default: mermaidMock }))
+vi.mock("pele", () => ({ render: peleMock.render }))
 
 const source = "graph TD\n  A[Start] --> B[End]"
 
@@ -74,10 +73,12 @@ function Demo() {
 }
 
 beforeEach(() => {
-  mermaidMock.initialize.mockReset()
-  mermaidMock.render.mockReset()
-  mermaidMock.render.mockResolvedValue({
+  peleMock.render.mockReset()
+  peleMock.render.mockReturnValue({
     svg: '<svg viewBox="0 0 100 40" role="img"><text>Start</text></svg>',
+    width: 100,
+    height: 40,
+    type: "flowchart",
   })
 })
 
@@ -89,7 +90,7 @@ describe("Mermaid", () => {
       "data-slot",
       "mermaid-title"
     )
-    await waitFor(() => expect(mermaidMock.render).toHaveBeenCalled())
+    await waitFor(() => expect(peleMock.render).toHaveBeenCalled())
     await waitFor(() =>
       expect(
         container.querySelector('[data-component-item="mermaid-stage"] svg')
@@ -98,7 +99,10 @@ describe("Mermaid", () => {
     expect(
       screen.getByRole("group", { name: "Release flow" })
     ).toHaveAttribute("data-slot", "mermaid-canvas")
-    expect(mermaidMock.initialize).toHaveBeenCalled()
+    expect(peleMock.render).toHaveBeenCalledWith(
+      source,
+      expect.objectContaining({ fontSize: 13 })
+    )
   })
 
   it("zooms the card in and out", async () => {
@@ -146,7 +150,9 @@ describe("Mermaid", () => {
   })
 
   it("shows the error and disables the buttons when rendering fails", async () => {
-    mermaidMock.render.mockRejectedValueOnce(new Error("bad diagram"))
+    peleMock.render.mockImplementationOnce(() => {
+      throw new Error("bad diagram")
+    })
     render(<Demo />)
 
     await waitFor(() =>
