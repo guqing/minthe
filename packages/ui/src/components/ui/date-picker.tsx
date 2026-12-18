@@ -159,7 +159,7 @@ const DatePicker = React.forwardRef<HTMLFieldSetElement, DatePickerProps>(
             labelId,
             triggerId,
             titleId,
-            valueNode: value ? formatTriggerDay(value, locale) : null,
+            valueNode: value ? formatTriggerDay(value, locale, today) : null,
             placeholder: "Select date",
             open,
             setOpen: (next) => {

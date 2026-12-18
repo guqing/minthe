@@ -417,6 +417,7 @@ function CommandItem({
   className,
   closeOnClick = true,
   onClick,
+  render,
   ...props
 }: AutocompletePrimitive.Item.Props & { closeOnClick?: boolean }) {
   const dialog = React.useContext(dialogContext)
@@ -424,6 +425,12 @@ function CommandItem({
     <AutocompletePrimitive.Item
       data-slot="command-item"
       data-component-item="command-item"
+      render={
+        render ??
+        ((renderProps, state) => (
+          <div {...renderProps} aria-selected={state.highlighted} />
+        ))
+      }
       className={cn(commandItemClass, className)}
       onClick={(event) => {
         onClick?.(event)
@@ -455,15 +462,19 @@ function CommandLinkItem({
       data-slot="command-link-item"
       data-component-item="command-link-item"
       render={
-        render ?? (
+        render ??
+        ((renderProps, state) => (
           <a
+            {...renderProps}
             href={href}
             target={target}
             rel={
-              rel ?? (target && target !== "_self" ? "noopener noreferrer" : undefined)
+              rel ??
+              (target && target !== "_self" ? "noopener noreferrer" : undefined)
             }
+            aria-selected={state.highlighted}
           />
-        )
+        ))
       }
       className={cn(commandItemClass, className)}
       onClick={(event) => {
@@ -962,6 +973,9 @@ function Command({
                   key={item.value}
                   value={item}
                   data-slot="command-item"
+                  render={(renderProps, state) => (
+                    <div {...renderProps} aria-selected={state.highlighted} />
+                  )}
                   className="flex h-8 cursor-default items-center gap-2 rounded-sm px-2 text-body text-muted-foreground outline-none data-highlighted:bg-accent data-highlighted:text-foreground"
                   onClick={() => {
                     item.onSelect?.()

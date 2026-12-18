@@ -414,6 +414,27 @@ function VideoMedia({
 }) {
   const ctx = useVideo()
   const localRef = React.useRef<HTMLVideoElement | null>(null)
+  const [metadataReady, setMetadataReady] = React.useState(false)
+
+  React.useEffect(() => {
+    if (!poster || preload !== undefined || metadataReady) return
+    if (typeof IntersectionObserver === "undefined") {
+      setMetadataReady(true)
+      return
+    }
+    const node = localRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        setMetadataReady(true)
+        observer.disconnect()
+      },
+      { rootMargin: "200px" }
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [poster, preload, metadataReady])
 
   React.useEffect(() => {
     ctx.videoRef.current = localRef.current
@@ -442,7 +463,10 @@ function VideoMedia({
       data-component-item="video-media"
       src={src}
       poster={poster}
-      preload={preload ?? (poster ? "none" : "metadata")}
+      preload={
+        preload ??
+        (poster ? (metadataReady ? "metadata" : "none") : "metadata")
+      }
       muted={muted}
       loop={loop}
       crossOrigin={crossOrigin}
@@ -826,7 +850,11 @@ function VideoThumb({
 }
 
 function VideoValueText({ children }: { children?: React.ReactNode }) {
-  return <span className="sr-only select-none">{children}</span>
+  return (
+    <span hidden className="select-none">
+      {children}
+    </span>
+  )
 }
 
 function VideoMute({

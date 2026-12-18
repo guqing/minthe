@@ -1,6 +1,6 @@
-import { fireEvent, render, screen } from "@testing-library/react"
+import { act, fireEvent, render, screen } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import {
   Video,
   VideoCaption,
@@ -68,7 +68,7 @@ describe("Video", () => {
       '[data-slot="video-media"]'
     ) as HTMLVideoElement
     expect(media).toHaveAttribute("poster", "/poster.jpg")
-    expect(media).toHaveAttribute("preload", "none")
+    expect(media).toHaveAttribute("preload", "metadata")
     expect(media).toHaveAttribute("playsinline")
     expect(media).not.toHaveAttribute("controls")
     expect(
@@ -87,6 +87,80 @@ describe("Video", () => {
     expect(
       container.querySelector('[data-slot="video-viewport"]')
     ).toHaveStyle({ "--video-aspect": "4/3" })
+  })
+
+  it("loads metadata once a postered player is near the viewport", () => {
+    const observe = vi.fn()
+    const disconnect = vi.fn()
+    let callback: IntersectionObserverCallback | undefined
+    let options: IntersectionObserverInit | undefined
+    const original = globalThis.IntersectionObserver
+
+    class MockIntersectionObserver {
+      root = null
+      rootMargin = ""
+      thresholds: number[] = []
+      constructor(
+        next: IntersectionObserverCallback,
+        observerOptions?: IntersectionObserverInit
+      ) {
+        callback = next
+        options = observerOptions
+      }
+      observe = observe
+      unobserve = vi.fn()
+      disconnect = disconnect
+      takeRecords(): IntersectionObserverEntry[] {
+        return []
+      }
+    }
+
+    globalThis.IntersectionObserver =
+      MockIntersectionObserver as unknown as typeof IntersectionObserver
+
+    try {
+      const { container } = render(
+        <Video>
+          <VideoPlayer aria-label="Poster video">
+            <VideoViewport>
+              <VideoMedia poster="/poster.jpg" src="/demo.mp4" />
+            </VideoViewport>
+          </VideoPlayer>
+        </Video>
+      )
+
+      const media = container.querySelector("video") as HTMLVideoElement
+      expect(media).toHaveAttribute("preload", "none")
+      expect(observe).toHaveBeenCalledWith(media)
+      expect(options).toEqual({ rootMargin: "200px" })
+
+      act(() => {
+        callback?.(
+          [{ isIntersecting: true } as IntersectionObserverEntry],
+          {} as IntersectionObserver
+        )
+      })
+      expect(media).toHaveAttribute("preload", "metadata")
+      expect(disconnect).toHaveBeenCalled()
+    } finally {
+      if (original) globalThis.IntersectionObserver = original
+      else Reflect.deleteProperty(globalThis, "IntersectionObserver")
+    }
+  })
+
+  it("respects an explicit preload prop with a poster", () => {
+    const { container } = render(
+      <Video>
+        <VideoPlayer aria-label="Explicit preload">
+          <VideoViewport>
+            <VideoMedia poster="/poster.jpg" preload="auto" src="/demo.mp4" />
+          </VideoViewport>
+        </VideoPlayer>
+      </Video>
+    )
+
+    const media = container.querySelector("video") as HTMLVideoElement
+    expect(media).toHaveAttribute("preload", "auto")
   })
 
   it("switches the play button state on media events", () => {

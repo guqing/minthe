@@ -188,11 +188,23 @@ function formatUtc(
   }).format(dayUtcDate(day));
 }
 
-export function formatTriggerDay(day: string, locale: string) {
+function currentUtcYear() {
+  return new Date().getUTCFullYear();
+}
+
+/**
+ * Trigger labels drop the year when it matches the picker's current year,
+ * matching the reference client ("Jul 26" instead of "Jul 26, 2026").
+ */
+export function formatTriggerDay(day: string, locale: string, today?: string) {
+  const year = parseDay(day)?.year;
+  const referenceYear = parseDay(today)?.year ?? currentUtcYear();
   return formatUtc(day, locale, {
     month: "short",
     day: "numeric",
-    year: "numeric",
+    ...(year !== undefined && year !== referenceYear
+      ? { year: "numeric" as const }
+      : {}),
   });
 }
 
@@ -233,20 +245,18 @@ export function getWeekdays(locale: string, weekStartsOn: number) {
   });
 }
 
+/**
+ * The reference grid always renders 6 weeks (42 days) starting at the week
+ * containing the first of the month, so paging never changes the height.
+ * Days outside the month are included and stay interactive.
+ */
 export function getMonthWeeks(month: MonthParts, weekStartsOn: number) {
   const start = startOfWeekDay(startOfMonthDay(month), weekStartsOn);
-  const end = endOfWeekDay(endOfMonthDay(month), weekStartsOn);
-  const days: string[] = [];
-  let cursor = start;
-  while (compareDays(cursor, end) <= 0) {
-    days.push(cursor);
-    cursor = addDays(cursor, 1);
-  }
-  const weeks: string[][] = [];
-  for (let index = 0; index < days.length; index += 7) {
-    weeks.push(days.slice(index, index + 7));
-  }
-  return weeks;
+  return Array.from({ length: 6 }, (_, weekIndex) =>
+    Array.from({ length: 7 }, (_, dayIndex) =>
+      addDays(start, weekIndex * 7 + dayIndex),
+    ),
+  );
 }
 
 export const DATE_TRIGGER_BUTTON_CLASS =
@@ -590,16 +600,37 @@ export function DatePositioner({
   );
 }
 
+const DATE_POPUP_INITIAL_FOCUS_SELECTORS = [
+  '[data-date-range-preset][data-active]',
+  '[data-date-range-preset]:not([data-disabled])',
+  '[role="grid"] [tabindex="0"]',
+];
+
 export function DatePopup({
   className,
   children,
+  initialFocus,
   ...props
 }: React.ComponentProps<typeof Popover.Popup>) {
   const context = useDateFieldContext();
+  const popupRef = React.useRef<HTMLDivElement | null>(null);
+  const resolvedInitialFocus =
+    initialFocus ??
+    ((openType: "mouse" | "touch" | "pen" | "keyboard" | "") => {
+      const popup = popupRef.current;
+      if (openType !== "keyboard" || popup === null) return popup ?? true;
+      for (const selector of DATE_POPUP_INITIAL_FOCUS_SELECTORS) {
+        const element = popup.querySelector<HTMLElement>(selector);
+        if (element) return element;
+      }
+      return true;
+    });
   return (
     <Popover.Popup
+      ref={popupRef}
       data-component-item={`${context.prefix}-popup`}
       aria-labelledby={`${context.labelId} ${context.titleId}`}
+      initialFocus={resolvedInitialFocus}
       className={cn(DATE_POPUP_CLASS, className)}
       {...props}
     >
@@ -680,7 +711,15 @@ export function DateCalendar({
   }
 
   const initialFocusDay = (() => {
-    if (start && parseDay(start)) return start;
+    const gridStart = weeks[0][0];
+    const gridEnd = weeks[weeks.length - 1][6];
+    const inGrid = (day: string) => day >= gridStart && day <= gridEnd;
+    // A completed range opens on its end day, matching the reference; fall
+    // back to the start, then today, then the first of the month.
+    const seeds = mode === "range" && end ? [end, start] : [start];
+    for (const seed of seeds) {
+      if (seed && parseDay(seed) && inGrid(seed)) return seed;
+    }
     if (today >= startOfMonthDay(display) && today <= endOfMonthDay(display))
       return today;
     return startOfMonthDay(display);

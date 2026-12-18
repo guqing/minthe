@@ -123,8 +123,11 @@ describe("CodeBlock", () => {
     await waitFor(() => expect(onCopy).toHaveBeenCalledWith({
       text: "body { color: red }",
     }))
-    expect(await screen.findByRole("button", { name: "Copied" }))
-      .toBeInTheDocument()
+    // The accessible name stays stable; the live region announces the copy.
+    expect(screen.getByRole("button", { name: "Copy code" })).toBeInTheDocument()
+    await waitFor(() =>
+      expect(screen.getByText("Copied")).toHaveAttribute("aria-live", "polite")
+    )
   })
 
   it("uses the panel matching defaultValue even when it is not first", () => {

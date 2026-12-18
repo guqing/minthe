@@ -15,12 +15,18 @@ import {
   DatePickerPopup,
   DatePickerTrigger,
 } from "./date-picker"
+import { formatTriggerDay } from "./date-picker-core"
 
 type DemoProps = Partial<React.ComponentProps<typeof DatePicker>>
 
 function Demo(props: DemoProps) {
   return (
-    <DatePicker defaultValue="2026-10-01" name="since" {...props}>
+    <DatePicker
+      defaultValue="2026-10-01"
+      name="since"
+      today="2026-10-17"
+      {...props}
+    >
       <DatePickerHeader>
         <DatePickerLabel>Since</DatePickerLabel>
         <DatePickerOptional>(Optional)</DatePickerOptional>
@@ -48,7 +54,7 @@ describe("DatePicker", () => {
     )
     expect(root?.tagName).toBe("FIELDSET")
     expect(screen.getByRole("button", { name: /Since/ })).toHaveTextContent(
-      "Oct 1, 2026"
+      "Oct 1"
     )
     expect(container.querySelector('input[name="since"]')).toHaveValue(
       "2026-10-01"
@@ -81,7 +87,7 @@ describe("DatePicker", () => {
       "2026-10-05"
     )
     expect(screen.getByRole("button", { name: /Since/ })).toHaveTextContent(
-      "Oct 5, 2026"
+      "Oct 5"
     )
   })
 
@@ -119,7 +125,57 @@ describe("DatePicker", () => {
       <Demo value="2026-11-20" onValueChange={onValueChange} />
     )
     expect(screen.getByRole("button", { name: /Since/ })).toHaveTextContent(
-      "Nov 20, 2026"
+      "Nov 20"
+    )
+  })
+
+  it("renders a fixed six-week grid with adjacent-month days", async () => {
+    const user = userEvent.setup()
+    render(<Demo />)
+    await user.click(screen.getByRole("button", { name: /Since/ }))
+    const grid = await screen.findByRole("grid", { name: /October 2026/ })
+
+    expect(grid.querySelectorAll("tbody tr")).toHaveLength(6)
+    expect(
+      grid.querySelectorAll('[data-component-item="date-picker-calendar-day"]')
+    ).toHaveLength(42)
+
+    const leading = grid.querySelector(
+      '[data-date="2026-09-27"]'
+    ) as HTMLElement
+    const trailing = grid.querySelector(
+      '[data-date="2026-11-07"]'
+    ) as HTMLElement
+    expect(leading).toHaveAttribute("data-outside", "")
+    expect(trailing).toHaveAttribute("data-outside", "")
+    expect(leading).not.toHaveAttribute("data-disabled")
+  })
+
+  it("selects adjacent-month days from the fixed grid", async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const { container } = render(<Demo onValueChange={onValueChange} />)
+    await user.click(screen.getByRole("button", { name: /Since/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
+
+    const outside = container.ownerDocument.querySelector(
+      '[data-component-item="date-picker-calendar-day"][data-date="2026-09-28"]'
+    ) as HTMLElement
+    expect(outside).toHaveAttribute("data-outside", "")
+    fireEvent.click(outside)
+
+    await waitFor(() =>
+      expect(onValueChange).toHaveBeenLastCalledWith("2026-09-28")
+    )
+    expect(screen.getByRole("button", { name: /Since/ })).toHaveTextContent(
+      "Sep 28"
+    )
+  })
+
+  it("omits the current year from trigger labels", () => {
+    expect(formatTriggerDay("2026-10-01", "en-US", "2026-12-18")).toBe("Oct 1")
+    expect(formatTriggerDay("2027-10-01", "en-US", "2026-12-18")).toBe(
+      "Oct 1, 2027"
     )
   })
 

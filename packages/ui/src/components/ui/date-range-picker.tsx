@@ -202,7 +202,11 @@ function collectPresets(children: React.ReactNode, acc: ResolvedPreset[]) {
   });
 }
 
-export function formatDateRange(range: DateRange, locale: string) {
+export function formatDateRange(
+  range: DateRange,
+  locale: string,
+  today?: string,
+) {
   const startParts = parseDay(range.start);
   const endParts = parseDay(range.end);
   if (!startParts || !endParts) return "";
@@ -216,21 +220,24 @@ export function formatDateRange(range: DateRange, locale: string) {
         ),
       ),
     );
+  const referenceYear = parseDay(today)?.year ?? new Date().getUTCFullYear();
+  const showYear = (year: number) => year !== referenceYear;
   if (range.start === range.end) {
     return fmt(range.start, {
       month: "short",
       day: "numeric",
-      year: "numeric",
+      ...(showYear(startParts.year) ? { year: "numeric" as const } : {}),
     });
   }
+  const yearSuffix = showYear(endParts.year) ? `, ${endParts.year}` : "";
   if (
     startParts.year === endParts.year &&
     startParts.month === endParts.month
   ) {
-    return `${fmt(range.start, { month: "short", day: "numeric" })} – ${endParts.day}, ${endParts.year}`;
+    return `${fmt(range.start, { month: "short", day: "numeric" })} – ${endParts.day}${yearSuffix}`;
   }
   if (startParts.year === endParts.year) {
-    return `${fmt(range.start, { month: "short", day: "numeric" })} – ${fmt(range.end, { month: "short", day: "numeric" })}, ${endParts.year}`;
+    return `${fmt(range.start, { month: "short", day: "numeric" })} – ${fmt(range.end, { month: "short", day: "numeric" })}${yearSuffix}`;
   }
   return `${fmt(range.start, { month: "short", day: "numeric", year: "numeric" })} – ${fmt(range.end, { month: "short", day: "numeric", year: "numeric" })}`;
 }
@@ -443,7 +450,7 @@ const DateRangePicker = React.forwardRef<
   const valueNode = activePresetNode
     ? activePresetNode
     : effectiveRange
-      ? formatDateRange(effectiveRange, locale)
+      ? formatDateRange(effectiveRange, locale, today)
       : null;
 
   const handleOpenChange = React.useCallback<

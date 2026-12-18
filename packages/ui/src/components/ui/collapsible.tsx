@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import { cn } from "@/lib/cn"
+import { useExpandTiming } from "@/components/ui/use-expand-timing"
 
 export type CollapsibleIconRotation = 90 | -90 | 180
 
@@ -95,10 +96,16 @@ const collapsiblePanelClass =
 
 function CollapsiblePanel({
   className,
+  ref,
   ...props
-}: CollapsiblePrimitive.Panel.Props) {
+}: React.ComponentProps<typeof CollapsiblePrimitive.Panel>) {
+  const panelRef = useExpandTiming<HTMLDivElement>(
+    "--collapsible-panel-height",
+    ref
+  )
   return (
     <CollapsiblePrimitive.Panel
+      ref={panelRef}
       data-slot="collapsible-panel"
       data-component-item="collapsible-panel"
       className={cn(collapsiblePanelClass, className)}
@@ -109,10 +116,16 @@ function CollapsiblePanel({
 
 function CollapsibleContent({
   className,
+  ref,
   ...props
-}: CollapsiblePrimitive.Panel.Props) {
+}: React.ComponentProps<typeof CollapsiblePrimitive.Panel>) {
+  const panelRef = useExpandTiming<HTMLDivElement>(
+    "--collapsible-panel-height",
+    ref
+  )
   return (
     <CollapsiblePrimitive.Panel
+      ref={panelRef}
       data-slot="collapsible-content"
       data-component-item="collapsible-panel"
       className={cn(collapsiblePanelClass, className)}

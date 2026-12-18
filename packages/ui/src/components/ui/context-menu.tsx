@@ -84,6 +84,7 @@ function ContextMenuPositioner({
   side,
   align,
   sideOffset,
+  alignOffset,
   ...props
 }: ContextMenuPrimitive.Positioner.Props) {
   const { isSubmenu } = React.useContext(ContextMenuSubmenuContext)
@@ -91,15 +92,17 @@ function ContextMenuPositioner({
   const resolvedAlign = align ?? "start"
   const resolvedSideOffset =
     sideOffset ??
-    ((side: string) =>
-      side === "top" || side === "bottom" ? -5 : 6)
+    ((data: { side: string }) =>
+      data.side === "top" || data.side === "bottom" ? -5 : 6)
+  const resolvedAlignOffset = alignOffset ?? (isSubmenu ? 0 : 2)
   return (
     <ContextMenuPrimitive.Positioner
       data-slot="context-menu-positioner"
       data-component-item="context-menu-positioner"
       side={resolvedSide}
       align={resolvedAlign}
-      sideOffset={resolvedSideOffset as never}
+      sideOffset={resolvedSideOffset}
+      alignOffset={resolvedAlignOffset}
       className={cn("z-50", className)}
       {...props}
     />

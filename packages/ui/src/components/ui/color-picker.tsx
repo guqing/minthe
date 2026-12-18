@@ -704,12 +704,26 @@ function ColorPickerPopup({
   initialFocus,
   ...props
 }: React.ComponentProps<typeof Popover.Popup>) {
+  const popupRef = React.useRef<HTMLDivElement | null>(null)
+  const resolvedInitialFocus =
+    initialFocus ??
+    ((openType: "mouse" | "touch" | "pen" | "keyboard" | "") => {
+      const popup = popupRef.current
+      if (!popup) return true
+      if (openType !== "keyboard") return popup
+      return (
+        popup.querySelector<HTMLElement>(
+          '[data-component-item="color-picker-area"]'
+        ) ?? popup
+      )
+    })
   return (
     <Popover.Popup
+      ref={popupRef}
       data-component-item="color-picker-popup"
       role="dialog"
       aria-label="Color picker"
-      initialFocus={initialFocus}
+      initialFocus={resolvedInitialFocus}
       className={cn(popupClass, className)}
       {...props}
     >

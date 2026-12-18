@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion"
 import { cn } from "@/lib/cn"
+import { useExpandTiming } from "@/components/ui/use-expand-timing"
 
 export type AccordionVariant = "simple" | "filled" | "joined"
 export type AccordionSize = "small" | "base"
@@ -204,10 +205,16 @@ function AccordionTitle({ className, ...props }: React.ComponentProps<"span">) {
 function AccordionPanel({
   className,
   children,
+  ref,
   ...props
-}: AccordionPrimitive.Panel.Props) {
+}: React.ComponentProps<typeof AccordionPrimitive.Panel>) {
+  const panelRef = useExpandTiming<HTMLDivElement>(
+    "--accordion-panel-height",
+    ref
+  )
   return (
     <AccordionPrimitive.Panel
+      ref={panelRef}
       data-slot="accordion-panel"
       data-component-item="accordion-panel"
       data-folium-flow=""

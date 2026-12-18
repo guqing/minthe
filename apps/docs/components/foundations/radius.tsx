@@ -56,11 +56,15 @@ export function RadiusFoundation() {
               Pro
             </Badge>
           </div>
-          <Input
-            aria-label="Project name"
-            defaultValue="acme-docs"
-            className="h-8 rounded-6 border-0 bg-surface-main-surface-2 px-2.5 py-1.5 text-14-regular text-text-main-strong shadow-weak"
-          />
+          <Input.Root>
+            <Input.Group surface={2}>
+              <Input.Control
+                aria-label="Project name"
+                defaultValue="acme-docs"
+                name="project"
+              />
+            </Input.Group>
+          </Input.Root>
           <div className="flex items-center justify-between gap-2">
             <label className="flex items-center gap-2 text-13-bold text-text-main-strong">
               <Checkbox

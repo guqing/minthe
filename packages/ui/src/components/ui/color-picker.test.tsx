@@ -136,6 +136,30 @@ describe("ColorPicker", () => {
     expect(input).toHaveValue("16A34A")
   })
 
+  it("focuses the area on keyboard open and the popup on pointer open", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Demo />)
+    const trigger = screen.getByRole("button", { name: "Open color picker" })
+    const areaName = "Saturation and brightness"
+
+    trigger.focus()
+    await user.keyboard("{Enter}")
+    const area = await screen.findByRole("slider", { name: areaName })
+    await waitFor(() => expect(area).toHaveFocus())
+
+    await user.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("slider", { name: areaName })).not.toBeInTheDocument()
+    )
+
+    await user.click(trigger)
+    await screen.findByRole("slider", { name: areaName })
+    const popup = container.ownerDocument.querySelector(
+      '[data-component-item="color-picker-popup"]'
+    ) as HTMLElement
+    await waitFor(() => expect(popup).toHaveFocus())
+  })
+
   it("keeps the field disabled and shows its error", async () => {
     const user = userEvent.setup()
     const { rerender } = render(<Demo invalid />)

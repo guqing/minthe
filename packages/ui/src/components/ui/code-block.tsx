@@ -585,7 +585,7 @@ function CodeBlockCopy({
         type="button"
         data-component-item="code-block-copy"
         data-variant="ghost"
-        aria-label={ariaLabel ?? (copied ? "Copied" : "Copy code")}
+        aria-label={ariaLabel ?? "Copy code"}
         className={cn(ghostButtonClass, className)}
         onClick={async () => {
           try {
@@ -602,7 +602,7 @@ function CodeBlockCopy({
         {...props}
       >
         {copied ? (
-          <CheckIcon />
+          <CheckIcon data-component-item="code-block-copy-icon" />
         ) : (
           <CopyIcon data-component-item="code-block-copy-icon" />
         )}

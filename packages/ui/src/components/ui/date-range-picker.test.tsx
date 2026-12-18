@@ -16,6 +16,7 @@ import {
   DateRangePickerPresets,
   DateRangePickerPopup,
   DateRangePickerTrigger,
+  formatDateRange,
 } from "./date-range-picker"
 
 type DemoProps = Partial<React.ComponentProps<typeof DateRangePicker>>
@@ -132,7 +133,7 @@ describe("DateRangePicker", () => {
       "2026-10-05/2026-10-09"
     )
     expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent(
-      "Oct 5 – 9, 2026"
+      "Oct 5 – 9"
     )
   })
 
@@ -296,7 +297,7 @@ describe("DateRangePicker", () => {
       <Demo value={{ start: "2026-10-01", end: "2026-10-03" }} />
     )
     expect(screen.getByRole("button", { name: /Period/ })).toHaveTextContent(
-      "Oct 1 – 3, 2026"
+      "Oct 1 – 3"
     )
 
     rerender(<Demo disabled />)
@@ -304,5 +305,92 @@ describe("DateRangePicker", () => {
     expect(trigger).toBeDisabled()
     await user.click(trigger)
     expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+  })
+
+  it("renders a fixed six-week grid in the range calendar", async () => {
+    const user = userEvent.setup()
+    render(<Demo />)
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    const grid = await screen.findByRole("grid", { name: /October 2026/ })
+
+    expect(grid.querySelectorAll("tbody tr")).toHaveLength(6)
+    expect(
+      grid.querySelectorAll(
+        '[data-component-item="date-range-picker-calendar-day"]'
+      )
+    ).toHaveLength(42)
+  })
+
+  it("focuses the active preset on keyboard open and the popup on pointer open", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Demo />)
+    const trigger = screen.getByRole("button", { name: /Period/ })
+
+    trigger.focus()
+    await user.keyboard("{Enter}")
+    const active = await screen.findByRole("button", { name: "Last 7 days" })
+    await waitFor(() => expect(active).toHaveFocus())
+
+    await user.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+    )
+
+    await user.click(trigger)
+    await screen.findByRole("grid", { name: /October 2026/ })
+    const popup = container.ownerDocument.querySelector(
+      '[data-component-item="date-range-picker-popup"]'
+    ) as HTMLElement
+    await waitFor(() => expect(popup).toHaveFocus())
+  })
+
+  it("focuses the range end on keyboard open when no preset is active", async () => {
+    const user = userEvent.setup()
+    render(
+      <DateRangePicker
+        value={{ start: "2026-11-03", end: "2026-11-14" }}
+        today="2026-11-17"
+      >
+        <DateRangePickerTrigger size="base" />
+        <DateRangePickerPortal>
+          <DateRangePickerPositioner>
+            <DateRangePickerPopup>
+              <DateRangePickerCalendar />
+            </DateRangePickerPopup>
+          </DateRangePickerPositioner>
+        </DateRangePickerPortal>
+      </DateRangePicker>
+    )
+
+    const trigger = screen.getByRole("button")
+    trigger.focus()
+    await user.keyboard("{Enter}")
+    const grid = await screen.findByRole("grid")
+    const end = grid.querySelector(
+      '[data-date="2026-11-14"]'
+    ) as HTMLElement
+    await waitFor(() => expect(end).toHaveFocus())
+  })
+
+  it("omits the current year from range labels", () => {
+    const today = "2026-11-20"
+    expect(
+      formatDateRange({ start: "2026-11-03", end: "2026-11-14" }, "en-US", today)
+    ).toBe("Nov 3 – 14")
+    expect(
+      formatDateRange({ start: "2026-11-03", end: "2026-12-02" }, "en-US", today)
+    ).toBe("Nov 3 – Dec 2")
+    expect(
+      formatDateRange({ start: "2027-11-03", end: "2027-11-14" }, "en-US", today)
+    ).toBe("Nov 3 – 14, 2027")
+    expect(
+      formatDateRange({ start: "2026-12-30", end: "2027-01-02" }, "en-US", today)
+    ).toBe("Dec 30, 2026 – Jan 2, 2027")
+    expect(
+      formatDateRange({ start: "2026-11-03", end: "2026-11-03" }, "en-US", today)
+    ).toBe("Nov 3")
+    expect(
+      formatDateRange({ start: "2027-11-03", end: "2027-11-03" }, "en-US", today)
+    ).toBe("Nov 3, 2027")
   })
 })
