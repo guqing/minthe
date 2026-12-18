@@ -7,9 +7,7 @@ import { FoundationContent } from "@/components/foundations/foundation-primitive
 import {
   InlineCode,
   Prose,
-  ProseCodeBlock,
 } from "@/components/foundations/foundation-primitives"
-import { brandThemeCode } from "@/content/get-started-content"
 import { howItWorksSections } from "@/content/page-sections"
 import { howItWorksDescription } from "@/content/reference-content"
 
@@ -53,7 +51,6 @@ export default function HowItWorksPage() {
           <InlineCode>themeToCss</InlineCode>. You never override a
           component&apos;s classes to do it.
         </Prose>
-        <ProseCodeBlock code={brandThemeCode} language="tsx" title="theme.ts" />
       </FoundationContent>
 
       <FoundationContent>

@@ -315,7 +315,7 @@ export function ColorFoundation() {
         head={["Class", "Use"]}
         rows={[
           ["bg-surface-brand-base", "Brand buttons and checked controls"],
-          ["shadow-focus-ring", "The focus ring: a 1px stroke-brand-focus line inside a 2px halo"],
+          ["shadow-focus-ring", <>The focus ring: a 1px <InlineCode>stroke-brand-focus</InlineCode> line inside a 2px halo</>],
         ]}
       />
 
@@ -337,7 +337,7 @@ export function ColorFoundation() {
             Your plan renews in 3 days.
           </AlertRow>
           <AlertRow variant="info" icon={<Info />}>
-            Preview deployments are enabled.
+            Preview links now use the new name.
           </AlertRow>
         </div>
       </FoundationStage>
@@ -356,8 +356,10 @@ export function ColorFoundation() {
         Under every token sits a step of a scale. Each scale has 12 solid steps,
         such as <InlineCode>gray-1</InlineCode> to{" "}
         <InlineCode>gray-12</InlineCode>, and a step number does the same job in
-        every hue. The brand and color scales also have 12 alpha steps. The
-        default brand scale is Minthe green.
+        every hue. The brand and color scales also have 12 alpha steps, such as{" "}
+        <InlineCode>brand-a1</InlineCode> to{" "}
+        <InlineCode>brand-a12</InlineCode>. The default brand scale is Minthe
+        green. The scales build on Radix Colors, with small adjustments.
       </Prose>
       <FoundationStage
         label="Gray and brand scales"
@@ -437,17 +439,34 @@ export function ColorFoundation() {
         <InlineCode>bg-selection</InlineCode> and{" "}
         <InlineCode>text-selection</InlineCode> utilities.
       </Prose>
+      <ProseCodeBlock
+        code={`::selection {
+  background-color: var(--selection);
+  color: var(--text-selection);
+}`}
+        language="css"
+        title="theme.css"
+      />
       <Prose>
         The generated selection text keeps its contrast on the tint. The theme
         does not retune the <InlineCode>text-main-*</InlineCode>,{" "}
         <InlineCode>icon-main-*</InlineCode>, or{" "}
         <InlineCode>stroke-main-*</InlineCode> ladders.
       </Prose>
-      <Prose>
-        To change the colors for part of a page, set{" "}
-        <InlineCode>--selection</InlineCode> and{" "}
-        <InlineCode>--text-selection</InlineCode> on that element.
-      </Prose>
+      <ul>
+        <li>Highlight, Badge, Alert, and OTP input keep their own selection colors.</li>
+        <li>
+          CodeBlock takes the same band and text color; its syntax colors give
+          way while the text is selected.
+        </li>
+        <li>
+          To change the colors for part of a page, set{" "}
+          <InlineCode>--selection</InlineCode> and{" "}
+          <InlineCode>--text-selection</InlineCode> on that element. Only the
+          generated pair is checked for contrast, so your own pair has to reach
+          4.5:1 itself.
+        </li>
+      </ul>
     </FoundationContent>
   )
 }

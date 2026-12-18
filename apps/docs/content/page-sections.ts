@@ -5,11 +5,6 @@ export const docsHomeSections = [
 
 export const installSections = [
   { id: "overview", label: "Overview" },
-  { id: "install-the-package", label: "Install the package" },
-  { id: "add-the-css", label: "Add the CSS" },
-  { id: "load-the-fonts", label: "Load the fonts" },
-  { id: "add-the-root-layout", label: "Add the root layout" },
-  { id: "use-minthes-cn", label: "Use Minthe's cn" },
   { id: "import", label: "Import" },
   { id: "pitfalls", label: "Pitfalls" },
   { id: "root-layout-parts", label: "Root layout parts" },
@@ -27,9 +22,6 @@ export const howItWorksSections = [
 
 export const forAgentsSections = [
   { id: "overview", label: "Overview" },
-  { id: "add-one-line-to-agents-md", label: "Add one line to AGENTS.md" },
-  { id: "load-the-docs", label: "Load the docs" },
-  { id: "turn-on-the-lint", label: "Turn on the lint" },
   { id: "how-the-docs-stay-current", label: "How the docs stay current" },
   { id: "lint-rules", label: "Lint rules" },
   { id: "refused-classes", label: "Refused classes" },

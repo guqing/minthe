@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { Checkbox } from "@minthe/ui/checkbox"
 import { Heading } from "@/components/docs-heading"
 import {
@@ -17,11 +17,11 @@ const hitAreaOptions = [
   { value: "shown", label: "shown" },
 ] as const
 
-const lintRows: [string, string][] = [
+const lintRows: [string, ReactNode][] = [
   ["minthe/no-restyle", "A visual class the part does not accept (the message names the classes it does accept)"],
   ["minthe/icon-button-needs-label", "An icon-only Button without aria-label or aria-labelledby"],
   ["minthe/no-onclick-navigation", "A Button whose onClick only navigates, which should render as a link"],
-  ["minthe/no-loading-and-disabled", "loading and disabled on the same Button, or fed by the same flag"],
+  ["minthe/no-loading-and-disabled", <><InlineCode>loading</InlineCode> and <InlineCode>disabled</InlineCode> on the same Button, or fed by the same flag</>],
   ["minthe/no-list-child-spacing", "A margin on a child of a Menu, Context menu, Select, or Combobox row or trigger, which breaks the columns"],
 ]
 
@@ -92,9 +92,10 @@ export function AccessibilityFoundation() {
       <TextTable
         head={["Name", "What it does"]}
         rows={[
-          ["4.5:1 / 3:1", "Contrast targets for text, and for icons and rings. createTheme solves the brand foreground and the focus ring to meet them."],
+          ["4.5:1 / 3:1", <>Contrast targets for text, and for icons and rings. <InlineCode>createTheme</InlineCode> solves the brand foreground and the focus ring to meet them.</>],
           ["24px", "The smallest target size. A hit area pads parts that draw smaller."],
           ["rem", "Text and spacing scale with the browser font size."],
+          ["320×256", "In a window this small, dialogs and popups scroll inside, so their actions stay on screen."],
           ["forced-colors:", "High contrast mode gets borders and outlines where shadows and fills disappear."],
         ]}
       />
@@ -133,7 +134,7 @@ export function AccessibilityFoundation() {
         head={["Name", "Use"]}
         rows={[
           ["aria-pressed", "Toggles, with a label that does not change with the state"],
-          ["aria-busy", "Your own loading parts, with a polite live region. Button and Alert.Action announce their own loading."],
+          ["aria-busy", <>Your own loading parts, with a polite live region. Button and <InlineCode>Alert.Action</InlineCode> announce their own loading.</>],
           ["aria-label", "Tooltip text on the trigger, since screen readers and touch never show a default tooltip"],
           ["aria-keyshortcuts", "Shortcuts, since the key hints are decorative"],
         ]}

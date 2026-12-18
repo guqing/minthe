@@ -13,26 +13,24 @@ import { FoundationPlayground } from "@/components/foundations/foundation-playgr
 
 const roleOptions = ["hover", "popup", "indicator", "drawer", "height"] as const
 
-type CurveName = "ease-out" | "ease" | "linear"
+type CurveName = "enter" | "sheet" | "height"
 
 const curves: Record<CurveName, [number, number, number, number]> = {
-  "ease-out": [0, 0, 0.2, 1],
-  ease: [0.4, 0, 0.2, 1],
-  linear: [0, 0, 1, 1],
+  enter: [0.22, 1, 0.36, 1],
+  sheet: [0.32, 0.72, 0, 1],
+  height: [0.165, 0.84, 0.44, 1],
 }
 
 const roleCurve: Record<(typeof roleOptions)[number], CurveName> = {
-  hover: "ease",
-  popup: "ease-out",
-  indicator: "ease-out",
-  drawer: "ease-out",
-  height: "ease-out",
+  hover: "enter",
+  popup: "enter",
+  indicator: "enter",
+  drawer: "sheet",
+  height: "height",
 }
 
-const reducedMotionCode = `@media (prefers-reduced-motion: reduce) {
-  [data-slot="skeleton"] { animation: none; }
-  [data-slot="spinner"] { animation: none; }
-}`
+const reducedMotionCode = `animate-spinner-linear
+motion-reduce:animate-[spinner-linear_3s_linear_infinite]`
 
 function CurveChart({
   curve,
@@ -150,15 +148,15 @@ export function MotionFoundation() {
 
       <Heading as="h2" id="curves">Curves</Heading>
       <Prose>
-        Three curves cover everything that moves. Components use Tailwind&apos;s
-        default timing function unless they set one.
+        Three curves cover almost everything. All of them start fast and settle
+        slowly.
       </Prose>
       <FoundationStage
-        label="Timing curves"
+        label="Enter, sheet, and height curves"
         minHeight="min-h-70"
       >
         <div className="flex flex-wrap items-start justify-center gap-x-14 gap-y-6">
-          {(["ease-out", "ease", "linear"] as const).map((name) => (
+          {(["enter", "sheet", "height"] as const).map((name) => (
             <div key={name} className="flex flex-col items-center gap-3">
               <CurveChart curve={name} />
               <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
@@ -171,62 +169,52 @@ export function MotionFoundation() {
       <TextTable
         head={["Curve", "Use"]}
         rows={[
-          ["cubic-bezier(0,0,0.2,1)", "Toasts, drawers, and accordion or collapsible height changes"],
-          ["cubic-bezier(0.4,0,0.2,1)", "Buttons, fields, switches, and other color and transform transitions"],
-          ["linear", "Spinner rotation and the skeleton pulse"],
+          ["cubic-bezier(0.22,1,0.36,1)", "Dialogs, segmented tabs, the segmented control, and toasts"],
+          ["cubic-bezier(0.32,0.72,0,1)", "Drawers and bottom sheets"],
+          ["cubic-bezier(0.165,0.84,0.44,1)", "Accordions, collapsibles, and other height changes"],
         ]}
       />
 
       <Heading as="h2" id="durations">Durations</Heading>
       <Prose>
-        Minthe has no duration tokens. These values are set by the components.
+        Minthe has no duration tokens. These values recur across the components.
       </Prose>
       <TextTable
         head={["Duration", "Use"]}
         rows={[
-          ["100ms", "Dialog and alert dialog backdrops"],
-          ["150ms", "Buttons, fields, switches, checkboxes, and other color changes"],
-          ["200ms", "Toasts, drawer backdrops, accordion and collapsible height, and disclosure icons"],
-          ["300ms", "The drawer slide"],
-          ["2s", "The skeleton pulse, Tailwind's animate-pulse"],
+          ["150ms ease-out", "Color and state changes, underline tabs, and most exits"],
+          ["200ms", "Height changes"],
+          ["250ms", "Dialogs, segmented tabs, and the segmented control"],
+          ["400ms", "The toast stack, and a side drawer opening"],
+          ["450ms", "A bottom sheet"],
         ]}
       />
 
       <Heading as="h2" id="what-stays-still">What stays still</Heading>
       <Prose>
-        Menus, selects, popovers, and tooltips swap instantly. Dialog content
-        has no enter animation; only its backdrop fades.
+        Menus, selects, and tooltips open with no animation on desktop. Button
+        fills change instantly.
       </Prose>
       <TextTable
         head={["Variant", "Use"]}
         rows={[
-          ["Button", "Its fill changes over 150ms with Tailwind's default easing"],
-          ["Dialog", "The backdrop fades for 100ms; the panel appears at once"],
-          ["Toast", "Slides and fades for 200ms ease-out"],
+          ["max-sm:", "A menu animates only as a bottom sheet"],
+          ["data-starting-style: data-ending-style:", "Enter and exit states, set by Base UI"],
         ]}
       />
 
       <Heading as="h2" id="reduced-motion">Reduced motion</Heading>
       <Prose>
-        Minthe does not ship a reduced-motion mode yet. Skeletons keep pulsing,
-        spinners keep spinning, and toasts and drawers keep their transitions
-        when the system asks for less motion. The docs shell turns off its own
-        transitions, but the component library does not.
-      </Prose>
-      <Prose>
-        If your app must respect the setting, add the overrides yourself and
-        replace a spinner with static text when the wait is long.
+        Every transition in Minthe turns off when the system asks for less
+        motion. The spinner slows down instead of stopping, because a frozen
+        spinner reads as a hung page. The skeleton shimmer stops. The toast
+        countdown bar keeps running, so the toast still shows when it will close.
       </Prose>
       <ProseCodeBlock
         code={reducedMotionCode}
         language="css"
-        title="globals.css"
+        title="spinner.tsx"
       />
-      <Prose>
-        Disable the skeleton and spinner animations at minimum. The toast and
-        drawer still announce their state through text, so their transitions are
-        safe to leave on.
-      </Prose>
     </FoundationContent>
   )
 }

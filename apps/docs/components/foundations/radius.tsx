@@ -207,7 +207,7 @@ export function RadiusFoundation() {
       <TextTable
         head={["Class", "Use"]}
         rows={[
-          ["rounded-(--corner-box-8-inset)", "A panel inside a rounded-box-8 p-1 shell, 6px at the default"],
+          ["rounded-(--corner-box-8-inset)", <>A panel inside a <InlineCode>rounded-box-8 p-1</InlineCode> shell, 6px at the default</>],
           ["rounded-(--corner-box-8-inset-item)", "Rows inside that panel, 4px at the default"],
           ["rounded-[calc(var(--corner-box-8)-4px)]", "Any other child inset by 4px, the one arbitrary radius allowed"],
         ]}
@@ -224,7 +224,7 @@ export function RadiusFoundation() {
         head={["Name", "Use"]}
         rows={[
           ["data-mentha-radius", "Without it, a wrapper ignores the variable"],
-          ["Portal", "Popups render on <body>, so they keep the root radius unless their portal container sits inside the scoped element"],
+          ["Portal", <>Popups render on <InlineCode>&lt;body&gt;</InlineCode>, so they keep the root radius unless their portal container sits inside the scoped element</>],
         ]}
       />
     </FoundationContent>

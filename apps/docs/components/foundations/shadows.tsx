@@ -79,7 +79,7 @@ export function ShadowsFoundation() {
           ["shadow-base", "Popovers, menus, and selects"],
           ["shadow-strong", "Dialogs"],
           ["shadow-stronger", "Drawers and large overlays"],
-          ["shadow-toast", "Toasts, the same layers as shadow-stronger"],
+          ["shadow-toast", <>Toasts, the same layers as <InlineCode>shadow-stronger</InlineCode></>],
         ]}
       />
 
@@ -137,7 +137,7 @@ export function ShadowsFoundation() {
           ["shadow-weak-focus", "A focused raised control"],
           ["shadow-weak-destructive", "An invalid field, and a focused destructive button"],
           ["shadow-weak-brand", "A brand fill, such as a checked box or a brand button"],
-          ["shadow-weak-no-inset", "shadow-weak without the inner edge, for a frame whose children cover it"],
+          ["shadow-weak-no-inset", <><InlineCode>shadow-weak</InlineCode> without the inner edge, for a frame whose children cover it</>],
         ]}
       />
 

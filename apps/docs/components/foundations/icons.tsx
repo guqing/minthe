@@ -1,17 +1,7 @@
 "use client"
 
-import {
-  ArrowRight,
-  ChevronRight,
-  CircleHelp,
-  Folder,
-  Pencil,
-  Plus,
-  Search,
-  Settings,
-  Trash2,
-} from "lucide-react"
-import { Alert, AlertTitle } from "@minthe/ui/alert"
+import { Fragment, type ReactNode, type SVGProps } from "react"
+import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 import { Button } from "@minthe/ui/button"
 import { Heading } from "@/components/docs-heading"
 import {
@@ -27,15 +17,118 @@ const iconCode = `<Button aria-label="Settings" variant="ghost" size="base" shap
   <Settings />
 </Button>`
 
+function Glyph({
+  children,
+  ...props
+}: SVGProps<SVGSVGElement> & { children: ReactNode }) {
+  return (
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="16"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="2"
+      viewBox="0 0 24 24"
+      width="16"
+      {...props}
+    >
+      {children}
+    </svg>
+  )
+}
+
+function IconSearch(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M11 18C14.866 18 18 14.866 18 11C18 7.134 14.866 4 11 4C7.134 4 4 7.134 4 11C4 14.866 7.134 18 11 18Z" />
+      <path d="M20 20L16.05 16.05" />
+    </Glyph>
+  )
+}
+
+function IconSettings(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M18.98 6.926L12.98 3.552C12.372 3.209 11.628 3.209 11.02 3.552L5.019 6.926C4.39 7.281 4 7.947 4 8.67V15.331C4 16.053 4.39 16.719 5.02 17.074L11.02 20.448C11.628 20.791 12.372 20.791 12.98 20.448L18.98 17.073C19.61 16.719 20 16.053 20 15.33V8.67C20 7.947 19.61 7.281 18.98 6.926Z" />
+      <path d="M15 12C15 13.657 13.657 15 12 15C10.343 15 9 13.657 9 12C9 10.343 10.343 9 12 9C13.657 9 15 10.343 15 12Z" />
+    </Glyph>
+  )
+}
+
+function IconFolder(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M3 6V17C3 18.105 3.895 19 5 19H19C20.105 19 21 18.105 21 17V9C21 7.895 20.105 7 19 7H12.535C12.201 7 11.889 6.833 11.703 6.555L10.594 4.891C10.223 4.334 9.598 4 8.93 4H5C3.895 4 3 4.895 3 6Z" />
+    </Glyph>
+  )
+}
+
+function IconTrash(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M5 6.5L5.872 19.138C5.944 20.186 6.816 21 7.867 21H16.133C17.184 21 18.056 20.186 18.128 19.138L19 6.5" />
+      <path d="M10 11V16" />
+      <path d="M14 11V16" />
+      <path d="M3.5 6H20.5" />
+      <path d="M8.071 5.746C8.423 3.897 10.049 2.5 12 2.5C13.951 2.5 15.576 3.897 15.929 5.746" />
+    </Glyph>
+  )
+}
+
+function IconPencil(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M18.414 3.914L20.086 5.586C20.867 6.367 20.867 7.633 20.086 8.414L18 10.5L7.793 20.707C7.605 20.895 7.351 21 7.086 21H3V16.914C3 16.649 3.105 16.395 3.293 16.207L13.5 6L15.586 3.914C16.367 3.133 17.633 3.133 18.414 3.914Z" />
+      <path d="M13.5 6L18 10.5" />
+    </Glyph>
+  )
+}
+
+function IconArrowRight(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M14 6L20 12L14 18" />
+      <path d="M19 12H4" />
+    </Glyph>
+  )
+}
+
+function IconChevronRight(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M9 4L15.586 10.586C16.367 11.367 16.367 12.633 15.586 13.414L9 20" />
+    </Glyph>
+  )
+}
+
+function IconInfo(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M11 11H12V16M21 12C21 16.971 16.971 21 12 21C7.029 21 3 16.971 3 12C3 7.029 7.029 3 12 3C16.971 3 21 7.029 21 12Z" />
+      <circle cx="12" cy="8" fill="currentColor" r="0.75" />
+    </Glyph>
+  )
+}
+
+function IconPlus(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 7V12M12 12V17M12 12H7M12 12H17" />
+    </Glyph>
+  )
+}
+
 const setIcons = [
-  Search,
-  Settings,
-  Folder,
-  Trash2,
-  Pencil,
-  ArrowRight,
-  ChevronRight,
-  CircleHelp,
+  IconSearch,
+  IconSettings,
+  IconFolder,
+  IconTrash,
+  IconPencil,
+  IconArrowRight,
+  IconChevronRight,
+  IconInfo,
 ]
 
 export function IconsFoundation() {
@@ -46,8 +139,11 @@ export function IconsFoundation() {
         minHeight="min-h-50"
       >
         <div className="flex items-center gap-3">
-          <Button variant="secondary" size="base" className="cursor-interactive">
-            <Plus aria-hidden="true" />
+          <Button
+            variant="secondary"
+            size="base"
+            iconLeft={<IconPlus aria-hidden="true" />}
+          >
             New page
           </Button>
           <Button
@@ -55,22 +151,24 @@ export function IconsFoundation() {
             variant="ghost"
             size="base"
             shape="square"
-            className="cursor-interactive"
-          >
-            <Settings aria-hidden="true" />
-          </Button>
+            iconLeft={<IconSettings aria-hidden="true" />}
+          />
         </div>
       </FoundationStage>
 
-      <Heading as="h2" id="the-set">The set</Heading>
+      <Heading as="h2" id="the-set">
+        The set
+      </Heading>
       <Prose>
-        Minthe does not export an icon set. Components accept any{" "}
-        <InlineCode>currentColor</InlineCode> SVG, and these docs use{" "}
-        <InlineCode>lucide-react</InlineCode>. Stay on one set so stroke weights
-        match within a row.
+        Minthe does not export an icon set. Use{" "}
+        <a href="https://centralicons.com" rel="noreferrer" target="_blank">
+          Central Icons
+        </a>
+        , the set Minthe is designed with, in its round outlined variant. Stay on
+        that one set so stroke weights match within a row.
       </Prose>
-      <FoundationStage label="Icons in a row" minHeight="min-h-40">
-        <div className="flex flex-wrap items-center justify-center gap-5">
+      <FoundationStage label="Central Icons, round outlined" minHeight="min-h-40">
+        <div className="flex flex-wrap items-center justify-center gap-5 @max-[18.75rem]:grid @max-[18.75rem]:grid-cols-4 @max-[18.75rem]:justify-items-center">
           {setIcons.map((Icon, index) => (
             <Icon
               key={index}
@@ -83,12 +181,25 @@ export function IconsFoundation() {
       <TextTable
         head={["Name", "Use"]}
         rows={[
-          ["lucide-react", "The icon set used by the docs and examples"],
-          ["inline SVG", "Any currentColor SVG, sized and colored by its slot"],
+          [
+            <code key="round">round-outlined-radius-2-stroke-2</code>,
+            "The one variant to use",
+          ],
+          [
+            <Fragment key="other">
+              <code>lucide-react</code> <code>@heroicons</code>
+            </Fragment>,
+            <Fragment key="other-use">
+              Other icon sets. The review in the <code>minthe</code> skill flags
+              them.
+            </Fragment>,
+          ],
         ]}
       />
 
-      <Heading as="h2" id="slots">Slots</Heading>
+      <Heading as="h2" id="slots">
+        Slots
+      </Heading>
       <Prose>
         Components size and color the icons you pass. Inside a slot, add no
         classes.
@@ -97,10 +208,13 @@ export function IconsFoundation() {
         label="Icon sizes in a button, a field, and an alert"
         minHeight="min-h-50"
       >
-        <div className="flex flex-wrap items-center justify-center gap-8">
+        <div className="flex flex-wrap items-center justify-center gap-8 @max-[26.75rem]:grid @max-[26.75rem]:justify-items-center">
           <div className="flex flex-col items-center gap-3">
-            <Button variant="secondary" size="base" className="cursor-interactive">
-              <Pencil aria-hidden="true" />
+            <Button
+              variant="secondary"
+              size="base"
+              iconLeft={<IconPencil aria-hidden="true" />}
+            >
               Edit
             </Button>
             <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
@@ -109,7 +223,10 @@ export function IconsFoundation() {
           </div>
           <div className="flex flex-col items-center gap-3">
             <span className="flex h-8 w-40 items-center gap-1.5 rounded-6 bg-surface-main-surface-2 px-2.5 text-14-regular text-text-main-weak shadow-weak">
-              <Search aria-hidden="true" className="size-4 shrink-0 text-icon-main-weak" />
+              <IconSearch
+                aria-hidden="true"
+                className="size-4 shrink-0 text-icon-main-weak"
+              />
               Search
             </span>
             <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
@@ -118,9 +235,10 @@ export function IconsFoundation() {
           </div>
           <div className="flex flex-col items-center gap-3">
             <div className="w-60">
-              <Alert variant="info" className="border-0 px-3 py-2.5">
-                <CircleHelp />
-                <AlertTitle className="text-15-bold">Draft saved</AlertTitle>
+              <Alert variant="info">
+                <AlertContent>
+                  <AlertTitle variant="info">Draft saved</AlertTitle>
+                </AlertContent>
               </Alert>
             </div>
             <span className="font-mono text-[0.75rem]/4 text-text-main-weak">
@@ -132,14 +250,29 @@ export function IconsFoundation() {
       <TextTable
         head={["Prop", "Use"]}
         rows={[
-          ["Button children, SegmentedControl.Item children", "16px, sized by the host slot"],
-          ["Badge children", "12px, sized by the badge"],
-          ["Menu, Select, Combobox rows", "16px, with an 8px gap to the label"],
-          ["Alert first SVG child", "16px, sized by the alert"],
+          [
+            <Fragment key="button">
+              Button children, <code>SegmentedControl.Item</code> children
+            </Fragment>,
+            "16px, sized by the host slot",
+          ],
+          [<Fragment key="badge">Badge children</Fragment>, "12px, sized by the badge"],
+          [
+            <Fragment key="rows">
+              Menu, Select, Combobox rows
+            </Fragment>,
+            "16px, with an 8px gap to the label",
+          ],
+          [
+            <Fragment key="alert">Alert first SVG child</Fragment>,
+            "16px, sized by the alert",
+          ],
         ]}
       />
 
-      <Heading as="h2" id="color">Color</Heading>
+      <Heading as="h2" id="color">
+        Color
+      </Heading>
       <Prose>
         Outside a slot, size the icon with <InlineCode>size-4</InlineCode> and
         color it with an icon token.
@@ -147,31 +280,56 @@ export function IconsFoundation() {
       <TextTable
         head={["Class", "Use"]}
         rows={[
-          ["text-icon-main-base", "Icons that carry meaning"],
-          ["text-icon-main-weak", "Quiet icons next to a label"],
-          ["text-icon-main-weaker", "Decorative only"],
+          [
+            <>
+              <code>text-icon-main-base</code>
+            </>,
+            "Icons that carry meaning",
+          ],
+          [
+            <>
+              <code>text-icon-main-weak</code>
+            </>,
+            "Quiet icons next to a label",
+          ],
+          [
+            <>
+              <code>text-icon-main-weaker</code>
+            </>,
+            "Decorative only",
+          ],
         ]}
       />
 
-      <Heading as="h2" id="meaning">Meaning</Heading>
+      <Heading as="h2" id="meaning">
+        Meaning
+      </Heading>
       <Prose>
-        Lucide icons render <InlineCode>aria-hidden=&quot;true&quot;</InlineCode>{" "}
-        by default. Name the control, not the icon.
+        Central Icons are hidden from screen readers by default. Name the
+        control, not the icon.
       </Prose>
-      <ProseCodeBlock code={iconCode} language="tsx" title="toolbar.tsx" />
+      <ProseCodeBlock
+        code={iconCode}
+        language="tsx"
+        title="toolbar.tsx"
+        lineNumbers={false}
+      />
       <TextTable
         head={["Name", "Use"]}
         rows={[
-          ["aria-label", "Required on an icon-only button and checked by the minthe/icon-button-needs-label rule"],
-          ["rtl:rotate-180", "Arrows and chevrons on right-to-left (RTL) pages"],
+          [
+            <code key="aria-label">aria-label</code>,
+            <Fragment key="aria-label-use">
+              Required on an icon-only button and checked by the{" "}
+              <code>minthe/icon-button-needs-label</code> rule
+            </Fragment>,
+          ],
+          [
+            <code key="rtl">rtl:rotate-180</code>,
+            "Arrows and chevrons on right-to-left (RTL) pages",
+          ],
         ]}
       />
-      <Prose>
-        For keyboard glyphs use <InlineCode>Kbd</InlineCode>, not arrow or
-        command icons placed inline. A standalone meaningful icon takes{" "}
-        <InlineCode>aria-hidden=&quot;false&quot;</InlineCode> and{" "}
-        <InlineCode>role=&quot;img&quot;</InlineCode> with a label.
-      </Prose>
     </FoundationContent>
   )
 }

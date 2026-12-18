@@ -4,8 +4,23 @@ import { Heading } from "@/components/docs-heading"
 import { CodeBlock } from "@/components/code-block"
 import styles from "@/components/foundations/foundations.module.css"
 
-export function FoundationContent({ children }: { children: ReactNode }) {
-  return <div className={styles.content}>{children}</div>
+export function FoundationContent({
+  children,
+  tone = "base",
+}: {
+  children: ReactNode
+  tone?: "base" | "weak"
+}) {
+  return (
+    <div
+      className={styles.content}
+      style={
+        tone === "weak" ? { color: "var(--text-main-weak)" } : undefined
+      }
+    >
+      {children}
+    </div>
+  )
 }
 
 export function FoundationSection({
@@ -61,10 +76,12 @@ export function ProseCodeBlock({
   code,
   language = "tsx",
   title,
+  lineNumbers = true,
 }: {
   code: string
   language?: string
   title?: string
+  lineNumbers?: boolean
 }) {
   return (
     <CodeBlock
@@ -72,7 +89,7 @@ export function ProseCodeBlock({
       language={language}
       title={title}
       collapsible={false}
-      lineNumbers={false}
+      lineNumbers={lineNumbers}
       showWrapToggle={false}
       className="max-w-full"
     />
@@ -92,7 +109,7 @@ export function Swatch({
     <span
       aria-hidden="true"
       className={cn(
-        "me-2 inline-block size-4 shrink-0 rounded-4 shadow-weak-no-inset",
+        "me-2 inline-block size-4 shrink-0 align-middle rounded-4 forced-color-adjust-none shadow-weak-no-inset print:[print-color-adjust:exact]",
         className
       )}
       style={style ?? { background: `var(--${token})` }}
@@ -101,6 +118,20 @@ export function Swatch({
 }
 
 export type TextTableRow = ReactNode[]
+
+/**
+ * Markdown wraps class names in backticks, which the reference renders as one
+ * inline code chip per token. Foundation tables pass plain strings, so wrap
+ * each first-column token here.
+ */
+function renderTextTableCell(cell: ReactNode, cellIndex: number) {
+  if (cellIndex !== 0 || typeof cell !== "string") return cell
+  return cell.split(/(\s+)/).map((token, index) => {
+    if (!token) return null
+    if (/^\s+$/.test(token) || token === "/") return token
+    return <code key={index}>{token}</code>
+  })
+}
 
 export function TextTable({
   caption,
@@ -155,7 +186,7 @@ export function TextTable({
                     cellIndex === 1 && "md:col-start-2"
                   )}
                 >
-                  {cell}
+                  {renderTextTableCell(cell, cellIndex)}
                 </td>
               ))}
             </tr>
@@ -278,6 +309,66 @@ export function NumericTable({
   rows: NumericTableRow[]
   className?: string
 }) {
+  const scroller = (
+    <div
+      style={!caption ? { marginBlockEnd: "-0.25rem" } : undefined}
+      className={cn(
+        "-my-1 flex overflow-x-auto py-1 max-xl:-ms-(--page-gutter) max-xl:-me-(--page-gutter-end) xl:-mx-1",
+        !caption && className
+      )}
+    >
+      <div className="grow max-xl:ps-(--page-gutter) max-xl:pe-(--page-gutter-end) xl:px-1">
+        <table className="w-full border-separate border-spacing-0 text-14-regular text-text-main-base xl:table-fixed">
+          <colgroup>
+            <col />
+            {head.slice(1).map((cell) => (
+              <col key={cell} className="w-18 max-md:w-12" />
+            ))}
+          </colgroup>
+          <thead>
+            <tr>
+              {head.map((cell, index) => (
+                <th
+                  key={cell}
+                  scope="col"
+                  className={cn(
+                    "h-9 font-normal",
+                    index === 0
+                      ? "text-start text-13-bold text-text-main-base"
+                      : "text-end font-mono text-[12.5px]/5 text-text-main-weak"
+                  )}
+                >
+                  {cell}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row, rowIndex) => (
+              <tr key={rowIndex}>
+                {row.map((cell, cellIndex) => (
+                  <td
+                    key={cellIndex}
+                    className={cn(
+                      "h-11 py-3 align-middle shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] forced-colors:border-t",
+                      cellIndex === 0
+                        ? "pe-4 text-start text-text-main-strong"
+                        : "text-end font-mono text-[12.5px]/5 text-text-main-strong"
+                    )}
+                  >
+                    {cellIndex === 0 ? <code>{cell}</code> : cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  )
+
+  if (!caption) return scroller
+
   return (
     <div
       className={cn(
@@ -285,52 +376,8 @@ export function NumericTable({
         className
       )}
     >
-      {caption ? <p>{caption}</p> : null}
-      <table className="w-full border-separate border-spacing-0 text-14-regular text-text-main-base xl:table-fixed">
-        <colgroup>
-          <col />
-          {head.slice(1).map((cell) => (
-            <col key={cell} className="w-18 max-md:w-12" />
-          ))}
-        </colgroup>
-        <thead>
-          <tr>
-            {head.map((cell, index) => (
-              <th
-                key={cell}
-                scope="col"
-                className={cn(
-                  "h-9 font-normal",
-                  index === 0
-                    ? "text-start text-13-bold text-text-main-base"
-                    : "text-end font-mono text-[12.5px]/5 text-text-main-weak"
-                )}
-              >
-                {cell}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row, rowIndex) => (
-            <tr key={rowIndex}>
-              {row.map((cell, cellIndex) => (
-                <td
-                  key={cellIndex}
-                  className={cn(
-                    "h-11 py-3 pe-4 align-middle shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] last:pe-0 forced-colors:border-t",
-                    cellIndex === 0
-                      ? "text-start font-mono text-[12.5px]/5 text-text-main-strong"
-                      : "text-end font-mono text-[12.5px]/5 text-text-main-strong"
-                  )}
-                >
-                  {cellIndex === 0 ? <code>{cell}</code> : cell}
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <p>{caption}</p>
+      {scroller}
     </div>
   )
 }

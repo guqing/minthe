@@ -138,6 +138,12 @@
   overflow-wrap: normal;
 }
 
+/* A swatch and the class name beside it sit on the same line box. */
+.content table td > span[aria-hidden="true"],
+.content table td > span[aria-hidden="true"] + code {
+  vertical-align: middle;
+}
+
 .content > ul,
 .content > ol {
   padding-inline-start: 1.5em;

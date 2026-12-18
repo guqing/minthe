@@ -8,7 +8,6 @@ import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,
   FoundationStage,
-  InlineCode,
   Prose,
   ProseCodeBlock,
   TextTable,
@@ -192,11 +191,6 @@ export function CursorFoundation() {
         links keep their cursors.
       </Prose>
       <ProseCodeBlock code={cursorCode} language="css" title="globals.css" />
-      <Prose>
-        Minthe components accept <InlineCode>cursor-*</InlineCode> utilities in{" "}
-        <InlineCode>className</InlineCode>, so a wrapper or one control can opt
-        into the hand without restyling anything else.
-      </Prose>
     </FoundationContent>
   )
 }

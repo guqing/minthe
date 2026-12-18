@@ -85,10 +85,10 @@ export function FocusFoundation() {
       <TextTable
         head={["Name", "Use"]}
         rows={[
-          ["--shadow-part-focus-ring", "The 1px line, in stroke-brand-focus"],
-          ["--shadow-part-select-ring", "The 2px halo, in stroke-brand-base"],
-          ["shadow-focus-ring", "The ring alone, used by every component on focus"],
-          ["shadow-weak-focus", "The ring plus the weak lift; the color picker uses it for a selected swatch"],
+          ["--shadow-part-focus-ring", <>The 1px line, in <InlineCode>stroke-brand-focus</InlineCode></>],
+          ["--shadow-part-select-ring", <>The 2px halo, in <InlineCode>stroke-brand-base</InlineCode></>],
+          ["shadow-focus-ring", "Flat parts such as links and ghost buttons"],
+          ["shadow-weak-focus", "Raised controls such as buttons and fields"],
         ]}
       />
 
@@ -102,7 +102,7 @@ export function FocusFoundation() {
         head={["Variant", "Use"]}
         rows={[
           ["focus-visible:", "Buttons, tabs, switches, links, inputs, and selects"],
-          ["focus:", "Add it yourself when pointer focus should show the ring too"],
+          ["focus:", "Add it yourself when a click shows the ring"],
           ["aria-invalid:", "Invalid fields keep a destructive ring, focused or not"],
         ]}
       />

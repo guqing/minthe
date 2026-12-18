@@ -133,8 +133,8 @@ export function SpacingFoundation() {
       <Prose>
         Spacing and text are in rem, so the whole interface follows the browser
         font size. Pixels stay only for lines that should not grow: borders,{" "}
-        <InlineCode>--hairline</InlineCode>, focus rings, shadows, and the radius
-        math.
+        <InlineCode>var(--hairline)</InlineCode>, focus rings, shadows, and the
+        radius math.
       </Prose>
       <ProseCodeBlock code={unitsCode} language="tsx" title="list.tsx" />
       <TextTable

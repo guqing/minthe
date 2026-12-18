@@ -107,7 +107,8 @@ export default function DocsPage() {
         copyPage={{ markdownUrl: "/docs.md", pageUrl: "/docs" }}
       />
 
-      <FoundationContent>
+      <div className="-mt-6">
+        <FoundationContent>
         <p>
           Import a component, pass props such as <Code>variant</Code> or{" "}
           <Code>size</Code>, and it renders with Minthe&apos;s colors, spacing,
@@ -194,7 +195,8 @@ export default function DocsPage() {
             </ul>
           </div>
         </div>
-      </FoundationContent>
+        </FoundationContent>
+      </div>
 
       <PrevNext
         next={{ title: "Install", href: "/docs/get-started/install" }}

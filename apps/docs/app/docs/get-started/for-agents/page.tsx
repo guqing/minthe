@@ -54,7 +54,7 @@ export default function ForAgentsPage() {
         }}
       />
 
-      <Steps>
+      <Steps className="leading-[1.7333]">
         <StepsItem>
           <StepsIndicator />
           <StepsContent>
@@ -63,7 +63,7 @@ export default function ForAgentsPage() {
                 Add one line to AGENTS.md
               </Heading>
             </StepsTitle>
-            <FoundationContent>
+            <FoundationContent tone="weak">
             <Prose>
               Agents read <InlineCode>AGENTS.md</InlineCode> on every task, so
               the note makes them open the rules and the agent docs before they
@@ -97,7 +97,7 @@ export default function ForAgentsPage() {
                 Load the docs
               </Heading>
             </StepsTitle>
-            <FoundationContent>
+            <FoundationContent tone="weak">
             <Prose>
               Every page is also plain Markdown, so an agent can read the docs
               without a browser. Allow the docs domain in your agent&apos;s
@@ -121,7 +121,7 @@ export default function ForAgentsPage() {
                 Turn on the lint
               </Heading>
             </StepsTitle>
-            <FoundationContent>
+            <FoundationContent tone="weak">
             <Prose>
               Add <InlineCode>@minthe/eslint-plugin</InlineCode> to your flat
               config and turn on the five rules. Each error names what the part
@@ -147,7 +147,7 @@ export default function ForAgentsPage() {
           fix reaches every project on its next task. Nobody reinstalls
           anything.
         </Prose>
-        <ul className="flex max-w-[680px] list-disc flex-col gap-2 pl-5 text-body-lg text-muted-foreground marker:text-icon">
+        <ul>
           <li>
             The agent fetches pages with <InlineCode>curl</InlineCode> from{" "}
             <InlineCode>/docs/&lt;page&gt;.md</InlineCode>. A browsing tool
@@ -168,7 +168,10 @@ export default function ForAgentsPage() {
         </Prose>
         <ProseTableWithHead
           head={["Agent", "Setting"]}
-          rows={agentNetworkRows.map(([agent, setting]) => [agent, setting])}
+          rows={agentNetworkRows.map(([agent, setting]) => [
+            <span key={agent}>{agent}</span>,
+            setting,
+          ])}
         />
       </FoundationContent>
 
@@ -198,27 +201,24 @@ export default function ForAgentsPage() {
           When a part refuses a class, the agent works down this list. It never
           forks or patches a component and never silences the rule.
         </Prose>
-        <div>
-        <ol className="flex max-w-[680px] flex-col gap-4">
-          {refusedClassSteps.map((step, index) => (
-            <li key={step.id} className="flex gap-3">
-              <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full border border-border bg-background text-meta text-muted-foreground">
-                {index + 1}
-              </span>
-              <div className="flex flex-col gap-1">
-                <h3
-                  id={step.id}
-                  className="scroll-mt-20 text-heading-sm text-foreground"
-                >
-                  {step.title}
-                </h3>
-                <p className="text-body-lg text-muted-foreground">
-                  {step.description}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div style={{ marginTop: "16px" }}>
+          <Steps className="leading-[1.7333]">
+            {refusedClassSteps.map((step) => (
+              <StepsItem key={step.id}>
+                <StepsIndicator />
+                <StepsContent>
+                  <StepsTitle>
+                    <Heading as="h3" id={step.id}>
+                      {step.title}
+                    </Heading>
+                  </StepsTitle>
+                  <div>
+                    <p>{step.description}</p>
+                  </div>
+                </StepsContent>
+              </StepsItem>
+            ))}
+          </Steps>
         </div>
       </FoundationContent>
 
@@ -238,12 +238,6 @@ export default function ForAgentsPage() {
             </code>,
             description,
           ])}
-        />
-        <ProseCodeBlock
-          code={`curl -fsSL https://<domain>/llms.txt
-curl -fsSL https://<domain>/docs/components/button.md`}
-          language="bash"
-          title="Fetch docs"
         />
       </FoundationContent>
 

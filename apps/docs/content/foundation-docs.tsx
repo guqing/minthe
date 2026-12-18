@@ -129,7 +129,7 @@ ${mdTable(["Class", "Use"], [
 
 ${mdTable(["Class", "Use"], [
   ["bg-surface-brand-base", "Brand buttons and checked controls"],
-  ["shadow-focus-ring", "The focus ring: a 1px stroke-brand-focus line inside a 2px halo"],
+  ["shadow-focus-ring", "The focus ring: a 1px `stroke-brand-focus` line inside a 2px halo"],
 ])}
 
 ### Alerts
@@ -146,7 +146,7 @@ ${mdTable(["Class", "Use"], [
   {
     id: "scales",
     label: "Scales",
-    markdown: `Under every token sits a step of a scale. Each scale has 12 solid steps, such as \`gray-1\` to \`gray-12\`, and a step number does the same job in every hue. The brand and color scales also have 12 alpha steps. The default brand scale is Minthe green.
+    markdown: `Under every token sits a step of a scale. Each scale has 12 solid steps, such as \`gray-1\` to \`gray-12\`, and a step number does the same job in every hue. The brand and color scales also have 12 alpha steps, such as \`brand-a1\` to \`brand-a12\`. The default brand scale is Minthe green. The scales build on Radix Colors, with small adjustments.
 
 ### Other hues
 
@@ -170,7 +170,18 @@ const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
 
 \`createTheme\` also derives \`--selection\`, a tint of the brand mixed into the page. \`theme.css\` applies it in \`::selection\` with \`--text-selection\`, and exposes the \`bg-selection\` and \`text-selection\` utilities.
 
-The generated selection text keeps its contrast on the tint. The theme does not retune the \`text-main-*\`, \`icon-main-*\`, or \`stroke-main-*\` ladders. To change the colors for part of a page, set \`--selection\` and \`--text-selection\` on that element.`,
+The generated selection text keeps its contrast on the tint. The theme does not retune the \`text-main-*\`, \`icon-main-*\`, or \`stroke-main-*\` ladders.
+
+\`\`\`css
+::selection {
+  background-color: var(--selection);
+  color: var(--text-selection);
+}
+\`\`\`
+
+- Highlight, Badge, Alert, and OTP input keep their own selection colors.
+- CodeBlock takes the same band and text color; its syntax colors give way while the text is selected.
+- To change the colors for part of a page, set \`--selection\` and \`--text-selection\` on that element. Only the generated pair is checked for contrast, so your own pair has to reach 4.5:1 itself.`,
   },
 ]
 
@@ -244,11 +255,11 @@ const mono = localFont({
   {
     id: "long-form",
     label: "Long form",
-    markdown: `For docs and posts, keep paragraphs in a \`max-w-prose\` measure and use \`text-15-regular\`. This site wraps documentation copy in a \`folium\` column that styles bare headings, paragraphs, lists, and code. That stylesheet belongs to the docs, not to \`@minthe/theme\`.
+    markdown: `Put \`folium\` on a wrapper to style bare headings, paragraphs, lists, and code inside it. That stylesheet belongs to the docs, not to \`@minthe/theme\`.
 
 ${mdTable(["Class", "Use"], [
-  ["folium", "The docs reading column on this site"],
-  ["not-folium", "Takes a block back out of the reading column"],
+  ["folium", "Styles the bare tags inside the wrapper"],
+  ["not-folium", "Takes a block back out of it"],
 ])}`,
   },
 ]
@@ -310,7 +321,7 @@ ${mdTable(
     markdown: `A box inside a box takes a smaller radius, so the corners stay parallel. Read the parent's radius from its \`--corner-*\` variable and subtract the inset.
 
 ${mdTable(["Class", "Use"], [
-  ["rounded-(--corner-box-8-inset)", "A panel inside a rounded-box-8 p-1 shell, 6px at the default"],
+  ["rounded-(--corner-box-8-inset)", "A panel inside a `rounded-box-8 p-1` shell, 6px at the default"],
   ["rounded-(--corner-box-8-inset-item)", "Rows inside that panel, 4px at the default"],
   ["rounded-[calc(var(--corner-box-8)-4px)]", "Any other child inset by 4px, the one arbitrary radius allowed"],
 ])}`,
@@ -327,7 +338,7 @@ ${mdTable(["Class", "Use"], [
 
 ${mdTable(["Name", "Use"], [
   ["data-mentha-radius", "Without it, a wrapper ignores the variable"],
-  ["Portal", "Popups render on <body>, so they keep the root radius unless their portal container sits inside the scoped element"],
+  ["Portal", "Popups render on `<body>`, so they keep the root radius unless their portal container sits inside the scoped element"],
 ])}`,
   },
 ]
@@ -343,7 +354,7 @@ ${mdTable(["Class", "Use"], [
   ["shadow-base", "Popovers, menus, and selects"],
   ["shadow-strong", "Dialogs"],
   ["shadow-stronger", "Drawers and large overlays"],
-  ["shadow-toast", "Toasts, the same layers as shadow-stronger"],
+  ["shadow-toast", "Toasts, the same layers as `shadow-stronger`"],
 ])}`,
   },
   {
@@ -367,7 +378,7 @@ ${mdTable(["Class", "Use"], [
   ["shadow-weak-focus", "A focused raised control"],
   ["shadow-weak-destructive", "An invalid field, and a focused destructive button"],
   ["shadow-weak-brand", "A brand fill, such as a checked box or a brand button"],
-  ["shadow-weak-no-inset", "shadow-weak without the inner edge, for a frame whose children cover it"],
+  ["shadow-weak-no-inset", "`shadow-weak` without the inner edge, for a frame whose children cover it"],
 ])}`,
   },
   {
@@ -417,7 +428,7 @@ ${mdTable(["Class", "Use"], [
   {
     id: "units",
     label: "Units",
-    markdown: `Spacing and text are in rem, so the whole interface follows the browser font size. Pixels stay only for lines that should not grow: borders, \`--hairline\`, focus rings, shadows, and the radius math.
+    markdown: `Spacing and text are in rem, so the whole interface follows the browser font size. Pixels stay only for lines that should not grow: borders, \`var(--hairline)\`, focus rings, shadows, and the radius math.
 
 \`\`\`tsx
 <ul className="flex flex-col">
@@ -555,53 +566,46 @@ const motionSections: DetailSection[] = [
   {
     id: "curves",
     label: "Curves",
-    markdown: `Three curves cover everything that moves. Components use Tailwind's default timing function unless they set one.
+    markdown: `Three curves cover almost everything. All of them start fast and settle slowly.
 
 ${mdTable(["Curve", "Use"], [
-  ["cubic-bezier(0,0,0.2,1)", "Toasts, drawers, and accordion or collapsible height changes"],
-  ["cubic-bezier(0.4,0,0.2,1)", "Buttons, fields, switches, and other color and transform transitions"],
-  ["linear", "Spinner rotation and the skeleton pulse"],
+  ["cubic-bezier(0.22,1,0.36,1)", "Dialogs, segmented tabs, the segmented control, and toasts"],
+  ["cubic-bezier(0.32,0.72,0,1)", "Drawers and bottom sheets"],
+  ["cubic-bezier(0.165,0.84,0.44,1)", "Accordions, collapsibles, and other height changes"],
 ])}`,
   },
   {
     id: "durations",
     label: "Durations",
-    markdown: `Minthe has no duration tokens. These values are set by the components.
+    markdown: `Minthe has no duration tokens. These values recur across the components.
 
 ${mdTable(["Duration", "Use"], [
-  ["100ms", "Dialog and alert dialog backdrops"],
-  ["150ms", "Buttons, fields, switches, checkboxes, and other color changes"],
-  ["200ms", "Toasts, drawer backdrops, accordion and collapsible height, and disclosure icons"],
-  ["300ms", "The drawer slide"],
-  ["2s", "The skeleton pulse, Tailwind's animate-pulse"],
+  ["150ms ease-out", "Color and state changes, underline tabs, and most exits"],
+  ["200ms", "Height changes"],
+  ["250ms", "Dialogs, segmented tabs, and the segmented control"],
+  ["400ms", "The toast stack, and a side drawer opening"],
+  ["450ms", "A bottom sheet"],
 ])}`,
   },
   {
     id: "what-stays-still",
     label: "What stays still",
-    markdown: `Menus, selects, popovers, and tooltips swap instantly. Dialog content has no enter animation; only its backdrop fades.
+    markdown: `Menus, selects, and tooltips open with no animation on desktop. Button fills change instantly.
 
 ${mdTable(["Variant", "Use"], [
-  ["Button", "Its fill changes over 150ms with Tailwind's default easing"],
-  ["Dialog", "The backdrop fades for 100ms; the panel appears at once"],
-  ["Toast", "Slides and fades for 200ms ease-out"],
+  ["max-sm:", "A menu animates only as a bottom sheet"],
+  ["data-starting-style: data-ending-style:", "Enter and exit states, set by Base UI"],
 ])}`,
   },
   {
     id: "reduced-motion",
     label: "Reduced motion",
-    markdown: `Minthe does not ship a reduced-motion mode yet. Skeletons keep pulsing, spinners keep spinning, and toasts and drawers keep their transitions when the system asks for less motion. The docs shell turns off its own transitions, but the component library does not.
-
-If your app must respect the setting, add the overrides yourself and replace a spinner with static text when the wait is long.
+    markdown: `Every transition in Minthe turns off when the system asks for less motion. The spinner slows down instead of stopping, because a frozen spinner reads as a hung page. The skeleton shimmer stops. The toast countdown bar keeps running, so the toast still shows when it will close.
 
 \`\`\`css
-@media (prefers-reduced-motion: reduce) {
-  [data-slot="skeleton"] { animation: none; }
-  [data-slot="spinner"] { animation: none; }
-}
-\`\`\`
-
-Disable the skeleton and spinner animations at minimum. The toast and drawer still announce their state through text, so their transitions are safe to leave on.`,
+animate-spinner-linear
+motion-reduce:animate-[spinner-linear_3s_linear_infinite]
+\`\`\``,
   },
 ]
 
@@ -612,10 +616,10 @@ const focusSections: DetailSection[] = [
     markdown: `A 1px brand line sits inside a 2px halo. On a raised control it replaces the hairline, so the part keeps its lift.
 
 ${mdTable(["Name", "Use"], [
-  ["--shadow-part-focus-ring", "The 1px line, in stroke-brand-focus"],
-  ["--shadow-part-select-ring", "The 2px halo, in stroke-brand-base"],
-  ["shadow-focus-ring", "The ring alone, used by every component on focus"],
-  ["shadow-weak-focus", "The ring plus the weak lift; the color picker uses it for a selected swatch"],
+  ["--shadow-part-focus-ring", "The 1px line, in `stroke-brand-focus`"],
+  ["--shadow-part-select-ring", "The 2px halo, in `stroke-brand-base`"],
+  ["shadow-focus-ring", "Flat parts such as links and ghost buttons"],
+  ["shadow-weak-focus", "Raised controls such as buttons and fields"],
 ])}`,
   },
   {
@@ -625,7 +629,7 @@ ${mdTable(["Name", "Use"], [
 
 ${mdTable(["Variant", "Use"], [
   ["focus-visible:", "Buttons, tabs, switches, links, inputs, and selects"],
-  ["focus:", "Add it yourself when pointer focus should show the ring too"],
+  ["focus:", "Add it yourself when a click shows the ring"],
   ["aria-invalid:", "Invalid fields keep a destructive ring, focused or not"],
 ])}`,
   },
@@ -645,11 +649,11 @@ const iconsSections: DetailSection[] = [
   {
     id: "the-set",
     label: "The set",
-    markdown: `Minthe does not export an icon set. Components accept any \`currentColor\` SVG, and these docs use \`lucide-react\`. Stay on one set so stroke weights match within a row.
+    markdown: `Minthe does not export an icon set. Use [Central Icons](https://centralicons.com), the set Minthe is designed with, in its round outlined variant. Stay on that one set so stroke weights match within a row.
 
 ${mdTable(["Name", "Use"], [
-  ["lucide-react", "The icon set used by the docs and examples"],
-  ["inline SVG", "Any currentColor SVG, sized and colored by its slot"],
+  ["round-outlined-radius-2-stroke-2", "The one variant to use"],
+  ["lucide-react @heroicons", "Other icon sets. The review in the minthe skill flags them."],
 ])}`,
   },
   {
@@ -678,20 +682,22 @@ ${mdTable(["Class", "Use"], [
   {
     id: "meaning",
     label: "Meaning",
-    markdown: `Lucide icons render \`aria-hidden="true"\` by default. Name the control, not the icon.
+    markdown: `Central Icons are hidden from screen readers by default. Name the control, not the icon.
 
 \`\`\`tsx
-<Button aria-label="Settings" variant="ghost" size="base" shape="square">
-  <Settings />
-</Button>
+<Button
+  aria-label="Settings"
+  iconLeft={<IconSettingsGear1 />}
+  shape="square"
+  size="base"
+  variant="ghost"
+/>
 \`\`\`
 
 ${mdTable(["Name", "Use"], [
   ["aria-label", "Required on an icon-only button and checked by the minthe/icon-button-needs-label rule"],
   ["rtl:rotate-180", "Arrows and chevrons on right-to-left (RTL) pages"],
-])}
-
-For keyboard glyphs use \`Kbd\`, not arrow or command icons placed inline. A standalone meaningful icon takes \`aria-hidden="false"\` and \`role="img"\` with a label.`,
+])}`,
   },
 ]
 
@@ -702,9 +708,10 @@ const accessibilitySections: DetailSection[] = [
     markdown: `Interactive components are built on Base UI, so keyboard, focus, and screen reader behavior come with them. Minthe adds the visual side.
 
 ${mdTable(["Name", "What it does"], [
-  ["4.5:1 / 3:1", "Contrast targets for text, and for icons and rings. createTheme solves the brand foreground and the focus ring to meet them."],
+  ["4.5:1 / 3:1", "Contrast targets for text, and for icons and rings. `createTheme` solves the brand foreground and the focus ring to meet them."],
   ["24px", "The smallest target size. A hit area pads parts that draw smaller."],
   ["rem", "Text and spacing scale with the browser font size."],
+  ["320×256", "In a window this small, dialogs and popups scroll inside, so their actions stay on screen."],
   ["forced-colors:", "High contrast mode gets borders and outlines where shadows and fills disappear."],
 ])}`,
   },
@@ -747,7 +754,7 @@ ${mdTable(["Rule", "What it catches"], [
   ["minthe/no-restyle", "A visual class the part does not accept (the message names the classes it does accept)"],
   ["minthe/icon-button-needs-label", "An icon-only Button without aria-label or aria-labelledby"],
   ["minthe/no-onclick-navigation", "A Button whose onClick only navigates, which should render as a link"],
-  ["minthe/no-loading-and-disabled", "loading and disabled on the same Button, or fed by the same flag"],
+  ["minthe/no-loading-and-disabled", "`loading` and `disabled` on the same Button, or fed by the same flag"],
   ["minthe/no-list-child-spacing", "A margin on a child of a Menu, Context menu, Select, or Combobox row or trigger, which breaks the columns"],
 ])}`,
   },
@@ -758,7 +765,7 @@ ${mdTable(["Rule", "What it catches"], [
 
 ${mdTable(["Name", "Use"], [
   ["aria-pressed", "Toggles, with a label that does not change with the state"],
-  ["aria-busy", "Your own loading parts, with a polite live region. Button and Alert.Action announce their own loading."],
+  ["aria-busy", "Your own loading parts, with a polite live region. Button and `Alert.Action` announce their own loading."],
   ["aria-label", "Tooltip text on the trigger, since screen readers and touch never show a default tooltip"],
   ["aria-keyshortcuts", "Shortcuts, since the key hints are decorative"],
 ])}`,

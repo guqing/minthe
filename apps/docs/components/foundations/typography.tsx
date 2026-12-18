@@ -308,17 +308,15 @@ export function TypographyFoundation() {
 
       <Heading as="h2" id="long-form">Long form</Heading>
       <Prose>
-        For docs and posts, keep paragraphs in a <InlineCode>max-w-prose</InlineCode>{" "}
-        measure and use <InlineCode>text-15-regular</InlineCode>. This site wraps
-        documentation copy in a <InlineCode>folium</InlineCode> column that styles
-        bare headings, paragraphs, lists, and code. That stylesheet belongs to
-        the docs, not to <InlineCode>@minthe/theme</InlineCode>.
+        Put <InlineCode>folium</InlineCode> on a wrapper to style bare headings,
+        paragraphs, lists, and code inside it. That stylesheet belongs to the
+        docs, not to <InlineCode>@minthe/theme</InlineCode>.
       </Prose>
       <TextTable
         head={["Class", "Use"]}
         rows={[
-          ["folium", "The docs reading column on this site"],
-          ["not-folium", "Takes a block back out of the reading column"],
+          ["folium", "Styles the bare tags inside the wrapper"],
+          ["not-folium", "Takes a block back out of it"],
         ]}
       />
     </FoundationContent>

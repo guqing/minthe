@@ -88,7 +88,7 @@ export function LayoutFoundation() {
             >
               <span className="absolute top-1 h-px w-full bg-icon-main-weak" />
               <span className="-mt-px font-mono text-13-mono text-text-main-base">
-                {selected.px}px width
+                {selected.px}px
               </span>
             </div>
           </div>
@@ -121,6 +121,7 @@ export function LayoutFoundation() {
           ["sm md lg", "640px, 768px, and 1024px"],
           ["xl 2xl", "1280px and 1536px"],
           ["@container", "Lets a part respond to its own width"],
+          ["touch:", "Touch devices with no hover, where shortcut hints hide"],
         ]}
       />
 
