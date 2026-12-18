@@ -372,6 +372,34 @@ describe("DateRangePicker", () => {
     await waitFor(() => expect(end).toHaveFocus())
   })
 
+  it("opens a cross-month range on the end month and focuses the end", async () => {
+    const user = userEvent.setup()
+    render(
+      <DateRangePicker
+        value={{ start: "2026-09-28", end: "2026-11-05" }}
+        today="2026-11-17"
+      >
+        <DateRangePickerTrigger size="base" />
+        <DateRangePickerPortal>
+          <DateRangePickerPositioner>
+            <DateRangePickerPopup>
+              <DateRangePickerCalendar />
+            </DateRangePickerPopup>
+          </DateRangePickerPositioner>
+        </DateRangePickerPortal>
+      </DateRangePicker>
+    )
+
+    const trigger = screen.getByRole("button")
+    trigger.focus()
+    await user.keyboard("{Enter}")
+    const grid = await screen.findByRole("grid", { name: /November 2026/ })
+    const end = grid.querySelector(
+      '[data-date="2026-11-05"]'
+    ) as HTMLElement
+    await waitFor(() => expect(end).toHaveFocus())
+  })
+
   it("omits the current year from range labels", () => {
     const today = "2026-11-20"
     expect(

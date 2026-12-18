@@ -364,9 +364,11 @@ const DateRangePicker = React.forwardRef<
     );
   }, [activePreset, presets]);
 
+  // A committed range opens on its end month so the focused endpoint (the
+  // end day) is always visible, matching the reference picker.
+  const displayDay = effectiveRange?.end ?? effectiveRange?.start ?? today;
   const [display, setDisplay] = React.useState<MonthParts>(() => {
-    const day = effectiveRange?.start ?? today;
-    const parts = parseDay(day);
+    const parts = parseDay(displayDay);
     return parts
       ? { year: parts.year, month: parts.month }
       : { year: 1970, month: 1 };
@@ -375,8 +377,7 @@ const DateRangePicker = React.forwardRef<
 
   React.useEffect(() => {
     if (!open) return;
-    const day = effectiveRange?.start ?? today;
-    const parts = parseDay(day);
+    const parts = parseDay(displayDay);
     if (!parts) return;
     if (
       parts.year !== displayRef.current.year ||
@@ -386,7 +387,7 @@ const DateRangePicker = React.forwardRef<
       displayRef.current = next;
       setDisplay(next);
     }
-  }, [open, effectiveRange?.start, today]);
+  }, [open, displayDay]);
 
   React.useEffect(() => {
     if (!open) {
