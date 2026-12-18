@@ -108,6 +108,76 @@ const Minus = () => (
   </svg>
 )
 
+const chevronRightHelper = `const ChevronRight = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M6 2.67 10.86 7.53a.67.67 0 0 1 0 .94L6 13.33"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);`
+
+const chevronDownHelper = `const ChevronDown = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M3.33 6 7.53 10.2a.67.67 0 0 0 .94 0L12.67 6"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);`
+
+const plusHelper = `const Plus = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M8 3.5V8M8 8V12.5M8 8H3.5M8 8H12.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);`
+
+const minusHelper = `const Minus = () => (
+  <svg
+    aria-hidden="true"
+    fill="none"
+    height="16"
+    viewBox="0 0 16 16"
+    width="16"
+  >
+    <path
+      d="M3.5 8H12.5"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth="1.5"
+    />
+  </svg>
+);`
+
 function buildCode({
   variant,
   size,
@@ -120,50 +190,49 @@ function buildCode({
   icon: string
 }) {
   const plusMinus = icon === "plus and minus"
-  const chevron = side === "end" ? "<ChevronDown />" : "<ChevronRight />"
+  const imports = [
+    "Accordion",
+    ...(plusMinus ? ["AccordionCollapseIcon", "AccordionExpandIcon"] : []),
+    "AccordionHeader",
+    "AccordionIndicator",
+    "AccordionItem",
+    "AccordionPanel",
+    "AccordionTitle",
+    "AccordionTrigger",
+  ]
   const indicator = plusMinus
-    ? `\
-        <AccordionIndicator>
-          <AccordionExpandIcon>
-            <Plus />
-          </AccordionExpandIcon>
-          <AccordionCollapseIcon>
-            <Minus />
-          </AccordionCollapseIcon>
-        </AccordionIndicator>`
-    : `\
-        <AccordionIndicator${side === "end" ? " rotation={180}" : ""}>
-          ${chevron}
-        </AccordionIndicator>`
+    ? [
+        "        <AccordionIndicator>",
+        "          <AccordionExpandIcon>",
+        "            <Plus />",
+        "          </AccordionExpandIcon>",
+        "          <AccordionCollapseIcon>",
+        "            <Minus />",
+        "          </AccordionCollapseIcon>",
+        "        </AccordionIndicator>",
+      ].join("\n")
+    : `        <AccordionIndicator${side === "end" ? " rotation={180}" : ""}><${side === "end" ? "ChevronDown" : "ChevronRight"} /></AccordionIndicator>`
 
   return [
-    'import { Accordion, AccordionCollapseIcon, AccordionExpandIcon, AccordionHeader, AccordionIndicator, AccordionItem, AccordionPanel, AccordionTitle, AccordionTrigger } from "@minthe/ui/accordion";',
+    `import { ${imports.join(", ")} } from "@minthe/ui/accordion";`,
     "",
-    'const ChevronRight = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2.67 10.86 7.53a.67.67 0 0 1 0 .94L6 13.33" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;',
-    ...(side === "end"
-      ? [
-          'const ChevronDown = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.33 6 7.53 10.2a.67.67 0 0 0 .94 0L12.67 6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>;',
-        ]
-      : []),
-    ...(plusMinus
-      ? [
-          'const Plus = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 3.5V8M8 8V12.5M8 8H3.5M8 8H12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;',
-          'const Minus = () => <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 8H12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /></svg>;',
-        ]
-      : []),
+    plusMinus
+      ? plusHelper
+      : side === "end"
+        ? chevronDownHelper
+        : chevronRightHelper,
+    ...(plusMinus ? ["", minusHelper] : []),
     "",
     `<Accordion defaultValue={["git"]} size="${size}"${side === "start" ? "" : ` side="${side}"`} variant="${variant}">`,
-    ...ITEMS.flatMap((item) => [
-      `  <AccordionItem value="${item.value}">`,
-      "    <AccordionHeader>",
-      "      <AccordionTrigger>",
-      indicator,
-      `        <AccordionTitle>${item.question}</AccordionTitle>`,
-      "      </AccordionTrigger>",
-      "    </AccordionHeader>",
-      `    <AccordionPanel>${item.answer}</AccordionPanel>`,
-      "  </AccordionItem>",
-    ]),
+    '  <AccordionItem value="git">',
+    "    <AccordionHeader>",
+    "      <AccordionTrigger>",
+    indicator,
+    "        <AccordionTitle>Can I skip connecting a Git provider?</AccordionTitle>",
+    "      </AccordionTrigger>",
+    "    </AccordionHeader>",
+    "    <AccordionPanel>Yes. Mintlify creates a private repository for you.</AccordionPanel>",
+    "  </AccordionItem>",
     "</Accordion>",
   ].join("\n")
 }

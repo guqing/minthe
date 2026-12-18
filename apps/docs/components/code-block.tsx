@@ -26,6 +26,7 @@ export type DocsCodeBlockProps = {
   lineNumbers?: boolean
   collapsible?: boolean
   maxLines?: number
+  collapseAfter?: number
   defaultCollapsed?: boolean
   lineMarks?: number[]
   showCopy?: boolean
@@ -325,6 +326,7 @@ export function CodeBlock({
   lineNumbers = true,
   collapsible = true,
   maxLines = 10,
+  collapseAfter,
   defaultCollapsed,
   lineMarks,
   showCopy = true,
@@ -346,9 +348,10 @@ export function CodeBlock({
   )
   const lines = useMemo(() => displayCode.split("\n"), [displayCode])
   const lineCount = Math.max(1, lines.length)
-  const canCollapse = collapsible && lineCount > maxLines
+  const collapseThreshold = collapseAfter ?? maxLines
+  const canCollapse = collapsible && lineCount > collapseThreshold
   const [collapsed, setCollapsed] = useState(
-    defaultCollapsed ?? (collapsible && lineCount > maxLines)
+    defaultCollapsed ?? (collapsible && lineCount > collapseThreshold)
   )
   const isCollapsed = canCollapse && collapsed
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">(

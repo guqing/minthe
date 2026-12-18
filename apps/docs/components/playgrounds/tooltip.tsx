@@ -78,12 +78,11 @@ const Pencil = () => (
     render={
       <Button
         aria-label="Edit page"
+        iconLeft={<Pencil />}
         shape="square"
         size="base"
         variant="secondary"
-      >
-        <Pencil />
-      </Button>
+      />
     }
   />
   <TooltipPortal>

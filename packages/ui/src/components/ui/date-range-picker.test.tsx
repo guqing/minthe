@@ -119,7 +119,7 @@ describe("DateRangePicker", () => {
       '[data-component-item="date-range-picker-calendar-day"][data-date="2026-10-09"]'
     ) as HTMLElement
     fireEvent.click(start)
-    expect(start).toHaveAttribute("data-range", "start")
+    expect(start).toHaveAttribute("data-range", "single")
     fireEvent.click(end)
 
     await waitFor(() =>
@@ -157,6 +157,137 @@ describe("DateRangePicker", () => {
     expect(start).toHaveAttribute("aria-selected", "true")
     expect(middle).toHaveAttribute("aria-selected", "true")
     expect(end).toHaveAttribute("aria-selected", "true")
+  })
+
+  it("previews the range while hovering after a start date", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Demo defaultValue={null} />)
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
+
+    const doc = container.ownerDocument
+    const start = doc.querySelector('[data-date="2026-10-05"]') as HTMLElement
+    const middle = doc.querySelector('[data-date="2026-10-07"]') as HTMLElement
+    const between = doc.querySelector(
+      '[data-date="2026-10-06"]'
+    ) as HTMLElement
+
+    fireEvent.click(start)
+    expect(start).toHaveAttribute("data-range", "single")
+
+    fireEvent.pointerEnter(middle)
+    expect(start).toHaveAttribute("data-range", "start")
+    expect(middle).toHaveAttribute("data-range", "end")
+    expect(between).toHaveAttribute("data-range", "middle")
+    expect(between).toHaveAttribute("data-band", "middle")
+    expect(start).toHaveAttribute("aria-selected", "true")
+    expect(between).toHaveAttribute("aria-selected", "true")
+    expect(middle).toHaveAttribute("aria-selected", "true")
+
+    const middleLabel = middle.querySelector(
+      '[data-component-item="date-range-picker-calendar-day-label"]'
+    )
+    const betweenLabel = between.querySelector(
+      '[data-component-item="date-range-picker-calendar-day-label"]'
+    )
+    expect(middleLabel).toHaveAttribute("data-selected", "")
+    expect(betweenLabel).not.toHaveAttribute("data-selected")
+
+    const before = doc.querySelector('[data-date="2026-10-03"]') as HTMLElement
+    fireEvent.pointerEnter(before)
+    expect(before).toHaveAttribute("data-range", "start")
+    expect(start).toHaveAttribute("data-range", "end")
+  })
+
+  it("clears the hover preview when the pointer leaves the calendar", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Demo defaultValue={null} />)
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
+
+    const doc = container.ownerDocument
+    const start = doc.querySelector('[data-date="2026-10-05"]') as HTMLElement
+    const hovered = doc.querySelector('[data-date="2026-10-09"]') as HTMLElement
+
+    fireEvent.click(start)
+    fireEvent.pointerEnter(hovered)
+    expect(hovered).toHaveAttribute("data-range", "end")
+
+    fireEvent.pointerLeave(screen.getByRole("grid"))
+    expect(start).toHaveAttribute("data-range", "single")
+    expect(hovered).not.toHaveAttribute("data-range")
+  })
+
+  it("previews the range from keyboard focus and commits on Enter", async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const { container } = render(
+      <Demo defaultValue={null} onValueChange={onValueChange} />
+    )
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
+
+    const doc = container.ownerDocument
+    const start = doc.querySelector('[data-date="2026-10-05"]') as HTMLElement
+    const next = doc.querySelector('[data-date="2026-10-06"]') as HTMLElement
+
+    fireEvent.click(start)
+    fireEvent.keyDown(start, { key: "ArrowRight" })
+    expect(start).toHaveAttribute("data-range", "start")
+    expect(next).toHaveAttribute("data-range", "end")
+
+    fireEvent.keyDown(next, { key: "Enter" })
+    await waitFor(() =>
+      expect(onValueChange).toHaveBeenLastCalledWith(
+        { start: "2026-10-05", end: "2026-10-06" },
+        { reason: "calendar" }
+      )
+    )
+  })
+
+  it("uses the reference band segments across week boundaries", async () => {
+    const user = userEvent.setup()
+    const { container } = render(
+      <Demo value={{ start: "2026-10-07", end: "2026-10-13" }} />
+    )
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
+
+    const doc = container.ownerDocument
+    const start = doc.querySelector('[data-date="2026-10-07"]') as HTMLElement
+    const saturday = doc.querySelector(
+      '[data-date="2026-10-10"]'
+    ) as HTMLElement
+    const sunday = doc.querySelector('[data-date="2026-10-11"]') as HTMLElement
+    const end = doc.querySelector('[data-date="2026-10-13"]') as HTMLElement
+
+    expect(start).toHaveAttribute("data-band", "start")
+    expect(end).toHaveAttribute("data-band", "end")
+    expect(saturday).toHaveAttribute("data-band", "last")
+    expect(sunday).toHaveAttribute("data-band", "first")
+  })
+
+  it("drops a half-picked range on Escape before closing", async () => {
+    const user = userEvent.setup()
+    const { container } = render(<Demo defaultValue={null} />)
+    await user.click(screen.getByRole("button", { name: /Period/ }))
+    await screen.findByRole("grid", { name: /October 2026/ })
+
+    const start = container.ownerDocument.querySelector(
+      '[data-date="2026-10-05"]'
+    ) as HTMLElement
+    fireEvent.click(start)
+    expect(start).toHaveAttribute("data-range", "single")
+
+    start.focus()
+    await user.keyboard("{Escape}")
+    expect(screen.getByRole("grid")).toBeInTheDocument()
+    expect(start).not.toHaveAttribute("data-range")
+
+    await user.keyboard("{Escape}")
+    await waitFor(() =>
+      expect(screen.queryByRole("grid")).not.toBeInTheDocument()
+    )
   })
 
   it("supports controlled values and disables every trigger", async () => {

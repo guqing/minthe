@@ -620,6 +620,10 @@ export type CalendarProps = {
   mode: "single" | "range";
   start?: string | null;
   end?: string | null;
+  /** Day under the pointer or keyboard focus while a range start is pending. */
+  previewDay?: string | null;
+  onPreviewDay?: (day: string) => void;
+  onPreviewLeave?: () => void;
   onSelectDay: (day: string) => void;
   onClose?: () => void;
   className?: string;
@@ -630,6 +634,9 @@ export function DateCalendar({
   mode,
   start,
   end,
+  previewDay,
+  onPreviewDay,
+  onPreviewLeave,
   onSelectDay,
   className,
   ...props
@@ -655,6 +662,22 @@ export function DateCalendar({
     () => getMonthWeeks(display, weekStartsOn),
     [display, weekStartsOn],
   );
+
+  const previewing = mode === "range" && Boolean(start) && !end;
+  let rangeStart = start;
+  let rangeEnd = end;
+  if (previewing && start) {
+    if (previewDay && compareDays(previewDay, start) < 0) {
+      rangeStart = previewDay;
+      rangeEnd = start;
+    } else if (previewDay && compareDays(previewDay, start) > 0) {
+      rangeStart = start;
+      rangeEnd = previewDay;
+    } else {
+      rangeStart = start;
+      rangeEnd = start;
+    }
+  }
 
   const initialFocusDay = (() => {
     if (start && parseDay(start)) return start;
@@ -697,6 +720,7 @@ export function DateCalendar({
     const month = monthOfDay(clamped);
     if (compareMonths(month, display) !== 0) setDisplay(month);
     setFocusedDay(clamped);
+    if (previewing) onPreviewDay?.(clamped);
   };
 
   const handleKeyDown = (
@@ -838,6 +862,9 @@ export function DateCalendar({
         aria-multiselectable={mode === "range" || undefined}
         data-component-item={`${prefix}-calendar-grid`}
         className="-mx-2.5 -my-2 border-separate border-spacing-x-2.5 border-spacing-y-2"
+        onPointerLeave={() => {
+          if (previewing) onPreviewLeave?.();
+        }}
       >
         <thead>
           <tr>
@@ -857,20 +884,20 @@ export function DateCalendar({
         <tbody>
           {weeks.map((week, weekIndex) => (
             <tr key={weekIndex} data-component-item={`${prefix}-calendar-week`}>
-              {week.map((day) => {
+              {week.map((day, dayIndex) => {
                 const parts = parseDay(day);
                 if (!parts) return null;
                 const outside =
                   parts.month !== display.month || parts.year !== display.year;
                 const dayDisabled = isDisabledDay(day);
-                const isStart = Boolean(start && day === start);
-                const isEnd = Boolean(end && day === end);
+                const isStart = Boolean(rangeStart && day === rangeStart);
+                const isEnd = Boolean(rangeEnd && day === rangeEnd);
                 const inRange = Boolean(
                   mode === "range" &&
-                  start &&
-                  end &&
-                  compareDays(day, start) >= 0 &&
-                  compareDays(day, end) <= 0,
+                  rangeStart &&
+                  rangeEnd &&
+                  compareDays(day, rangeStart) >= 0 &&
+                  compareDays(day, rangeEnd) <= 0,
                 );
                 let range: "single" | "start" | "middle" | "end" | undefined;
                 if (mode === "single") {
@@ -885,15 +912,19 @@ export function DateCalendar({
                   range = "middle";
                 }
                 const selected =
-                  range === "single" || range === "start" || range === "end";
+                  range === "single" ||
+                  range === "start" ||
+                  range === "end" ||
+                  day === start;
                 let band:
                   "first" | "middle" | "last" | "start" | "end" | undefined;
-                if (range === "start") band = "start";
-                else if (range === "end") band = "end";
-                else if (range === "middle") {
-                  const dow = dayOfWeek(day);
-                  if (dow === weekStartsOn) band = "first";
-                  else if (dow === (weekStartsOn + 6) % 7) band = "last";
+                if (range === "start") {
+                  if (dayIndex !== 6) band = "start";
+                } else if (range === "end") {
+                  if (dayIndex !== 0) band = "end";
+                } else if (range === "middle") {
+                  if (dayIndex === 0) band = "first";
+                  else if (dayIndex === 6) band = "last";
                   else band = "middle";
                 }
                 const isToday = day === today;
@@ -917,6 +948,10 @@ export function DateCalendar({
                     data-range={range}
                     data-band={band}
                     tabIndex={focusedDay === day ? 0 : -1}
+                    onPointerEnter={() => {
+                      if (!previewing || dayDisabled) return;
+                      onPreviewDay?.(day);
+                    }}
                     onClick={() => {
                       if (dayDisabled) return;
                       setFocusedDay(day);

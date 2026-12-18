@@ -59,6 +59,9 @@ export function PreviewCard({
           language={language}
           title={title}
           collapsible
+          // The reference collapses only snippets longer than 14 lines;
+          // 11–14 line examples render in full.
+          collapseAfter={14}
           maxLines={10}
           showCopy={false}
           aria-label={codeAriaLabel}

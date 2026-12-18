@@ -3,11 +3,12 @@
 import { useEffect, useMemo, useState } from "react"
 import { cn } from "@minthe/ui/cn"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@minthe/ui/dialog"
+  Popover,
+  PopoverPopup,
+  PopoverPortal,
+  PopoverPositioner,
+  PopoverTrigger,
+} from "@minthe/ui/popover"
 import type { TocItem } from "@/utils/component-doc-sections"
 
 function useActiveHeading(items: TocItem[]) {
@@ -135,86 +136,99 @@ export function MobileToc({ items }: { items: TocItem[] }) {
 
   return (
     <div className="sticky top-14 z-10 flex h-11 items-center bg-surface-main-surface-0 ps-[max(--spacing(2),calc((100%-45rem)/2-var(--spacing)*2))] pe-[max(--spacing(4),calc((100%-45rem)/2))] shadow-[inset_0_calc(-1*var(--hairline))_0_var(--stroke-main-base)] max-md:hidden min-[1324px]:hidden print:hidden forced-colors:border-b">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-haspopup="dialog"
-        aria-label={`On this page: ${activeLabel}`}
-        onClick={() => setOpen(true)}
-        className="flex h-7 min-w-0 items-center gap-2 rounded-6 px-2 text-14-bold text-text-main-strong transition-colors duration-150 hover:bg-surface-hover-base focus-visible:shadow-focus-ring focus-visible:outline-hidden data-popup-open:bg-surface-hover-base motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0"
-      >
-        <svg aria-hidden="true" fill="none" viewBox="0 0 16 16">
-          <circle
-            cx="8"
-            cy="8"
-            r="6"
-            stroke="var(--stroke-main-base)"
-            strokeWidth="1.5"
-          />
-          <circle
-            cx="8"
-            cy="8"
-            r="6"
-            stroke="var(--text-main-strong)"
-            strokeDasharray={
-              progress === 0
-                ? `0 ${circumference}`
-                : progress >= 1
-                  ? undefined
-                  : `${progress * circumference} ${circumference}`
-            }
-            strokeLinecap="round"
-            strokeWidth="1.5"
-            transform="rotate(-90 8 8)"
-          />
-        </svg>
-        <span className="truncate">{activeLabel}</span>
-        <span className="text-icon-main-base">
-          <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
-            <path
-              d="M8 10L11.293 13.293C11.683 13.683 12.317 13.683 12.707 13.293L16 10"
-              stroke="currentColor"
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger
+          render={
+            <button
+              type="button"
+              aria-label={`On this page: ${activeLabel}`}
+              className="flex h-7 min-w-0 items-center gap-2 rounded-6 px-2 text-14-bold text-text-main-strong transition-colors duration-150 hover:bg-surface-hover-base focus-visible:shadow-focus-ring focus-visible:outline-hidden data-popup-open:bg-surface-hover-base motion-reduce:transition-none [&_svg]:size-4 [&_svg]:shrink-0"
+            />
+          }
+        >
+          <svg aria-hidden="true" fill="none" viewBox="0 0 16 16">
+            <circle
+              cx="8"
+              cy="8"
+              r="6"
+              stroke="var(--stroke-main-base)"
+              strokeWidth="1.5"
+            />
+            <circle
+              cx="8"
+              cy="8"
+              r="6"
+              stroke="var(--text-main-strong)"
+              strokeDasharray={
+                progress === 0
+                  ? `0 ${circumference}`
+                  : progress >= 1
+                    ? undefined
+                    : `${progress * circumference} ${circumference}`
+              }
               strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth="2"
+              strokeWidth="1.5"
+              transform="rotate(-90 8 8)"
             />
           </svg>
-        </span>
-      </button>
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent
-          className="w-155 max-w-[calc(100%-2rem)] gap-1 rounded-box-8 bg-surface-main-surface-sunken-1 p-1 shadow-stronger sm:max-w-155"
-        >
-          <DialogTitle className="sr-only">On this page</DialogTitle>
-          <DialogDescription className="sr-only">
-            Jump to a section on this page.
-          </DialogDescription>
-          <div className="rounded-(--corner-box-8-inset) bg-surface-main-surface-0 p-1 shadow-weak">
-            <nav aria-label="On this page">
-              <ul className="flex flex-col">
-                {items.map((item) => (
-                  <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      onClick={() => setOpen(false)}
-                      aria-current={activeId === item.id ? "location" : undefined}
-                      className={cn(
-                        "flex min-h-8 items-center rounded-(--corner-box-8-inset-item) p-1.5 text-14-regular outline-hidden hover:bg-surface-hover-base",
-                        activeId === item.id
-                          ? "text-text-main-strong"
-                          : "text-text-main-base"
-                      )}
-                    >
-                      {item.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </DialogContent>
-      </Dialog>
+          <span className="truncate">{activeLabel}</span>
+          <span className="text-icon-main-base">
+            <svg aria-hidden="true" fill="none" viewBox="0 0 24 24">
+              <path
+                d="M8 10L11.293 13.293C11.683 13.683 12.317 13.683 12.707 13.293L16 10"
+                stroke="currentColor"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth="2"
+              />
+            </svg>
+          </span>
+        </PopoverTrigger>
+        <PopoverPortal>
+          <PopoverPositioner align="start" sideOffset={4}>
+            <PopoverPopup className="w-58">
+              <nav
+                aria-labelledby="toc-bar-title"
+                className="flex flex-col gap-0.5 px-1"
+              >
+                <p
+                  className="pb-2 text-13-bold text-text-main-strong"
+                  id="toc-bar-title"
+                >
+                  On this page
+                </p>
+                <ul className="flex flex-col shadow-[inset_1px_0_0_var(--stroke-main-weak)] rtl:shadow-[inset_-1px_0_0_var(--stroke-main-weak)] forced-colors:border-s">
+                  {items.map((item) => {
+                    const active = activeId === item.id
+                    return (
+                      <li key={item.id}>
+                        <a
+                          href={`#${item.id}`}
+                          onClick={() => {
+                            setOpen(false)
+                            document
+                              .getElementById(item.id)
+                              ?.focus({ preventScroll: true })
+                          }}
+                          aria-current={active ? "location" : undefined}
+                          className={cn(
+                            "flex min-h-7 items-center ps-3 transition-colors duration-150 hover:text-text-main-strong focus-visible:shadow-focus-ring focus-visible:outline-hidden motion-reduce:transition-none",
+                            active
+                              ? "text-13-bold text-text-main-strong shadow-[inset_1px_0_0_var(--text-main-strong)] rtl:shadow-[inset_-1px_0_0_var(--text-main-strong)] forced-colors:-ms-px forced-colors:border-s-2 forced-colors:border-[Highlight]"
+                              : "text-13-regular text-text-main-weak"
+                          )}
+                        >
+                          {item.label}
+                        </a>
+                      </li>
+                    )
+                  })}
+                </ul>
+              </nav>
+            </PopoverPopup>
+          </PopoverPositioner>
+        </PopoverPortal>
+      </Popover>
     </div>
   )
 }

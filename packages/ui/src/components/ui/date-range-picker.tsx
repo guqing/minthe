@@ -62,9 +62,11 @@ type DateRangePickerContextValue = {
   effectiveStart: string | null;
   effectiveEnd: string | null;
   pendingStart: string | null;
+  hoverDay: string | null;
   activePreset: string | null;
   selectDay: (day: string) => void;
   selectPreset: (preset: ResolvedPreset) => void;
+  setHoverDay: (day: string | null) => void;
   today: string;
   min?: string;
   max?: string;
@@ -289,6 +291,7 @@ const DateRangePicker = React.forwardRef<
   const open = openProp ?? internalOpen;
   const actionsRef = React.useRef<PopoverActions | null>(null);
   const [pendingStart, setPendingStart] = React.useState<string | null>(null);
+  const [hoverDay, setHoverDay] = React.useState<string | null>(null);
 
   const locale = resolveLocale(localeProp);
   const weekStartsOn = resolveWeekStartsOn(locale, weekStartsOnProp);
@@ -379,7 +382,10 @@ const DateRangePicker = React.forwardRef<
   }, [open, effectiveRange?.start, today]);
 
   React.useEffect(() => {
-    if (!open) setPendingStart(null);
+    if (!open) {
+      setPendingStart(null);
+      setHoverDay(null);
+    }
   }, [open]);
 
   const labelId = React.useId();
@@ -402,11 +408,13 @@ const DateRangePicker = React.forwardRef<
     (day: string) => {
       if (!pendingStart) {
         setPendingStart(day);
+        setHoverDay(day);
         return;
       }
       const start = compareDays(pendingStart, day) <= 0 ? pendingStart : day;
       const end = compareDays(pendingStart, day) <= 0 ? day : pendingStart;
       setPendingStart(null);
+      setHoverDay(null);
       const matched = presets.find((preset) => {
         const resolved = resolvePreset(preset.range);
         return resolved && resolved.start === start && resolved.end === end;
@@ -425,6 +433,7 @@ const DateRangePicker = React.forwardRef<
       const resolved = resolvePreset(preset.range);
       if (!resolved) return;
       setPendingStart(null);
+      setHoverDay(null);
       emit({ ...resolved, preset: preset.value }, "preset");
       close();
     },
@@ -441,10 +450,20 @@ const DateRangePicker = React.forwardRef<
     NonNullable<React.ComponentProps<typeof Popover.Root>["onOpenChange"]>
   >(
     (nextOpen, details) => {
+      if (
+        !nextOpen &&
+        details.reason === "escape-key" &&
+        pendingStart !== null
+      ) {
+        details.cancel();
+        setPendingStart(null);
+        setHoverDay(null);
+        return;
+      }
       if (openProp === undefined) setInternalOpen(nextOpen);
       onOpenChange?.(nextOpen, details);
     },
-    [openProp, onOpenChange],
+    [openProp, onOpenChange, pendingStart],
   );
 
   return (
@@ -453,9 +472,11 @@ const DateRangePicker = React.forwardRef<
         effectiveStart: effectiveRange?.start ?? null,
         effectiveEnd: effectiveRange?.end ?? null,
         pendingStart,
+        hoverDay,
         activePreset,
         selectDay,
         selectPreset,
+        setHoverDay,
         today,
         min: resolvedMin,
         max: resolvedMax,
@@ -576,7 +597,13 @@ function DateRangePickerPopup(props: React.ComponentProps<typeof DatePopup>) {
 function DateRangePickerCalendar(
   props: Omit<
     React.ComponentProps<typeof DateCalendar>,
-    "mode" | "start" | "end" | "onSelectDay"
+    | "mode"
+    | "start"
+    | "end"
+    | "previewDay"
+    | "onPreviewDay"
+    | "onPreviewLeave"
+    | "onSelectDay"
   >,
 ) {
   const context = useDateRangePickerContext();
@@ -586,6 +613,9 @@ function DateRangePickerCalendar(
       mode="range"
       start={context.pendingStart ?? context.effectiveStart}
       end={context.pendingStart ? null : context.effectiveEnd}
+      previewDay={context.pendingStart ? context.hoverDay : null}
+      onPreviewDay={context.setHoverDay}
+      onPreviewLeave={() => context.setHoverDay(null)}
       onSelectDay={context.selectDay}
     />
   );
