@@ -65,7 +65,7 @@ export function TokenPlayground() {
     <span className="inline-flex h-8 items-center rounded-md bg-primary px-2.5 text-label text-primary-foreground">
       Primary
     </span>
-    <span className="text-meta-sm opacity-80">Mentha tokens</span>
+    <span className="text-meta-sm opacity-80">Minthe tokens</span>
   </div>
 </div>`
 
@@ -83,7 +83,7 @@ export function TokenPlayground() {
             <span className="inline-flex h-8 items-center rounded-md bg-primary px-2.5 text-label text-primary-foreground">
               Primary
             </span>
-            <span className="text-meta-sm opacity-80">Mentha tokens</span>
+            <span className="text-meta-sm opacity-80">Minthe tokens</span>
           </div>
         </div>
       }

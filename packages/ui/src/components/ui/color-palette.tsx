@@ -221,6 +221,8 @@ function ColorPaletteTitle({
 
 const ColorPaletteNamespace = Object.assign(ColorPalette, {
   Root: ColorPalette,
+  Row: ColorPaletteRow,
+  Title: ColorPaletteTitle,
   Item: ColorPaletteItem,
   Items: ColorPaletteItems,
   Name: ColorPaletteName,

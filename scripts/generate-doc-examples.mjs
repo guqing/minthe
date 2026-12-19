@@ -15,7 +15,7 @@ const referenceClientKeys = new Set(
 )
 
 // Demo files need "use client" to run, but the reference examples only show it
-// when the Mintlify source had it. Strip the directive we added for the rest.
+// when the example source needed it. Strip the directive we added for the rest.
 function toDisplaySource(key, source) {
   if (referenceClientKeys.has(key)) return source
   return source.replace(/^["']use client["'];?\r?\n(?:\r?\n)?/, "")

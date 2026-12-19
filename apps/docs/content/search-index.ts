@@ -16,6 +16,7 @@ import { getComponentDocToc } from "@/utils/component-doc-sections"
 
 export type SearchEntry = {
   id: string
+  kind: "page" | "section" | "prop"
   title: string
   pageTitle: string
   group: string
@@ -39,6 +40,7 @@ function addPageWithSections(
 ) {
   entries.push({
     id: page.key,
+    kind: "page",
     title: page.title,
     pageTitle: page.title,
     group: page.group,
@@ -51,6 +53,7 @@ function addPageWithSections(
     if (section.id === "overview") continue
     entries.push({
       id: `${page.key}#${section.id}`,
+      kind: "section",
       title: section.label,
       pageTitle: page.title,
       group: page.group,
@@ -124,6 +127,20 @@ export function buildSearchIndex(): SearchEntry[] {
         ...(doc.patterns?.map((pattern) => pattern.title) ?? []),
       ].join(" "),
     })
+    for (const part of doc.props ?? []) {
+      for (const prop of part.props) {
+        entries.push({
+          id: `components/${doc.slug}#prop-${part.part} ${prop.name}`,
+          kind: "prop",
+          title: `${part.part} ${prop.name}`,
+          pageTitle: doc.title,
+          group: "Components",
+          description: [prop.type, prop.description].filter(Boolean).join(" "),
+          href: `/docs/components/${doc.slug}#api`,
+          keywords: prop.name,
+        })
+      }
+    }
   }
 
   return entries

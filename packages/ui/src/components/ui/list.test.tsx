@@ -34,7 +34,7 @@ describe("List", () => {
     expect(list.tagName).toBe("OL")
     expect(list).toHaveAttribute("data-marker", "number")
     expect(list).toHaveAttribute("start", "3")
-    expect(list).toHaveStyle({ counterReset: "mentha-list 2" })
+    expect(list).toHaveStyle({ counterReset: "minthe-list 2" })
   })
 
   it("renders boxed numbers and custom markers", () => {

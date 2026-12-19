@@ -2,6 +2,22 @@ import * as React from "react"
 import { Field as FieldPrimitive } from "@base-ui/react/field"
 import { cn } from "@/lib/cn"
 
+const FieldInvalidContext = React.createContext(false)
+
+export function FieldInvalidProvider({
+  invalid,
+  children,
+}: {
+  invalid?: boolean
+  children: React.ReactNode
+}) {
+  return (
+    <FieldInvalidContext.Provider value={Boolean(invalid)}>
+      {children}
+    </FieldInvalidContext.Provider>
+  )
+}
+
 export const fieldRootClass =
   "group/field flex min-w-0 flex-col gap-1.5 data-disabled:cursor-not-allowed data-disabled:opacity-50 print:break-inside-avoid"
 
@@ -86,6 +102,7 @@ export function FieldErrorPart({
   match?: boolean | keyof ValidityState
   children?: React.ReactNode
 }) {
+  const fieldInvalid = React.useContext(FieldInvalidContext)
   return (
     <div
       data-component-item={`${part}-error`}
@@ -97,7 +114,7 @@ export function FieldErrorPart({
       )}
       <span className="sr-only select-none">Error:</span>
       <FieldPrimitive.Error
-        match={match}
+        match={fieldInvalid ? true : match}
         render={
           <div
             data-component-item={`${part}-error-text`}

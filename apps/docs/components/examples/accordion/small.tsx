@@ -22,7 +22,7 @@ const ChevronRight = () => (
 
 const QUESTIONS = [
   {
-    answer: "No. Mintlify can host the repository for you.",
+    answer: "No. You can connect the Git provider you already use.",
     question: "Do I need a Git provider?",
     value: "git",
   },

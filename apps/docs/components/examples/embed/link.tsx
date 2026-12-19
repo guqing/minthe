@@ -18,11 +18,11 @@ const LinkExample = () => (
     <Embed.Root>
       <Embed.Content>
         <Embed.Title>
-          <Embed.Link href="https://mintlify.com/docs/settings/global">
+          <Embed.Link href="https://example.com/docs/settings/global">
             Global settings
           </Embed.Link>
         </Embed.Title>
-        <Embed.Description>mintlify.com/docs/settings/global</Embed.Description>
+        <Embed.Description>example.com/docs/settings/global</Embed.Description>
       </Embed.Content>
       <Embed.Thumbnail>
         <img alt="" loading="lazy" src="/dialog/announcement.jpg" />
@@ -31,11 +31,11 @@ const LinkExample = () => (
     <Embed.Root>
       <Embed.Content>
         <Embed.Title>
-          <Embed.Link href="https://mintlify.com/blog">
-            Mintlify blog
+          <Embed.Link href="https://example.com/blog">
+            Example blog
           </Embed.Link>
         </Embed.Title>
-        <Embed.Description>mintlify.com/blog</Embed.Description>
+        <Embed.Description>example.com/blog</Embed.Description>
       </Embed.Content>
       <Embed.Thumbnail>
         <LinkIcon />

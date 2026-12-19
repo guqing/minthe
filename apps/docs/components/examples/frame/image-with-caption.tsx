@@ -17,7 +17,7 @@ const ImageWithCaptionExample = () => (
     </Frame.Content>
     <Frame.Caption>
       The October cover. See the{" "}
-      <Link className="text-14-regular" href="https://mintlify.com/docs">
+      <Link className="text-14-regular" href="https://example.com/docs">
         theming guide
       </Link>
     </Frame.Caption>

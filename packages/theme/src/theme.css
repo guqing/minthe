@@ -5,7 +5,7 @@
 @custom-variant touch (@media (hover: none) and (pointer: coarse));
 
 /*
- * Public semantic aliases. Components use these names (or the Mintlify
+ * Public semantic aliases. Components use these names (or the Minthe
  * vocabulary aliases exposed in @theme below: bg-surface-main-surface-0,
  * text-text-main-strong, text-14-regular, rounded-6, shadow-weak, ...).
  */
@@ -92,7 +92,7 @@
   --cursor-interactive: default;
 }
 
-/* Radius corners: Mintlify scales all corners from --mint-border-radius. */
+/* Radius corners: Minthe scales all corners from --mint-border-radius. */
 @property --mint-border-radius {
   syntax: "<length>";
   inherits: true;
@@ -142,7 +142,7 @@
 }
 
 :root,
-[data-mentha-radius] {
+[data-minthe-radius] {
   --mint-border-radius: 6px;
   --corner-base: clamp(0px, var(--mint-border-radius, 6px), 100px);
   --corner-shrink: max(0px, 6px - var(--corner-base));
@@ -234,7 +234,7 @@
   --color-popover: var(--popover);
   --color-sidebar-foreground: var(--sidebar-foreground);
 
-  /* Mintlify semantic color utilities (bg-surface-main-surface-0, text-text-main-strong, ...) */
+  /* Minthe semantic color utilities (bg-surface-main-surface-0, text-text-main-strong, ...) */
   --color-surface-main-surface-sunken-2: var(--surface-main-surface-sunken-2);
   --color-surface-main-surface-sunken-1: var(--surface-main-surface-sunken-1);
   --color-surface-main-surface-0: var(--surface-main-surface-0);
@@ -327,7 +327,7 @@
   --color-shadow-part-focus-ring-destructive: var(--shadow-part-focus-ring-destructive);
   --color-shadow-part-select-ring-destructive: var(--shadow-part-select-ring-destructive);
 
-  /* Mintlify hover surface mixes */
+  /* Minthe hover surface mixes */
   --color-hover-base-surface-main-surface-0: color-mix(in srgb, rgb(from var(--surface-hover-base) r g b / 1) 2%, var(--surface-main-surface-0));
   --color-hover-base-surface-main-surface-1: color-mix(in srgb, rgb(from var(--surface-hover-base) r g b / 1) 2%, var(--surface-main-surface-1));
   --color-hover-base-surface-main-surface-2: color-mix(in srgb, rgb(from var(--surface-hover-base) r g b / 1) 2%, var(--surface-main-surface-2));
@@ -650,7 +650,7 @@
   --radius-box-8-inset-item: var(--corner-box-8-inset-item);
   --radius-kbd: var(--corner-kbd);
 
-  /* Public type scale (Minthe shadcn components) aligned to Mintlify tracking. */
+  /* Public type scale (Minthe shadcn components) aligned to Minthe tracking. */
   --text-title: 2rem;
   --text-title--line-height: 2.75rem;
   --text-title--font-weight: 600;
@@ -711,7 +711,7 @@
   --text-code-sm--font-weight: 500;
   --text-code-sm--letter-spacing: -0.005em;
 
-  /* Mintlify type scale */
+  /* Minthe type scale */
   --text-h1: 2rem;
   --text-h1--line-height: 2.75rem;
   --text-h1--letter-spacing: -0.009em;
@@ -909,6 +909,9 @@
 }
 
 @theme {
+  --container-page: 64rem;
+  --container-page-medium: 48rem;
+  --container-page-small: 36rem;
   --animate-spinner-linear: spinner-linear 1.2s linear infinite;
   --animate-spinner-ease: spinner-ease 4.2s ease-in-out infinite;
   --animate-spinner-arc: spinner-arc 3.3s ease-in-out infinite;

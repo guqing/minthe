@@ -17,30 +17,31 @@ function useActiveHeading(items: TocItem[]) {
 
   useEffect(() => {
     if (!items.length) return
-    const elements = items
-      .map((item) => document.getElementById(item.id))
-      .filter((element): element is HTMLElement => Boolean(element))
-    if (!elements.length) return
+    let frame = 0
 
-    const visible = new Map<string, number>()
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visible.set(entry.target.id, entry.boundingClientRect.top)
-          } else {
-            visible.delete(entry.target.id)
-          }
+    const update = () => {
+      frame = 0
+      let current = items[0]?.id ?? ""
+      for (const item of items) {
+        const element = document.getElementById(item.id)
+        if (element && element.getBoundingClientRect().top <= 120) {
+          current = item.id
         }
-        if (visible.size > 0) {
-          const top = [...visible.entries()].sort((a, b) => a[1] - b[1])[0]
-          if (top) setActiveId(top[0])
-        }
-      },
-      { rootMargin: "-56px 0px -66% 0px", threshold: 0 }
-    )
-    for (const element of elements) observer.observe(element)
-    return () => observer.disconnect()
+      }
+      setActiveId(current)
+    }
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+
+    update()
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    return () => {
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+      if (frame) cancelAnimationFrame(frame)
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key])
 

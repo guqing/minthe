@@ -58,7 +58,7 @@ export default defineComponentDoc({
       {
         "name": "tabIndex",
         "type": "number",
-        "description": "Pass 0 unless the trigger contains a focusable control, so the Menu key and ⇧ Shift + F10 (not on macOS) can open it. Mentha does not add it. Drop it when Root is disabled."
+        "description": "Pass 0 unless the trigger contains a focusable control, so the Menu key and ⇧ Shift + F10 (not on macOS) can open it. Minthe does not add it. Drop it when Root is disabled."
       },
       {
         "name": "render",
@@ -73,7 +73,7 @@ export default defineComponentDoc({
       {
         "name": "sideOffset",
         "type": "number | OffsetFunction",
-        "description": "Mentha passes a function: -5 for top and bottom, 6 for inline sides, so the popup lands under the cursor and submenus keep the flyout gap. Do not pass a number."
+        "description": "Minthe passes a function: -5 for top and bottom, 6 for inline sides, so the popup lands under the cursor and submenus keep the flyout gap. Do not pass a number."
       },
       {
         "name": "side, align",
@@ -98,7 +98,7 @@ export default defineComponentDoc({
       {
         "name": "side",
         "type": "\"start\" | \"end\"",
-        "description": "Added by Mentha.",
+        "description": "Added by Minthe.",
         "default": "\"start\""
       }
     ]
@@ -120,7 +120,7 @@ export default defineComponentDoc({
       {
         "name": "variant",
         "type": "\"default\" | \"destructive\"",
-        "description": "Added by Mentha.",
+        "description": "Added by Minthe.",
         "default": "\"default\""
       },
       {
@@ -270,7 +270,7 @@ export default defineComponentDoc({
   stylingHooks: [
   {
     "name": "Hooks",
-    "description": "Hooks are Menu's with the context-menu- prefix (see [menu.md](https://www.mintlify.design/agents/menu.md)), submenus included. There is no backdrop. Trigger gets data-popup-open and data-pressed. <ContextMenu.Trigger render={<Tree.Row />}> keeps the tree row's value."
+    "description": "Hooks are Menu's with the context-menu- prefix (see [menu.md](/docs/components/menu.md)), submenus included. There is no backdrop. Trigger gets data-popup-open and data-pressed. <ContextMenu.Trigger render={<Tree.Row />}> keeps the tree row's value."
   }
 ],
 })

@@ -396,7 +396,7 @@ function CommandGroupLabel({
       data-slot="command-group-label"
       data-component-item="command-group-label"
       className={cn(
-        "p-1 text-13-regular text-text-main-weak select-none",
+        "flex items-center gap-2 px-1.5 py-1 text-13-regular text-text-main-weak select-none",
         className
       )}
       {...props}

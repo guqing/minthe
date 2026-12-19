@@ -14,7 +14,7 @@ export default function McpCredentialsPage() {
           <div className="flex flex-col gap-1 px-4">
             <h1 className="text-body text-muted-foreground">Credentials</h1>
             <p className="text-body text-muted-foreground">
-              Let agents and gateways connect to the Mintlify MCP without
+              Let agents and gateways connect to the Minthe MCP without
               signing in. Secrets are shown once.
             </p>
           </div>

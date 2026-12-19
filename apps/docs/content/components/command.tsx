@@ -77,7 +77,7 @@ export default defineComponentDoc({
       {
         "name": "open, inline, autoHighlight, keepHighlight",
         "type": "boolean | \"always\"",
-        "description": "Mentha sets true, true, \"always\", true (Base UI: all false ). Leave them."
+        "description": "Minthe sets true, true, \"always\", true (Base UI: all false ). Leave them."
       }
     ]
   },

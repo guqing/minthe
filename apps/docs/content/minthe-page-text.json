@@ -111,11 +111,18 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "Root",
+            "default": null,
             "description": "Base UI render prop, e.g. `render={<h2 />}` on `Header`.",
             "name": "render",
             "required": false,
-            "type": "ReactElement | function"
+            "type": "ReactElement | function",
+            "badges": [
+              "Root",
+              "Item",
+              "Header",
+              "Trigger",
+              "Panel"
+            ]
           }
         ]
       }
@@ -374,7 +381,7 @@
         "props": [
           {
             "default": null,
-            "description": "Leave unset: Mentha renders the Backdrop under a Drawer and skips it inside a Dialog.",
+            "description": "Leave unset: Minthe renders the Backdrop under a Drawer and skips it inside a Dialog.",
             "name": "forceRender",
             "required": false,
             "type": "boolean"
@@ -404,11 +411,15 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "Trigger",
+            "default": null,
             "description": "Required in practice, not by type: a `<Button size=\"…\" variant=\"…\" />`.",
             "name": "render",
             "required": true,
-            "type": "ReactElement | function"
+            "type": "ReactElement | function",
+            "badges": [
+              "Trigger",
+              "Close"
+            ]
           }
         ]
       }
@@ -580,7 +591,7 @@
         "props": [
           {
             "default": null,
-            "description": "The word screen readers hear; Mentha draws the asterisk.",
+            "description": "The word screen readers hear; Minthe draws the asterisk.",
             "name": "children",
             "required": false,
             "type": "string"
@@ -1497,7 +1508,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "Time-series charts over daily buckets, plus a stage funnel and a flow Sankey, drawn with Mentha tokens and no chart library. `Bars` stacks volumes split by category; `Lines` draws one 1px polyline per series for trends; `Distribution` collapses the whole period into one 20px bar split into shares that add up to 100%; `Funnel` shows stage-to-stage conversion as one tapered shape that fades per stage; `Sankey` draws flows between journey steps as ribbons. Hover shows a read-only tooltip.",
+    "lead": "Time-series charts over daily buckets, plus a stage funnel and a flow Sankey, drawn with Minthe tokens and no chart library. `Bars` stacks volumes split by category; `Lines` draws one 1px polyline per series for trends; `Distribution` collapses the whole period into one 20px bar split into shares that add up to 100%; `Funnel` shows stage-to-stage conversion as one tapered shape that fades per stage; `Sankey` draws flows between journey steps as ribbons. Hover shows a read-only tooltip.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -1582,7 +1593,7 @@
           },
           {
             "default": null,
-            "description": "Set by Mentha. Do not override.",
+            "description": "Set by Minthe. Do not override.",
             "name": "nativeButton, render",
             "required": false,
             "type": "Base UI"
@@ -1903,11 +1914,15 @@
             ]
           },
           {
-            "default": "Tab",
+            "default": null,
             "description": "",
             "name": "value",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "badges": [
+              "Tab",
+              "Panel"
+            ]
           }
         ]
       }
@@ -2019,7 +2034,7 @@
         "props": [
           {
             "default": null,
-            "description": "Trigger is unstyled. Always render a Mentha `Button`, with its required `size` and `variant`.",
+            "description": "Trigger is unstyled. Always render a Minthe `Button`, with its required `size` and `variant`.",
             "name": "render",
             "required": false,
             "type": "ReactElement | function"
@@ -2068,11 +2083,15 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "Root",
+            "default": null,
             "description": "Swaps the element.",
             "name": "render",
             "required": false,
-            "type": "ReactElement | function"
+            "type": "ReactElement | function",
+            "badges": [
+              "Root",
+              "Panel"
+            ]
           }
         ]
       }
@@ -2265,14 +2284,14 @@
           },
           {
             "default": "\"start\"",
-            "description": "Mentha default; Base UI's is `\"center\"`.",
+            "description": "Minthe default; Base UI's is `\"center\"`.",
             "name": "align",
             "required": false,
             "type": "\"start\" | \"center\" | \"end\""
           },
           {
             "default": "6",
-            "description": "Mentha default; Base UI's is `0`.",
+            "description": "Minthe default; Base UI's is `0`.",
             "name": "sideOffset",
             "required": false,
             "type": "number"
@@ -2404,7 +2423,7 @@
           },
           {
             "default": "false",
-            "description": "Indicators become checkboxes. Mount items under the Mentha root, which `ItemIndicator` reads it from.",
+            "description": "Indicators become checkboxes. Mount items under the Minthe root, which `ItemIndicator` reads it from.",
             "name": "multiple",
             "required": false,
             "type": "boolean"
@@ -2551,7 +2570,7 @@
         "props": [
           {
             "default": "true",
-            "description": "Mentha default; reserves the 16px column. Leave it on.",
+            "description": "Minthe default; reserves the 16px column. Leave it on.",
             "name": "keepMounted",
             "required": false,
             "type": "boolean"
@@ -2599,14 +2618,14 @@
         "props": [
           {
             "default": "6",
-            "description": "Mentha default; Base UI's is `0`.",
+            "description": "Minthe default; Base UI's is `0`.",
             "name": "sideOffset",
             "required": false,
             "type": "number"
           },
           {
             "default": "\"start\"",
-            "description": "Mentha default; Base UI's is `\"center\"`.",
+            "description": "Minthe default; Base UI's is `\"center\"`.",
             "name": "align",
             "required": false,
             "type": "\"start\" | \"center\" | \"end\""
@@ -2852,7 +2871,7 @@
           },
           {
             "default": null,
-            "description": "Mentha sets `true`, `true`, `\"always\"`, `true` (Base UI: all `false`). Leave them.",
+            "description": "Minthe sets `true`, `true`, `\"always\"`, `true` (Base UI: all `false`). Leave them.",
             "name": "open, inline, autoHighlight, keepHighlight",
             "required": false,
             "type": "boolean | \"always\""
@@ -3209,7 +3228,7 @@
         "props": [
           {
             "default": null,
-            "description": "Pass `0` unless the trigger contains a focusable control, so the Menu key and ⇧F10 (not on macOS) can open it. Mentha does not add it. Drop it when `Root` is `disabled`.",
+            "description": "Pass `0` unless the trigger contains a focusable control, so the Menu key and ⇧F10 (not on macOS) can open it. Minthe does not add it. Drop it when `Root` is `disabled`.",
             "name": "tabIndex",
             "required": false,
             "type": "number"
@@ -3228,7 +3247,7 @@
         "props": [
           {
             "default": null,
-            "description": "Mentha passes a function: `-5` for top and bottom, `6` for inline sides, so the popup lands under the cursor and submenus keep the flyout gap. Do not pass a number.",
+            "description": "Minthe passes a function: `-5` for top and bottom, `6` for inline sides, so the popup lands under the cursor and submenus keep the flyout gap. Do not pass a number.",
             "name": "sideOffset",
             "required": false,
             "type": "number | OffsetFunction"
@@ -3259,7 +3278,7 @@
         "props": [
           {
             "default": "\"start\"",
-            "description": "Added by Mentha.",
+            "description": "Added by Minthe.",
             "name": "side",
             "required": false,
             "type": "\"start\" | \"end\""
@@ -3283,7 +3302,7 @@
         "props": [
           {
             "default": "\"default\"",
-            "description": "Added by Mentha.",
+            "description": "Added by Minthe.",
             "name": "variant",
             "required": false,
             "type": "\"default\" | \"destructive\"",
@@ -3316,11 +3335,16 @@
             ]
           },
           {
-            "default": "Item",
+            "default": null,
             "description": "Same as `Menu`.",
             "name": "aria-current",
             "required": false,
-            "type": "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\""
+            "type": "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+            "badges": [
+              "Item",
+              "LinkItem",
+              "SubmenuTrigger"
+            ]
           }
         ]
       }
@@ -3601,7 +3625,7 @@
         "props": [
           {
             "default": "\"start\"",
-            "description": "Mentha default; Base UI's is `\"center\"`.",
+            "description": "Minthe default; Base UI's is `\"center\"`.",
             "name": "align",
             "required": false,
             "type": "\"start\" | \"center\" | \"end\""
@@ -3612,11 +3636,15 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "PreviousMonth",
+            "default": null,
             "description": "Defaults to `\"Previous month\"` and `\"Next month\"`. Pass it to translate.",
             "name": "aria-label",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "badges": [
+              "PreviousMonth",
+              "NextMonth"
+            ]
           }
         ]
       }
@@ -3822,7 +3850,7 @@
         "props": [
           {
             "default": "\"start\"",
-            "description": "Mentha default; Base UI's is `\"center\"`.",
+            "description": "Minthe default; Base UI's is `\"center\"`.",
             "name": "align",
             "required": false,
             "type": "\"start\" | \"center\" | \"end\""
@@ -3833,11 +3861,15 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "PreviousMonth",
+            "default": null,
             "description": "Defaults to `\"Previous month\"` and `\"Next month\"`. Pass it to translate.",
             "name": "aria-label",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "badges": [
+              "PreviousMonth",
+              "NextMonth"
+            ]
           }
         ]
       }
@@ -3982,7 +4014,7 @@
         "props": [
           {
             "default": null,
-            "description": "Leave unset: Mentha renders the Backdrop under a Drawer and skips it inside another dialog.",
+            "description": "Leave unset: Minthe renders the Backdrop under a Drawer and skips it inside another dialog.",
             "name": "forceRender",
             "required": false,
             "type": "boolean"
@@ -4046,11 +4078,18 @@
             ]
           },
           {
-            "default": "Backdrop",
+            "default": null,
             "description": "A plain string, not Base UI's function form.",
             "name": "className",
             "required": false,
-            "type": "string"
+            "type": "string",
+            "badges": [
+              "Backdrop",
+              "Viewport",
+              "Popup",
+              "Title",
+              "Description"
+            ]
           }
         ]
       }
@@ -4305,11 +4344,15 @@
             ]
           },
           {
-            "default": "PaginationPrevious",
+            "default": null,
             "description": "Stays focusable with `aria-disabled`, so focus isn't lost at the first or last page.",
             "name": "disabled",
             "required": false,
-            "type": "boolean"
+            "type": "boolean",
+            "badges": [
+              "PaginationPrevious",
+              "PaginationNext"
+            ]
           }
         ]
       }
@@ -4361,7 +4404,7 @@
         "props": [
           {
             "default": null,
-            "description": "Mentha default: `\"down\"` below 640px, the inline-end side (`\"right\"`, or `\"left\"` in RTL) from 640px up. Leave it: Popup transforms assume those edges. The server render assumes desktop, so do not read it before mount.",
+            "description": "Minthe default: `\"down\"` below 640px, the inline-end side (`\"right\"`, or `\"left\"` in RTL) from 640px up. Leave it: Popup transforms assume those edges. The server render assumes desktop, so do not read it before mount.",
             "name": "swipeDirection",
             "required": false,
             "type": "\"up\" | \"down\" | \"left\" | \"right\""
@@ -4389,7 +4432,7 @@
           },
           {
             "default": "true",
-            "description": "Mentha does not style the non-modal mode.",
+            "description": "Minthe does not style the non-modal mode.",
             "name": "modal",
             "required": false,
             "type": "true | false | \"trap-focus\""
@@ -4438,11 +4481,15 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "Trigger",
+            "default": null,
             "description": "Required in practice, not by type: a `<Button size=\"…\" variant=\"…\" />`.",
             "name": "render",
             "required": true,
-            "type": "ReactElement | function"
+            "type": "ReactElement | function",
+            "badges": [
+              "Trigger",
+              "Close"
+            ]
           }
         ]
       }
@@ -4846,18 +4893,23 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "ImageLightbox.Close",
+            "default": null,
             "description": "Ghost small square Buttons; the zoom buttons hide below 768px.",
             "name": "aria-label",
             "required": true,
-            "type": "string"
+            "type": "string",
+            "badges": [
+              "ImageLightbox.Close",
+              "ZoomIn",
+              "ZoomOut"
+            ]
           }
         ]
       }
     ],
     "examples": [
       {
-        "description": "A plain image with Mentha corners and a caption under it.",
+        "description": "A plain image with Minthe corners and a caption under it.",
         "id": "caption",
         "title": "With a caption"
       },
@@ -4873,7 +4925,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A content image with Mentha corners, an optional sunken frame, an optional caption, and an optional click-to-zoom viewer.",
+    "lead": "A content image with Minthe corners, an optional sunken frame, an optional caption, and an optional click-to-zoom viewer.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -4982,7 +5034,7 @@
           },
           {
             "default": null,
-            "description": "Native. Mentha adds no read-only styling: the box keeps its hover and focus ring and the text stays selectable.",
+            "description": "Native. Minthe adds no read-only styling: the box keeps its hover and focus ring and the text stays selectable.",
             "name": "readOnly",
             "required": false,
             "type": "boolean"
@@ -5494,7 +5546,7 @@
         "props": [
           {
             "default": "\"default\"",
-            "description": "Added by Mentha.",
+            "description": "Added by Minthe.",
             "name": "variant",
             "required": false,
             "type": "\"default\" | \"destructive\""
@@ -5520,7 +5572,7 @@
           },
           {
             "default": "\"default\"",
-            "description": "Added by Mentha. LinkItem has no `disabled` prop.",
+            "description": "Added by Minthe. LinkItem has no `disabled` prop.",
             "name": "variant",
             "required": false,
             "type": "\"default\" | \"destructive\""
@@ -5575,7 +5627,7 @@
         "props": [
           {
             "default": "\"start\"",
-            "description": "Added by Mentha. `keepMounted` defaults to `true`.",
+            "description": "Added by Minthe. `keepMounted` defaults to `true`.",
             "name": "side",
             "required": false,
             "type": "\"start\" | \"end\""
@@ -5599,7 +5651,7 @@
         "props": [
           {
             "default": "false",
-            "description": "Mentha appends the chevron.",
+            "description": "Minthe appends the chevron.",
             "name": "disabled",
             "required": false,
             "type": "boolean"
@@ -5610,11 +5662,16 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "Item",
+            "default": null,
             "description": "`\"page\"` on the current page's `LinkItem`, `\"true\"` on the `SubmenuTrigger` that holds it. The row takes the highlighted look while no other row is highlighted. Do not repaint it with CSS; a selectable option is a `RadioItem`.",
             "name": "aria-current",
             "required": false,
-            "type": "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\""
+            "type": "boolean | \"true\" | \"false\" | \"page\" | \"step\" | \"location\" | \"date\" | \"time\"",
+            "badges": [
+              "Item",
+              "LinkItem",
+              "SubmenuTrigger"
+            ]
           }
         ]
       }
@@ -5873,11 +5930,15 @@
             ]
           },
           {
-            "default": "ZoomIn",
+            "default": null,
             "description": "Calling `preventDefault()` skips the zoom.",
             "name": "onClick",
             "required": false,
-            "type": "MouseEventHandler<HTMLButtonElement>"
+            "type": "MouseEventHandler<HTMLButtonElement>",
+            "badges": [
+              "ZoomIn",
+              "ZoomOut"
+            ]
           }
         ]
       }
@@ -6695,11 +6756,15 @@
         "part": "Shared by several parts",
         "props": [
           {
-            "default": "Trigger",
+            "default": null,
             "description": "Required in practice, not by type: a `<Button size=\"…\" variant=\"…\" />`.",
             "name": "render",
             "required": true,
-            "type": "ReactElement | function"
+            "type": "ReactElement | function",
+            "badges": [
+              "Trigger",
+              "Close"
+            ]
           }
         ]
       }
@@ -7098,7 +7163,7 @@
           },
           {
             "default": null,
-            "description": "Mentha sets `nativeButton` and `render`; do not override `render`.",
+            "description": "Minthe sets `nativeButton` and `render`; do not override `render`.",
             "name": "disabled, readOnly, required, inputRef",
             "required": false,
             "type": "Base UI"
@@ -7287,7 +7352,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A Base UI scroll area with the Mentha scrollbar: the native bar is hidden, and a thin rounded thumb fades in on hover or scroll.",
+    "lead": "A Base UI scroll area with the Minthe scrollbar: the native bar is hidden, and a thin rounded thumb fades in on hover or scroll.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [
@@ -7474,7 +7539,7 @@
     ],
     "apiNotes": [
       {
-        "text": "Don't pass `render` or `nativeButton` to either part: Mentha sets both, and `render` drops the part's `data-component-item`.",
+        "text": "Don't pass `render` or `nativeButton` to either part: Minthe sets both, and `render` drops the part's `data-component-item`.",
         "type": "p"
       }
     ],
@@ -7596,7 +7661,7 @@
           },
           {
             "default": "false",
-            "description": "Items toggle, the popup stays open, and the indicator becomes a checkbox. Mount items under the Mentha root, which `ItemIndicator` reads it from.",
+            "description": "Items toggle, the popup stays open, and the indicator becomes a checkbox. Mount items under the Minthe root, which `ItemIndicator` reads it from.",
             "name": "multiple",
             "required": false,
             "type": "boolean"
@@ -7674,7 +7739,7 @@
         "props": [
           {
             "default": "false",
-            "description": "Mentha default; Base UI's is `true`. Pass it on every plain value picker; leave it off when the popup is wider than the trigger or grouped. It overlaps the selected item with the trigger, ignores `sideOffset`, and caps the popup at 280px (change with `max-h-*` on Popup).",
+            "description": "Minthe default; Base UI's is `true`. Pass it on every plain value picker; leave it off when the popup is wider than the trigger or grouped. It overlaps the selected item with the trigger, ignores `sideOffset`, and caps the popup at 280px (change with `max-h-*` on Popup).",
             "name": "alignItemWithTrigger",
             "required": false,
             "type": "boolean"
@@ -7726,7 +7791,7 @@
         "props": [
           {
             "default": "true",
-            "description": "Mentha default; reserves the 16px column. Leave it on.",
+            "description": "Minthe default; reserves the 16px column. Leave it on.",
             "name": "keepMounted",
             "required": false,
             "type": "boolean"
@@ -8427,7 +8492,7 @@
           },
           {
             "default": null,
-            "description": "Called by select cells. Write the row back: `rows.map((r) => (r.id === row.id? row: r))`.",
+            "description": "Called by select cells. Write the row back: `rows.map((r) => (r.id === row.id ? row : r))`.",
             "name": "onRowChange",
             "required": false,
             "type": "(row, previous) => void"
@@ -8502,7 +8567,7 @@
             "`\"link\"`",
             "Field type string",
             "Extra fields `href(row)` required, `external`, `render(row)`, `rowLink`, `cell`",
-            "Renders A Mentha `Link` stretched over the cell; an `href` of `null` or `undefined` renders plain text and skips `render`. `external` adds the arrow icon and `target=\"_blank\" rel=\"noreferrer\"`. `render(row)` returns the element that replaces `<a>`; the column `href` is merged in, its own props win, and its `onClick` runs first. `rowLink: true` makes the whole row that link (see Gotchas)."
+            "Renders A Minthe `Link` stretched over the cell; an `href` of `null` or `undefined` renders plain text and skips `render`. `external` adds the arrow icon and `target=\"_blank\" rel=\"noreferrer\"`. `render(row)` returns the element that replaces `<a>`; the column `href` is merged in, its own props win, and its `onClick` runs first. `rowLink: true` makes the whole row that link (see Gotchas)."
           ],
           [
             "`\"select\"`",
@@ -8559,12 +8624,12 @@
             "Use for Dates, numbers, badges, actions"
           ],
           [
-            "`${n}fr` (default `\"1fr\"`)",
+            "`` `${n}fr` `` (default `\"1fr\"`)",
             "Track `minmax(minSize ?? 0, maxSize ?? fr)`; text truncates instead of pushing the column wider",
             "Use for The main text column; add `minSize` so it cannot collapse"
           ],
           [
-            "`${n}%`",
+            "`` `${n}%` ``",
             "Track Share of the table width",
             "Use for Rare; prefer `fr`"
           ],
@@ -9255,7 +9320,7 @@
         "props": [
           {
             "default": null,
-            "description": "A `<Button size=\"…\" variant=\"…\" />` or another Mentha component. The rendered element keeps its own look: no dashed underline, and `iconLeft`/`iconRight` are ignored.",
+            "description": "A `<Button size=\"…\" variant=\"…\" />` or another Minthe component. The rendered element keeps its own look: no dashed underline, and `iconLeft`/`iconRight` are ignored.",
             "name": "render",
             "required": false,
             "type": "ReactElement | function"
@@ -9688,7 +9753,7 @@
         "props": [
           {
             "default": null,
-            "description": "Optional for YouTube: Mentha falls back to YouTube's own thumbnail, trying the largest size first, and requests it without a referrer. Required for Vimeo and Loom.",
+            "description": "Optional for YouTube: Minthe falls back to YouTube's own thumbnail, trying the largest size first, and requests it without a referrer. Required for Vimeo and Loom.",
             "name": "src",
             "required": false,
             "type": "string"
@@ -9750,7 +9815,7 @@
       }
     ],
     "hasApi": true,
-    "lead": "A video with Mentha's own controls on Video.js 10, a light GIF-style loop without Video.js, and a click-to-load facade for YouTube, Vimeo, and Loom.",
+    "lead": "A video with Minthe's own controls on Video.js 10, a light GIF-style loop without Video.js, and a click-to-load facade for YouTube, Vimeo, and Loom.",
     "lint": {
       "intro": "Each part checks its `className` against this table. Anything else fails, and the message names what to change.",
       "rows": [

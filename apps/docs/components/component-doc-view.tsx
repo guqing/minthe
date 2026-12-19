@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import type { ComponentDoc, PropRow } from "@/content/component-doc-types"
-import referenceText from "@/content/mintlify-page-text.json"
+import referenceText from "@/content/minthe-page-text.json"
 import { CodeBlock } from "@/components/code-block"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
@@ -148,7 +148,7 @@ function ApiField({ prop }: { prop: PropRow }) {
                   className={badgeLabelClass}
                   dir="auto"
                 >
-                  {badge}
+                  <code className="font-mono">{badge}</code>
                 </span>
               </span>
             ))}

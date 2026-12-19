@@ -8,7 +8,7 @@ type Theme = "light" | "dark"
 
 export const routes = [
   { name: "editor", path: "/editor", heading: "介绍" },
-  { name: "publishes", path: "/publishes", heading: "Mintlify Starter Kit" },
+  { name: "publishes", path: "/publishes", heading: "Minthe Starter Kit" },
   { name: "analytics", path: "/analytics", heading: "Traffic" },
   { name: "autopilot", path: "/autopilot", heading: "Connect your repository" },
   { name: "assistant", path: "/assistant", heading: "Assistant" },

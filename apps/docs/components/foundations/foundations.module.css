@@ -1,6 +1,6 @@
 /*
  * Foundation page content imitates the live .folium column: one 15px/26
- * reading size, Mintlify spacing around headings, prose, blocks, and tables.
+ * reading size, Minthe spacing around headings, prose, blocks, and tables.
  * Scoped to this module so the shared docs shell stays untouched.
  */
 .content {

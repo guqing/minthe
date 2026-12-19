@@ -71,7 +71,7 @@ describe("Tooltip", () => {
   it("renders a link preview with the formatted href", async () => {
     const user = userEvent.setup()
     render(
-      <TooltipLink href="https://mintlify.com/docs/quickstart" iconRight>
+      <TooltipLink href="https://example.com/docs/quickstart" iconRight>
         the quickstart
       </TooltipLink>
     )
@@ -84,7 +84,7 @@ describe("Tooltip", () => {
     await waitFor(() =>
       expect(
         document.querySelector('[data-component-item="tooltip-popup"]')
-      ).toHaveTextContent("mintlify.com/docs/quickstart")
+      ).toHaveTextContent("example.com/docs/quickstart")
     )
   })
 })

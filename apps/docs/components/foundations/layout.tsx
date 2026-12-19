@@ -17,9 +17,9 @@ const widths: Record<
   (typeof widthOptions)[number],
   { className: string; px: number }
 > = {
-  page: { className: "max-w-5xl", px: 1024 },
-  "page-medium": { className: "max-w-3xl", px: 768 },
-  "page-small": { className: "max-w-xl", px: 576 },
+  page: { className: "max-w-page", px: 1024 },
+  "page-medium": { className: "max-w-page-medium", px: 768 },
+  "page-small": { className: "max-w-page-small", px: 576 },
 }
 
 const layoutCode = `<html dir="rtl">
@@ -104,9 +104,9 @@ export function LayoutFoundation() {
       <TextTable
         head={["Class", "Use"]}
         rows={[
-          ["max-w-5xl", "1024px, the default page"],
-          ["max-w-3xl", "768px, a single settings column"],
-          ["max-w-xl", "576px, narrow pages such as notifications"],
+          ["max-w-page", "1024px, the default page"],
+          ["max-w-page-medium", "768px, a single settings column"],
+          ["max-w-page-small", "576px, narrow pages such as notifications"],
         ]}
       />
 

@@ -82,7 +82,7 @@ export default defineComponentDoc({
         {
           name: "forceRender",
           type: "boolean",
-          description: "Leave unset: Mentha renders the Backdrop under a Drawer and skips it inside another dialog.",
+          description: "Leave unset: Minthe renders the Backdrop under a Drawer and skips it inside another dialog.",
         },
       ],
     },

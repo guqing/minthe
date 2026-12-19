@@ -155,9 +155,9 @@ The same 12 steps exist for \`red\`, \`orange\`, \`green\`, \`teal\`, \`sky\`, \
   {
     id: "your-brand",
     label: "Your brand",
-    markdown: `Pass one color to \`createTheme\` and load the CSS that \`themeToCss\` returns. The brand fill keeps your exact color. The text on a brand fill and the focus ring are adjusted until they reach 4.5:1 and 3:1 against the Minthe surfaces.
+    markdown: `Pass one color to \`createTheme\` and load the CSS that \`themeToCss\` returns. The brand fill keeps your exact color. Text tokens move until they reach 4.5:1 on the surfaces they sit on, and icon tokens and the focus ring until they reach 3:1.
 
-\`\`\`tsx
+\`\`\`ts title="theme.ts"
 import { createTheme, themeToCss } from "@minthe/theme/theming";
 
 const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
@@ -168,20 +168,18 @@ const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
 
 ### Text selection
 
-\`createTheme\` also derives \`--selection\`, a tint of the brand mixed into the page. \`theme.css\` applies it in \`::selection\` with \`--text-selection\`, and exposes the \`bg-selection\` and \`text-selection\` utilities.
+Import \`selection.css\` to select text in the brand. Without it, the browser keeps its own selection color.
 
-The generated selection text keeps its contrast on the tint. The theme does not retune the \`text-main-*\`, \`icon-main-*\`, or \`stroke-main-*\` ladders.
-
-\`\`\`css
-::selection {
-  background-color: var(--selection);
-  color: var(--text-selection);
-}
+\`\`\`css title="globals.css"
+@import "@minthe/theme/selection.css";
 \`\`\`
 
-- Highlight, Badge, Alert, and OTP input keep their own selection colors.
-- CodeBlock takes the same band and text color; its syntax colors give way while the text is selected.
-- To change the colors for part of a page, set \`--selection\` and \`--text-selection\` on that element. Only the generated pair is checked for contrast, so your own pair has to reach 4.5:1 itself.`,
+Selected text sits on \`--surface-selection\`, a tint of the brand mixed into the page, in \`--text-selection\` (the same color as \`text-text-main-strong\`). These are CSS variables only, with no Tailwind CSS class. \`createTheme\` picks the tint so it stands out from the page by the same amount for every brand, then keeps the text at 4.5:1 on it.
+
+- Highlight, Badge, Alert and OTP input keep their own selection colors.
+- CodeBlock takes the same band and text color. Its syntax colors give way while the text is selected.
+- Images, video and SVG get the band at 35% opacity.
+- To change the colors for part of a page, set both variables on that element. Only the generated values are checked for contrast, so your own pair has to reach 4.5:1 itself.`,
   },
 ]
 
@@ -329,15 +327,15 @@ ${mdTable(["Class", "Use"], [
   {
     id: "change-it",
     label: "Change it",
-    markdown: `Set the input once on the root. To scope it to part of a page, put the variable and \`data-mentha-radius\` on the same element.
+    markdown: `Set the input once on the root. To scope it to part of a page, put the variable and \`data-minthe-radius\` on the same element.
 
 \`\`\`tsx
 <html style={{ "--mint-border-radius": "8px" }}>
-  <section data-mentha-radius style={{ "--mint-border-radius": "0px" }}>
+  <section data-minthe-radius style={{ "--mint-border-radius": "0px" }}>
 \`\`\`
 
 ${mdTable(["Name", "Use"], [
-  ["data-mentha-radius", "Without it, a wrapper ignores the variable"],
+  ["data-minthe-radius", "Without it, a wrapper ignores the variable"],
   ["Portal", "Popups render on `<body>`, so they keep the root radius unless their portal container sits inside the scoped element"],
 ])}`,
   },
@@ -449,9 +447,9 @@ const layoutSections: DetailSection[] = [
     markdown: `The main column comes in three widths. Put \`mx-auto w-full\` and one of them on the page wrapper.
 
 ${mdTable(["Class", "Use"], [
-  ["max-w-5xl", "1024px, the default page"],
-  ["max-w-3xl", "768px, a single settings column"],
-  ["max-w-xl", "576px, narrow pages such as notifications"],
+  ["max-w-page", "1024px, the default page"],
+  ["max-w-page-medium", "768px, a single settings column"],
+  ["max-w-page-small", "576px, narrow pages such as notifications"],
 ])}`,
   },
   {
@@ -463,6 +461,7 @@ ${mdTable(["Name", "Use"], [
   ["sm md lg", "640px, 768px, and 1024px"],
   ["xl 2xl", "1280px and 1536px"],
   ["@container", "Lets a part respond to its own width"],
+  ["touch:", "Touch devices with no hover, where shortcut hints hide"],
 ])}`,
   },
   {
@@ -487,7 +486,7 @@ const cursorSections: DetailSection[] = [
   {
     id: "which-cursor",
     label: "Which cursor",
-    markdown: `Controls keep the arrow, as in a native app. Only links show the hand. The theme ships a \`cursor-interactive\` utility, which reads \`--cursor-interactive\`.
+    markdown: `Controls keep the arrow, as in a native app. Only links show the hand.
 
 ${mdTable(["Class", "Use"], [
   ["cursor-interactive", "The opt-in utility for buttons, tabs, switches, checkboxes, and menu items"],
@@ -502,13 +501,11 @@ ${mdTable(["Class", "Use"], [
     label: "Web pointers",
     markdown: `Prefer the hand on every control? Set one variable and add \`cursor-interactive\` to the controls. Disabled parts and links keep their cursors.
 
-\`\`\`css
+\`\`\`css title="globals.css"
 :root {
   --cursor-interactive: pointer;
 }
-\`\`\`
-
-Minthe components accept \`cursor-*\` utilities in \`className\`, so a wrapper or one control can opt in without restyling anything else.`,
+\`\`\``,
   },
 ]
 
@@ -625,12 +622,12 @@ ${mdTable(["Name", "Use"], [
   {
     id: "when-it-shows",
     label: "When it shows",
-    markdown: `Components show the ring for keyboard focus. Inputs and selects follow the same rule; add a plain \`focus:\` class only when a field should also show the ring after a click.
+    markdown: `Buttons, tabs, switches, and links show the ring only for keyboard focus. Text fields show it on any focus, because typing goes there.
 
 ${mdTable(["Variant", "Use"], [
-  ["focus-visible:", "Buttons, tabs, switches, links, inputs, and selects"],
-  ["focus:", "Add it yourself when a click shows the ring"],
-  ["aria-invalid:", "Invalid fields keep a destructive ring, focused or not"],
+  ["focus-visible:", "Buttons, tabs, switches, and links"],
+  ["focus:", "Text fields"],
+  ["data-invalid:", "Invalid fields keep a red ring, focused or not"],
 ])}`,
   },
   {
@@ -708,30 +705,26 @@ const accessibilitySections: DetailSection[] = [
 
 ${mdTable(["Name", "What it does"], [
   ["4.5:1 / 3:1", "Contrast targets for text, and for icons and rings. `createTheme` solves the brand foreground and the focus ring to meet them."],
-  ["24px", "The smallest target size. A hit area pads parts that draw smaller."],
   ["rem", "Text and spacing scale with the browser font size."],
-  ["320×256", "In a window this small, dialogs and popups scroll inside, so their actions stay on screen."],
   ["forced-colors:", "High contrast mode gets borders and outlines where shadows and fills disappear."],
 ])}`,
   },
   {
     id: "tests",
     label: "Tests",
-    markdown: `The Playwright suite runs axe with the WCAG 2.0 A and AA rule tags. It scans the parity routes in light mode, the editor in dark mode, and the Button and Select docs pages. Only serious and critical violations fail a test. The component tests cover keyboard, focus, and state in Vitest.
+    markdown: `Component tests run in Vitest with Testing Library and jsdom. End-to-end and accessibility tests run in Playwright; the docs smoke suite runs axe-core on component pages with the WCAG 2.0 A and AA tags and fails on serious or critical violations. Visual parity and interaction specs live in the same suite.
 
 ${mdTable(["Name", "What it does"], [
-  ["wcag2a / wcag2aa", "The axe rule tags the Playwright checks run"],
-  ["serious / critical", "Violation impact levels that fail a test"],
-  ["parity / docs-smoke", "The Playwright specs that scan the parity routes and the two docs pages"],
-  ["vitest", "Component interaction tests for keyboard, focus, and state"],
+  ["\`wcag2a\` \`wcag2aa\`", "The axe tag sets the docs smoke suite runs"],
+  ["\`serious\` \`critical\`", "The impact levels that fail the Playwright axe check"],
 ])}`,
   },
   {
     id: "lint",
     label: "Lint",
-    markdown: `The \`@minthe/eslint-plugin\` rules catch mistakes a screen reader or a keyboard user would hit.
+    markdown: `The plugin ships five rules that catch mistakes a screen reader or a keyboard user would hit.
 
-\`\`\`ts
+\`\`\`js title="eslint.config.mjs"
 import minthe from "@minthe/eslint-plugin"
 
 export default [
@@ -750,11 +743,11 @@ export default [
 \`\`\`
 
 ${mdTable(["Rule", "What it catches"], [
-  ["minthe/no-restyle", "A visual class the part does not accept (the message names the classes it does accept)"],
-  ["minthe/icon-button-needs-label", "An icon-only Button without aria-label or aria-labelledby"],
-  ["minthe/no-onclick-navigation", "A Button whose onClick only navigates, which should render as a link"],
-  ["minthe/no-loading-and-disabled", "`loading` and `disabled` on the same Button, or fed by the same flag"],
-  ["minthe/no-list-child-spacing", "A margin on a child of a Menu, Context menu, Select, or Combobox row or trigger, which breaks the columns"],
+  ["\`minthe/no-restyle\`", "A visual class on a part whose className only accepts layout classes"],
+  ["\`minthe/icon-button-needs-label\`", "An icon-only Button with no name"],
+  ["\`minthe/no-onclick-navigation\`", "A Button that only navigates, which should be a link"],
+  ["\`minthe/no-loading-and-disabled\`", "One flag feeding both \`loading\` and \`disabled\`, which drops a loading button out of the tab order"],
+  ["\`minthe/no-list-child-spacing\`", "A margin on a row child that breaks column alignment"],
 ])}`,
   },
   {
@@ -764,7 +757,7 @@ ${mdTable(["Rule", "What it catches"], [
 
 ${mdTable(["Name", "Use"], [
   ["aria-pressed", "Toggles, with a label that does not change with the state"],
-  ["aria-busy", "Your own loading parts, with a polite live region. Button and `Alert.Action` announce their own loading."],
+  ["aria-busy", "Your own loading parts, with a polite live region. Button and \`Alert.Action\` announce their own loading."],
   ["aria-label", "Tooltip text on the trigger, since screen readers and touch never show a default tooltip"],
   ["aria-keyshortcuts", "Shortcuts, since the key hints are decorative"],
 ])}`,

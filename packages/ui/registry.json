@@ -38,7 +38,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Mentha's only button primitive: six variants, two sizes, optional square shape.",
+      "description": "Minthe's only button primitive: six variants, two sizes, optional square shape.",
       "dependencies": [
         "@base-ui/react@1.9.0",
         "class-variance-authority"
@@ -59,7 +59,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Single-line field on the raised surface, with the Mentha focus ring.",
+      "description": "Single-line field on the raised surface, with the Minthe focus ring.",
       "dependencies": [
         "@base-ui/react@1.9.0"
       ],
@@ -227,7 +227,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "15px Base UI checkbox with the Mentha check mark.",
+      "description": "15px Base UI checkbox with the Minthe check mark.",
       "dependencies": [
         "@base-ui/react@1.9.0",
         "lucide-react"

@@ -121,7 +121,7 @@ export function HoverFoundation() {
         A hover must not fire on a disabled part. Put the guard in front of
         every hover class.
       </Prose>
-      <ProseCodeBlock code={guardCode} language="tsx" title="row.tsx" />
+      <ProseCodeBlock code={guardCode} language="classes" title="row.tsx" />
       <TextTable
         head={["Variant", "Use"]}
         rows={[

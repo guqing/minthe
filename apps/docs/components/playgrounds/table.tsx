@@ -26,13 +26,23 @@ const ROWS: Member[] = [
 type SortMode = "none" | "single"
 type RowSelectionMode = "none" | "multiple"
 
-function buildCode(sortMode: SortMode, rowSelectionMode: RowSelectionMode) {
+const DEFAULT_SELECTED_ROWS = [ROWS[0].id]
+
+function buildCode(
+  sortMode: SortMode,
+  rowSelectionMode: RowSelectionMode,
+  loading: boolean
+) {
   const props = [
     'aria-label="Members"',
     "columns={COLUMNS}",
+    rowSelectionMode === "multiple"
+      ? `defaultSelectedRows={${JSON.stringify(DEFAULT_SELECTED_ROWS)}}`
+      : null,
+    loading ? "loading" : null,
+    rowSelectionMode === "none" ? null : 'rowSelectionMode="multiple"',
     "rows={ROWS}",
     sortMode === "none" ? null : 'sortMode="single"',
-    rowSelectionMode === "none" ? null : 'rowSelectionMode="multiple"',
   ].filter(Boolean)
   return `import { Table } from "@minthe/ui/table";
 import type { TableColumn } from "@minthe/ui/table";
@@ -56,7 +66,7 @@ const ROWS: Member[] = [
   { email: "cleo@example.com", id: 3, name: "Cleo Hart", role: "Viewer" },
 ];
 
-<Table
+<Table.Root
   ${props.join("\n  ")}
 />`
 }
@@ -64,23 +74,23 @@ const ROWS: Member[] = [
 export function TablePlayground() {
   const [sortMode, setSortMode] = useState<SortMode>("none")
   const [rowSelectionMode, setRowSelectionMode] =
-    useState<RowSelectionMode>("none")
+    useState<RowSelectionMode>("multiple")
   const [loading, setLoading] = useState(false)
 
   return (
     <PlaygroundPanel
       language="tsx"
       ariaLabel="Table playground preview"
-      code={buildCode(sortMode, rowSelectionMode)}
+      code={buildCode(sortMode, rowSelectionMode, loading)}
       preview={
         <div className="w-full">
-          <Table
-            key={`${sortMode}-${rowSelectionMode}`}
+          <Table.Root
             aria-label="Members"
             columns={COLUMNS}
-            rows={ROWS}
+            defaultSelectedRows={DEFAULT_SELECTED_ROWS}
             loading={loading}
             rowSelectionMode={rowSelectionMode}
+            rows={ROWS}
             sortMode={sortMode}
           />
         </div>

@@ -4,9 +4,9 @@ import { Highlight } from "./highlight"
 
 describe("Highlight", () => {
   it("renders an inline span with Folium hooks", () => {
-    render(<Highlight>made with Mentha</Highlight>)
+    render(<Highlight>made with Minthe</Highlight>)
 
-    const mark = screen.getByText("made with Mentha")
+    const mark = screen.getByText("made with Minthe")
     expect(mark.tagName).toBe("SPAN")
     expect(mark).toHaveAttribute("data-component-item", "highlight")
     expect(mark).toHaveAttribute("data-folium-inline", "")
@@ -14,7 +14,7 @@ describe("Highlight", () => {
     expect(mark).not.toHaveAttribute("data-background")
   })
 
-  it("maps color and background to Mintlify palette classes", () => {
+  it("maps color and background to Minthe palette classes", () => {
     render(
       <div>
         <Highlight color="red">Never commit secrets</Highlight>

@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn"
 import {
   FieldDescriptionPart,
   FieldErrorPart,
+  FieldInvalidProvider,
   SquareInfo,
   fieldHeaderClass,
   fieldLabelClass,
@@ -58,6 +59,7 @@ const InputContext = React.createContext<{
 function InputRoot({
   className,
   disabled = false,
+  invalid,
   children,
   ...props
 }: FieldPrimitive.Root.Props) {
@@ -69,12 +71,13 @@ function InputRoot({
       data-component-item="input"
       data-input-field=""
       disabled={disabled}
+      invalid={invalid}
       render={<fieldset disabled={disabled} />}
       className={cn(fieldRootClass, className)}
       {...props}
     >
       <InputContext.Provider value={{ inputRef }}>
-        {children}
+        <FieldInvalidProvider invalid={invalid}>{children}</FieldInvalidProvider>
       </InputContext.Provider>
     </FieldPrimitive.Root>
   )

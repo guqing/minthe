@@ -6,6 +6,8 @@ import {
   ColorPaletteItem,
   ColorPaletteItems,
   ColorPaletteName,
+  ColorPaletteRow,
+  ColorPaletteTitle,
   ColorPaletteValue,
   type ColorPaletteVariant,
 } from "@minthe/ui/color-palette";
@@ -20,21 +22,38 @@ const COLORS = [
 
 export function ColorPalettePlayground() {
   const [variant, setVariant] = useState<ColorPaletteVariant>("compact");
+  const indentation = variant === "table" ? "      " : "    ";
 
   const code = [
-    'import { ColorPalette, ColorPaletteItem, ColorPaletteItems, ColorPaletteName, ColorPaletteValue } from "@minthe/ui/color-palette"',
+    'import { ColorPalette } from "@minthe/ui/color-palette";',
     "",
-    `<ColorPalette${variant === "compact" ? "" : ` variant="${variant}"`}>`,
-    "  <ColorPaletteItems>",
+    `<ColorPalette.Root${variant === "table" ? ' variant="table"' : ""}>`,
+    ...(variant === "table" ? ["  <ColorPalette.Row>"] : []),
+    ...(variant === "table"
+      ? ["    <ColorPalette.Title>Brand</ColorPalette.Title>"]
+      : []),
+    `${variant === "table" ? "    " : "  "}<ColorPalette.Items>`,
     ...COLORS.flatMap((color) => [
-      `    <ColorPaletteItem color="${color.value}">`,
-      `      <ColorPaletteName>${color.name}</ColorPaletteName>`,
-      `      <ColorPaletteValue>${color.value}</ColorPaletteValue>`,
-      "    </ColorPaletteItem>",
+      `${indentation}<ColorPalette.Item color="${color.value}">`,
+      `${indentation}  <ColorPalette.Name>${color.name}</ColorPalette.Name>`,
+      `${indentation}  <ColorPalette.Value>${color.value}</ColorPalette.Value>`,
+      `${indentation}</ColorPalette.Item>`,
     ]),
-    "  </ColorPaletteItems>",
-    "</ColorPalette>",
+    `${variant === "table" ? "    " : "  "}</ColorPalette.Items>`,
+    ...(variant === "table" ? ["  </ColorPalette.Row>"] : []),
+    "</ColorPalette.Root>",
   ].join("\n");
+
+  const items = (
+    <ColorPaletteItems>
+      {COLORS.map((color) => (
+        <ColorPaletteItem color={color.value} key={color.name}>
+          <ColorPaletteName>{color.name}</ColorPaletteName>
+          <ColorPaletteValue>{color.value}</ColorPaletteValue>
+        </ColorPaletteItem>
+      ))}
+    </ColorPaletteItems>
+  );
 
   return (
     <PlaygroundPanel
@@ -42,14 +61,14 @@ export function ColorPalettePlayground() {
       code={code}
       preview={
         <ColorPalette className="w-full" variant={variant}>
-          <ColorPaletteItems>
-            {COLORS.map((color) => (
-              <ColorPaletteItem color={color.value} key={color.name}>
-                <ColorPaletteName>{color.name}</ColorPaletteName>
-                <ColorPaletteValue>{color.value}</ColorPaletteValue>
-              </ColorPaletteItem>
-            ))}
-          </ColorPaletteItems>
+          {variant === "table" ? (
+            <ColorPaletteRow>
+              <ColorPaletteTitle>Brand</ColorPaletteTitle>
+              {items}
+            </ColorPaletteRow>
+          ) : (
+            items
+          )}
         </ColorPalette>
       }
       controls={[

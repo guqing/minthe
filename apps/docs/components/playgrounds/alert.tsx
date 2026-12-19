@@ -16,10 +16,10 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const variantOptions = [
   { label: "default", value: "default" },
-  { label: "destructive", value: "destructive" },
+  { label: "info", value: "info" },
   { label: "success", value: "success" },
   { label: "warning", value: "warning" },
-  { label: "info", value: "info" },
+  { label: "destructive", value: "destructive" },
 ]
 
 const layoutOptions = [

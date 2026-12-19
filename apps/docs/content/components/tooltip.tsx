@@ -88,7 +88,7 @@ export default defineComponentDoc({
         {
           name: "render",
           type: "ReactElement | function",
-          description: "A ` ` or another Mentha component. The rendered element keeps its own look: no dashed underline, and `iconLeft`/`iconRight` are ignored.",
+          description: "A ` ` or another Minthe component. The rendered element keeps its own look: no dashed underline, and `iconLeft`/`iconRight` are ignored.",
         },
         {
           name: "iconLeft, iconRight",
@@ -248,7 +248,7 @@ export default defineComponentDoc({
     },
     {
       title: "External link preview",
-      code: "import { TooltipLink } from \"@minthe/ui/tooltip\";\n<TooltipLink href=\"https://mintlify.com/docs\" iconRight>the docs</TooltipLink>\n<TooltipLink disabled href=\"https://mintlify.com/pricing\">pricing page</TooltipLink>",
+      code: "import { TooltipLink } from \"@minthe/ui/tooltip\";\n<TooltipLink href=\"https://example.com/docs\" iconRight>the docs</TooltipLink>\n<TooltipLink disabled href=\"https://example.com/pricing\">pricing page</TooltipLink>",
     },
     {
       title: "Tip on a docs link (the link keeps its look and icons)",

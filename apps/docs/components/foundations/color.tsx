@@ -518,47 +518,43 @@ export function ColorFoundation() {
       <Prose>
         Pass one color to <InlineCode>createTheme</InlineCode> and load the CSS
         that <InlineCode>themeToCss</InlineCode> returns. The brand fill keeps
-        your exact color. The text on a brand fill and the focus ring are
-        adjusted until they reach 4.5:1 and 3:1 against the Minthe surfaces.
+        your exact color. Text tokens move until they reach 4.5:1 on the
+        surfaces they sit on, and icon tokens and the focus ring until they
+        reach 3:1.
       </Prose>
       <ProseCodeBlock code={brandThemeCode} language="tsx" title="theme.ts" />
 
       <Heading as="h3" id="text-selection">Text selection</Heading>
       <Prose>
-        <InlineCode>createTheme</InlineCode> also derives{" "}
-        <InlineCode>--selection</InlineCode>, a tint of the brand mixed into the
-        page. <InlineCode>theme.css</InlineCode> applies it in{" "}
-        <InlineCode>::selection</InlineCode> with{" "}
-        <InlineCode>--text-selection</InlineCode>, and exposes the{" "}
-        <InlineCode>bg-selection</InlineCode> and{" "}
-        <InlineCode>text-selection</InlineCode> utilities.
+        Import <InlineCode>selection.css</InlineCode> to select text in the
+        brand. Without it, the browser keeps its own selection color.
       </Prose>
       <ProseCodeBlock
-        code={`::selection {
-  background-color: var(--selection);
-  color: var(--text-selection);
-}`}
+        code={`@import "@minthe/theme/selection.css";`}
         language="css"
-        title="theme.css"
+        title="globals.css"
       />
       <Prose>
-        The generated selection text keeps its contrast on the tint. The theme
-        does not retune the <InlineCode>text-main-*</InlineCode>,{" "}
-        <InlineCode>icon-main-*</InlineCode>, or{" "}
-        <InlineCode>stroke-main-*</InlineCode> ladders.
+        Selected text sits on <InlineCode>--surface-selection</InlineCode>, a
+        tint of the brand mixed into the page, in{" "}
+        <InlineCode>--text-selection</InlineCode> (the same color as{" "}
+        <InlineCode>text-text-main-strong</InlineCode>). These are CSS
+        variables only, with no Tailwind CSS class.{" "}
+        <InlineCode>createTheme</InlineCode> picks the tint so it stands out
+        from the page by the same amount for every brand, then keeps the text
+        at 4.5:1 on it.
       </Prose>
       <ul>
-        <li>Highlight, Badge, Alert, and OTP input keep their own selection colors.</li>
+        <li>Highlight, Badge, Alert and OTP input keep their own selection colors.</li>
         <li>
-          CodeBlock takes the same band and text color; its syntax colors give
+          CodeBlock takes the same band and text color. Its syntax colors give
           way while the text is selected.
         </li>
+        <li>Images, video and SVG get the band at 35% opacity.</li>
         <li>
-          To change the colors for part of a page, set{" "}
-          <InlineCode>--selection</InlineCode> and{" "}
-          <InlineCode>--text-selection</InlineCode> on that element. Only the
-          generated pair is checked for contrast, so your own pair has to reach
-          4.5:1 itself.
+          To change the colors for part of a page, set both variables on that
+          element. Only the generated values are checked for contrast, so your
+          own pair has to reach 4.5:1 itself.
         </li>
       </ul>
     </FoundationContent>

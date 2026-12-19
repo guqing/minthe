@@ -130,7 +130,18 @@ export default defineComponentDoc({
           name: "children",
           type: "string",
           description:
-            "The word screen readers hear; Mentha draws the asterisk.",
+            "The word screen readers hear; Minthe draws the asterisk.",
+        },
+      ],
+    },
+    {
+      part: "Trigger, Close",
+      props: [
+        {
+          name: "...props",
+          type: 'ComponentProps<"button">',
+          description:
+            "Spread onto the `<button>`. Neither takes `render`.",
         },
       ],
     },

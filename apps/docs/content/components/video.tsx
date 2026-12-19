@@ -9,7 +9,7 @@ export default defineComponentDoc({
   slug: "video",
   title: "Video",
   description:
-    "A video with Mentha's own controls on Video.js 10, a light GIF-style loop without Video.js, and a click-to-load facade for YouTube, Vimeo, and Loom.",
+    "A video with Minthe's own controls on Video.js 10, a light GIF-style loop without Video.js, and a click-to-load facade for YouTube, Vimeo, and Loom.",
   group: "Components",
   playground: <VideoPlayground />,
   examples: [
@@ -191,7 +191,7 @@ export default defineComponentDoc({
           name: "src",
           type: "string",
           description:
-            "Optional for YouTube: Mentha falls back to YouTube's own thumbnail, trying the largest size first, and requests it without a referrer. Required for Vimeo and Loom.",
+            "Optional for YouTube: Minthe falls back to YouTube's own thumbnail, trying the largest size first, and requests it without a referrer. Required for Vimeo and Loom.",
         },
       ],
     },

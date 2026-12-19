@@ -20,7 +20,7 @@ import { FoundationPlayground } from "@/components/foundations/foundation-playgr
 const radiusOptions = ["0", "4", "6", "10", "16"] as const
 
 const radiusCode = `<html style={{ "--mint-border-radius": "8px" }}>
-  <section data-mentha-radius style={{ "--mint-border-radius": "0px" }}>`
+  <section data-minthe-radius style={{ "--mint-border-radius": "0px" }}>`
 
 export function RadiusFoundation() {
   const [radius, setRadius] = useState("6")
@@ -41,7 +41,7 @@ export function RadiusFoundation() {
         ]}
       >
         <div
-          data-mentha-radius
+          data-minthe-radius
           className="flex w-85 max-w-full flex-col gap-3.5 rounded-box-8 bg-surface-main-surface-1 p-4 shadow-weak"
           style={
             { "--mint-border-radius": `${radius}px` } as CSSProperties
@@ -220,14 +220,14 @@ export function RadiusFoundation() {
       <Heading as="h2" id="change-it">Change it</Heading>
       <Prose>
         Set the input once on the root. To scope it to part of a page, put the
-        variable and <InlineCode>data-mentha-radius</InlineCode> on the same
+        variable and <InlineCode>data-minthe-radius</InlineCode> on the same
         element.
       </Prose>
       <ProseCodeBlock code={radiusCode} language="tsx" title="layout.tsx" />
       <TextTable
         head={["Name", "Use"]}
         rows={[
-          ["data-mentha-radius", "Without it, a wrapper ignores the variable"],
+          ["data-minthe-radius", "Without it, a wrapper ignores the variable"],
           ["Portal", <>Popups render on <InlineCode>&lt;body&gt;</InlineCode>, so they keep the root radius unless their portal container sits inside the scoped element</>],
         ]}
       />

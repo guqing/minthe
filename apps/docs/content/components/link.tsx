@@ -26,7 +26,7 @@ export default defineComponentDoc({
       code: exampleSources["link/sizes"],
     },
   ],
-  anatomy: "import { Link } from \"@minthe/ui/link\";\n\n<Link href=\"https://mintlify.com\" iconRight target=\"_blank\" rel=\"noreferrer\">\n  Docs\n</Link>\n\n<Link render={<a href=\"/settings\" />}>Settings</Link>",
+  anatomy: "import { Link } from \"@minthe/ui/link\";\n\n<Link href=\"https://example.com\" iconRight target=\"_blank\" rel=\"noreferrer\">\n  Docs\n</Link>\n\n<Link render={<a href=\"/settings\" />}>Settings</Link>",
   props: [
     {
       part: "Link",
@@ -117,7 +117,7 @@ export default defineComponentDoc({
     {
       title: "External link in running text",
       description: "Pass `target`, `rel`, and `iconRight` explicitly for external links.",
-      code: "<p className=\"text-15-regular text-text-main-base\">\n  Read the{\" \"}\n  <Link href=\"https://mintlify.com/docs\" iconRight rel=\"noreferrer\" target=\"_blank\">\n    docs\n  </Link>{\" \"}\n  before you deploy\n</p>",
+      code: "<p className=\"text-15-regular text-text-main-base\">\n  Read the{\" \"}\n  <Link href=\"https://example.com/docs\" iconRight rel=\"noreferrer\" target=\"_blank\">\n    docs\n  </Link>{\" \"}\n  before you deploy\n</p>",
     },
     {
       title: "Router link with a custom leading icon",

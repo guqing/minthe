@@ -114,7 +114,7 @@ export default defineComponentDoc({
       {
         "name": "readOnly",
         "type": "boolean",
-        "description": "Native. Mentha adds no read-only styling: the box keeps its hover and focus ring and the text stays selectable."
+        "description": "Native. Minthe adds no read-only styling: the box keeps its hover and focus ring and the text stays selectable."
       },
       {
         "name": "type, placeholder, required, autoComplete, aria-keyshortcuts",
@@ -223,7 +223,7 @@ export default defineComponentDoc({
   "Shortcut hides on touch devices. Addon and Shortcut focus the control on mouse down.",
   "Leave surface off a Kbd inside Shortcut: Group picks the Kbd fill from its own surface, and the prop overrides it.",
   "There are no loading, prefixIcon, clear, or suggestions props. Put a Spinner in Suffix; compose with Popover or Menu for results.",
-  "iPhone Safari zooms into 14px fields on focus. IosInputZoomScript stops it but caps pinch zoom in WKWebView browsers, so treat it as opt-in (see [setup.md](https://www.mintlify.design/agents/setup.md))."
+  "iPhone Safari zooms into 14px fields on focus. Use a 16px font size on small screens; Minthe does not ship a zoom blocker."
 ],
   stylingHooks: [
   {

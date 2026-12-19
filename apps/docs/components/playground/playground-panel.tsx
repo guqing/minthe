@@ -69,6 +69,7 @@ export function PlaygroundPanel({
     <div className="flex w-full min-w-0 flex-col gap-1 rounded-8 bg-surface-main-surface-sunken-1 p-1">
       <figure
         data-slot="preview"
+        data-stage=""
         aria-label={ariaLabel}
         className={cn(
           ariaLabel.endsWith("playground preview") ? "min-h-82.5" : "min-h-75",
@@ -85,10 +86,14 @@ export function PlaygroundPanel({
         >
           {controls.map((control, index) => {
             const labelId = `${controlIdBase}-${index}`
+            const Row = control.type === "switch" ? "label" : "div"
             return (
-            <div
+            <Row
               key={control.label}
-              className="flex min-h-11 items-center gap-4 py-1.5 ps-4 pe-2.5 not-first:shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] forced-colors:not-first:border-t"
+              className={cn(
+                "flex min-h-11 items-center gap-4 py-1.5 ps-4 pe-2.5 not-first:shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] forced-colors:not-first:border-t",
+                control.type === "switch" && "cursor-interactive"
+              )}
             >
               <span
                 id={labelId}
@@ -149,7 +154,7 @@ export function PlaygroundPanel({
                   />
                 )}
               </div>
-            </div>
+            </Row>
             )
           })}
         </div>

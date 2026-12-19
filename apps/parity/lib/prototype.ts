@@ -2,7 +2,7 @@
  * Prototype content copied from sujian (`apps/web/src/prototype/content.ts`)
  * as fixture data for the Minthe parity dashboard. The rendering in
  * apps/parity is an independent reimplementation on @minthe/ui and the
- * Mentha tokens; only the document data comes from the sujian prototype.
+ * Minthe tokens; only the document data comes from the sujian prototype.
  */
 export type Inline =
   | { type: "text"; text: string }

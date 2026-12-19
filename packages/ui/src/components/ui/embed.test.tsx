@@ -84,11 +84,11 @@ describe("Embed", () => {
       <Embed broken>
         <EmbedContent>
           <EmbedTitle>
-            <EmbedLink href="https://minthe.dev" onClick={onClick}>
+            <EmbedLink href="https://example.com" onClick={onClick}>
               Minthe docs
             </EmbedLink>
           </EmbedTitle>
-          <EmbedMeta>minthe.dev</EmbedMeta>
+          <EmbedMeta>example.com</EmbedMeta>
         </EmbedContent>
       </Embed>
     )
@@ -97,7 +97,7 @@ describe("Embed", () => {
       "data-broken"
     )
     const link = screen.getByRole("link", { name: "Minthe docs" })
-    expect(link).toHaveAttribute("href", "https://minthe.dev")
+    expect(link).toHaveAttribute("href", "https://example.com")
     expect(link).toHaveAttribute("data-slot", "embed-link")
     await user.click(link)
     expect(onClick).toHaveBeenCalledOnce()

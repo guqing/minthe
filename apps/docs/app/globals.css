@@ -47,7 +47,7 @@
   background-position: 0 0;
 }
 
-/* Mintlify registers these so the em-based scale resolves against the
+/* Minthe registers these so the em-based scale resolves against the
    .folium font size, and so margin overrides do not inherit into nested
    prose nodes. Without this the same rules resolve against a child's own
    font size (for example a 13px <pre>). */
@@ -72,7 +72,7 @@
   inherits: false;
 }
 
-/* Mintlify prose (.folium) equivalents for page leads, example descriptions
+/* Minthe prose (.folium) equivalents for page leads, example descriptions
    and API field descriptions. Kept in the components layer so utilities on
    child elements still win, as they do on the live site. */
 @layer components {
@@ -437,7 +437,7 @@
   }
 }
 
-/* Playground controls: restyle @minthe/ui primitives to the Mintlify recipe
+/* Playground controls: restyle @minthe/ui primitives to the Minthe recipe
    inside the docs playground only. */
 [data-slot="playground-controls"] [data-slot="select-trigger"] {
   height: 1.75rem;
@@ -527,7 +527,7 @@
   pointer-events: auto;
 }
 
-/* ScrollArea scrollbar recipe from the Mintlify docs shell: a thin thumb that
+/* ScrollArea scrollbar recipe from the Minthe docs shell: a thin thumb that
    stays transparent until the scroller is hovered. */
 @media (hover: hover) and (pointer: fine) and (forced-colors: none) {
   .scroll-area-scrollbar::-webkit-scrollbar {
@@ -601,25 +601,29 @@
   }
 }
 
-/* Search dialog shell overrides over the shared Dialog primitive. */
-[data-slot="dialog-content"][data-search-dialog] {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  width: 38.75rem;
-  max-width: calc(100% - 2rem);
-  padding: 0.25rem;
-  border-radius: var(--corner-box-8);
-  background-color: var(--surface-main-surface-sunken-1);
-  box-shadow: var(--shadow-stronger);
-  color: var(--text-main-base);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
-  letter-spacing: -0.001em;
+/* Stage backdrop rules from the reference docs: translucent component fills
+   sit on the page surface inside preview stages instead of on the dotted grid. */
+[data-stage] :where([data-component-item=alert],[data-component-item=api-field],[data-component-item=badge],[data-component-item=skeleton],[data-component-item=button]:is([data-variant=tertiary],[data-active]),[data-component-item=pagination-page][aria-current=page]) {
+  position: relative;
 }
-
-@media (min-width: 640px) {
-  [data-slot="dialog-content"][data-search-dialog] {
-    max-width: 38.75rem;
-  }
+[data-stage] :where([data-component-item=alert],[data-component-item=api-field],[data-component-item=badge],[data-component-item=skeleton],[data-component-item=button]:is([data-variant=tertiary],[data-active]),[data-component-item=pagination-page][aria-current=page]):before {
+  z-index: -1;
+  border-radius: inherit;
+  background-color: var(--surface-main-surface-0);
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+}
+[data-stage] [data-variant=segmented] [data-component-item=tabs-list] {
+  background-image: linear-gradient(var(--tabs-list-bg) 0 0);
+  background-color: var(--surface-main-surface-0);
+}
+[data-stage] [data-component-item=steps][class*="--steps-symbol-bg:var(--surface-special-gray)"] [data-component-item=steps-marker-symbol] {
+  background-image: linear-gradient(var(--steps-symbol-bg) 0 0);
+  background-color: var(--surface-main-surface-0);
+}
+[data-stage] [data-component-item=steps][class*="--steps-item-bg:var(--surface-special-gray)"] > [data-component-item=steps-item] {
+  background-image: linear-gradient(var(--steps-item-bg) 0 0);
+  background-color: var(--surface-main-surface-0);
 }

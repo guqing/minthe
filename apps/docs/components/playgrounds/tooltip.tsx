@@ -17,8 +17,6 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel"
 const sideOptions = [
   { label: "top", value: "top" },
   { label: "bottom", value: "bottom" },
-  { label: "left", value: "left" },
-  { label: "right", value: "right" },
   { label: "inline-start", value: "inline-start" },
   { label: "inline-end", value: "inline-end" },
 ]

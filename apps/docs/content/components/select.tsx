@@ -91,7 +91,7 @@ export default defineComponentDoc({
       {
         "name": "multiple",
         "type": "boolean",
-        "description": "Items toggle, the popup stays open, and the indicator becomes a checkbox. Mount items under the Mentha root, which ItemIndicator reads it from.",
+        "description": "Items toggle, the popup stays open, and the indicator becomes a checkbox. Mount items under the Minthe root, which ItemIndicator reads it from.",
         "default": "false"
       },
       {
@@ -155,7 +155,7 @@ export default defineComponentDoc({
       {
         "name": "alignItemWithTrigger",
         "type": "boolean",
-        "description": "Mentha default; Base UI's is true. Pass it on every plain value picker; leave it off when the popup is wider than the trigger or grouped. It overlaps the selected item with the trigger, ignores sideOffset, and caps the popup at 280px (change with max-h-* on Popup).",
+        "description": "Minthe default; Base UI's is true. Pass it on every plain value picker; leave it off when the popup is wider than the trigger or grouped. It overlaps the selected item with the trigger, ignores sideOffset, and caps the popup at 280px (change with max-h-* on Popup).",
         "default": "false"
       },
       {
@@ -200,7 +200,7 @@ export default defineComponentDoc({
       {
         "name": "keepMounted",
         "type": "boolean",
-        "description": "Mentha default; reserves the 16px column. Leave it on.",
+        "description": "Minthe default; reserves the 16px column. Leave it on.",
         "default": "true"
       }
     ]
@@ -300,7 +300,7 @@ export default defineComponentDoc({
   "Groups: Group > GroupLabel + Item… inside List, with a Separator between groups, not inside them.",
   "Items end in a 32px collapsing spacer, not padding: a label that would truncate takes that room first.",
   "Leading icon in Trigger: a 16px currentColor <svg> as its first child.",
-  "Leading content in items goes between ItemIndicator and ItemText; the item spaces children 8px and sizes a direct <svg>. No wrapper <span> and no margins on row children, including inside your own components (mentha/no-list-child-spacing sees only direct JSX children).",
+  "Leading content in items goes between ItemIndicator and ItemText; the item spaces children 8px and sizes a direct <svg>. No wrapper <span> and no margins on row children, including inside your own components (minthe/no-list-child-spacing sees only direct JSX children).",
   "The indicator, a leading <svg>, and ItemEnd align to the label's first line; an Avatar centers on the row. A two-line option is a stacked span inside ItemText: <span className=\"flex min-w-0 flex-col items-start\"><span className=\"truncate\">{name}</span><span className=\"truncate text-13-regular text-text-main-weak\">{detail}</span></span>. There is no ItemDescription.",
   "multiple needs a Value function child to format the array: <Select.Value>{(value: string[]) => value.length ? ${value.length} selected: \"Select languages\"}</Select.Value>.",
   "Select does not search, filter, load async, or render chips; use Combobox."

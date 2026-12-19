@@ -87,15 +87,19 @@ export function ProseCodeBlock({
   title?: string
   lineNumbers?: boolean
 }) {
+  const isClasses = language === "classes"
   return (
     <CodeBlock
       code={code}
-      language={language}
+      language={isClasses ? "text" : language}
       title={title}
       collapsible={false}
-      lineNumbers={lineNumbers}
+      lineNumbers={isClasses ? false : lineNumbers}
       showWrapToggle={false}
-      className="max-w-full"
+      className={cn(
+        "max-w-full",
+        isClasses && "[&_pre]:text-brand-11 [&_pre_span]:text-brand-11"
+      )}
     />
   )
 }

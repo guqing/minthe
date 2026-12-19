@@ -12,7 +12,7 @@ const groupMeta: { type: string; label: string; description: string }[] = [
   {
     type: "registry:theme",
     label: "Theme",
-    description: "Mentha token、字体和亮暗主题的 CSS 变量。",
+    description: "Minthe token、字体和亮暗主题的 CSS 变量。",
   },
   {
     type: "registry:lib",

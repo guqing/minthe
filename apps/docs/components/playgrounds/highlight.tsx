@@ -19,7 +19,7 @@ const COLORS: HighlightColor[] = [
 const BACKGROUNDS: HighlightBackground[] = ["gray", ...COLORS];
 
 export function HighlightPlayground() {
-  const [color, setColor] = useState<HighlightColor>("red");
+  const [color, setColor] = useState<HighlightColor | "none">("red");
   const [background, setBackground] = useState<HighlightBackground | "none">(
     "none",
   );
@@ -27,7 +27,7 @@ export function HighlightPlayground() {
   const code = [
     'import { Highlight } from "@minthe/ui/highlight"',
     "",
-    `<Highlight color="${color}"${background === "none" ? "" : ` background="${background}"`}>`,
+    `<Highlight${color === "none" ? "" : ` color="${color}"`}${background === "none" ? "" : ` background="${background}"`}>`,
     "  Never commit secrets to the repository",
     "</Highlight>",
   ].join("\n");
@@ -41,7 +41,7 @@ export function HighlightPlayground() {
           <p>
             Deploys run on every push.{" "}
             <Highlight
-              color={color}
+              color={color === "none" ? undefined : color}
               background={background === "none" ? undefined : background}
             >
               Never commit secrets to the repository
@@ -55,8 +55,11 @@ export function HighlightPlayground() {
           type: "select",
           label: "color",
           value: color,
-          options: COLORS.map((value) => ({ label: value, value })),
-          onChange: (value) => setColor(value as HighlightColor),
+          options: [
+            { label: "none", value: "none" },
+            ...COLORS.map((value) => ({ label: value, value })),
+          ],
+          onChange: (value) => setColor(value as HighlightColor | "none"),
         },
         {
           type: "select",

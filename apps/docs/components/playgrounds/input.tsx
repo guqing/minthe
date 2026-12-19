@@ -5,6 +5,7 @@ import {
   InputAddon,
   InputControl,
   InputDescription,
+  InputError,
   InputGroup,
   InputHeader,
   InputLabel,
@@ -22,23 +23,24 @@ export function InputPlayground() {
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    'import { InputControl, InputDescription, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"',
+    'import { Input } from "@minthe/ui/input";',
     "",
-    '<InputRoot name="subdomain">',
-    "  <InputHeader>",
-    "    <InputLabel>Subdomain</InputLabel>",
-    "  </InputHeader>",
-    `  <InputGroup size="${size}">`,
+    `<Input.Root${invalid ? " invalid" : ""} name="subdomain">`,
+    "  <Input.Header>",
+    "    <Input.Label>Subdomain</Input.Label>",
+    "  </Input.Header>",
+    `  <Input.Group size="${size}">`,
     ...(addon === "start"
-      ? ['    <InputAddon side="start">https://</InputAddon>']
+      ? ['    <Input.Addon side="start">https://</Input.Addon>']
       : []),
-    '    <InputControl placeholder="acme" />',
+    '    <Input.Control placeholder="acme" />',
     ...(addon === "end"
-      ? ['    <InputAddon side="end">.mintlify.app</InputAddon>']
+      ? ['    <Input.Addon side="end">.example.com</Input.Addon>']
       : []),
-    "  </InputGroup>",
-    "  <InputDescription>Letters, numbers, and dashes.</InputDescription>",
-    "</InputRoot>",
+    "  </Input.Group>",
+    "  <Input.Description>Letters, numbers, and dashes.</Input.Description>",
+    ...(invalid ? ["  <Input.Error match>This subdomain is taken.</Input.Error>"] : []),
+    "</Input.Root>",
   ].join("\n")
 
   return (
@@ -48,11 +50,7 @@ export function InputPlayground() {
       code={code}
       preview={
         <div className="w-full max-w-60">
-          <InputRoot
-            disabled={disabled}
-            invalid={invalid}
-            name="subdomain"
-          >
+          <InputRoot disabled={disabled} invalid={invalid} name="subdomain">
             <InputHeader>
               <InputLabel>Subdomain</InputLabel>
             </InputHeader>
@@ -62,12 +60,15 @@ export function InputPlayground() {
               ) : null}
               <InputControl placeholder="acme" />
               {addon === "end" ? (
-                <InputAddon side="end">.mintlify.app</InputAddon>
+                <InputAddon side="end">.example.com</InputAddon>
               ) : null}
             </InputGroup>
             <InputDescription>
               Letters, numbers, and dashes.
             </InputDescription>
+            {invalid ? (
+              <InputError match>This subdomain is taken.</InputError>
+            ) : null}
           </InputRoot>
         </div>
       }
@@ -88,8 +89,8 @@ export function InputPlayground() {
           value: addon,
           options: [
             { label: "none", value: "none" },
-            { label: "Start", value: "start" },
-            { label: "End", value: "end" },
+            { label: "start", value: "start" },
+            { label: "end", value: "end" },
           ],
           onChange: (value) => setAddon(value as Addon),
         },

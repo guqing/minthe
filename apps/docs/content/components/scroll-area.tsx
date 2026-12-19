@@ -8,7 +8,7 @@ export default defineComponentDoc({
   slug: "scroll-area",
   title: "Scroll area",
   description:
-    "A Base UI scroll area with the Mentha scrollbar: the native bar is hidden, and a thin rounded thumb fades in on hover or scroll.",
+    "A Base UI scroll area with the Minthe scrollbar: the native bar is hidden, and a thin rounded thumb fades in on hover or scroll.",
   group: "Components",
   playground: <ScrollAreaPlayground />,
   examples: [
@@ -232,7 +232,7 @@ export default defineComponentDoc({
 </div>`,
     },
     {
-      title: "Native scroller with the Mentha look (what Popover, Textarea, and Table use)",
+      title: "Native scroller with the Minthe look (what Popover, Textarea, and Table use)",
       code: `<div className="scroll-area-scrollbar max-h-64 overflow-y-auto">…</div>`,
     },
   ],

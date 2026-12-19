@@ -92,11 +92,11 @@ function EmbedPreview({
     <Embed className="w-full max-w-120">
       <EmbedContent>
         <EmbedTitle>
-          <EmbedLink href="https://mintlify.com/docs/settings/global">
+          <EmbedLink href="https://example.com/docs/settings/global">
             Global settings
           </EmbedLink>
         </EmbedTitle>
-        <EmbedDescription>mintlify.com/docs/settings/global</EmbedDescription>
+        <EmbedDescription>example.com/docs/settings/global</EmbedDescription>
       </EmbedContent>
       <EmbedThumbnail>
         {thumbnail === "image" ? (
@@ -134,11 +134,11 @@ ${iconHelpers}
 <Embed>
   <EmbedContent>
     <EmbedTitle>
-      <EmbedLink href="https://mintlify.com/docs/settings/global">
+      <EmbedLink href="https://example.com/docs/settings/global">
         Global settings
       </EmbedLink>
     </EmbedTitle>
-    <EmbedDescription>mintlify.com/docs/settings/global</EmbedDescription>
+    <EmbedDescription>example.com/docs/settings/global</EmbedDescription>
   </EmbedContent>
   <EmbedThumbnail>
 ${thumbnailContent}
@@ -217,16 +217,21 @@ export function EmbedPlayground() {
           ],
           onChange: (value) => setType(value as EmbedType),
         },
-        {
-          type: "segmented",
-          label: "thumbnail",
-          value: thumbnail,
-          options: [
-            { label: "image", value: "image" },
-            { label: "icon", value: "icon" },
-          ],
-          onChange: (value) => setThumbnail(value as Thumbnail),
-        },
+        ...(type === "file"
+          ? []
+          : [
+              {
+                type: "segmented" as const,
+                label: "thumbnail",
+                value: thumbnail,
+                options: [
+                  { label: "image", value: "image" },
+                  { label: "icon", value: "icon" },
+                ],
+                onChange: (value: string) =>
+                  setThumbnail(value as Thumbnail),
+              },
+            ]),
         {
           type: "switch",
           label: "broken",

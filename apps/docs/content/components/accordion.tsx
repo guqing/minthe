@@ -45,7 +45,7 @@ export const Faq = () => (
         </AccordionTrigger>
       </AccordionHeader>
       <AccordionPanel>
-        Yes. Mintlify creates a private repository for you.
+        Yes. You can connect a private repository at any time.
       </AccordionPanel>
     </AccordionItem>
   </Accordion>
@@ -156,8 +156,8 @@ export const Faq = () => (
           name: "render",
           type: "ReactElement | function",
           description:
-            "Base UI render prop, e.g. `render={ }` on `Header` .",
-          default: "Root",
+            "Base UI render prop, e.g. `render={<h2 />}` on `Header`.",
+          default: "Root Item Header Trigger Panel",
         },
       ],
     },

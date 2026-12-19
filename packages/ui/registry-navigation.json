@@ -107,7 +107,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Semantic data table parts with a scrollable bordered container and Mentha tokens.",
+      "description": "Semantic data table parts with a scrollable bordered container and Minthe tokens.",
       "registryDependencies": [
         "@minthe/utils",
         "@minthe/theme"

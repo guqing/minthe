@@ -1,6 +1,6 @@
 import { foundationManifest } from "./component-manifest"
 import { generatedComponentManifest } from "./generated-component-manifest"
-import mintlifyComponentOrder from "./mintlify-component-order.json"
+import mintheComponentOrder from "./minthe-component-order.json"
 
 export type NavItem = {
   title: string
@@ -28,7 +28,7 @@ const generatedBySlug = new Map(
   generatedComponentManifest.map((item) => [item.slug, item])
 )
 
-export const componentNav: NavItem[] = mintlifyComponentOrder
+export const componentNav: NavItem[] = mintheComponentOrder
   .map(({ slug, title }) => {
     const doc = generatedBySlug.get(slug)
     if (!doc) return null
@@ -40,7 +40,7 @@ export const componentNav: NavItem[] = mintlifyComponentOrder
   .filter((item): item is NavItem => item !== null)
 
 export function getComponentNavEntries() {
-  return mintlifyComponentOrder
+  return mintheComponentOrder
     .map(({ slug, title }) => {
       const doc = generatedBySlug.get(slug)
       if (!doc) return null

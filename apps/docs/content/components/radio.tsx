@@ -123,7 +123,7 @@ export default defineComponentDoc({
       {
         "name": "disabled, readOnly, required, inputRef",
         "type": "Base UI",
-        "description": "Mentha sets nativeButton and render; do not override render."
+        "description": "Minthe sets nativeButton and render; do not override render."
       }
     ]
   },

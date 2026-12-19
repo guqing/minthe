@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn"
 import {
   FieldDescriptionPart,
   FieldErrorPart,
+  FieldInvalidProvider,
   SquareInfo,
   fieldHeaderClass,
   fieldLabelClass,
@@ -79,7 +80,9 @@ function ComboboxField({
       className={cn(fieldRootClass, className)}
       {...props}
     >
-      {children}
+      <FieldInvalidProvider invalid={props.invalid}>
+        {children}
+      </FieldInvalidProvider>
     </FieldPrimitive.Root>
   )
 }
@@ -205,7 +208,7 @@ function CrossIcon() {
 }
 
 const comboboxTriggerIconClass =
-  "cursor-default touch-manipulation outline-hidden select-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 relative me-0.5 flex size-6 shrink-0 items-center justify-center self-center rounded-4 text-icon-main-weak in-data-[size=base]:me-0.75 in-data-[size=base]:size-6.5 in-data-[size=base]:rounded-3 in-[[data-size=base]:has(>[data-combobox-chips])]:-my-px in-[[data-size=small]:has(>[data-combobox-chips])]:-my-0.5 in-[[data-size]:has(>[data-combobox-chips])]:self-start [&:not(:where([data-size]:has(>[data-combobox-chips])_&))]:-my-1 [&>svg]:size-4 before:pointer-events-none before:absolute before:inset-0 before:rounded-4 focus-visible:before:shadow-focus-ring not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-icon-main-base data-popup-open:text-icon-main-base data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50"
+  "cursor-interactive touch-manipulation outline-hidden select-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 relative me-0.5 flex size-6 shrink-0 items-center justify-center self-center rounded-4 text-icon-main-weak in-data-[size=base]:me-0.75 in-data-[size=base]:size-6.5 in-data-[size=base]:rounded-3 in-[[data-size=base]:has(>[data-combobox-chips])]:-my-px in-[[data-size=small]:has(>[data-combobox-chips])]:-my-0.5 in-[[data-size]:has(>[data-combobox-chips])]:self-start [&:not(:where([data-size]:has(>[data-combobox-chips])_&))]:-my-1 [&>svg]:size-4 before:pointer-events-none before:absolute before:inset-0 before:rounded-4 focus-visible:before:shadow-focus-ring not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-icon-main-base data-popup-open:text-icon-main-base data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50"
 
 function ComboboxTrigger({
   className,
@@ -227,7 +230,7 @@ function ComboboxTrigger({
         data-size={size}
         data-surface={surface}
         className={cn(
-          "group/trigger relative flex w-full min-w-0 cursor-default touch-manipulation items-center gap-1.5 rounded-6 px-2 py-1.5 text-14-regular text-text-main-strong outline-hidden select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-6 after:shadow-weak data-[size=small]:py-1 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-icon-main-weak not-data-disabled:hover:bg-hover-base-surface-main-surface-1",
+          "group/trigger relative flex w-full min-w-0 cursor-interactive touch-manipulation items-center gap-1.5 rounded-6 px-2 py-1.5 text-14-regular text-text-main-strong outline-hidden select-none after:pointer-events-none after:absolute after:inset-0 after:rounded-6 after:shadow-weak data-[size=small]:py-1 [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-icon-main-weak not-data-disabled:hover:bg-hover-base-surface-main-surface-1",
           surface === 2 ? "bg-surface-main-surface-2" : "bg-surface-main-surface-1",
           className
         )}
@@ -250,7 +253,7 @@ function ComboboxTrigger({
 }
 
 const comboboxActionClass =
-  "relative flex size-6 shrink-0 cursor-default touch-manipulation items-center justify-center self-center rounded-4 text-icon-main-weak outline-hidden select-none in-data-[size=base]:size-6.5 in-data-[size=base]:rounded-3 in-[[data-size=base]:has(>[data-combobox-chips])]:-my-px in-[[data-size=small]:has(>[data-combobox-chips])]:-my-0.5 in-[[data-size]:has(>[data-combobox-chips])]:self-start forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&:not(:where([data-size]:has(>[data-combobox-chips])_&))]:-my-1 [&>svg]:size-4 before:pointer-events-none before:absolute before:inset-0 before:rounded-4 focus-visible:before:shadow-focus-ring not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-icon-main-base data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50"
+  "relative flex size-6 shrink-0 cursor-interactive touch-manipulation items-center justify-center self-center rounded-4 text-icon-main-weak outline-hidden select-none in-data-[size=base]:size-6.5 in-data-[size=base]:rounded-3 in-[[data-size=base]:has(>[data-combobox-chips])]:-my-px in-[[data-size=small]:has(>[data-combobox-chips])]:-my-0.5 in-[[data-size]:has(>[data-combobox-chips])]:self-start forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&:not(:where([data-size]:has(>[data-combobox-chips])_&))]:-my-1 [&>svg]:size-4 before:pointer-events-none before:absolute before:inset-0 before:rounded-4 focus-visible:before:shadow-focus-ring not-data-disabled:hover:bg-surface-hover-base not-data-disabled:hover:text-icon-main-base data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50"
 
 function ComboboxClear({
   className,
@@ -329,7 +332,7 @@ function ComboboxChipRemove({
       data-slot="combobox-chip-remove"
       data-component-item="combobox-chip-remove"
       className={cn(
-        "flex w-6 shrink-0 cursor-default touch-manipulation items-center justify-center self-stretch bg-surface-special-gray text-icon-special-gray outline-hidden [print-color-adjust:exact] in-data-[size=small]:w-5 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&>svg]:size-3.5 not-data-disabled:hover:bg-hover-base-surface-special-gray not-data-disabled:hover:text-text-main-strong focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed",
+        "flex w-6 shrink-0 cursor-interactive touch-manipulation items-center justify-center self-stretch bg-surface-special-gray text-icon-special-gray outline-hidden [print-color-adjust:exact] in-data-[size=small]:w-5 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&>svg]:size-3.5 not-data-disabled:hover:bg-hover-base-surface-special-gray not-data-disabled:hover:text-text-main-strong focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed",
         className
       )}
       {...props}
@@ -466,7 +469,7 @@ function ComboboxStatus({
 }
 
 const comboboxItemClass =
-  "group/item flex cursor-default touch-manipulation items-center gap-2 rounded-[calc(var(--corner-box-6)-2px)] p-1.5 text-14-regular text-text-main-base outline-hidden select-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&>svg]:mt-[calc((1lh-1rem)/2)] [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:self-start [&>svg]:text-icon-main-base not-data-disabled:data-highlighted:[&>svg]:text-text-main-strong not-data-disabled:data-highlighted:bg-surface-hover-base not-data-disabled:data-highlighted:text-text-main-strong data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-highlighted:bg-surface-hover-base forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight]"
+  "group/item flex cursor-interactive touch-manipulation items-center gap-2 rounded-[calc(var(--corner-box-6)-2px)] p-1.5 text-14-regular text-text-main-base outline-hidden select-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&>svg]:mt-[calc((1lh-1rem)/2)] [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:self-start [&>svg]:text-icon-main-base not-data-disabled:data-highlighted:[&>svg]:text-text-main-strong not-data-disabled:data-highlighted:bg-surface-hover-base not-data-disabled:data-highlighted:text-text-main-strong data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-highlighted:bg-surface-hover-base forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight]"
 
 function ComboboxItem({
   className,

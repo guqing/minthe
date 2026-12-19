@@ -41,7 +41,7 @@ describe("SiteConfigScreen", () => {
     )
 
     const preview = screen.getByRole("region", { name: "Live preview" })
-    expect(within(preview).getAllByText("Mintlify Starter Kit").length).toBeGreaterThan(0)
+    expect(within(preview).getAllByText("Minthe Starter Kit").length).toBeGreaterThan(0)
 
     const nameInput = screen.getByLabelText("Name")
     await user.clear(nameInput)
@@ -78,14 +78,14 @@ describe("SiteConfigScreen", () => {
 
     const preview = screen.getByRole("region", { name: "Live preview" })
     expect(
-      within(preview).queryByText("New: Mintlify Agent is now available.")
+      within(preview).queryByText("New: Minthe 1.0 is now available.")
     ).not.toBeInTheDocument()
 
     const bannerSwitch = screen.getByRole("switch", { name: "Show banner" })
     await user.click(bannerSwitch)
     expect(bannerSwitch).toHaveAttribute("aria-checked", "true")
     expect(
-      within(preview).getByText("New: Mintlify Agent is now available.")
+      within(preview).getByText("New: Minthe 1.0 is now available.")
     ).toBeInTheDocument()
 
     const messageInput = screen.getByLabelText("Banner message")
@@ -108,7 +108,7 @@ describe("SiteConfigScreen", () => {
     const source = screen.getByRole("region", {
       name: "Site configuration source",
     })
-    expect(source).toHaveTextContent('"name": "Mintlify Starter Kit"')
+    expect(source).toHaveTextContent('"name": "Minthe Starter Kit"')
     expect(screen.queryByLabelText("Name")).not.toBeInTheDocument()
 
     await user.click(screen.getByRole("button", { name: "Redirects" }))
@@ -131,7 +131,7 @@ describe("SiteConfigScreen", () => {
     expect(onChange).toHaveBeenCalledTimes(1)
     expect(onChange).toHaveBeenCalledWith(
       expect.objectContaining({
-        name: "Mintlify Starter Kit",
+        name: "Minthe Starter Kit",
         theme: "mint",
         showModeToggle: false,
       })

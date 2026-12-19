@@ -11,6 +11,7 @@ import {
   DrawerViewport,
 } from "@minthe/ui/drawer"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { MintheMark } from "@/components/minthe-mark"
 import { NavList } from "@/components/nav-list"
 import { SearchDialog } from "@/components/search-dialog"
 import type { NavGroup } from "@/content/docs-nav"
@@ -81,26 +82,7 @@ export function SiteHeader({
                 href="/docs"
                 className="relative flex size-8 items-center justify-center rounded-6 before:absolute before:-inset-x-2 before:-inset-y-3 focus-visible:shadow-focus-ring focus-visible:outline-hidden"
               >
-                <svg
-                  aria-hidden="true"
-                  fill="none"
-                  height="20"
-                  viewBox="0 0 16 16"
-                  width="20"
-                >
-                  <path
-                    d="M16 5.914V0.956C16 0.424 15.568 0 15.044 0H10.088C9.31 0 8.539 0.154 7.822 0.447C7.106 0.748 6.45 1.18 5.903 1.735L5.865 1.773C5.14 2.506 4.624 3.416 4.362 4.418C4.832 4.295 5.317 4.233 5.803 4.226C7.098 4.21 8.37 4.626 9.402 5.405C10.335 6.099 11.044 7.055 11.429 8.158C11.83 9.276 11.876 10.494 11.576 11.643C12.57 11.381 13.487 10.864 14.219 10.14L14.258 10.101C14.805 9.554 15.244 8.898 15.545 8.181C15.846 7.464 15.992 6.693 15.992 5.914H16Z"
-                    fill="var(--text-main-base)"
-                  />
-                  <path
-                    d="M4.215 5.831C4.222 4.31 4.829 2.85 5.896 1.76L1.773 5.885C1.758 5.9 1.742 5.908 1.727 5.923C0.721 6.922 0.114 8.258 0.015 9.672C-0.078 10.993 0.268 12.299 1.005 13.39C1.075 13.494 1.266 13.528 1.374 13.428L3.9 10.908C4.691 10.117 4.936 8.942 4.56 7.89C4.322 7.237 4.207 6.538 4.215 5.831Z"
-                    fill="var(--text-main-strong)"
-                  />
-                  <path
-                    d="M14.233 10.101C13.442 10.877 12.451 11.415 11.377 11.653C10.294 11.891 9.173 11.822 8.129 11.453C8.121 11.453 8.113 11.453 8.113 11.453C7.061 11.077 5.887 11.323 5.096 12.106L2.57 14.626C2.462 14.733 2.478 14.91 2.608 14.995C3.698 15.724 5.004 16.078 6.324 15.986C7.737 15.886 9.065 15.279 10.071 14.273L10.11 14.234L14.233 10.109V10.101Z"
-                    fill="var(--text-main-strong)"
-                  />
-                </svg>
+                <MintheMark className="flex h-5 items-center" />
               </Link>
             </div>
           </div>

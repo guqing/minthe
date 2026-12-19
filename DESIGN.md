@@ -1,6 +1,23 @@
 # Minthe Design System
 
-Mintlify **Mentha** 的设计系统实现。行为层是 Base UI 1.9.0；样式层是 Tailwind CSS v4 + 语义 token。公开 token 名称采用 shadcn 约定，Mentha 的原始 scale 只作为内部实现。
+**Minthe** 的设计系统实现。行为层是 Base UI 1.9.0；样式层是 Tailwind CSS v4 + 语义 token。公开 token 名称采用 shadcn 约定，原始 scale 只作为内部实现。
+
+
+## 标志
+
+标志是 Minthe 的双叶徽记，来自 Minthe 矢量包（`minthe-leaf-light.svg` / `minthe-leaf-dark.svg` / `minthe-logo-construction.svg`）：两片宽阔的薄荷叶沿中缝相接，左叶为翠绿渐变，右叶更亮，深色界面使用发光薄荷渐变。
+
+- 原始画布：`viewBox="110 290 620 450"`；叶形包围盒为 `x 148..687`、`y 340..681`（约 24 × 16 比例）。
+- 叶形路径：
+  - 左叶 `M164 340 H181 C294 340 382 397 414 480 C430 521 418 577 418 681 H340 C229 681 164 610 151 520 C148 501 148 476 148 455 V357 C148 347 154 340 164 340 Z`
+  - 右叶 `M414 480 C446 397 534 340 647 340 H671 C681 340 687 347 687 357 V455 C687 476 687 501 684 520 C671 610 606 681 495 681 H418 C418 577 398 521 414 480 Z`
+- 一片叶约 16px 高、两片合计 24px 宽；45° 辅助线、`r 12px` 外角、`r 8.6px` 叶脉半径与 `1.7px` 中缝构成构造标注。
+- 标志资源：
+  - `apps/docs/public/logo/light.svg`、`apps/docs/public/logo/dark.svg`：细长渐变标志，分别用于浅色与深色主题。
+  - `apps/docs/public/logo.svg`：浅色主题渐变标志。
+  - `apps/docs/app/icon.svg`：深绿圆角底 + 发光双叶的 favicon。
+  - `apps/docs/components/minthe-mark.tsx`：站点头部标记，按 `.dark` 切换明暗版本。
+  - `apps/docs/components/docs-footer.tsx`：按 24 × 16 网格、16:1 绘制的构造蓝图页脚（384 × 256px，与参考蓝图页脚同高），包含 45° 辅助线、构造圆、`r 12px` / `r 8.6px` 标注以及 `45° cuts`、`1.7px gap` 图例。
 
 ## Token 两层结构
 
@@ -9,7 +26,7 @@ Mintlify **Mentha** 的设计系统实现。行为层是 Base UI 1.9.0；样式�
 
 ### 颜色映射
 
-| shadcn token | Mentha 来源 | Light | Dark |
+| shadcn token | Minthe 原始 token | Light | Dark |
 | --- | --- | --- | --- |
 | `--background` | surface-main-surface-0 | `#F9F9F9` | `#191919` |
 | `--foreground` | text-main-strong | `#202020` | `#FFFFFF` |
@@ -47,14 +64,14 @@ Mintlify **Mentha** 的设计系统实现。行为层是 Base UI 1.9.0；样式�
 | `--success` / `--warning` / `--info` | alert 四组 | 生成 | 生成 |
 | `--selection` | surface-selection | brand 混色 | brand 混色 |
 
-- 暗色未实测的 rung 用 Radix gray 的 12 步亮度目标推导，再用 `reference/shots/*.dark.png` 校验。
+- 暗色 rung 按 12 步亮度目标推导，再用 `apps/parity` 的暗色基线校验。
 - 不允许组件直接写 hex；新增颜色先加 token，再加别名。
 
 ## 字体
 
 Inter + Paper Mono（`@fontsource-variable`）。
 
-| 类 | 对应 Mentha | 尺寸/行高 | 字重 |
+| 类 | Minthe token | 尺寸/行高 | 字重 |
 | --- | --- | --- | --- |
 | `text-title` | text-h1 | 32/44 | 600 |
 | `text-heading` | text-h2 | 24/32 | 600 |

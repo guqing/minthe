@@ -3,6 +3,7 @@
 import { Fragment, type ReactNode, type SVGProps } from "react"
 import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
 import { Button } from "@minthe/ui/button"
+import { Link } from "@minthe/ui/link"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,
@@ -166,9 +167,14 @@ export function IconsFoundation() {
       </Heading>
       <Prose>
         Minthe does not export an icon set. Use{" "}
-        <a href="https://centralicons.com" rel="noreferrer" target="_blank">
+        <Link
+          href="https://centralicons.com"
+          rel="noreferrer"
+          target="_blank"
+          iconRight
+        >
           Central Icons
-        </a>
+        </Link>
         , the set Minthe is designed with, in its round outlined variant. Stay on
         that one set so stroke weights match within a row.
       </Prose>

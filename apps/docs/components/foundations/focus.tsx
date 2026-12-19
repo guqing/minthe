@@ -125,16 +125,15 @@ export function FocusFoundation() {
 
       <Heading as="h2" id="when-it-shows">When it shows</Heading>
       <Prose>
-        Components show the ring for keyboard focus. Inputs and selects follow
-        the same rule; add a plain <InlineCode>focus:</InlineCode> class only
-        when a field should also show the ring after a click.
+        Buttons, tabs, switches, and links show the ring only for keyboard
+        focus. Text fields show it on any focus, because typing goes there.
       </Prose>
       <TextTable
         head={["Variant", "Use"]}
         rows={[
-          ["focus-visible:", "Buttons, tabs, switches, links, inputs, and selects"],
-          ["focus:", "Add it yourself when a click shows the ring"],
-          ["aria-invalid:", "Invalid fields keep a destructive ring, focused or not"],
+          ["focus-visible:", "Buttons, tabs, switches, and links"],
+          ["focus:", "Text fields"],
+          ["data-invalid:", "Invalid fields keep a red ring, focused or not"],
         ]}
       />
 

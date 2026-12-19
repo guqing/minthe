@@ -166,7 +166,7 @@ export default defineComponentDoc({
           type: "\"start\" | \"center\" | \"end\"",
           default: "\"start\"",
           required: false,
-          description: "Mentha default; Base UI's is `\"center\"`.",
+          description: "Minthe default; Base UI's is `\"center\"`.",
         },
       ],
     },

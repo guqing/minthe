@@ -39,6 +39,7 @@ export function PreviewCard({
     >
       <figure
         data-slot="preview"
+        data-stage=""
         aria-label={ariaLabel ?? (title ? `${title} demo` : "Component preview")}
         className={cn(
           previewFigureClass,

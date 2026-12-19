@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 import { cn } from "@/lib/cn"
 
@@ -485,8 +487,10 @@ function ChartTooltip({
   rows,
   footer,
   style,
+  elementRef,
 }: {
   open: boolean
+  elementRef?: React.Ref<HTMLDivElement>
   rows: {
     label: string
     value: string
@@ -499,6 +503,7 @@ function ChartTooltip({
 }) {
   return (
     <div
+      ref={elementRef}
       aria-hidden="true"
       data-component-item="chart-tooltip"
       data-open={open ? "" : undefined}
@@ -561,35 +566,109 @@ function ChartTooltip({
 }
 
 function useHoverState() {
-  const [hover, setHover] = React.useState<{
-    index: number
-    x: number
-    y: number
-    width: number
-  } | null>(null)
+  const [hover, setHover] = React.useState<{ index: number } | null>(null)
   return { hover, setHover }
 }
 
-function tooltipStyle(
-  hover: { x: number; y: number; width: number } | null,
-  rowCount: number
-) {
-  if (!hover) return { style: undefined, open: false }
-  const tooltipHeight = 8 + rowCount * 24 + 30
-  const left = Math.min(
-    Math.max(0, hover.x + 12),
-    Math.max(0, hover.width - 230)
-  )
-  const top = Math.max(0, Math.min(PLOT_HEIGHT - tooltipHeight, hover.y - tooltipHeight / 2))
-  return {
-    style: { left: 0, transform: `translate(${left}px, ${top}px)` } as React.CSSProperties,
-    open: true,
+function positionChartTooltip(
+  container: HTMLDivElement | null,
+  band: HTMLDivElement | null,
+  tooltip: HTMLDivElement | null,
+  state: {
+    count: number
+    index: number | null
+    plotHeight: number
+    tooltipOffset: number
+    tooltipWidth: number
   }
+) {
+  if (!container || state.index === null) return
+  const width = container.offsetWidth
+  const height = container.offsetHeight || state.plotHeight
+  const unit = width / Math.max(1, state.count)
+  if (band) {
+    band.style.width = `${unit}px`
+    band.style.transform = `translateX(${Math.round(unit * state.index)}px)`
+  }
+  if (!tooltip) return
+  const tipWidth = tooltip.offsetWidth === 0 ? state.tooltipWidth : tooltip.offsetWidth
+  const tipHeight = tooltip.offsetHeight
+  const center = unit * state.index + unit / 2
+  let left = center + state.tooltipOffset
+  if (left + tipWidth > width) left = center - state.tooltipOffset - tipWidth
+  left = Math.min(Math.max(left, 0), Math.max(0, width - tipWidth))
+  tooltip.style.transform = `translate(${Math.round(left)}px, ${Math.round((height - tipHeight) / 2)}px)`
+}
+
+function useChartTooltipPosition({
+  count,
+  plotHeight = PLOT_HEIGHT,
+  hover,
+  plotRef,
+  bandRef,
+  tooltipRef,
+}: {
+  count: number
+  plotHeight?: number
+  hover: { index: number } | null
+  plotRef: React.RefObject<HTMLDivElement | null>
+  bandRef: React.RefObject<HTMLDivElement | null>
+  tooltipRef: React.RefObject<HTMLDivElement | null>
+}) {
+  const stateRef = React.useRef({
+    count,
+    index: hover?.index ?? null,
+    plotHeight,
+    tooltipOffset: 12,
+    tooltipWidth: 230,
+  })
+  stateRef.current = {
+    count,
+    index: hover?.index ?? null,
+    plotHeight,
+    tooltipOffset: 12,
+    tooltipWidth: 230,
+  }
+  React.useLayoutEffect(() => {
+    positionChartTooltip(
+      plotRef.current,
+      bandRef.current,
+      tooltipRef.current,
+      stateRef.current
+    )
+  })
+  const open = hover !== null
+  React.useEffect(() => {
+    if (!open) return
+    const container = plotRef.current
+    if (!container) return
+    const observer = new ResizeObserver(() => {
+      positionChartTooltip(
+        plotRef.current,
+        bandRef.current,
+        tooltipRef.current,
+        stateRef.current
+      )
+    })
+    observer.observe(container)
+    if (tooltipRef.current) observer.observe(tooltipRef.current)
+    return () => observer.disconnect()
+  }, [open, plotRef, bandRef, tooltipRef])
 }
 
 function ChartBars({ className, ...props }: React.ComponentProps<"div">) {
   const ctx = useChart()
   const { hover, setHover } = useHoverState()
+  const plotRef = React.useRef<HTMLDivElement | null>(null)
+  const bandRef = React.useRef<HTMLDivElement | null>(null)
+  const tooltipRef = React.useRef<HTMLDivElement | null>(null)
+  useChartTooltipPosition({
+    count: ctx.data.length,
+    hover,
+    plotRef,
+    bandRef,
+    tooltipRef,
+  })
 
   if (ctx.loading) {
     return (
@@ -631,7 +710,6 @@ function ChartBars({ className, ...props }: React.ComponentProps<"div">) {
       : 0
   )
   const hoveredPercents = percentSplit(hoveredValues)
-  const tooltip = tooltipStyle(hover, ctx.ranked.length)
 
   return (
     <div
@@ -643,32 +721,25 @@ function ChartBars({ className, ...props }: React.ComponentProps<"div">) {
         <YAxis ticks={ticks} labels={tickLabels} />
         <div className="@container min-w-0 flex-1">
           <div
+            ref={plotRef}
             data-component-item="chart-plot"
             style={{ height: PLOT_HEIGHT }}
             className="relative"
             onPointerMove={(event) => {
               const rect = event.currentTarget.getBoundingClientRect()
-              const x = event.clientX - rect.left
-              const y = event.clientY - rect.top
+              const unit = rect.width / ctx.data.length
               const index = Math.min(
                 ctx.data.length - 1,
-                Math.max(0, Math.floor((x / rect.width) * ctx.data.length))
+                Math.max(0, Math.floor((event.clientX - rect.left) / unit))
               )
-              setHover({ index, x, y, width: rect.width })
+              setHover({ index })
             }}
             onPointerLeave={() => setHover(null)}
           >
             <div
+              ref={bandRef}
               aria-hidden="true"
-              style={
-                hover
-                  ? {
-                      left: 0,
-                      width: `${100 / ctx.data.length}%`,
-                      transform: `translateX(${hover.index * 100}%)`,
-                    }
-                  : { left: 0 }
-              }
+              style={{ left: 0 }}
               className={cn(
                 "pointer-events-none absolute inset-y-0 bg-surface-hover-base [print-color-adjust:exact] forced-colors:border-x forced-colors:border-[Highlight] forced-colors:bg-transparent",
                 !hover && "hidden"
@@ -720,8 +791,9 @@ function ChartBars({ className, ...props }: React.ComponentProps<"div">) {
               })}
             </div>
             <ChartTooltip
-              open={tooltip.open}
-              style={tooltip.style}
+              elementRef={tooltipRef}
+              open={hover !== null}
+              style={{ left: 0 }}
               footer={hoveredDatum ? formatTableCellDate(hoveredDatum.date) : ""}
               rows={ctx.ranked
                 .slice()
@@ -743,7 +815,7 @@ function ChartBars({ className, ...props }: React.ComponentProps<"div">) {
         </div>
       </div>
       <HiddenTable
-        caption="Chart data"
+        caption="Stacked bar chart data"
         head={["Date", ...ctx.ranked.map((item) => item.label)]}
         rows={ctx.data.map((datum) => [
           formatTableCellDate(datum.date),
@@ -759,6 +831,16 @@ function ChartBars({ className, ...props }: React.ComponentProps<"div">) {
 function ChartLines({ className, ...props }: React.ComponentProps<"div">) {
   const ctx = useChart()
   const { hover, setHover } = useHoverState()
+  const plotRef = React.useRef<HTMLDivElement | null>(null)
+  const bandRef = React.useRef<HTMLDivElement | null>(null)
+  const tooltipRef = React.useRef<HTMLDivElement | null>(null)
+  useChartTooltipPosition({
+    count: ctx.data.length,
+    hover,
+    plotRef,
+    bandRef,
+    tooltipRef,
+  })
 
   if (ctx.loading) {
     return (
@@ -800,7 +882,6 @@ function ChartLines({ className, ...props }: React.ComponentProps<"div">) {
       : 0
   )
   const hoveredPercents = percentSplit(hoveredValues)
-  const tooltip = tooltipStyle(hover, ctx.ranked.length)
 
   return (
     <div
@@ -812,32 +893,25 @@ function ChartLines({ className, ...props }: React.ComponentProps<"div">) {
         <YAxis ticks={ticks} labels={tickLabels} />
         <div className="@container min-w-0 flex-1">
           <div
+            ref={plotRef}
             data-component-item="chart-plot"
             style={{ height: PLOT_HEIGHT }}
             className="relative"
             onPointerMove={(event) => {
               const rect = event.currentTarget.getBoundingClientRect()
-              const x = event.clientX - rect.left
-              const y = event.clientY - rect.top
+              const unit = rect.width / ctx.data.length
               const index = Math.min(
                 ctx.data.length - 1,
-                Math.max(0, Math.floor((x / rect.width) * ctx.data.length))
+                Math.max(0, Math.floor((event.clientX - rect.left) / unit))
               )
-              setHover({ index, x, y, width: rect.width })
+              setHover({ index })
             }}
             onPointerLeave={() => setHover(null)}
           >
             <div
+              ref={bandRef}
               aria-hidden="true"
-              style={
-                hover
-                  ? {
-                      left: 0,
-                      width: `${100 / ctx.data.length}%`,
-                      transform: `translateX(${hover.index * 100}%)`,
-                    }
-                  : { left: 0 }
-              }
+              style={{ left: 0 }}
               className={cn(
                 "pointer-events-none absolute inset-y-0 bg-surface-hover-base [print-color-adjust:exact] forced-colors:border-x forced-colors:border-[Highlight] forced-colors:bg-transparent",
                 !hover && "hidden"
@@ -886,8 +960,9 @@ function ChartLines({ className, ...props }: React.ComponentProps<"div">) {
               </svg>
             </div>
             <ChartTooltip
-              open={tooltip.open}
-              style={tooltip.style}
+              elementRef={tooltipRef}
+              open={hover !== null}
+              style={{ left: 0 }}
               footer={hoveredDatum ? formatTableCellDate(hoveredDatum.date) : ""}
               rows={ctx.ranked
                 .slice()
@@ -1126,7 +1201,17 @@ function ChartFunnel({
 }: React.ComponentProps<"div"> & { "aria-label": string }) {
   const ctx = useChart()
   const { hover, setHover } = useHoverState()
+  const plotRef = React.useRef<HTMLDivElement | null>(null)
+  const bandRef = React.useRef<HTMLDivElement | null>(null)
+  const tooltipRef = React.useRef<HTMLDivElement | null>(null)
   const stages = ctx.stages
+  useChartTooltipPosition({
+    count: stages.length,
+    hover,
+    plotRef,
+    bandRef,
+    tooltipRef,
+  })
   const color = COLOR_NAMES[ctx.paletteIndex] ?? "gray"
 
   if (ctx.loading) {
@@ -1188,7 +1273,6 @@ function ChartFunnel({
         },
       ]
     : []
-  const tooltip = tooltipStyle(hover, tooltipRows.length)
   const legendStepLabel = (index: number) => index + 1
 
   return (
@@ -1199,32 +1283,25 @@ function ChartFunnel({
     >
       <div className="p-4">
         <div
+          ref={plotRef}
           data-component-item="chart-plot"
           style={{ height: PLOT_HEIGHT }}
           className="relative"
           onPointerMove={(event) => {
             const rect = event.currentTarget.getBoundingClientRect()
-            const x = event.clientX - rect.left
-            const y = event.clientY - rect.top
+            const unit = rect.width / stages.length
             const index = Math.min(
               stages.length - 1,
-              Math.max(0, Math.floor((x / rect.width) * stages.length))
+              Math.max(0, Math.floor((event.clientX - rect.left) / unit))
             )
-            setHover({ index, x, y, width: rect.width })
+            setHover({ index })
           }}
           onPointerLeave={() => setHover(null)}
         >
           <div
+            ref={bandRef}
             aria-hidden="true"
-            style={
-              hover
-                ? {
-                    left: 0,
-                    width: `${100 / stages.length}%`,
-                    transform: `translateX(${hover.index * 100}%)`,
-                  }
-                : { left: 0 }
-            }
+            style={{ left: 0 }}
             className={cn(
               "pointer-events-none absolute inset-y-0 bg-surface-hover-base [print-color-adjust:exact] forced-colors:border-x forced-colors:border-[Highlight] forced-colors:bg-transparent",
               !hover && "hidden"
@@ -1285,8 +1362,9 @@ function ChartFunnel({
               })}
             </svg>
           <ChartTooltip
-            open={tooltip.open}
-            style={tooltip.style}
+            elementRef={tooltipRef}
+            open={hover !== null}
+            style={{ left: 0 }}
             footer={hoveredStage?.label ?? ""}
             rows={tooltipRows}
           />
@@ -1492,7 +1570,7 @@ function ChartSankey({
       source.label,
       target.label,
       formatCompact(link.value),
-      `${share} %`,
+      `${share}%`,
     ]
   })
 

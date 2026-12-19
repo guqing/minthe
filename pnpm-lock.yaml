@@ -308,6 +308,9 @@ importers:
       tailwind-merge:
         specifier: 'catalog:'
         version: 3.7.3
+      tailwindcss:
+        specifier: 'catalog:'
+        version: 4.1.12
     devDependencies:
       '@testing-library/jest-dom':
         specifier: 'catalog:'

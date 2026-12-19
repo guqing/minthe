@@ -42,7 +42,7 @@ export default defineComponentDoc({
       code: exampleSources["checkbox/settings"],
     },
   ],
-  anatomy: "import { Checkbox } from \"@mintlify/mentha/checkbox\";\n\n<Checkbox.Field name=\"updates\">\n  <Checkbox.Root defaultChecked>\n    <Checkbox.Indicator />\n  </Checkbox.Root>\n  <Checkbox.Content>\n    <Checkbox.Header>\n      <Checkbox.Label>Product updates</Checkbox.Label>\n      <Checkbox.Hint>(Optional)</Checkbox.Hint>\n      <Tooltip.Info>Changes go live as soon as you save.</Tooltip.Info>\n    </Checkbox.Header>\n    <Checkbox.Description>\n      Updates will affect your live site.\n    </Checkbox.Description>\n  </Checkbox.Content>\n</Checkbox.Field>;",
+  anatomy: "import { Checkbox } from \"@minthe/ui/checkbox\";\n\n<Checkbox.Field name=\"updates\">\n  <Checkbox.Root defaultChecked>\n    <Checkbox.Indicator />\n  </Checkbox.Root>\n  <Checkbox.Content>\n    <Checkbox.Header>\n      <Checkbox.Label>Product updates</Checkbox.Label>\n      <Checkbox.Hint>(Optional)</Checkbox.Hint>\n      <Tooltip.Info>Changes go live as soon as you save.</Tooltip.Info>\n    </Checkbox.Header>\n    <Checkbox.Description>\n      Updates will affect your live site.\n    </Checkbox.Description>\n  </Checkbox.Content>\n</Checkbox.Field>;",
   props: [
   {
     "part": "Root",
@@ -94,7 +94,7 @@ export default defineComponentDoc({
       {
         "name": "nativeButton, render",
         "type": "Base UI",
-        "description": "Set by Mentha. Do not override."
+        "description": "Set by Minthe. Do not override."
       }
     ]
   },

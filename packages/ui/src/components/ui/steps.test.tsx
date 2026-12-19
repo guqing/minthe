@@ -74,6 +74,6 @@ describe("Steps", () => {
     const list = screen.getByRole("list")
     expect(list).toHaveAttribute("data-variant", "divided")
     expect(list).toHaveAttribute("start", "4")
-    expect(list).toHaveStyle({ counterReset: "mentha-steps 3" })
+    expect(list).toHaveStyle({ counterReset: "minthe-steps 3" })
   })
 })

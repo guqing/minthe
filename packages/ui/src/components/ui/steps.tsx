@@ -23,7 +23,7 @@ const rootBase =
   "m-0 flex min-w-0 list-none flex-col p-0 [--steps-text-line:1lh] [print-color-adjust:exact] not-in-[.folium]:text-15-regular"
 
 const timelineBase =
-  "[--steps-content-end:1.75rem] [--steps-divider:transparent] [--steps-item-bg:transparent] [--steps-item-gap:1rem] [--steps-item-padding:0px] [--steps-item-radius:0px] [--steps-line-color:var(--stroke-main-base)] in-data-[component-item=alert]:[--steps-line-color:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--steps-line-color:var(--stroke-main-strong)] [--steps-line:block] [--steps-rail-end:0.625rem] [--steps-symbol-justify:center] [--steps-dot-bg:transparent] [--steps-dot-size:auto] [--steps-icon-color:var(--icon-main-base)] [--steps-number:counter(mentha-steps)] [--steps-symbol-bg:var(--surface-special-gray)] [--steps-symbol-color:var(--text-special-gray)] [--steps-symbol-radius:var(--corner-3)] [--steps-line-style:solid]"
+  "[--steps-content-end:1.75rem] [--steps-divider:transparent] [--steps-item-bg:transparent] [--steps-item-gap:1rem] [--steps-item-padding:0px] [--steps-item-radius:0px] [--steps-line-color:var(--stroke-main-base)] in-data-[component-item=alert]:[--steps-line-color:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--steps-line-color:var(--stroke-main-strong)] [--steps-line:block] [--steps-rail-end:0.625rem] [--steps-symbol-justify:center] [--steps-dot-bg:transparent] [--steps-dot-size:auto] [--steps-icon-color:var(--icon-main-base)] [--steps-number:counter(minthe-steps)] [--steps-symbol-bg:var(--surface-special-gray)] [--steps-symbol-color:var(--text-special-gray)] [--steps-symbol-radius:var(--corner-3)] [--steps-line-style:solid]"
 
 const markerVariant: Record<StepsMarkerVariant, string> = {
   box: "",
@@ -34,7 +34,7 @@ const markerVariant: Record<StepsMarkerVariant, string> = {
 }
 
 const dividedBase =
-  "gap-[calc(1.25rem+1px)] [--steps-content-end:0px] [--steps-divider:var(--stroke-main-base)] in-data-[component-item=alert]:[--steps-divider:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--steps-divider:var(--stroke-main-strong)] [--steps-dot-bg:transparent] [--steps-dot-size:auto] [--steps-icon-color:var(--icon-main-weak)] [--steps-item-gap:0.5rem] [--steps-item-padding:1rem] [--steps-item-radius:var(--corner-box-8)] [--steps-line:none] [--steps-number:counter(mentha-steps,decimal-leading-zero)] [--steps-rail-end:0px] [--steps-symbol-bg:transparent] [--steps-symbol-color:var(--text-main-weak)] [--steps-symbol-justify:flex-start] [--steps-symbol-radius:0px] forced-colors:[--steps-divider:CanvasText] [--steps-item-bg:transparent]"
+  "gap-[calc(1.25rem+1px)] [--steps-content-end:0px] [--steps-divider:var(--stroke-main-base)] in-data-[component-item=alert]:[--steps-divider:var(--alert-stroke-strong,var(--stroke-main-strong))] in-data-[component-item=frame-content]:[--steps-divider:var(--stroke-main-strong)] [--steps-dot-bg:transparent] [--steps-dot-size:auto] [--steps-icon-color:var(--icon-main-weak)] [--steps-item-gap:0.5rem] [--steps-item-padding:1rem] [--steps-item-radius:var(--corner-box-8)] [--steps-line:none] [--steps-number:counter(minthe-steps,decimal-leading-zero)] [--steps-rail-end:0px] [--steps-symbol-bg:transparent] [--steps-symbol-color:var(--text-main-weak)] [--steps-symbol-justify:flex-start] [--steps-symbol-radius:0px] forced-colors:[--steps-divider:CanvasText] [--steps-item-bg:transparent]"
 
 export interface StepsProps extends Omit<React.ComponentProps<"ol">, "start"> {
   variant?: StepsVariant
@@ -66,7 +66,7 @@ function Steps({
         role="list"
         start={start}
         style={{
-          counterReset: `mentha-steps ${start - 1}`,
+          counterReset: `minthe-steps ${start - 1}`,
           ...style,
         }}
         className={cn(
@@ -97,7 +97,7 @@ function StepsItem({ className, children, ...props }: StepsItemProps) {
       data-slot="steps-item"
       data-component-item="steps-item"
       className={cn(
-        "relative m-0 flex min-w-0 gap-(--steps-item-gap) rounded-(--steps-item-radius) bg-(--steps-item-bg) p-(--steps-item-padding) [counter-increment:mentha-steps] before:pointer-events-none before:absolute before:inset-x-0 before:-top-2.75 before:h-px before:bg-(--steps-divider) first:before:hidden",
+        "relative m-0 flex min-w-0 gap-(--steps-item-gap) rounded-(--steps-item-radius) bg-(--steps-item-bg) p-(--steps-item-padding) [counter-increment:minthe-steps] before:pointer-events-none before:absolute before:inset-x-0 before:-top-2.75 before:h-px before:bg-(--steps-divider) first:before:hidden",
         className
       )}
       {...rest}

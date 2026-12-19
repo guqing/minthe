@@ -33,7 +33,7 @@ beforeEach(() => {
   })
 })
 
-const prompt = "Publish my docs.\n\nUse the Mintlify components."
+const prompt = "Publish my docs.\n\nUse the Minthe components."
 
 function Demo({
   value = prompt,
@@ -109,7 +109,7 @@ describe("Prompt", () => {
     )
     expect(
       container.querySelector('[data-component-item="prompt-text"]')
-    ).toHaveTextContent("Publish my docs. Use the Mintlify components.")
+    ).toHaveTextContent("Publish my docs. Use the Minthe components.")
     expect(screen.getByRole("button", { name: /Show all 3 lines/ }))
       .toHaveAttribute("aria-expanded", "false")
   })
@@ -121,7 +121,7 @@ describe("Prompt", () => {
 
     await user.click(screen.getByRole("button", { name: "Copy prompt" }))
     await waitFor(() => expect(onCopy).toHaveBeenCalledWith({
-      text: "Publish my docs.\n\nUse the Mintlify components.",
+      text: "Publish my docs.\n\nUse the Minthe components.",
       source: "copy",
     }))
     expect(
@@ -152,14 +152,14 @@ describe("Prompt", () => {
     })
     expect(claude).toHaveAttribute(
       "href",
-      "https://claude.ai/new?q=Publish%20my%20docs.%0A%0AUse%20the%20Mintlify%20components."
+      "https://claude.ai/new?q=Publish%20my%20docs.%0A%0AUse%20the%20Minthe%20components."
     )
     expect(claude).toHaveAttribute("target", "_blank")
     await user.click(claude)
     await waitFor(() =>
       expect(onOpen).toHaveBeenCalledWith({
         provider: "claude",
-        href: "https://claude.ai/new?q=Publish%20my%20docs.%0A%0AUse%20the%20Mintlify%20components.",
+        href: "https://claude.ai/new?q=Publish%20my%20docs.%0A%0AUse%20the%20Minthe%20components.",
         prefilled: true,
       })
     )

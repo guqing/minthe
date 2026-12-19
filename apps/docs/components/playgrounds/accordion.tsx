@@ -21,7 +21,7 @@ import { PlaygroundPanel } from "@/components/playground/playground-panel"
 const ITEMS = [
   {
     answer:
-      "Yes. Mintlify creates a private repository for you, and you can connect one later.",
+      "Yes. You can connect a private repository at any time.",
     question: "Can I skip connecting a Git provider?",
     value: "git",
   },
@@ -231,7 +231,7 @@ function buildCode({
     "        <AccordionTitle>Can I skip connecting a Git provider?</AccordionTitle>",
     "      </AccordionTrigger>",
     "    </AccordionHeader>",
-    "    <AccordionPanel>Yes. Mintlify creates a private repository for you.</AccordionPanel>",
+    "    <AccordionPanel>Yes. You can connect a private repository at any time.</AccordionPanel>",
     "  </AccordionItem>",
     "</Accordion>",
   ].join("\n")

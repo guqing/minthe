@@ -46,7 +46,7 @@ export default defineComponentDoc({
         {
           name: "swipeDirection",
           type: "\"up\" | \"down\" | \"left\" | \"right\"",
-          description: "Mentha default: `\"down\"` below 640px, the inline-end side (`\"right\"` , or `\"left\"` in RTL) from 640px up. Leave it: Popup transforms assume those edges. The server render assumes desktop, so do not read it before mount.",
+          description: "Minthe default: `\"down\"` below 640px, the inline-end side (`\"right\"` , or `\"left\"` in RTL) from 640px up. Leave it: Popup transforms assume those edges. The server render assumes desktop, so do not read it before mount.",
         },
         {
           name: "open, defaultOpen",
@@ -68,7 +68,7 @@ export default defineComponentDoc({
           name: "modal",
           type: "true | false | \"trap-focus\"",
           default: "Default true",
-          description: "Mentha does not style the non-modal mode.",
+          description: "Minthe does not style the non-modal mode.",
         },
         {
           name: "disablePointerDismissal",
@@ -168,7 +168,7 @@ export default defineComponentDoc({
     "Put scrolling content inside `Drawer.Content` only. Do not wrap it in another overflow container; Header and Footer never scroll.",
     "A parent Drawer recedes only for a child Drawer, so `data-no-stack` matters only there. A child Dialog or AlertDialog under a `modal={false}` drawer covers the whole viewport.",
     "On desktop, Header, Content, and Footer carry `data-base-ui-swipe-ignore`, so selecting text never starts a dismiss swipe. Below 640px only Content keeps it, so the sheet swipes from the handle, Header, and Footer. Add the attribute to your own element only when it must never start a swipe.",
-    "RTL needs a Base UI `DirectionProvider` around the app (see [setup.md](https://www.mintlify.design/agents/setup.md)).",
+    "RTL needs a Base UI `DirectionProvider` around the app (see the [Install guide](/docs/get-started/install.md)).",
   ],
   patterns: [
     {

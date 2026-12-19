@@ -8,6 +8,7 @@ import { cn } from "@/lib/cn"
 import {
   FieldDescriptionPart,
   FieldErrorPart,
+  FieldInvalidProvider,
   SquareInfo,
   fieldHeaderClass,
   fieldLabelClass,
@@ -59,7 +60,9 @@ function SelectField({
       className={cn(fieldRootClass, className)}
       {...props}
     >
-      {children}
+      <FieldInvalidProvider invalid={props.invalid}>
+        {children}
+      </FieldInvalidProvider>
     </FieldPrimitive.Root>
     </SelectFieldContext.Provider>
   )
@@ -143,7 +146,7 @@ function hasChildOfType(
 }
 
 const selectTriggerClass =
-  "group/trigger relative flex w-full min-w-0 cursor-default touch-manipulation items-center gap-1.5 rounded-6 px-2 py-1.5 text-14-regular text-text-main-strong outline-hidden select-none [print-color-adjust:exact] data-[size=small]:py-1 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 after:pointer-events-none after:absolute after:inset-0 after:rounded-6 after:shadow-weak forced-colors:border [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-icon-main-weak not-data-disabled:not-data-readonly:hover:bg-hover-base-surface-main-surface-1 data-popup-open:bg-hover-base-surface-main-surface-1 not-data-invalid:focus-visible:after:shadow-weak-focus not-data-disabled:data-invalid:focus-visible:after:shadow-weak-focus not-data-disabled:data-invalid:after:shadow-weak-destructive forced-colors:not-data-disabled:data-invalid:border-2 data-readonly:cursor-default data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50"
+  "group/trigger relative flex w-full min-w-0 cursor-interactive touch-manipulation items-center gap-1.5 rounded-6 px-2 py-1.5 text-14-regular text-text-main-strong outline-hidden select-none [print-color-adjust:exact] data-[size=small]:py-1 forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 after:pointer-events-none after:absolute after:inset-0 after:rounded-6 after:shadow-weak forced-colors:border [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-icon-main-weak not-data-disabled:not-data-readonly:hover:bg-hover-base-surface-main-surface-1 data-popup-open:bg-hover-base-surface-main-surface-1 not-data-invalid:focus-visible:after:shadow-weak-focus not-data-disabled:data-invalid:focus-visible:after:shadow-weak-focus not-data-disabled:data-invalid:after:shadow-weak-destructive forced-colors:not-data-disabled:data-invalid:border-2 data-readonly:cursor-default data-disabled:cursor-not-allowed not-in-data-disabled:data-disabled:opacity-50"
 
 function SelectTrigger({
   className,
@@ -325,7 +328,7 @@ function SelectGroupLabel({
 }
 
 const selectItemClass =
-  "group/item flex cursor-default touch-manipulation items-center gap-2 rounded-[calc(var(--corner-box-6)-2px)] p-1.5 text-14-regular text-text-main-base outline-hidden select-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&>svg]:mt-[calc((1lh-1rem)/2)] [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:self-start [&>svg]:text-icon-main-base not-data-disabled:data-highlighted:[&>svg]:text-text-main-strong not-data-disabled:data-highlighted:bg-surface-hover-base not-data-disabled:data-highlighted:text-text-main-strong data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-highlighted:bg-surface-hover-base forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight]"
+  "group/item flex cursor-interactive touch-manipulation items-center gap-2 rounded-[calc(var(--corner-box-6)-2px)] p-1.5 text-14-regular text-text-main-base outline-hidden select-none forced-colors:outline-0 forced-colors:outline-solid forced-colors:focus-visible:outline-2 [&>svg]:mt-[calc((1lh-1rem)/2)] [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:self-start [&>svg]:text-icon-main-base not-data-disabled:data-highlighted:[&>svg]:text-text-main-strong not-data-disabled:data-highlighted:bg-surface-hover-base not-data-disabled:data-highlighted:text-text-main-strong data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:data-highlighted:bg-surface-hover-base forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:-outline-offset-2 forced-colors:data-highlighted:outline-[Highlight]"
 
 function SelectItem({
   className,

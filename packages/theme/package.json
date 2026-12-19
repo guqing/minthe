@@ -1,10 +1,14 @@
 {
   "name": "@minthe/theme",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "type": "module",
   "files": [
-    "src"
+    "dist",
+    "src/index.css",
+    "src/theme.css",
+    "src/tokens.css",
+    "src/fonts.css",
+    "src/selection.css"
   ],
   "exports": {
     ".": {
@@ -15,11 +19,13 @@
     "./theme.css": "./src/theme.css",
     "./tokens.css": "./src/tokens.css",
     "./fonts.css": "./src/fonts.css",
-    "./theming": "./src/theming.ts"
+    "./theming": "./src/theming.ts",
+    "./selection.css": "./src/selection.css"
   },
   "scripts": {
     "type-check": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build": "node ../../scripts/build-packages.mjs theme"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
@@ -31,5 +37,24 @@
     "@types/culori": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      ".": {
+        "style": "./src/index.css",
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./index.css": "./src/index.css",
+      "./theme.css": "./src/theme.css",
+      "./tokens.css": "./src/tokens.css",
+      "./fonts.css": "./src/fonts.css",
+      "./selection.css": "./src/selection.css",
+      "./theming": {
+        "types": "./dist/theming.d.ts",
+        "default": "./dist/theming.js"
+      }
+    }
   }
 }

@@ -1,8 +1,8 @@
 export const introductionDescription =
-  "Minthe is a Mintlify-style design system for shadcn: the React components, tokens, and guidelines that power its apps and docs."
+  "Minthe is a Minthe-style design system for shadcn: the React components, tokens, and guidelines that power its apps and docs."
 
 export const installDescription =
-  "The shadcn registry, one CSS import, and a few lines in your root layout."
+  "One package, one line of CSS, and a few lines in your root layout."
 
 export const howItWorksDescription =
   "Layout stays yours, the brand comes from a theme, agents follow the same rules, and you ship only what you import."
@@ -11,10 +11,10 @@ export const componentsIndexDescription =
   "Every component, with its playground, examples, props, and className contract."
 
 export const forAgentsDescription =
-  "Minthe provides repository rules, a lint plugin, and plain-Markdown docs, so an agent builds UI by the same rules you do."
+  "Minthe publishes its docs as Markdown and ships an ESLint plugin, so agents can read the same rules you follow and check their UI work."
 
 export const changelogDescription =
-  "Minthe 从 Phase 0 到 Phase 4 和 docs platform 的阶段里程碑：token 基础、核心控件、浮层与选择器、内容与媒体组件、registry 与工具链、agent 文档。"
+  "Minthe 从 Phase 0 到 Phase 4 和 docs platform 的阶段里程碑：token 基础、核心控件、浮层与选择器、内容与媒体组件、registry 与工具链、文档与 ESLint 插件。"
 
 export const registryDescription =
   "Minthe 通过 shadcn registry 分发。消费方只安装用到的组件；源码落在自己的 components/ui 和 lib 里。"
@@ -183,7 +183,7 @@ export const changelogEntries: ChangelogEntryData[] = [
     body: [
       "基于 Base UI 实现 Select、Combobox、Menu、Context menu、Alert dialog 和 Drawer。",
       "新增 Toast、Number input、OTP input、Color picker、Date picker 和 Date range picker。",
-      "浮层统一使用 Mentha 阴影、焦点环和 flat shadcn parts，并保留 eventDetails。",
+      "浮层统一使用 Minthe 阴影、焦点环和 flat shadcn parts，并保留 eventDetails。",
     ],
   },
   {
@@ -194,7 +194,7 @@ export const changelogEntries: ChangelogEntryData[] = [
     body: [
       "实现 Button、Badge、Kbd、Input、Textarea、Field、Label、Checkbox、Radio、Switch、Segmented control、Spinner、Skeleton、Separator 和 Scroll area。",
       "提供 Dialog、Popover、Tooltip、Tabs、Tree 和 Command 等基础交互组件，以及按钮 loading 状态。",
-      "搭建 Mentha 风格 docs shell、组件预览和 rich component docs。",
+      "搭建 Minthe 风格 docs shell、组件预览和 rich component docs。",
     ],
   },
   {
@@ -203,7 +203,7 @@ export const changelogEntries: ChangelogEntryData[] = [
     dateLabel: "2026-12-17",
     title: "Design system foundation",
     body: [
-      "建立 Mentha 原始 scale 与 shadcn 语义 token 的两层结构，覆盖 light/dark 颜色、圆角、阴影、Inter 和 Paper Mono 字体。",
+      "建立 Minthe 原始 scale 与 shadcn 语义 token 的两层结构，覆盖 light/dark 颜色、圆角、阴影、Inter 和 Paper Mono 字体。",
       "确定 Base UI 行为层、Tailwind CSS v4 样式层和 className 只做布局的约定。",
       "写入 AGENTS.md、DESIGN.md 和基础 docs 结构，作为后续组件的 Definition of Done。",
     ],

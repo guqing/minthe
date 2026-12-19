@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn"
 import {
   FieldDescriptionPart,
   FieldErrorPart,
+  FieldInvalidProvider,
   SquareInfo,
   fieldHeaderClass,
   fieldLabelClass,
@@ -18,6 +19,7 @@ export type TextareaSurface = 1 | 2
 function TextareaRoot({
   className,
   disabled = false,
+  invalid,
   children,
   ...props
 }: FieldPrimitive.Root.Props) {
@@ -27,11 +29,12 @@ function TextareaRoot({
       data-component-item="textarea"
       data-textarea-field=""
       disabled={disabled}
+      invalid={invalid}
       render={<fieldset disabled={disabled} />}
       className={cn(fieldRootClass, className)}
       {...props}
     >
-      {children}
+      <FieldInvalidProvider invalid={invalid}>{children}</FieldInvalidProvider>
     </FieldPrimitive.Root>
   )
 }

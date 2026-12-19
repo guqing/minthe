@@ -1,7 +1,6 @@
 {
   "name": "@minthe/eslint-plugin",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0",
   "type": "module",
   "exports": {
     ".": "./src/index.mjs",
@@ -17,5 +16,12 @@
   },
   "peerDependencies": {
     "eslint": ">=9"
+  },
+  "files": [
+    "src/index.mjs",
+    "src/manifest.json"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

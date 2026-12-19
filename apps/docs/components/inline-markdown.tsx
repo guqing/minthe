@@ -5,24 +5,26 @@ const codeClass =
 
 export function InlineMarkdown({ text }: { text: ReactNode }) {
   if (typeof text !== "string") return <>{text}</>
-  const parts = text.split(/(`[^`]+`)/g)
+  const parts = text.split(/(``[\s\S]+?``|`[^`]+`)/g)
   if (parts.length === 1) return <>{text}</>
   return (
     <>
       {parts.map((part, index) => {
+        const isDouble = part.startsWith("``") && part.endsWith("``") && part.length > 4
         const isCode =
-          part.startsWith("`") && part.endsWith("`") && part.length > 2
+          isDouble ||
+          (part.startsWith("`") && part.endsWith("`") && part.length > 2)
         if (isCode) {
           return (
             <code className={codeClass} key={index}>
-              {part.slice(1, -1)}
+              {isDouble ? part.slice(2, -2) : part.slice(1, -1)}
             </code>
           )
         }
+        const previous = index > 0 ? parts[index - 1] : ""
         const previousIsCode =
-          index > 0 &&
-          parts[index - 1].startsWith("`") &&
-          parts[index - 1].endsWith("`")
+          (previous.startsWith("``") && previous.endsWith("``") && previous.length > 4) ||
+          (previous.startsWith("`") && previous.endsWith("`") && previous.length > 2)
         const value =
           previousIsCode && /^\s+[.,;:!?)]/.test(part)
             ? part.replace(/^\s+/, "")

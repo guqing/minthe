@@ -784,7 +784,7 @@ export interface SiteSectionProps {
 }
 
 function SiteSection({
-  defaultProjectName = "Mintlify Starter Kit",
+  defaultProjectName = "Minthe Starter Kit",
   onSave,
   className,
 }: SiteSectionProps) {

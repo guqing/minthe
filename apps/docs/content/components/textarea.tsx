@@ -196,7 +196,7 @@ export default defineComponentDoc({
   "maxRows without autosize does nothing; use minRows for a fixed height and let long text scroll.",
   "An empty control never grows for its placeholder, so keep placeholders to one short line. Do not fix a clipped placeholder with rows, h-*, or a bigger minRows.",
   "There is no resize handle, size, Addon, Suffix, Action, or Shortcut. Use Input when you need those on one line.",
-  "iPhone Safari zooms into 14px fields on focus; IosInputZoomScript from @minthe/ui/input is opt-in (see [setup.md](https://www.mintlify.design/agents/setup.md))."
+  "iPhone Safari zooms into 14px fields on focus. Use a 16px font size on small screens; Minthe does not ship a zoom blocker."
 ],
   stylingHooks: [
   {

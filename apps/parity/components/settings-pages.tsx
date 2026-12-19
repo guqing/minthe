@@ -176,7 +176,7 @@ export function SiteSettings() {
             <div className="flex w-full items-start gap-2 md:w-auto">
               <Input
                 aria-label="Project name"
-                defaultValue="mintlify-starter-kit"
+                defaultValue="minthe-starter-kit"
                 className="md:w-64"
               />
               <Button variant="primary" size="base" disabled className="shrink-0">
@@ -453,7 +453,7 @@ export function BillingSettings() {
                       Yearly
                       <Switch
                         aria-label="Yearly billing"
-                        size="sm"
+                        size="small"
                         defaultChecked
                       />
                     </span>
@@ -525,7 +525,7 @@ export function BillingSettings() {
                 <Leaf className="size-3" aria-hidden="true" />
               </span>
               <span className="text-body-lg text-foreground">
-                mintlify-starter-kit
+                minthe-starter-kit
               </span>
             </div>
             <div className="flex items-start justify-between gap-4 px-4 pt-2 pb-4">
@@ -726,7 +726,7 @@ const notificationGroups = [
     items: [
       {
         title: "Product updates",
-        description: "Occasional announcements about new Mintlify features.",
+        description: "Occasional announcements about new Minthe features.",
       },
       {
         title: "Feature announcements",

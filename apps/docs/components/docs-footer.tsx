@@ -1,9 +1,325 @@
 /**
- * Decorative blueprint footer ported from the Mintlify docs shell. It sits
- * below the page grid and is hidden from assistive technology and print.
+ * Decorative construction drawing for the Minthe twin-leaf mark, on a 24 × 16
+ * grid at 16:1 so the leaves match the footprint and height of the reference
+ * blueprint footer. It sits below the page grid and is hidden from assistive
+ * technology and print.
  */
+
+const LEAF_LEFT_PATH =
+  "M164 340 H181 C294 340 382 397 414 480 C430 521 418 577 418 681 H340 C229 681 164 610 151 520 C148 501 148 476 148 455 V357 C148 347 154 340 164 340 Z"
+const LEAF_RIGHT_PATH =
+  "M414 480 C446 397 534 340 647 340 H671 C681 340 687 347 687 357 V455 C687 476 687 501 684 520 C671 610 606 681 495 681 H418 C418 577 398 521 414 480 Z"
+const MARK_TRANSFORM = "translate(422.56 -123.696) scale(0.71243)"
+
+const BOX_LEFT = 528
+const BOX_RIGHT = 912
+const BOX_TOP = 112
+const BOX_BOTTOM = 368
+
+const FOOTER_GRID_VERTICAL = Array.from(
+  { length: 45 },
+  (_, index) => `M${16 + index * 32} -2V482`
+).join("")
+
+const FOOTER_GRID_HORIZONTAL = Array.from(
+  { length: 15 },
+  (_, index) => `M-2 ${16 + index * 32}H1442`
+).join("")
+
+const LEAF_GRID_VERTICAL = Array.from(
+  { length: 25 },
+  (_, index) => `M${BOX_LEFT + index * 16} ${BOX_TOP}V${BOX_BOTTOM}`
+).join("")
+
+const LEAF_GRID_HORIZONTAL = Array.from(
+  { length: 17 },
+  (_, index) => `M${BOX_LEFT} ${BOX_TOP + index * 16}H${BOX_RIGHT}`
+).join("")
+
 export function DocsFooter() {
   return (
-<footer aria-hidden="true" className="@container/footer relative h-120 overflow-hidden bg-surface-main-surface-0 select-none after:pointer-events-none after:absolute after:inset-0 after:shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] max-md:h-97.5 print:hidden [--fp-brand-label:var(--brand-11)] [--fp-circle:color-mix(in_srgb,var(--gray-10)_68%,var(--gray-11))] [--fp-connector:var(--gray-8)] [--fp-dash:color-mix(in_srgb,var(--gray-3),var(--gray-4))] [--fp-dots:var(--gray-6)] [--fp-key-fill:var(--gray-1)] [--fp-key-icon:color-mix(in_srgb,var(--gray-10)_68%,var(--gray-11))] [--fp-key-stroke:var(--gray-7)] [--fp-label:var(--gray-9)] [--fp-measure:var(--gray-9)] [--fp-plus:var(--gray-12)] [--fp-stripes:var(--gray-8)] dark:[--fp-circle:var(--gray-10)] dark:[--fp-connector:var(--gray-7)] dark:[--fp-key-fill:var(--gray-2)] dark:[--fp-key-icon:color-mix(in_srgb,var(--gray-9),var(--gray-10))] dark:[--fp-key-stroke:var(--gray-6)] dark:[--fp-label:color-mix(in_srgb,var(--gray-9),var(--gray-10))] dark:[--fp-measure:var(--gray-8)] dark:[--fp-stripes:var(--gray-7)]" dir="ltr"><svg aria-hidden="true" className="absolute inset-0 hidden size-full -translate-x-[calc(var(--hairline)/2)] min-[1022px]:block" fill="none"><defs><pattern height="480" id="footer-grid" patternUnits="userSpaceOnUse" width="64" x="50%"><line stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5" x1="0" x2="0" y1="-2" y2="482"></line></pattern></defs><rect fill="url(#footer-grid)" height="480" width="100%"></rect><line stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5" x1="0" x2="100%" y1="48" y2="48"></line><line stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5" x1="0" x2="100%" y1="176" y2="176"></line><line stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5" x1="0" x2="100%" y1="240" y2="240"></line><line stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5" x1="0" x2="100%" y1="304" y2="304"></line><line stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5" x1="0" x2="100%" y1="432" y2="432"></line><line stroke="var(--gray-5)" strokeWidth="0.5" x1="0" x2="100%" y1="112" y2="112"></line><line stroke="var(--gray-5)" strokeWidth="0.5" x1="0" x2="100%" y1="368" y2="368"></line></svg><svg aria-hidden="true" className="absolute start-[calc(50%-41rem)] top-0 h-120 w-360 -translate-x-[calc(var(--hairline)/2)] bg-surface-main-surface-0 max-md:start-[calc(50%-33.3125rem)] max-md:h-97.5 max-md:w-292.5 min-[1022px]:max-[1324px]:start-[calc(50%-41rem+8rem)]" fill="none" viewBox="0 0 1440 480"><g stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5"><path d="M16 -2V482M80 -2V482M144 -2V482M208 -2V482M272 -2V482M336 -2V482M400 -2V482M464 -2V482M592 -2V482M656 -2V482M720 -2V482M848 -2V482M912 -2V482M976 -2V482M1040 -2V482M1104 -2V482M1168 -2V482M1232 -2V482M1296 -2V482M1360 -2V482M1424 -2V482"></path><path d="M-2 48H1442M-2 176H1442M-2 240H1442M-2 304H1442M-2 432H1442"></path></g><path d="M528 0V480M784 0V480M0 112H1440M0 368H1440" stroke="var(--gray-5)" strokeWidth="0.5"></path><g transform="translate(-64 0)"><line stroke="var(--fp-dots)" strokeDasharray="1 3.11" strokeWidth="0.5" x1="591.65" x2="848.35" y1="368.35" y2="111.65"></line><g transform="translate(592 112) scale(16)"><path d="M16 5.914V0.956C16 0.424 15.568 0 15.044 0H10.088C9.31 0 8.539 0.154 7.822 0.447C7.106 0.748 6.45 1.18 5.903 1.735L5.865 1.773C5.14 2.506 4.624 3.416 4.362 4.418C4.832 4.295 5.317 4.233 5.803 4.226C7.098 4.21 8.37 4.626 9.402 5.405C10.335 6.099 11.044 7.055 11.429 8.158C11.83 9.276 11.876 10.494 11.576 11.643C12.57 11.381 13.487 10.864 14.219 10.14L14.258 10.101C14.805 9.554 15.244 8.898 15.545 8.181C15.846 7.464 15.992 6.693 15.992 5.914H16Z" fill="var(--gray-3)"></path><path d="M4.215 5.831C4.222 4.31 4.829 2.85 5.896 1.76L1.773 5.885C1.758 5.9 1.742 5.908 1.727 5.923C0.721 6.922 0.114 8.258 0.015 9.672C-0.078 10.993 0.268 12.299 1.005 13.39C1.075 13.494 1.266 13.528 1.374 13.428L3.9 10.908C4.691 10.117 4.936 8.942 4.56 7.89C4.322 7.237 4.207 6.538 4.215 5.831Z" fill="var(--gray-4)"></path><path d="M14.233 10.101C13.442 10.877 12.451 11.415 11.377 11.653C10.294 11.891 9.173 11.822 8.129 11.453C8.121 11.453 8.113 11.453 8.113 11.453C7.061 11.077 5.887 11.323 5.096 12.106L2.57 14.626C2.462 14.733 2.478 14.91 2.608 14.995C3.698 15.724 5.004 16.078 6.324 15.986C7.737 15.886 9.065 15.279 10.071 14.273L10.11 14.234L14.233 10.109V10.101Z" fill="var(--gray-4)"></path></g><path d="M592 348.8L828.8 112M611.2 368L848 131.2" stroke="var(--fp-stripes)" strokeDasharray="4 3.04" strokeWidth="0.5"></path><circle cx="753.6" cy="206.4" fill="none" r="94.4" stroke="var(--fp-circle)" strokeDasharray="4 3" strokeWidth="0.75"></circle><circle cx="686.4" cy="273.6" fill="none" r="94.4" stroke="var(--fp-circle)" strokeDasharray="4 3" strokeWidth="0.75"></circle><path d="M748.6 206.4H758.6M753.6 201.4V211.4" stroke="var(--fp-plus)" strokeWidth="0.75"></path><path d="M681.4 273.6H691.4M686.4 268.6V278.6" stroke="var(--fp-plus)" strokeWidth="0.75"></path><line stroke="var(--brand-8)" x1="761.6" x2="848" y1="206.4" y2="206.4"></line><circle cx="848" cy="206.4" fill="var(--brand-8)" r="2.25"></circle><text fill="var(--fp-brand-label)" fontFamily="var(--font-paper-mono)" fontSize="13" x="864" y="210.9">r 5.9</text><line stroke="var(--fp-measure)" strokeWidth="0.75" x1="593" x2="847" y1="392" y2="392"></line><path d="M592 392l7 -3.5v7zM848 392l-7 -3.5v7z" fill="var(--fp-measure)"></path><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" textAnchor="middle" x="720" y="416">16px</text><g className="@max-[21.25rem]/footer:hidden"><line stroke="var(--fp-measure)" strokeWidth="0.75" x1="568" x2="568" y1="113" y2="367"></line><path d="M568 112l-3.5 7h7zM568 368l-3.5 -7h7z" fill="var(--fp-measure)"></path><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" textAnchor="end" x="554" y="244.5">16px</text></g><g className="@max-[24.25rem]/footer:hidden"><path d="M843.52 116.48l22 -22h26" fill="none" stroke="var(--fp-connector)" strokeWidth="0.75"></path><circle cx="843.52" cy="116.48" fill="var(--fp-measure)" r="2"></circle><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" x="899.52" y="98.98">r 0.96</text></g></g><g className="@max-[34rem]/footer:hidden" transform="translate(12 0)"><rect fill="var(--fp-key-fill)" height="24" rx="6" stroke="var(--fp-key-stroke)" strokeWidth="0.75" width="24" x="324" y="276"></rect><path d="M331 293L341 283" stroke="var(--fp-key-icon)" strokeLinecap="round" strokeWidth="1.25"></path><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" x="358" y="292.5">45° cuts</text><rect fill="var(--fp-key-fill)" height="24" rx="6" stroke="var(--fp-key-stroke)" strokeWidth="0.75" width="24" x="324" y="316"></rect><path d="M330 330L338 322M334 334L342 326" stroke="var(--fp-key-icon)" strokeLinecap="round" strokeWidth="1.25"></path><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" x="358" y="332.5">1.7 gap</text></g><g className="@max-[82.75rem]/footer:hidden"><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" x="1168" y="128">Scale 16:1</text><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" x="1168" y="148">Grid 16 × 16</text><text fill="var(--fp-label)" fontFamily="var(--font-paper-mono)" fontSize="13" x="1168" y="168">Circles r 5.9</text></g></svg></footer>
+    <footer
+      aria-hidden="true"
+      className="@container/footer relative h-120 overflow-hidden bg-surface-main-surface-0 select-none after:pointer-events-none after:absolute after:inset-0 after:shadow-[inset_0_var(--hairline)_0_var(--stroke-main-base)] max-md:h-97.5 print:hidden [--fp-brand-label:var(--brand-11)] [--fp-circle:color-mix(in_srgb,var(--gray-10)_68%,var(--gray-11))] [--fp-connector:var(--gray-8)] [--fp-dash:color-mix(in_srgb,var(--gray-2),var(--gray-3))] [--fp-key-fill:var(--gray-1)] [--fp-key-icon:color-mix(in_srgb,var(--gray-10)_68%,var(--gray-11))] [--fp-key-stroke:var(--gray-7)] [--fp-label:var(--gray-9)] [--fp-measure:var(--gray-9)] [--fp-plus:var(--gray-12)] dark:[--fp-circle:var(--gray-10)] dark:[--fp-connector:var(--gray-7)] dark:[--fp-key-fill:var(--gray-2)] dark:[--fp-key-icon:color-mix(in_srgb,var(--gray-9),var(--gray-10))] dark:[--fp-key-stroke:var(--gray-6)] dark:[--fp-label:color-mix(in_srgb,var(--gray-9),var(--gray-10))] dark:[--fp-measure:var(--gray-8)]"
+      dir="ltr"
+    >
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 hidden size-full -translate-x-[calc(var(--hairline)/2)] min-[1022px]:block"
+        fill="none"
+      >
+        <defs>
+          <pattern
+            height="32"
+            id="minthe-footer-grid"
+            patternUnits="userSpaceOnUse"
+            width="32"
+          >
+            <path
+              d="M0 0H32M0 0V32"
+              stroke="var(--fp-dash)"
+              strokeDasharray="4 4"
+              strokeWidth="0.5"
+            />
+          </pattern>
+        </defs>
+        <rect fill="url(#minthe-footer-grid)" height="480" width="100%" />
+        <line
+          stroke="var(--gray-5)"
+          strokeWidth="0.5"
+          x1="0"
+          x2="100%"
+          y1={BOX_TOP}
+          y2={BOX_TOP}
+        />
+        <line
+          stroke="var(--gray-5)"
+          strokeWidth="0.5"
+          x1="0"
+          x2="100%"
+          y1={BOX_BOTTOM}
+          y2={BOX_BOTTOM}
+        />
+      </svg>
+      <svg
+        aria-hidden="true"
+        className="absolute start-[calc(50%-41rem)] top-0 h-120 w-360 -translate-x-[calc(var(--hairline)/2)] bg-surface-main-surface-0 max-md:start-[calc(50%-33.3125rem)] max-md:h-97.5 max-md:w-292.5 min-[1022px]:max-[1324px]:start-[calc(50%-41rem+8rem)]"
+        fill="none"
+        viewBox="0 0 1440 480"
+      >
+        <defs>
+          <clipPath id="minthe-leaf-box">
+            <rect
+              height={BOX_BOTTOM - BOX_TOP}
+              width={BOX_RIGHT - BOX_LEFT}
+              x={BOX_LEFT}
+              y={BOX_TOP}
+            />
+          </clipPath>
+        </defs>
+        <g stroke="var(--fp-dash)" strokeDasharray="4 4" strokeWidth="0.5">
+          <path d={FOOTER_GRID_VERTICAL} />
+          <path d={FOOTER_GRID_HORIZONTAL} />
+        </g>
+        <g stroke="var(--fp-dash)" strokeDasharray="2 3" strokeWidth="0.5">
+          <path d={LEAF_GRID_VERTICAL} />
+          <path d={LEAF_GRID_HORIZONTAL} />
+        </g>
+        <path
+          d={`M${BOX_LEFT} 0V480M${BOX_RIGHT} 0V480M0 ${BOX_TOP}H1440M0 ${BOX_BOTTOM}H1440`}
+          stroke="var(--gray-5)"
+          strokeWidth="0.5"
+        />
+        <path
+          d="M720 92V388M508 240H932"
+          stroke="var(--fp-connector)"
+          strokeDasharray="2 4"
+          strokeWidth="0.5"
+        />
+
+        {/* 45° construction guides, circles and seam anchor */}
+        <g
+          clipPath="url(#minthe-leaf-box)"
+          opacity="0.55"
+          stroke="var(--fp-connector)"
+          strokeDasharray="6 7"
+          strokeWidth="0.75"
+        >
+          <path d="M518.4 368L774.4 112M704 396.8L912 188.8M553.6 112L873.6 432M720 112L912 304" />
+        </g>
+        <circle
+          cx="644"
+          cy="294.64"
+          r="102"
+          stroke="var(--fp-circle)"
+          strokeDasharray="4 3"
+          strokeWidth="0.75"
+        />
+        <circle
+          cx="802.64"
+          cy="247.68"
+          r="109.36"
+          stroke="var(--fp-circle)"
+          strokeDasharray="4 3"
+          strokeWidth="0.75"
+        />
+        <path
+          d="M711.12 218.24H723.92M717.52 212.04V224.44"
+          stroke="var(--fp-plus)"
+          strokeWidth="0.75"
+        />
+
+        {/* Minthe twin-leaf mark */}
+        <g transform={MARK_TRANSFORM}>
+          <path d={LEAF_LEFT_PATH} fill="var(--gray-4)" />
+          <path d={LEAF_RIGHT_PATH} fill="var(--gray-3)" />
+          <path
+            d="M414 480 C402 530 420 594 418 681"
+            opacity="0.65"
+            stroke="var(--gray-6)"
+            strokeWidth="2.4"
+          />
+        </g>
+
+        {/* Radius callouts */}
+        <path
+          d="M904.8 119.2L945.6 89.6H976"
+          stroke="var(--fp-measure)"
+          strokeWidth="0.75"
+        />
+        <circle cx="904.8" cy="119.2" fill="var(--fp-measure)" r="2" />
+        <text
+          fill="var(--fp-label)"
+          fontFamily="var(--font-paper-mono)"
+          fontSize="13"
+          x="986"
+          y="93.6"
+        >
+          r 12px
+        </text>
+        <line
+          stroke="var(--brand-8)"
+          x1="717.52"
+          x2="911.6"
+          y1="218.24"
+          y2="218.24"
+        />
+        <path
+          d="M717.52 213.24V223.24"
+          stroke="var(--brand-8)"
+          strokeWidth="1"
+        />
+        <circle cx="911.6" cy="218.24" fill="var(--brand-8)" r="2.25" />
+        <text
+          fill="var(--fp-brand-label)"
+          fontFamily="var(--font-paper-mono)"
+          fontSize="13"
+          x="920"
+          y="222.24"
+        >
+          r 8.6px
+        </text>
+
+        {/* 24 × 16 grid dimensions */}
+        <g stroke="var(--fp-measure)" strokeWidth="0.75">
+          <path d={`M513 ${BOX_TOP}H${BOX_LEFT}M513 ${BOX_BOTTOM}H${BOX_LEFT}`} opacity="0.5" />
+          <path
+            d={`M${BOX_LEFT + 1} ${BOX_BOTTOM + 1}V392M${BOX_RIGHT - 1} ${BOX_BOTTOM + 1}V392`}
+            opacity="0.5"
+          />
+          <line x1="512" x2="512" y1={BOX_TOP + 1} y2={BOX_BOTTOM - 1} />
+          <line x1="529" x2="911" y1="392" y2="392" />
+        </g>
+        <path
+          d={`M512 ${BOX_TOP}l-3.5 7h7zM512 ${BOX_BOTTOM}l-3.5 -7h7zM528 392l7 -3.5v7zM912 392l-7 -3.5v7z`}
+          fill="var(--fp-measure)"
+        />
+        <text
+          fill="var(--fp-label)"
+          fontFamily="var(--font-paper-mono)"
+          fontSize="13"
+          textAnchor="end"
+          x="500"
+          y="245"
+        >
+          16px
+        </text>
+        <text
+          fill="var(--fp-label)"
+          fontFamily="var(--font-paper-mono)"
+          fontSize="13"
+          textAnchor="middle"
+          x="720"
+          y="416"
+        >
+          24px
+        </text>
+
+        {/* Legend keys */}
+        <g className="@max-[34rem]/footer:hidden">
+          <rect
+            fill="var(--fp-key-fill)"
+            height="24"
+            rx="6"
+            stroke="var(--fp-key-stroke)"
+            strokeWidth="0.75"
+            width="24"
+            x="324"
+            y="276"
+          />
+          <path
+            d="M330 294L342 282"
+            stroke="var(--fp-key-icon)"
+            strokeLinecap="round"
+            strokeWidth="1.25"
+          />
+          <text
+            fill="var(--fp-label)"
+            fontFamily="var(--font-paper-mono)"
+            fontSize="13"
+            x="358"
+            y="292.5"
+          >
+            45° cuts
+          </text>
+          <rect
+            fill="var(--fp-key-fill)"
+            height="24"
+            rx="6"
+            stroke="var(--fp-key-stroke)"
+            strokeWidth="0.75"
+            width="24"
+            x="324"
+            y="316"
+          />
+          <path
+            d="M329 334L340 323M332 337L343 326"
+            stroke="var(--fp-key-icon)"
+            strokeLinecap="round"
+            strokeWidth="1.25"
+          />
+          <text
+            fill="var(--fp-label)"
+            fontFamily="var(--font-paper-mono)"
+            fontSize="13"
+            x="358"
+            y="332.5"
+          >
+            1.7px gap
+          </text>
+        </g>
+
+        {/* Spec notes */}
+        <g className="@max-[82.75rem]/footer:hidden">
+          <text
+            fill="var(--fp-brand-label)"
+            fontFamily="var(--font-paper-mono)"
+            fontSize="13"
+            x="1168"
+            y="128"
+          >
+            Minthe leaf
+          </text>
+          <text
+            fill="var(--fp-label)"
+            fontFamily="var(--font-paper-mono)"
+            fontSize="13"
+            x="1168"
+            y="148"
+          >
+            Grid 24 × 16
+          </text>
+          <text
+            fill="var(--fp-label)"
+            fontFamily="var(--font-paper-mono)"
+            fontSize="13"
+            x="1168"
+            y="168"
+          >
+            Scale 16:1
+          </text>
+        </g>
+      </svg>
+    </footer>
   )
 }

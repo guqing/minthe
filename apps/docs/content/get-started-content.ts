@@ -1,101 +1,63 @@
-export const installRegistryCommands = [
+export const installPackageCommands = [
   {
     id: "pnpm",
     label: "pnpm",
     language: "bash",
-    code: "pnpm dlx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json",
+    code: "pnpm add @minthe/ui",
   },
   {
     id: "npm",
     label: "npm",
     language: "bash",
-    code: "npx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json",
+    code: "npm install @minthe/ui",
   },
   {
     id: "yarn",
     label: "yarn",
     language: "bash",
-    code: "yarn dlx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json",
+    code: "yarn add @minthe/ui",
   },
   {
     id: "bun",
     label: "bun",
     language: "bash",
-    code: "bunx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json",
+    code: "bun add @minthe/ui",
   },
 ] as const
 
-export const installAddCommands = [
+export const installCssTabs = [
   {
-    id: "pnpm",
-    label: "pnpm",
-    language: "bash",
-    code: "pnpm dlx shadcn@latest add @minthe/button",
+    id: "tailwind",
+    label: "One line",
+    language: "css",
+    code: `@import "@minthe/ui/tailwind.css";`,
   },
   {
-    id: "npm",
-    label: "npm",
-    language: "bash",
-    code: "npx shadcn@latest add @minthe/button",
-  },
-  {
-    id: "yarn",
-    label: "yarn",
-    language: "bash",
-    code: "yarn dlx shadcn@latest add @minthe/button",
-  },
-  {
-    id: "bun",
-    label: "bun",
-    language: "bash",
-    code: "bunx shadcn@latest add @minthe/button",
+    id: "theme",
+    label: "Own Tailwind entry",
+    language: "css",
+    code: `@import "tailwindcss";
+@import "@minthe/theme/index.css";
+@source "../node_modules/@minthe/ui/dist";`,
   },
 ] as const
 
-export const installCssCode = `@import "@minthe/theme/index.css";
+export const installLayoutCode = `import { KbdPlatformScript } from "@minthe/ui/kbd";
+import { MiddleTruncationScript } from "@minthe/ui/middle-truncation";
+import { Toaster } from "@minthe/ui/toast";
+import { TooltipProvider } from "@minthe/ui/tooltip";
 
-@custom-variant dark (&:is(.dark *));`
+<body>
+  <KbdPlatformScript />
+  <MiddleTruncationScript />
+  <TooltipProvider>{children}</TooltipProvider>
+  <Toaster />
+</body>;`
 
-export const installFontCommand =
-  "pnpm add @fontsource-variable/inter @fontsource-variable/paper-mono"
+export const installCnCode = `export { cn } from "@minthe/ui/cn";`
 
-export const installFontCode = `import localFont from "next/font/local";
-
-const inter = localFont({
-  src: "./InterVariable.woff2", variable: "--font-inter", weight: "100 900",
-});
-const mono = localFont({
-  src: "./PaperMono.woff2", variable: "--font-paper-mono", weight: "100 800",
-  adjustFontFallback: false,
-});
-
-<html className={\`\${inter.variable} \${mono.variable}\`}>`
-
-export const installLayoutCode = `import { TooltipProvider } from "@minthe/ui/tooltip";
-import { Toaster, ToastProvider } from "@minthe/ui/toast";
-
-const themeScript = \`try{var t=window.localStorage.getItem("minthe-theme");if(t==="dark"){document.documentElement.classList.add("dark")}}catch(e){}\`;
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
-      <body>
-        <ToastProvider>
-          <TooltipProvider>{children}</TooltipProvider>
-          <Toaster />
-        </ToastProvider>
-      </body>
-    </html>
-  );
-}`
-
-export const installCnCode = `export { cn } from "./cn";`
-
-export const installImportCode = `import { Button } from "@/components/ui/button";
-import { Dialog } from "@/components/ui/dialog";`
+export const installImportCode = `import { Button } from "@minthe/ui/button";
+import { Dialog } from "@minthe/ui/dialog";`
 
 export const brandThemeCode = `import { createTheme, themeToCss } from "@minthe/theme/theming";
 
@@ -106,43 +68,39 @@ const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
 
 export const installPitfalls: [string, string][] = [
   [
-    "tokens.css imported in app CSS",
-    "Raw scale names bypass the semantic aliases. Import @minthe/theme/index.css instead.",
+    "No Preflight",
+    "Minthe ships Tailwind utilities, not a reset. Include Tailwind's base reset, which the one-line entry already imports.",
   ],
   [
-    "No Preflight",
-    "Minthe does not ship Tailwind's base reset. Your app must include it.",
+    "Missing @source",
+    "Tailwind does not scan node_modules. Use @minthe/ui/tailwind.css, or add @source for @minthe/ui/dist when you import the theme yourself.",
   ],
   [
     "prefix()",
-    "Minthe does not support a Tailwind prefix. The component class names have no prefix.",
+    "Minthe does not support it. The class names in the JavaScript have no prefix.",
   ],
   [
-    "postcss-import",
-    "Remove it. Tailwind v4 resolves the @import lines itself.",
+    "Duplicate CSS entries",
+    "Import either @minthe/ui/tailwind.css or your own Tailwind + theme entry, not both. Loading both duplicates the theme and utilities.",
   ],
 ]
 
 export const rootLayoutParts: [string, string][] = [
   [
-    "themeScript",
-    "Adds class=\"dark\" before the first paint when the stored Minthe theme is dark.",
+    "KbdPlatformScript",
+    "Shows every Kbd in the user's platform form, such as <kbd>⌘K</kbd>, before the page paints.",
   ],
   [
-    "ToastProvider",
-    "Owns the toast manager. Wrap the app once.",
-  ],
-  [
-    "Toaster",
-    "Mount exactly one per app. toast() does nothing until it mounts.",
+    "MiddleTruncationScript",
+    "Cuts long server-rendered names in the middle before the page paints.",
   ],
   [
     "TooltipProvider",
-    "Shares one open delay across tooltips, so the next one opens at once.",
+    "Shares one open delay across tooltips, so the next one opens at once. It is the same component as `Tooltip.Provider`.",
   ],
   [
-    "DirectionProvider",
-    "Base UI reads direction from DirectionProvider, not from the dir attribute alone.",
+    "Toaster",
+    "Mount exactly one per app. `toast()` does nothing until it mounts.",
   ],
 ]
 
@@ -153,80 +111,42 @@ export const themeDirectionRows: [string, string][] = [
   ],
   [
     'dir="rtl"',
-    "Sets right-to-left (RTL) layout. Pair it with Base UI's DirectionProvider.",
+    "Sets right-to-left (RTL) layout. Pair it with Base UI's `DirectionProvider`.",
   ],
   [
     "--mint-border-radius",
-    "Sets every corner. The default is 6px.",
+    "Sets every corner radius. The default is 6px.",
   ],
   [
     "data-minthe-theme",
-    "Applies your brand colors from createTheme and themeToCss.",
+    "Applies your brand colors from `createTheme` and `themeToCss`.",
   ],
 ]
 
-export const agentsMdSnippet = `UI in this repo uses @minthe/ui. Read AGENTS.md and /docs/get-started/for-agents
-before writing any JSX or Tailwind classes; it lists the primitives and what
-className may change. Before handing UI work over, run the lint and fix what it finds.`
+export const agentsMdSnippet = `UI in this repo uses @minthe/ui. Read AGENTS.md and the component docs under
+/docs/components/<name> before writing JSX or Tailwind classes: className only
+accepts layout classes, and visual changes go through component props.`
 
-export const agentClientTabs = [
-  {
-    id: "claude-code",
-    label: "Claude Code",
-    language: "json",
-    code: `{
-  "permissions": {
-    "allow": [
-      "Bash(curl -fsSL https://<domain>/llms.txt)",
-      "Bash(curl -fsSL https://<domain>/docs/**/*.md)"
-    ]
-  }
-}`,
-  },
-  {
-    id: "cursor",
-    label: "Cursor",
-    language: "md",
-    code: `---
-alwaysApply: true
----
-
-Minthe UI uses @minthe/ui. Read https://<domain>/llms.txt before writing
-JSX or Tailwind classes, and fetch the page for each component first.`,
-  },
-  {
-    id: "codex",
-    label: "Codex",
-    language: "toml",
-    code: `[sandbox_workspace_write]
-network_access = true`,
-  },
-] as const
-
-export const agentsLintConfig = `import minthe from "@minthe/eslint-plugin"
-
-export default [
-  {
-    files: ["**/*.{js,jsx,ts,tsx}"],
-    plugins: { minthe },
-    rules: {
-      "minthe/no-restyle": "error",
-      "minthe/icon-button-needs-label": "error",
-      "minthe/no-onclick-navigation": "error",
-      "minthe/no-loading-and-disabled": "error",
-      "minthe/no-list-child-spacing": "error",
-    },
-  },
-]`
-
-export const agentNetworkRows: [string, string][] = [
+export const agentLintRowData: [string, string][] = [
   [
-    "Claude Code",
-    '"Bash(curl -fsSL https://<domain>/llms.txt)" in permissions.allow',
+    "minthe/no-restyle",
+    "A class the part does not accept (the message names the classes it does accept)",
   ],
   [
-    "Codex",
-    "network_access = true under [sandbox_workspace_write] in config.toml",
+    "minthe/icon-button-needs-label",
+    "An icon-only Button without `aria-label` or `aria-labelledby`",
+  ],
+  [
+    "minthe/no-onclick-navigation",
+    "A Button whose `onClick` only navigates, which should render as a link",
+  ],
+  [
+    "minthe/no-loading-and-disabled",
+    "`loading` and `disabled` on at the same time, or fed by the same flag, on a Button",
+  ],
+  [
+    "minthe/no-list-child-spacing",
+    "A margin on a child of a Menu, Context menu, Select, or Combobox row or trigger, which breaks the columns",
   ],
 ]
 
@@ -244,13 +164,14 @@ export const refusedClassSteps: {
   {
     title: "Use a wrapper",
     id: "use-a-wrapper",
-    description: "Put the class on your own element and use Minthe semantic tokens.",
+    description:
+      "Put the class on your own element and use Minthe tokens.",
   },
   {
     title: "Report a gap",
     id: "report-a-gap",
     description:
-      "Ask for the missing prop or variant. The fix ships in a new version rather than a fork.",
+      "Open an issue for the missing prop or variant, or use a wrapper in the meantime.",
   },
 ]
 
@@ -258,5 +179,4 @@ export const thisSiteRows: [string, string][] = [
   ["<page URL>.md", "That page as Markdown"],
   ["/llms.txt", "An index of every page"],
   ["/llms-full.txt", "All pages in one file"],
-  ["/docs/get-started/for-agents.md", "This page as Markdown"],
 ]

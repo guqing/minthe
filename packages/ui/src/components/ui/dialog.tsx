@@ -10,12 +10,12 @@ export type DialogVariant = "default" | "announcement" | "document"
 
 type DialogContextValue = {
   variant: DialogVariant
-  mintlifyPopup: boolean
+  minthePopup: boolean
 }
 
 const DialogContext = React.createContext<DialogContextValue>({
   variant: "default",
-  mintlifyPopup: false,
+  minthePopup: false,
 })
 
 const dialogBackdropClass =
@@ -45,7 +45,7 @@ function Dialog({ variant = "default", ...props }: DialogProps) {
       ? (props.disablePointerDismissal ?? true)
       : props.disablePointerDismissal
   return (
-    <DialogContext.Provider value={{ variant, mintlifyPopup: false }}>
+    <DialogContext.Provider value={{ variant, minthePopup: false }}>
       <DialogPrimitive.Root
         data-slot="dialog"
         {...props}
@@ -154,7 +154,7 @@ function DialogPopup({
 }: DialogPrimitive.Popup.Props) {
   const { variant } = React.useContext(DialogContext)
   return (
-    <DialogContext.Provider value={{ variant, mintlifyPopup: true }}>
+    <DialogContext.Provider value={{ variant, minthePopup: true }}>
       <DialogPrimitive.Popup
         data-slot="dialog-popup"
         data-component-item="dialog-popup"
@@ -198,13 +198,13 @@ function DialogHeader({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const { mintlifyPopup } = React.useContext(DialogContext)
+  const { minthePopup } = React.useContext(DialogContext)
   return (
     <div
       data-slot="dialog-header"
-      data-component-item={mintlifyPopup ? "dialog-header" : undefined}
+      data-component-item={minthePopup ? "dialog-header" : undefined}
       className={cn(
-        mintlifyPopup
+        minthePopup
           ? "flex w-full shrink-0 flex-col gap-1 px-4 pe-[calc(max(0.125rem,calc(var(--corner-box-8)-0.875rem))+1.875rem)] pt-4 in-data-[variant=announcement]:pe-4 in-data-[variant=document]:h-9 in-data-[variant=document]:flex-row in-data-[variant=document]:items-center in-data-[variant=document]:gap-1.5 in-data-[variant=document]:bg-surface-main-surface-sunken-1 in-data-[variant=document]:pe-[calc(max(0.25rem,calc(var(--corner-box-8)-0.875rem))+2.25rem)] in-data-[variant=document]:pt-0 in-data-[variant=document]:[print-color-adjust:exact]"
           : "flex flex-col gap-1.5",
         className
@@ -218,13 +218,13 @@ function DialogFooter({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-  const { mintlifyPopup } = React.useContext(DialogContext)
+  const { minthePopup } = React.useContext(DialogContext)
   return (
     <div
       data-slot="dialog-footer"
-      data-component-item={mintlifyPopup ? "dialog-footer" : undefined}
+      data-component-item={minthePopup ? "dialog-footer" : undefined}
       className={cn(
-        mintlifyPopup
+        minthePopup
           ? "flex w-full shrink-0 justify-end gap-1.5 p-4"
           : "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
         className
@@ -238,13 +238,13 @@ function DialogTitle({
   className,
   ...props
 }: DialogPrimitive.Title.Props) {
-  const { mintlifyPopup } = React.useContext(DialogContext)
+  const { minthePopup } = React.useContext(DialogContext)
   return (
     <DialogPrimitive.Title
       data-slot="dialog-title"
-      data-component-item={mintlifyPopup ? "dialog-title" : undefined}
+      data-component-item={minthePopup ? "dialog-title" : undefined}
       className={cn(
-        mintlifyPopup
+        minthePopup
           ? "text-15-bold text-text-main-strong in-[[data-variant=document]_[data-slot=dialog-header]]:max-w-full in-[[data-variant=document]_[data-slot=dialog-header]]:shrink-0 in-[[data-variant=document]_[data-slot=dialog-header]]:truncate in-[[data-variant=document]_[data-slot=dialog-header]]:text-14-regular"
           : "text-body-lg-strong text-foreground",
         className
@@ -258,13 +258,13 @@ function DialogDescription({
   className,
   ...props
 }: DialogPrimitive.Description.Props) {
-  const { mintlifyPopup } = React.useContext(DialogContext)
+  const { minthePopup } = React.useContext(DialogContext)
   return (
     <DialogPrimitive.Description
       data-slot="dialog-description"
-      data-component-item={mintlifyPopup ? "dialog-description" : undefined}
+      data-component-item={minthePopup ? "dialog-description" : undefined}
       className={cn(
-        mintlifyPopup
+        minthePopup
           ? "text-15-regular text-text-main-base in-[[data-variant=document]_[data-slot=dialog-header]]:min-w-0 in-[[data-variant=document]_[data-slot=dialog-header]]:shrink-4 in-[[data-variant=document]_[data-slot=dialog-header]]:truncate in-[[data-variant=document]_[data-slot=dialog-header]]:text-14-regular in-[[data-variant=document]_[data-slot=dialog-header]]:text-text-main-weak"
           : "text-body text-muted-foreground",
         className
@@ -282,9 +282,9 @@ function DialogContent({
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
 }) {
-  const { mintlifyPopup } = React.useContext(DialogContext)
+  const { minthePopup } = React.useContext(DialogContext)
 
-  if (mintlifyPopup) {
+  if (minthePopup) {
     return (
       <div
         role="presentation"

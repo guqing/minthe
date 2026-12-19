@@ -36,7 +36,7 @@ describe("Changelog", () => {
 
     const root = document.querySelector('[data-slot="changelog"]')
     expect(root).toHaveAttribute("data-component-item", "changelog")
-    expect(root).toHaveClass("mentha-changelog-root")
+    expect(root).toHaveClass("minthe-changelog-root")
     expect(document.querySelector("style")).toBeInTheDocument()
     expect(screen.getByText("December 2026")).toHaveAttribute(
       "data-slot",

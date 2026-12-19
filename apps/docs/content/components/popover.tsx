@@ -197,7 +197,7 @@ export default defineComponentDoc({
     "Long content scrolls inside the popup (capped by `--available-height` and `--available-width`); do not set `overflow` or `max-h`.",
     "No mobile fallback: the popup stays anchored on every viewport, unlike Menu and Drawer.",
     "Inside a Dialog or Drawer, the popover opens above the overlay with no Backdrop, `z-*`, or `container`.",
-    "Multiple or detached triggers use Base UI's `createHandle()` and `handle` props. Mentha's `Popover` does not re-export it: import it from `@base-ui/react/popover` and add that dependency yourself.",
+    "Multiple or detached triggers use Base UI's `createHandle()` and `handle` props. Minthe's `Popover` does not re-export it: import it from `@base-ui/react/popover` and add that dependency yourself.",
   ],
   patterns: [
     {

@@ -148,7 +148,7 @@ export default defineComponentDoc({
   gotchas: [
     "Alert is stateless, so dismissal is yours: wire `Close` `onClick` and drop the alert from the render.",
     "`role=\"alert\"` and `variant=\"destructive\"` are for real failures. A warning users can work through is `\"warning\"`; a note is `\"info\"`.",
-    "For progress, pass `icon={<Spinner />}` (`@mintlify/mentha/spinner`) on `Title`, use the default variant, and put `role=\"status\"` on `Root`. The slot tints the spinner from the variant.",
+    "For progress, pass `icon={<Spinner />}` (`@minthe/ui/spinner`) on `Title`, use the default variant, and put `role=\"status\"` on `Root`. The slot tints the spinner from the variant.",
     "One message per `Title`. For several, put the count in `Title` and a `<ul>` in `Description`; don't stack Alerts.",
     "The icon is `aria-hidden`, so the title text must carry the meaning.",
     "The slot sizes a custom `icon` to 20px and colors it from the variant. Pass a bare element; no size or color classes.",
@@ -158,7 +158,7 @@ export default defineComponentDoc({
     "Layout is responsive already: a title with one `Action` and no `Description` stays inline when it fits; other compositions stack `Actions` full width below a 24rem container. Don't hand-roll a responsive variant.",
     "The banner layout has no radius and only top and bottom borders, so place it edge to edge, not inside a card.",
     "Alert sets its own selection, at 4.5:1 or more: the color variants use a step 5 band of their color with step 12 text, the default variant a `gray-5` band (`gray-7` in dark) with `text-main-strong`. Don't add `selection:*` classes.",
-    "For inline links in `Title` or `Description`, use `Link` ([link.md](https://www.mintlify.design/agents/link.md)); it recolors itself to the variant.",
+    "For inline links in `Title` or `Description`, use `Link` ([link.md](/docs/components/link.md)); it recolors itself to the variant.",
   ],
   patterns: [
     {

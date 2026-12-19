@@ -38,7 +38,6 @@ export function TabsPlayground() {
       code={buildCode(variant)}
       preview={
         <Tabs
-          key={variant}
           className="w-fit max-w-80"
           defaultValue="overview"
           variant={variant}

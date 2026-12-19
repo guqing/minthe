@@ -7,7 +7,7 @@ const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), ".."
 const docsDir = path.join(repoRoot, "apps/docs/content")
 const dir = path.join(docsDir, "components")
 const canonical = JSON.parse(
-  fs.readFileSync(path.join(docsDir, "mintlify-component-order.json"), "utf8")
+  fs.readFileSync(path.join(docsDir, "minthe-component-order.json"), "utf8")
 )
 
 const files = fs.existsSync(dir)
@@ -28,11 +28,11 @@ const missingSlugs = canonical
 
 if (extraSlugs.length > 0) {
   throw new Error(
-    `Component docs not documented by Mintlify: ${extraSlugs.join(", ")}`
+    `Component docs not documented by Minthe: ${extraSlugs.join(", ")}`
   )
 }
 if (missingSlugs.length > 0) {
-  throw new Error(`Missing Mintlify component docs: ${missingSlugs.join(", ")}`)
+  throw new Error(`Missing Minthe component docs: ${missingSlugs.join(", ")}`)
 }
 
 const manifestRows = []
@@ -54,7 +54,7 @@ for (const [index, expected] of canonical.entries()) {
   }
   if (slug !== expected.slug || title !== expected.title) {
     throw new Error(
-      `Component docs ${file} must use Mintlify slug "${expected.slug}" and title "${expected.title}".`
+      `Component docs ${file} must use Minthe slug "${expected.slug}" and title "${expected.title}".`
     )
   }
 

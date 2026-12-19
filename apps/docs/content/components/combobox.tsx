@@ -70,7 +70,7 @@ export default defineComponentDoc({
       {
         "name": "multiple",
         "type": "boolean",
-        "description": "Indicators become checkboxes. Mount items under the Mentha root, which ItemIndicator reads it from.",
+        "description": "Indicators become checkboxes. Mount items under the Minthe root, which ItemIndicator reads it from.",
         "default": "false"
       },
       {
@@ -194,7 +194,7 @@ export default defineComponentDoc({
       {
         "name": "keepMounted",
         "type": "boolean",
-        "description": "Mentha default; reserves the 16px column. Leave it on.",
+        "description": "Minthe default; reserves the 16px column. Leave it on.",
         "default": "true"
       }
     ]
@@ -235,13 +235,13 @@ export default defineComponentDoc({
       {
         "name": "sideOffset",
         "type": "number",
-        "description": "Mentha default; Base UI's is 0.",
+        "description": "Minthe default; Base UI's is 0.",
         "default": "6"
       },
       {
         "name": "align",
         "type": "\"start\" | \"center\" | \"end\"",
-        "description": "Mentha default; Base UI's is \"center\".",
+        "description": "Minthe default; Base UI's is \"center\".",
         "default": "\"start\""
       }
     ]
@@ -393,7 +393,7 @@ export default defineComponentDoc({
   "Creatable has no API: append a synthetic \"Create …\" item when nothing matches, let filter pass it, intercept it in onValueChange, and set autoHighlight, or <kbd>Enter</kbd> does nothing on the lone Create row.",
   "Async: filter={null}, drive items yourself, skip the refetch when the onInputValueChange reason is \"item-press\", and show progress in Status.",
   "Input inside the popup: Trigger variant=\"field\" with size, holding Value and Icon, as the control, and Input as the first child of Popup. The popup becomes a dialog and focuses the input. A Separator right after that <input> sits flush with no padding; leave its className off and do not wrap the input.",
-  "Leading content in items goes between ItemIndicator and ItemText, as in Select. ItemText takes className=\"flex items-center gap-1.5\" only for a two-part label; badges and counts go in ItemEnd. Two-line labels: build as in [select.md](https://www.mintlify.design/agents/select.md).",
+  "Leading content in items goes between ItemIndicator and ItemText, as in Select. ItemText takes className=\"flex items-center gap-1.5\" only for a two-part label; badges and counts go in ItemEnd. Two-line labels: build as in [select.md](/docs/components/select.md).",
   "Items need stable identity: build items and every item object in useMemo or at module scope, and pass isItemEqualToValue when objects are rebuilt from server data. A fresh object per render re-syncs the input text, which undoes keystrokes and breaks <kbd>Delete</kbd> and Clear. Controlling inputValue fights the same re-sync.",
   "List scrolls on its own; never wrap it in a ScrollArea. An inline list with no Popup (for example in a Menu.Popup) takes its cap from a wrapper: <div className=\"flex max-h-60 min-h-0 flex-col\"><Combobox.List aria-label=\"Models\">…</Combobox.List></div>.",
   "Virtualize unbounded lists (files, branches, members). The virtualizer must live in a component inside Popup, next to Combobox.List; a hook in the field component never sees the portaled list.",

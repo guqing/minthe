@@ -461,12 +461,19 @@ function TooltipInfo({ children, disabled = false }: TooltipInfoProps) {
   )
 }
 
-function InfoButton() {
+function InfoButton({
+  className,
+  ...props
+}: React.ComponentProps<"button">) {
   return (
     <button
       type="button"
+      {...props}
       data-component-item="tooltip-info"
-      className="relative -m-1 inline-flex shrink-0 cursor-interactive touch-manipulation items-center justify-center p-1 before:pointer-events-none before:absolute before:inset-1 before:rounded-2 focus-visible:outline-hidden focus-visible:before:shadow-focus-ring group-data-disabled/field:pointer-events-none group-data-disabled/radio-field:pointer-events-none group-data-disabled/switch-field:pointer-events-none [:where([class~='group/checkbox-field']):has(button[data-disabled])_&]:pointer-events-none [:where([class~='group/option']):has(button[data-disabled])_&]:pointer-events-none"
+      className={cn(
+        "relative -m-1 inline-flex shrink-0 cursor-interactive touch-manipulation items-center justify-center p-1 before:pointer-events-none before:absolute before:inset-1 before:rounded-2 focus-visible:outline-hidden focus-visible:before:shadow-focus-ring group-data-disabled/field:pointer-events-none group-data-disabled/radio-field:pointer-events-none group-data-disabled/switch-field:pointer-events-none [:where([class~='group/checkbox-field']):has(button[data-disabled])_&]:pointer-events-none [:where([class~='group/option']):has(button[data-disabled])_&]:pointer-events-none",
+        className
+      )}
     >
       <InfoGlyph
         data-component-item="tooltip-info-icon"

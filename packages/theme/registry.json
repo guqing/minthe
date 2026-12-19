@@ -5,7 +5,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Minthe theme",
-      "description": "Mentha tokens with shadcn semantic names, light and dark.",
+      "description": "Minthe tokens with shadcn semantic names, light and dark.",
       "dependencies": [
         "@fontsource-variable/inter",
         "@fontsource-variable/paper-mono",

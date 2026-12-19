@@ -41,9 +41,9 @@ export default defineComponentDoc({
   anatomy: `<Embed>
   <EmbedContent>
     <EmbedTitle>
-      <EmbedLink href="https://mentha.com/brand">Mentha brand guidelines</EmbedLink>
+      <EmbedLink href="https://example.com/brand">Minthe brand guidelines</EmbedLink>
     </EmbedTitle>
-    <EmbedDescription>mentha.com/brand</EmbedDescription>
+    <EmbedDescription>example.com/brand</EmbedDescription>
   </EmbedContent>
   <EmbedThumbnail>
     <img alt="" src={thumbnail} />
@@ -54,7 +54,7 @@ export default defineComponentDoc({
   <EmbedTile />
   <EmbedContent>
     <EmbedTitle>
-      <EmbedLink download href="/guide.pdf">mentha-brand-guide.pdf</EmbedLink>
+      <EmbedLink download href="/guide.pdf">minthe-brand-guide.pdf</EmbedLink>
     </EmbedTitle>
     <EmbedMeta>
       <EmbedKind>PDF file</EmbedKind>

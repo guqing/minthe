@@ -58,10 +58,9 @@ export default function HowItWorksPage() {
           Agents follow the same rules
         </Heading>
         <Prose>
-          <InlineCode>AGENTS.md</InlineCode> and the agent docs teach coding
-          agents the rules, read the component docs from this site, and review
-          the result. Agents run the same lint, so their code passes the same
-          checks as yours.
+          This documentation is published as Markdown and the ESLint plugin
+          ships five rules for Minthe components, so an agent can read the same
+          docs and run the same checks as you.
         </Prose>
       </FoundationContent>
 
@@ -70,19 +69,21 @@ export default function HowItWorksPage() {
           Import what you use
         </Heading>
         <Prose>
-          Each component is its own registry item, such as{" "}
-          <InlineCode>@minthe/accordion</InlineCode>, so you install and import
-          only what you use.{" "}
-          <InlineCode>@minthe/theme/index.css</InlineCode> builds one stylesheet
-          with the tokens for every component, while the component source lives
-          in your project after install. See{" "}
+          Each component has its own entry point, such as{" "}
+          <InlineCode>@minthe/ui/accordion</InlineCode>, so your bundle gets
+          only the JavaScript you import.{" "}
+          <InlineCode>@minthe/ui/tailwind.css</InlineCode> builds one stylesheet
+          with classes for every component. If your app already imports Tailwind,
+          use <InlineCode>@minthe/theme/index.css</InlineCode> with an{" "}
+          <InlineCode>@source</InlineCode> rule for{" "}
+          <InlineCode>@minthe/ui/dist</InlineCode>. Both setups are shown on{" "}
           <Link
             href="/docs/get-started/install"
             className="rounded-sm text-foreground underline decoration-1 underline-offset-[3px] decoration-border transition-colors outline-none hover:decoration-foreground focus-visible:shadow-focus-ring"
           >
             Install
-          </Link>{" "}
-          for the full setup.
+          </Link>
+          .
         </Prose>
       </FoundationContent>
 

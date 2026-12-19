@@ -237,13 +237,18 @@ function MermaidLabel({ className, ...props }: React.ComponentProps<"span">) {
   return <span className={cn("sr-only select-none", className)} {...props} />
 }
 
+const MIN_ZOOM = 0.5
+const MAX_ZOOM = 4
+
 function adjustZoom(
   setZoom: React.Dispatch<React.SetStateAction<number>>,
   delta: number
 ) {
-  setZoom((value) =>
-    Math.min(4, Math.max(0.25, Math.round((value + delta) * 100) / 100))
-  )
+  setZoom((value) => {
+    const next = delta > 0 ? value * 1.25 : value * 0.8
+    const clamped = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, next))
+    return Math.round(clamped * 1e5) / 1e5
+  })
 }
 
 function MermaidZoomOut({
@@ -254,14 +259,17 @@ function MermaidZoomOut({
 }: React.ComponentProps<"button">) {
   const ctx = useMermaid()
   const dialog = React.useContext(DialogZoomContext)
-  const disabled = Boolean(ctx.error)
+  const zoom = dialog ? dialog.zoom : ctx.zoom
+  const error = Boolean(ctx.error)
+  const atMin = zoom <= MIN_ZOOM
   return (
     <button
       data-slot="mermaid-zoom-out"
       data-component-item="mermaid-zoom-out"
-      data-disabled={disabled ? "" : undefined}
-      aria-disabled={disabled || undefined}
-      disabled={disabled}
+      data-variant="ghost"
+      data-disabled={error ? "" : undefined}
+      aria-disabled={!error && atMin ? true : undefined}
+      disabled={error}
       tabIndex={0}
       type="button"
       className={cn(
@@ -270,8 +278,8 @@ function MermaidZoomOut({
       )}
       onClick={(event) => {
         onClick?.(event)
-        if (event.defaultPrevented || disabled) return
-        adjustZoom(dialog ? dialog.setZoom : ctx.setZoom, -0.25)
+        if (event.defaultPrevented || error || atMin) return
+        adjustZoom(dialog ? dialog.setZoom : ctx.setZoom, -0.2)
       }}
       {...props}
     >
@@ -288,14 +296,17 @@ function MermaidZoomIn({
 }: React.ComponentProps<"button">) {
   const ctx = useMermaid()
   const dialog = React.useContext(DialogZoomContext)
-  const disabled = Boolean(ctx.error)
+  const zoom = dialog ? dialog.zoom : ctx.zoom
+  const error = Boolean(ctx.error)
+  const atMax = zoom >= MAX_ZOOM
   return (
     <button
       data-slot="mermaid-zoom-in"
       data-component-item="mermaid-zoom-in"
-      data-disabled={disabled ? "" : undefined}
-      aria-disabled={disabled || undefined}
-      disabled={disabled}
+      data-variant="ghost"
+      data-disabled={error ? "" : undefined}
+      aria-disabled={!error && atMax ? true : undefined}
+      disabled={error}
       tabIndex={0}
       type="button"
       className={cn(
@@ -304,8 +315,8 @@ function MermaidZoomIn({
       )}
       onClick={(event) => {
         onClick?.(event)
-        if (event.defaultPrevented || disabled) return
-        adjustZoom(dialog ? dialog.setZoom : ctx.setZoom, 0.25)
+        if (event.defaultPrevented || error || atMax) return
+        adjustZoom(dialog ? dialog.setZoom : ctx.setZoom, 0.2)
       }}
       {...props}
     >
@@ -326,6 +337,7 @@ function MermaidExpand({
     <button
       data-slot="mermaid-expand"
       data-component-item="mermaid-expand"
+      data-variant="ghost"
       data-disabled={disabled ? "" : undefined}
       aria-disabled={disabled || undefined}
       disabled={disabled}
@@ -362,7 +374,7 @@ function MermaidStage({
     "--mermaid-min-width": `${width / 2 / 16}rem`,
     "--mermaid-ratio": String(ratio),
     "--mermaid-width": `${width / 16}rem`,
-    translate: `${pan.x}px ${pan.y}px`,
+    translate: `${pan.x + (1 - zoom) * (width / 2)}px ${pan.y + (1 - zoom) * (height / 2)}px`,
     scale: String(zoom),
   } as React.CSSProperties
   return (
@@ -417,7 +429,7 @@ function usePanZoom(
       if (card && !(event.ctrlKey || event.metaKey)) return
       event.preventDefault()
       if (event.ctrlKey || event.metaKey) {
-        adjustZoom(setZoom, event.deltaY < 0 ? 0.25 : -0.25)
+        adjustZoom(setZoom, event.deltaY < 0 ? 0.2 : -0.2)
       } else {
         setPan((value) => ({
           x: value.x - event.deltaX,
@@ -441,10 +453,10 @@ function usePanZoom(
         setPan((value) => ({ ...value, y: value.y - step }))
       } else if (event.key === "+" || event.key === "=") {
         event.preventDefault()
-        adjustZoom(setZoom, 0.25)
+        adjustZoom(setZoom, 0.2)
       } else if (event.key === "-") {
         event.preventDefault()
-        adjustZoom(setZoom, -0.25)
+        adjustZoom(setZoom, -0.2)
       } else if (event.key === "0") {
         event.preventDefault()
         reset()

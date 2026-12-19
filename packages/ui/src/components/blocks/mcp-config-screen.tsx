@@ -45,7 +45,7 @@ const CLIENTS: McpClientConfig[] = [
     commandDescription:
       "Run this command in your terminal to add the MCP server to Claude Code",
     command: (serverUrl) =>
-      `claude mcp add --transport http mintlify ${serverUrl}`,
+      `claude mcp add --transport http minthe ${serverUrl}`,
   },
   {
     id: "chatgpt",
@@ -148,7 +148,7 @@ function McpConfigScreen({
   onPublishChange,
   defaultDomains = [],
   onAddDomain,
-  serverUrl = "https://mcp.mintlify.com",
+  serverUrl = "https://mcp.example.com",
   onInstallConnector,
   onCreateCredential,
   className,
@@ -435,8 +435,8 @@ function McpConfigScreen({
                         Push directly to your deploy branch
                       </label>
                       <p className="text-body text-muted-foreground">
-                        Mintlify hosts this repository, so MCP changes always
-                        push directly.
+                        MCP changes always push directly to the connected
+                        repository.
                       </p>
                     </div>
                     <Switch
@@ -468,7 +468,7 @@ function McpConfigScreen({
                       Allowed domains
                     </h3>
                     <p className="text-body text-muted-foreground">
-                      Restrict OAuth callbacks for the Mintlify MCP and your
+                      Restrict OAuth callbacks for the Minthe MCP and your
                       docs-site MCP to trusted domains. Popular MCP clients such
                       as Claude, ChatGPT, and Cursor are always allowed; add
                       custom domains to permit other clients.
@@ -531,7 +531,7 @@ function McpConfigScreen({
               <header className="flex flex-col gap-1">
                 <h1 className="text-heading text-foreground">Credentials</h1>
                 <p className="text-body text-muted-foreground">
-                  Let agents and gateways connect to the Mintlify MCP without
+                  Let agents and gateways connect to the Minthe MCP without
                   signing in. Secrets are shown once.
                 </p>
               </header>

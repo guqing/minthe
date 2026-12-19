@@ -40,7 +40,7 @@ export default function PublishesPage() {
               <div className="flex h-7 items-center gap-1.5 border-b border-border bg-card px-2.5">
                 <span className="size-2 rounded-full bg-brand" />
                 <span className="text-meta-sm text-muted-foreground">
-                  mintlify starter kit
+                  minthe starter kit
                 </span>
                 <span className="ml-auto flex gap-1">
                   <span className="h-1.5 w-8 rounded-full bg-muted" />
@@ -75,7 +75,7 @@ export default function PublishesPage() {
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <div className="flex items-center gap-2">
                     <h1 className="text-body-lg-strong text-foreground">
-                      Mintlify Starter Kit
+                      Minthe Starter Kit
                     </h1>
                     <Badge variant="success" size="small">
                       <Check aria-hidden="true" />
@@ -105,7 +105,7 @@ export default function PublishesPage() {
                     href="/editor"
                     className="inline-flex items-center gap-1 text-foreground underline-offset-4 outline-none hover:underline focus-visible:shadow-focus-ring"
                   >
-                    guqing-dev-56c4b395.mintlify.site
+                    guqing-dev-56c4b395.example.com
                     <ArrowUpRight
                       className="size-3.5 text-icon"
                       aria-hidden="true"

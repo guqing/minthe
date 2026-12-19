@@ -10,7 +10,7 @@ export default defineComponentDoc({
   slug: "chart",
   title: "Chart",
   description:
-    "Time-series charts over daily buckets, plus a stage funnel and a flow Sankey, drawn with Mentha tokens and no chart library. Bars stacks volumes split by category; Lines draws one 1px polyline per series for trends; Distribution collapses the whole period into one 20px bar split into shares that add up to 100%; Funnel shows stage-to-stage conversion as one tapered shape that fades per stage; Sankey draws flows between journey steps as ribbons. Hover shows a read-only tooltip.",
+    "Time-series charts over daily buckets, plus a stage funnel and a flow Sankey, drawn with Minthe tokens and no chart library. Bars stacks volumes split by category; Lines draws one 1px polyline per series for trends; Distribution collapses the whole period into one 20px bar split into shares that add up to 100%; Funnel shows stage-to-stage conversion as one tapered shape that fades per stage; Sankey draws flows between journey steps as ribbons. Hover shows a read-only tooltip.",
   group: "Components",
   playground: <ChartPlayground />,
   examples: [

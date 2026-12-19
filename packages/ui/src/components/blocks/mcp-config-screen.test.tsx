@@ -48,7 +48,7 @@ describe("McpConfigScreen", () => {
     await user.click(
       screen.getByRole("button", { name: "Copy command for ChatGPT" })
     )
-    expect(writeText).toHaveBeenCalledWith("https://mcp.mintlify.com/chatgpt")
+    expect(writeText).toHaveBeenCalledWith("https://mcp.example.com/chatgpt")
     expect(screen.getByText("Copied")).toBeInTheDocument()
   })
 

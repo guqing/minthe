@@ -416,56 +416,49 @@ const tableRootClass =
   "group/table isolate rounded-box-10 bg-surface-main-surface-sunken-1 p-1 text-15-regular text-text-main-base print:not-has-data-print-tall:break-inside-avoid before:absolute before:inset-x-1 before:top-[calc(var(--data-grid-header-height)+0.25rem)] before:bottom-[calc(0.25rem+var(--table-footer))] before:-z-1 before:rounded-[calc(var(--corner-box-10)-4px)] before:bg-surface-main-surface-0 after:pointer-events-none after:absolute after:inset-x-1 after:top-[calc(var(--data-grid-header-height)+0.25rem)] after:bottom-[calc(0.25rem+var(--table-footer))] after:z-3 after:rounded-[calc(var(--corner-box-10)-4px)] after:shadow-weak forced-colors:after:border"
 
 const checkboxBoxClass =
-  "static flex size-3.75 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-check bg-surface-main-surface-1 p-px shadow-weak transition-colors duration-150 ease-out [print-color-adjust:exact] after:absolute after:inset-0 after:content-[''] motion-reduce:transition-none [:where([class~='group/row']):has([data-row-link])_&]:after:z-2 not-data-disabled:hover:bg-hover-base-strong-surface-main-surface-1 focus-visible:shadow-weak-focus focus-visible:outline-hidden data-checked:bg-surface-brand-base data-checked:shadow-weak-brand data-indeterminate:bg-surface-brand-base data-indeterminate:shadow-weak-brand forced-colors:border forced-colors:data-checked:bg-[Highlight] forced-colors:not-data-disabled:data-checked:hover:bg-[Highlight] forced-colors:data-indeterminate:bg-[Highlight] forced-colors:not-data-disabled:data-indeterminate:hover:bg-[Highlight] not-data-disabled:data-checked:hover:bg-hover-inverse-surface-brand-base not-data-disabled:data-indeterminate:hover:bg-hover-inverse-surface-brand-base data-checked:focus-visible:shadow-focus-ring data-indeterminate:focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed data-disabled:opacity-50"
+  "static flex size-3.75 shrink-0 cursor-interactive touch-manipulation items-center justify-center rounded-check bg-surface-main-surface-1 p-px shadow-weak transition-colors duration-150 ease-out [print-color-adjust:exact] after:absolute after:inset-0 after:content-[''] motion-reduce:transition-none [:where([class~='group/row']):has([data-row-link])_&]:after:z-2 not-data-disabled:hover:bg-hover-base-strong-surface-main-surface-1 focus-visible:shadow-weak-focus focus-visible:outline-hidden data-checked:bg-surface-brand-base data-checked:shadow-weak-brand data-indeterminate:bg-surface-brand-base data-indeterminate:shadow-weak-brand forced-colors:border forced-colors:data-checked:bg-[Highlight] forced-colors:not-data-disabled:data-checked:hover:bg-[Highlight] forced-colors:data-indeterminate:bg-[Highlight] forced-colors:not-data-disabled:data-indeterminate:hover:bg-[Highlight] not-data-disabled:data-checked:hover:bg-hover-inverse-surface-brand-base not-data-disabled:data-indeterminate:hover:bg-hover-inverse-surface-brand-base data-checked:focus-visible:shadow-focus-ring data-indeterminate:focus-visible:shadow-focus-ring data-disabled:cursor-not-allowed data-disabled:opacity-50"
 
 const buttonBaseClass =
-  "inline-flex cursor-pointer touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border forced-colors:[&_:where(svg)]:text-current focus-visible:shadow-weak-focus focus-visible:outline-hidden data-disabled:cursor-not-allowed not-aria-busy:data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0"
+  "inline-flex cursor-interactive touch-manipulation items-center justify-center gap-0.5 rounded-6 text-14-bold whitespace-nowrap select-none [print-color-adjust:exact] forced-colors:border forced-colors:[&_:where(svg)]:text-current focus-visible:shadow-weak-focus focus-visible:outline-hidden data-disabled:cursor-not-allowed not-aria-busy:data-disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0"
 
 const iconButtonClass =
-  "relative h-7 w-7 shrink-0 p-0 bg-surface-special-gray text-text-main-strong not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-special-gray data-active:bg-hover-base-surface-special-gray data-popup-open:bg-hover-base-surface-special-gray"
+  "relative h-7 w-7 shrink-0 p-0 bg-surface-special-gray text-text-main-strong [&_:where(svg)]:text-icon-main-base not-data-disabled:not-aria-busy:hover:bg-hover-base-surface-special-gray data-active:bg-hover-base-surface-special-gray data-popup-open:bg-hover-base-surface-special-gray"
 
-const checkboxIndicator = (checked: boolean, indeterminate: boolean) => {
-  if (indeterminate) {
-    return (
-      <svg
-        aria-hidden="true"
-        fill="none"
-        height="16"
-        viewBox="0 0 16 16"
-        width="16"
-        className="shrink-0"
-      >
-        <path
-          d="M4.5 8H11.5"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeWidth="1.5"
-        />
-      </svg>
-    )
-  }
-  if (checked) {
-    return (
-      <svg
-        aria-hidden="true"
-        fill="none"
-        height="14"
-        viewBox="0 0 13 14"
-        width="13"
-        className="shrink-0"
-      >
-        <path
-          d="M2.70831 8.09367L4.98331 10.4999L10.2916 4.08325"
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.5"
-        />
-      </svg>
-    )
-  }
-  return null
-}
+const checkboxIndicator = () => (
+  <>
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="14"
+      viewBox="0 0 13 14"
+      width="13"
+      className="shrink-0 in-data-indeterminate:hidden print:size-3.75"
+    >
+      <path
+        d="M2.70831 8.09367L4.98331 10.4999L10.2916 4.08325"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+    <svg
+      aria-hidden="true"
+      fill="none"
+      height="16"
+      viewBox="0 0 16 16"
+      width="16"
+      className="size-4 shrink-0 not-in-data-indeterminate:hidden print:size-3.75"
+    >
+      <path
+        d="M4.5 8H11.5"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeWidth="1.5"
+      />
+    </svg>
+  </>
+)
 
 const badgeColorClass: Record<TableBadgeColor, string> = {
   default: "bg-surface-special-gray text-text-special-gray",
@@ -544,10 +537,10 @@ function TableCopyCell({
   )
   const copy = async () => {
     try {
-      await navigator.clipboard?.writeText(value)
+      await navigator.clipboard.writeText(value)
       setCopied(true)
       if (timeout.current) clearTimeout(timeout.current)
-      timeout.current = setTimeout(() => setCopied(false), 1500)
+      timeout.current = setTimeout(() => setCopied(false), 2000)
     } catch {
       setCopied(false)
     }
@@ -569,6 +562,7 @@ function TableCopyCell({
         className={cn(
           buttonBaseClass,
           iconButtonClass,
+          copied && "[&_svg]:text-icon-alert-success",
           "[:where([class~='group/row']):has([data-row-link])_&]:z-2"
         )}
         onClick={(event) => {
@@ -585,7 +579,7 @@ function TableCopyCell({
             width="16"
           >
             <path
-              d="M2.44 8.44L5.78 11.78L13.56 4"
+              d="M2.44444 8.44444L5.77778 11.7778L13.5556 4"
               stroke="currentColor"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -1259,9 +1253,9 @@ function DataTable<Row extends { id: TableRowId }>({
         }))
       : flattenedRows
 
-  const selectableRows = displayRows.filter(
-    ({ row }) => !isRowSelectable || isRowSelectable(row)
-  )
+  const selectableRows = loading
+    ? []
+    : displayRows.filter(({ row }) => !isRowSelectable || isRowSelectable(row))
   const allSelected =
     selectableRows.length > 0 &&
     selectableRows.every(({ row }) => selectedRows.includes(row.id))
@@ -1384,6 +1378,8 @@ function DataTable<Row extends { id: TableRowId }>({
     } else if (event.key === "PageDown") {
       event.preventDefault()
       focusCell(Math.min(maxRow, row + 10), col)
+    } else if (loading) {
+      return
     } else if (event.key === "Escape") {
       setSelection([])
     } else if (event.key.toLowerCase() === "a" && event.metaKey && rowSelectionMode === "multiple") {
@@ -1539,10 +1535,13 @@ function DataTable<Row extends { id: TableRowId }>({
                     type="button"
                     role="checkbox"
                     aria-label="Select all rows"
+                    disabled={loading}
+                    data-disabled={loading ? "" : undefined}
                     aria-checked={
                       headerIndeterminate ? "mixed" : allSelected
                     }
                     data-component-item="table-checkbox-header-cell-box"
+                    style={{ position: "relative", left: 0, top: 0.5 }}
                     data-checked={allSelected ? "" : undefined}
                     data-indeterminate={headerIndeterminate ? "" : undefined}
                     data-unchecked={!allSelected && !headerIndeterminate ? "" : undefined}
@@ -1555,10 +1554,13 @@ function DataTable<Row extends { id: TableRowId }>({
                   >
                     {allSelected || headerIndeterminate ? (
                       <span
+                        aria-hidden="true"
                         data-component-item="table-checkbox-header-cell-indicator"
-                        className="flex items-center justify-center"
+                        data-checked={allSelected ? "" : undefined}
+                        data-indeterminate={headerIndeterminate ? "" : undefined}
+                        className="flex size-full items-center justify-center text-text-main-on-brand forced-colors:text-[HighlightText]"
                       >
-                        {checkboxIndicator(allSelected, headerIndeterminate)}
+                        {checkboxIndicator()}
                       </span>
                     ) : null}
                   </button>
@@ -1704,7 +1706,8 @@ function DataTable<Row extends { id: TableRowId }>({
               const isSelectable =
                 rowSelectionMode !== "none" &&
                 (!isRowSelectable || isRowSelectable(row))
-              const isSelected = selectedRows.includes(rowId)
+              const isSelected =
+                rowSelectionMode !== "none" && selectedRows.includes(rowId)
               const rowClickable = Boolean(onRowClick) || hasRowLink
               const rowLinkHref = rowLinkColumn?.href?.(row)
               const rowLinkActive =
@@ -1789,6 +1792,7 @@ function DataTable<Row extends { id: TableRowId }>({
                           aria-checked={isSelected}
                           aria-disabled={!isSelectable || undefined}
                           data-component-item="table-checkbox-cell-box"
+                          style={{ position: "relative", left: 0, top: 0.5 }}
                           data-checked={isSelected ? "" : undefined}
                           data-unchecked={!isSelected ? "" : undefined}
                           data-disabled={!isSelectable ? "" : undefined}
@@ -1801,10 +1805,12 @@ function DataTable<Row extends { id: TableRowId }>({
                         >
                           {isSelected ? (
                             <span
+                              aria-hidden="true"
                               data-component-item="table-checkbox-cell-indicator"
-                              className="flex items-center justify-center"
+                              data-checked=""
+                              className="flex size-full items-center justify-center text-text-main-on-brand forced-colors:text-[HighlightText]"
                             >
-                              {checkboxIndicator(true, false)}
+                              {checkboxIndicator()}
                             </span>
                           ) : null}
                         </button>

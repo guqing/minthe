@@ -88,7 +88,7 @@ export const AdvancedOptions = () => (
           name: "render",
           type: "ReactElement | function",
           description:
-            "Trigger is unstyled. Always render a Mentha `Button` , with its required `size` and `variant` .",
+            "Trigger is unstyled. Always render a Minthe `Button` , with its required `size` and `variant` .",
         },
         {
           name: "nativeButton",

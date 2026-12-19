@@ -9,7 +9,7 @@ export default defineComponentDoc({
   slug: "image",
   title: "Image",
   description:
-    "A content image with Mentha corners, an optional sunken frame, an optional caption, and an optional click-to-zoom viewer.",
+    "A content image with Minthe corners, an optional sunken frame, an optional caption, and an optional click-to-zoom viewer.",
   group: "Components",
   playground: <ImagePlayground />,
   examples: [
@@ -17,7 +17,7 @@ export default defineComponentDoc({
       id: "caption",
       title: "With a caption",
       description:
-        "A plain image with Mentha corners and a caption under it.",
+        "A plain image with Minthe corners and a caption under it.",
       render: <ImageCaptionDemo />,
       code: exampleSources["image/caption"],
     },

@@ -26,7 +26,7 @@ const clients: Client[] = [
     connectorDetail:
       "Install the official connector to manage your projects from Claude.ai",
     commandLabel: "Claude Code",
-    command: "claude mcp add --transport http mintlify https://mcp.mintlify.com",
+    command: "claude mcp add --transport http minthe https://mcp.example.com",
   },
   {
     id: "chatgpt",
@@ -35,16 +35,16 @@ const clients: Client[] = [
     connectorDetail:
       "Install the official connector to manage your projects from ChatGPT",
     commandLabel: "Custom MCP client",
-    command: "https://mcp.mintlify.com",
+    command: "https://mcp.example.com",
   },
   {
     id: "cursor",
     label: "Cursor",
     connector: "Cursor MCP",
-    connectorDetail: "Add the Mintlify MCP server to your Cursor settings",
+    connectorDetail: "Add the Minthe MCP server to your Cursor settings",
     commandLabel: "Cursor",
     command:
-      "npx mcp-remote https://mcp.mintlify.com --header x-mintlify-api-key:YOUR_KEY",
+      "npx mcp-remote https://mcp.example.com --header x-minthe-api-key:YOUR_KEY",
   },
   {
     id: "others",
@@ -52,7 +52,7 @@ const clients: Client[] = [
     connector: "Any MCP client",
     connectorDetail: "Connect any client that supports remote MCP servers",
     commandLabel: "Client command",
-    command: "https://mcp.mintlify.com",
+    command: "https://mcp.example.com",
   },
 ]
 
@@ -134,8 +134,8 @@ export default function McpPage() {
                   Push directly to your deploy branch
                 </h3>
                 <p className="text-body text-muted-foreground">
-                  Mintlify hosts this repository, so MCP changes always push
-                  directly.
+                  MCP changes always push directly to the connected
+                  repository.
                 </p>
               </div>
               <Switch aria-label="Push directly to your deploy branch" />
@@ -152,7 +152,7 @@ export default function McpPage() {
                   Allowed domains
                 </h3>
                 <p className="text-body text-muted-foreground">
-                  Restrict OAuth callbacks for Mintlify MCP and your docs-site
+                  Restrict OAuth callbacks for Minthe MCP and your docs-site
                   MCP to trusted domains. Popular MCP clients such as Claude,
                   ChatGPT, and Cursor are always allowed; add custom domains to
                   permit other clients.

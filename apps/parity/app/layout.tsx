@@ -5,7 +5,7 @@ import { ThemeScript } from "@/components/theme-script"
 export const metadata: Metadata = {
   title: "Minthe parity",
   description:
-    "Mintlify dashboard parity surfaces built on @minthe/ui and the Mentha semantic tokens.",
+    "Minthe dashboard parity surfaces built on @minthe/ui and the Minthe semantic tokens.",
 }
 
 export default function RootLayout({

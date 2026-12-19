@@ -54,38 +54,63 @@ const ROOT_STATES =
 const SHIMMER_BASE =
   "pointer-events-none absolute inset-y-0 start-0 w-[300%] skeleton-shine bg-size-[16.667%_100%] bg-position-[40%_0] bg-no-repeat transition-opacity duration-150 ease-out motion-reduce:hidden motion-reduce:transition-none rtl:bg-position-[60%_0]"
 
-function hashSeed(seed: string) {
-  let hash = 2166136261
-  for (let i = 0; i < seed.length; i++) {
-    hash ^= seed.charCodeAt(i)
-    hash = Math.imul(hash, 16777619)
+function hashSeed(seed: string, index: number) {
+  let c = Math.imul(0x811c9dc5 + index, 0x1000193)
+  for (const character of seed) {
+    c = Math.imul(c + (character.codePointAt(0) ?? 0), 0x1000193)
   }
-  return hash >>> 0
+  c = Math.imul((c = Math.imul(c + Math.floor(c / 65536), 0x85ebca6b)) + Math.floor(c / 8192), 0xc2b2ae35)
+  c += Math.floor(c / 65536)
+  return ((c % 0x100000000 + 0x100000000) % 0x100000000) / 0x100000000
 }
 
-function createSeedPath(seed: string) {
-  let state = hashSeed(seed) || 1
-  const next = () => {
-    state ^= state << 13
-    state ^= state >>> 17
-    state ^= state << 5
-    return (state >>> 0) / 4294967296
+const BAYER_8X8 = [
+  0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36,
+  14, 46, 6, 38, 60, 28, 52, 20, 62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41,
+  51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37, 63, 31, 55,
+  23, 61, 29, 53, 21,
+]
+
+function createSeedPath(seed: string, size: number) {
+  const light = [
+    -0.3 - 0.7 * hashSeed(seed, 0),
+    0.8,
+    0.5 * hashSeed(seed, 1),
+  ]
+  const length = Math.hypot(light[0], light[1], light[2])
+  const offsetX = Math.floor(8 * hashSeed(seed, 3))
+  const offsetY = Math.floor(8 * hashSeed(seed, 4))
+  const center = size / 2
+  const lit = (x: number, y: number) => {
+    const nx = ((x + 0.5) / size - 0.5) * 2 * 0.703125
+    const ny = (0.5 - (y + 0.5) / size) * 2 * 0.703125
+    const nz = Math.sqrt(Math.max(0, 1 - nx * nx - ny * ny))
+    const shade =
+      0.5 +
+      (0.5 * (light[0] * nx + light[1] * ny + light[2] * nz)) / length
+    const matrixX = ((Math.floor(x - center) + offsetX) % 8 + 8) % 8
+    const matrixY =
+      ((Math.floor(center - y - 1) + offsetY) % 8 + 8) % 8
+    return (
+      shade +
+        (BAYER_8X8[8 * matrixY + matrixX] / 64 - 0.5) >=
+      0.5
+    )
   }
-  const segments: string[] = []
-  for (let y = 0; y < 20; y++) {
+  let path = ""
+  for (let y = 0; y < size; y += 1) {
     let x = 0
-    while (x < 20) {
-      if (next() < 0.5) {
+    while (x < size) {
+      if (lit(x, y)) {
+        const start = x
+        while (x < size && lit(x, y)) x += 1
+        path += `M${start} ${y}h${x - start}v1h${start - x}`
+      } else {
         x += 1
-        continue
       }
-      const start = x
-      while (x < 20 && next() >= 0.28) x += 1
-      const width = x - start
-      segments.push(`M${start} ${y}h${width}v1h-${width}`)
     }
   }
-  return segments.join("")
+  return path
 }
 
 function resolveSize(size: AvatarSize | LegacyAvatarSize): AvatarSize {
@@ -159,14 +184,14 @@ function Avatar({
             className="absolute inset-0 size-full fill-gray-3 dark:fill-gray-4"
             data-seed=""
             shapeRendering="crispEdges"
-            viewBox="0 0 20 20"
+            viewBox={`0 0 ${resolvedSize / 2} ${resolvedSize / 2}`}
           >
             <rect
               className="fill-gray-10 dark:fill-gray-8"
-              height="20"
-              width="20"
+              height={resolvedSize / 2}
+              width={resolvedSize / 2}
             />
-            <path d={createSeedPath(seed)} />
+            <path d={createSeedPath(seed, resolvedSize / 2)} />
           </svg>
         ) : null}
         {imageLoading ? (

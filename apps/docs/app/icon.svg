@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E4A3A"/>
+      <stop offset="1" stop-color="#0A2F26"/>
+    </linearGradient>
+    <linearGradient id="leaf-left" x1="0.08" y1="0" x2="0.86" y2="1">
+      <stop stop-color="#A5F5D5"/>
+      <stop offset="0.3" stop-color="#75E2BD"/>
+      <stop offset="0.72" stop-color="#4FCFA7"/>
+      <stop offset="1" stop-color="#9DEBD0"/>
+    </linearGradient>
+    <linearGradient id="leaf-right" x1="0.84" y1="0" x2="0.2" y2="1">
+      <stop stop-color="#F1FFF8"/>
+      <stop offset="0.22" stop-color="#D9FFED"/>
+      <stop offset="0.56" stop-color="#A8F0D4"/>
+      <stop offset="0.84" stop-color="#73DDB8"/>
+      <stop offset="1" stop-color="#B4F3DA"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="7" fill="url(#bg)"/>
+  <g transform="translate(-2.59 -6.733) scale(0.044527)">
+    <path d="M164 340 H181 C294 340 382 397 414 480 C430 521 418 577 418 681 H340 C229 681 164 610 151 520 C148 501 148 476 148 455 V357 C148 347 154 340 164 340 Z" fill="url(#leaf-left)"/>
+    <path d="M414 480 C446 397 534 340 647 340 H671 C681 340 687 347 687 357 V455 C687 476 687 501 684 520 C671 610 606 681 495 681 H418 C418 577 398 521 414 480 Z" fill="url(#leaf-right)"/>
+  </g>
+</svg>

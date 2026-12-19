@@ -9,7 +9,7 @@ describe("Quote", () => {
         <QuoteText cite="https://example.com/source">
           Treat your docs as a product.
         </QuoteText>
-        <QuoteAttribution>Docs as a product, Mintlify blog</QuoteAttribution>
+        <QuoteAttribution>Docs as a product, Example blog</QuoteAttribution>
       </Quote>
     )
 
@@ -24,7 +24,7 @@ describe("Quote", () => {
     expect(blockquote).toHaveAttribute("data-component-item", "quote-text")
     expect(blockquote).toHaveAttribute("cite", "https://example.com/source")
     expect(blockquote).toHaveAttribute("dir", "auto")
-    const attribution = screen.getByText("Docs as a product, Mintlify blog")
+    const attribution = screen.getByText("Docs as a product, Example blog")
     expect(attribution.tagName).toBe("FIGCAPTION")
     expect(attribution).toHaveAttribute(
       "data-component-item",

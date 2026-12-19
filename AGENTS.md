@@ -1,6 +1,6 @@
 # Minthe
 
-Mintlify Mentha 设计系统的 shadcn 组件库。行为层是 Base UI 1.9.0，样式是 Tailwind CSS v4 + Mentha 语义 token。
+基于 Base UI 1.9.0 与 Tailwind CSS v4 的 shadcn 组件库，使用 Minthe 语义 token。
 
 ## 规则
 

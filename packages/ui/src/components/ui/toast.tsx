@@ -639,8 +639,8 @@ function normalizeTimeout(options: { timeout?: number; action?: unknown; actionP
 }
 
 function addToast(options: ToastManagerAddInput): string {
-  const isMintlify = options.message !== undefined || options.variant !== undefined
-  if (!isMintlify && options.title !== undefined) {
+  const isMinthe = options.message !== undefined || options.variant !== undefined
+  if (!isMinthe && options.title !== undefined) {
     const legacyVariant: ToastVariant =
       options.data?.variant ??
       (options.type === "error"

@@ -234,14 +234,14 @@ export default defineComponentDoc({
   gotchas: [
     "Render on the server and cache the result; the browser never loads the diagram renderer (the card is about 5 KB gzipped on top of Button). Import mermaid/dialog only where full screen is offered; its popup (about 21 KB gzipped) downloads when Expand is hovered, focused, or clicked.",
     "Always render MermaidDialog.Title, visually hidden if needed; it names the dialog.",
-    "Pass svg only from renderMermaid, because Mentha inserts it as HTML.",
+    "Pass svg only from renderMermaid, because Minthe inserts it as HTML.",
     "Measure with the font the page shows. With another font, labels overflow or float in wide boxes.",
     "id must be unique on the page; the dialog copy renames the SVG ids itself.",
     "ZoomIn, ZoomOut, ZoomLevel and Reset act on the dialog inside MermaidDialog.Root, and on the card everywhere else.",
     "In the card, a plain wheel scrolls the page and ⌘ with the wheel or a pinch zooms; in the dialog the wheel pans. On touch, the card lets vertical swipes scroll the page, so pinching is reliable only full screen.",
     "Wide diagrams shrink to fit the card, never below half size; users drag to see the rest.",
-    "Mermaid themes and themeVariables are ignored. Colors come from Mentha tokens and follow dark mode without a re-render.",
-    "A %%{init}%% block with flowchart settings replaces Mentha's default step-shaped edges.",
+    "Mermaid themes and themeVariables are ignored. Colors come from Minthe tokens and follow dark mode without a re-render.",
+    "A %%{init}%% block with flowchart settings replaces Minthe's default step-shaped edges.",
   ],
   patterns: [
     {

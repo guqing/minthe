@@ -212,7 +212,7 @@ export function MotionFoundation() {
       </Prose>
       <ProseCodeBlock
         code={reducedMotionCode}
-        language="css"
+        language="classes"
         title="spinner.tsx"
       />
     </FoundationContent>

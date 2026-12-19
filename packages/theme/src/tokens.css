@@ -1,6 +1,6 @@
 /*
- * Mentha raw scales and semantic tokens.
- * Values extracted from the live Mintlify design-system stylesheet (light + dark).
+ * Minthe raw scales and semantic tokens.
+ * Light and dark values used by the Minthe theme.
  * Internal only: components must use the semantic aliases in theme.css.
  */
 :root {

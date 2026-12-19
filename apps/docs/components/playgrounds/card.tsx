@@ -109,8 +109,8 @@ const Play = () => (
           label: "variant",
           value: variant,
           options: [
-            { label: "plain", value: "plain" },
             { label: "background", value: "background" },
+            { label: "plain", value: "plain" },
             { label: "separator", value: "separator" },
           ],
           onChange: (value) => setVariant(value as CardVariant),

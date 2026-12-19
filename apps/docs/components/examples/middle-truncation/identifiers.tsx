@@ -13,13 +13,13 @@ const IdentifiersExample = () => (
     <dt className="text-text-main-base">Owner</dt>
     <dd className="flex min-w-0">
       <MiddleTruncation className="text-text-main-strong">
-        hannah.okafor+notifications@mintlify-engineering.example.com
+        hannah.okafor+notifications@minthe-engineering.example.com
       </MiddleTruncation>
     </dd>
     <dt className="text-text-main-base">Endpoint</dt>
     <dd className="flex min-w-0">
       <MiddleTruncation className="text-text-main-strong">
-        https://docs.mintlify.com/api-reference/endpoint/get-deployment-status
+        https://docs.example.com/api-reference/endpoint/get-deployment-status
       </MiddleTruncation>
     </dd>
   </dl>

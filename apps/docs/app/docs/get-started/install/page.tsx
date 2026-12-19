@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
@@ -12,15 +11,12 @@ import {
   ProseTableWithHead,
 } from "@/components/foundations/foundation-primitives"
 import {
-  installAddCommands,
   installCnCode,
-  installCssCode,
-  installFontCode,
-  installFontCommand,
+  installCssTabs,
   installImportCode,
   installLayoutCode,
+  installPackageCommands,
   installPitfalls,
-  installRegistryCommands,
   rootLayoutParts,
   themeDirectionRows,
 } from "@/content/get-started-content"
@@ -39,15 +35,28 @@ export const metadata = {
   description: installDescription,
 }
 
-/** Markdown backticks the setting, not the sentence around it. */
+function richText(text: string) {
+  return text.split(/(`[^`]+`)/g).map((part, index) =>
+    part.startsWith("`") && part.endsWith("`") && part.length > 2 ? (
+      <InlineCode key={index}>{part.slice(1, -1)}</InlineCode>
+    ) : (
+      part
+    )
+  )
+}
+
 function pitfallSetting(setting: string) {
-  if (setting === "No Preflight") return <span>{setting}</span>
-  const [token, ...rest] = setting.split(" ")
-  if (rest.length === 0) return <InlineCode>{setting}</InlineCode>
+  if (setting.startsWith("@") || setting.endsWith("()")) {
+    return <InlineCode>{setting}</InlineCode>
+  }
+  return <span>{setting}</span>
+}
+
+function codeCell(value: string) {
   return (
-    <>
-      <InlineCode>{token}</InlineCode> {rest.join(" ")}
-    </>
+    <code key={value} className="font-mono text-code-sm">
+      {value}
+    </code>
   )
 }
 
@@ -74,29 +83,18 @@ export default function InstallPage() {
               </Heading>
             </StepsTitle>
             <FoundationContent tone="weak" flow>
-            <Prose>
-              Minthe is distributed through a shadcn registry. Register the{" "}
-              <InlineCode>@minthe</InlineCode> namespace once with your shadcn
-              setup. In local development the domain is{" "}
-              <InlineCode>http://localhost:3000</InlineCode>.
-            </Prose>
-            <CodeBlock
-              tabs={[...installRegistryCommands]}
-              language="bash"
-              collapsible={false}
-              lineNumbers={false}
-            />
-            <Prose>
-              Then add a component. Its source is copied into your project, so
-              there is no runtime package to import.
-            </Prose>
-            <CodeBlock
-              tabs={[...installAddCommands]}
-              language="bash"
-              collapsible={false}
-              lineNumbers={false}
-            />
-          </FoundationContent>
+              <Prose>
+                Install <InlineCode>@minthe/ui</InlineCode>. It brings{" "}
+                <InlineCode>@minthe/theme</InlineCode> and the component
+                dependencies with it.
+              </Prose>
+              <CodeBlock
+                tabs={[...installPackageCommands]}
+                language="bash"
+                collapsible={false}
+                lineNumbers={false}
+              />
+            </FoundationContent>
           </StepsContent>
         </StepsItem>
 
@@ -109,52 +107,21 @@ export default function InstallPage() {
               </Heading>
             </StepsTitle>
             <FoundationContent tone="weak" flow>
-            <Prose>
-              The theme entry includes Tailwind and Minthe&apos;s tokens. Import it
-              once in your global stylesheet, then enable the class-based dark
-              variant.
-            </Prose>
-            <ProseCodeBlock
-              code={installCssCode}
-              language="css"
-              title="globals.css"
-            />
-          </FoundationContent>
-          </StepsContent>
-        </StepsItem>
-
-        <StepsItem>
-          <StepsIndicator />
-          <StepsContent>
-            <StepsTitle>
-              <Heading as="h2" id="load-the-fonts">
-                Load the fonts
-              </Heading>
-            </StepsTitle>
-            <FoundationContent tone="weak" flow>
-            <Prose>
-              Minthe ships no font files. The theme imports Inter and Paper Mono
-              from <InlineCode>@fontsource-variable</InlineCode> and exposes
-              them as <InlineCode>--font-inter</InlineCode> and{" "}
-              <InlineCode>--font-paper-mono</InlineCode>. Install the two
-              packages once:
-            </Prose>
-            <ProseCodeBlock
-              code={installFontCommand}
-              language="bash"
-              title="Terminal"
-            />
-            <Prose>
-              Or load the same two variables yourself with{" "}
-              <InlineCode>next/font</InlineCode> and set them on{" "}
-              <InlineCode>&lt;html&gt;</InlineCode>:
-            </Prose>
-            <ProseCodeBlock
-              code={installFontCode}
-              language="tsx"
-              title="layout.tsx"
-            />
-          </FoundationContent>
+              <Prose>
+                The JavaScript imports no CSS. Pick an entry and add it to your
+                global stylesheet. The one-line entry loads Tailwind CSS, the
+                Minthe theme, the Inter and Paper Mono fonts, and a source hint
+                for the component classes. With your own Tailwind entry, import
+                the theme and add an <InlineCode>@source</InlineCode> rule for{" "}
+                <InlineCode>@minthe/ui/dist</InlineCode>; adjust the relative
+                path to your stylesheet.
+              </Prose>
+              <CodeBlock
+                tabs={[...installCssTabs]}
+                language="css"
+                collapsible={false}
+              />
+            </FoundationContent>
           </StepsContent>
         </StepsItem>
 
@@ -167,18 +134,19 @@ export default function InstallPage() {
               </Heading>
             </StepsTitle>
             <FoundationContent tone="weak" flow>
-            <Prose>
-              A small theme script runs before the first paint, one toast
-              provider serves the whole app, and a single tooltip provider
-              shares its open delay.
-            </Prose>
-            <CodeBlock
-              code={installLayoutCode}
-              language="tsx"
-              title="layout.tsx"
-              maxLines={10}
-            />
-          </FoundationContent>
+              <Prose>
+                Two scripts run before the first paint. Add{" "}
+                <InlineCode>TooltipProvider</InlineCode> when you use Tooltip,
+                and mount one <InlineCode>Toaster</InlineCode> when you call{" "}
+                <InlineCode>toast()</InlineCode>.
+              </Prose>
+              <CodeBlock
+                code={installLayoutCode}
+                language="tsx"
+                title="layout.tsx"
+                maxLines={10}
+              />
+            </FoundationContent>
           </StepsContent>
         </StepsItem>
 
@@ -191,17 +159,19 @@ export default function InstallPage() {
               </Heading>
             </StepsTitle>
             <FoundationContent tone="weak" flow>
-            <Prose>
-              A standard <InlineCode>cn</InlineCode> built on{" "}
-              <InlineCode>clsx</InlineCode> and{" "}
-              <InlineCode>tailwind-merge</InlineCode> can mistake token classes
-              such as <InlineCode>text-body</InlineCode> for color utilities and
-              drop them. The registry installs a preconfigured version in{" "}
-              <InlineCode>lib/cn.ts</InlineCode>. Re-export it instead of writing
-              your own, so shadcn imports from the usual path:
-            </Prose>
-            <ProseCodeBlock code={installCnCode} language="ts" title="lib/utils.ts" />
-          </FoundationContent>
+              <Prose>
+                A standard <InlineCode>cn</InlineCode> built on{" "}
+                <InlineCode>clsx</InlineCode> and{" "}
+                <InlineCode>tailwind-merge</InlineCode> mistakes token classes
+                such as <InlineCode>text-14-regular</InlineCode> for colors and
+                drops them. Re-export Minthe&apos;s instead.
+              </Prose>
+              <ProseCodeBlock
+                code={installCnCode}
+                language="ts"
+                title="lib/cn.ts"
+              />
+            </FoundationContent>
           </StepsContent>
         </StepsItem>
       </Steps>
@@ -211,14 +181,13 @@ export default function InstallPage() {
           Import
         </Heading>
         <Prose>
-          Import each component from the copied source path so your bundle gets
-          only what you use. Inside the Minthe workspace, use{" "}
-          <InlineCode>@minthe/ui/&lt;name&gt;</InlineCode> instead.
+          Import each component from its own path, so your bundle gets only what
+          you use.
         </Prose>
         <ProseCodeBlock
           code={installImportCode}
           language="tsx"
-          title="app/page.tsx"
+          title="page.tsx"
         />
       </FoundationContent>
 
@@ -226,12 +195,14 @@ export default function InstallPage() {
         <Heading as="h2" id="pitfalls">
           Pitfalls
         </Heading>
-        <Prose>Each of these fails silently, with nothing in the console.</Prose>
+        <Prose>
+          These setup mistakes fail silently, with nothing in the console.
+        </Prose>
         <ProseTableWithHead
           head={["Setting", "What goes wrong"]}
           rows={installPitfalls.map(([setting, problem]) => [
             pitfallSetting(setting),
-            problem,
+            richText(problem),
           ])}
         />
       </FoundationContent>
@@ -241,16 +212,15 @@ export default function InstallPage() {
           Root layout parts
         </Heading>
         <Prose>
-          <InlineCode>DirectionProvider</InlineCode> is not in the snippet above.
-          Add it when the app supports right-to-left layouts.
+          Add <InlineCode>TooltipProvider</InlineCode> only if you use Tooltip,
+          and <InlineCode>Toaster</InlineCode> only if you call{" "}
+          <InlineCode>toast()</InlineCode>.
         </Prose>
         <ProseTableWithHead
           head={["Part", "What it does"]}
           rows={rootLayoutParts.map(([part, description]) => [
-            <code key={part} className="font-mono text-code-sm">
-              {part}
-            </code>,
-            description,
+            codeCell(part),
+            richText(description.replace("<kbd>⌘K</kbd>", "⌘K")),
           ])}
         />
       </FoundationContent>
@@ -265,10 +235,8 @@ export default function InstallPage() {
         <ProseTableWithHead
           head={["Setting", "Effect"]}
           rows={themeDirectionRows.map(([setting, effect]) => [
-            <code key={setting} className="font-mono text-code-sm">
-              {setting}
-            </code>,
-            effect,
+            codeCell(setting),
+            richText(effect),
           ])}
         />
       </FoundationContent>
@@ -278,16 +246,8 @@ export default function InstallPage() {
           Versioning
         </Heading>
         <Prose>
-          Minthe is distributed as source through the registry. Pin the registry
-          URL or commit the installed component files: updating the library does
-          not overwrite code you copied. See{" "}
-          <Link
-            href="/docs/get-started/for-agents"
-            className="rounded-sm text-foreground underline decoration-1 underline-offset-[3px] decoration-border transition-colors outline-none hover:decoration-foreground focus-visible:shadow-focus-ring"
-          >
-            For agents
-          </Link>{" "}
-          for the rules that keep installed code compatible.
+          Minthe is pre-1.0. Pin the exact version you test against; releases
+          may rename props.
         </Prose>
       </FoundationContent>
 

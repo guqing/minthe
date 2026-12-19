@@ -108,7 +108,7 @@ export default defineComponentDoc({
     {
       title: "Several paragraphs",
       description: "Pass paragraphs as children for a longer passage and put the source URL in `cite`.",
-      code: "<Quote variant=\"card\">\n  <QuoteText cite=\"https://mintlify.com/blog/docs-as-product\">\n    <p>Treat your docs as a product.</p>\n    <p>Measure who reads them and where they stop.</p>\n  </QuoteText>\n  <QuoteAttribution>Docs as a product, Mintlify blog</QuoteAttribution>\n</Quote>",
+      code: "<Quote variant=\"card\">\n  <QuoteText cite=\"https://example.com/blog/docs-as-product\">\n    <p>Treat your docs as a product.</p>\n    <p>Measure who reads them and where they stop.</p>\n  </QuoteText>\n  <QuoteAttribution>Docs as a product, Example blog</QuoteAttribution>\n</Quote>",
     },
   ],
 })

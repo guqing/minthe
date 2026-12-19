@@ -1,38 +1,107 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
-import { useRouter } from "next/navigation"
-import { cn } from "@minthe/ui/cn"
+import { useMemo, useState } from "react"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogTitle,
-} from "@minthe/ui/dialog"
+  CommandBackdrop,
+  CommandCollection,
+  CommandContent,
+  CommandDialog,
+  CommandEmpty,
+  CommandFooter,
+  CommandGroup,
+  CommandGroupLabel,
+  CommandHighlight,
+  CommandInput,
+  CommandItemPath,
+  CommandItemText,
+  CommandLinkItem,
+  CommandList,
+  CommandPopup,
+  CommandPortal,
+  CommandRoot,
+  CommandTitle,
+  CommandViewport,
+} from "@minthe/ui/command"
 import type { SearchEntry } from "@/content/search-index"
 
-function matches(entry: SearchEntry, query: string) {
-  if (!query) return true
-  const haystack = [
-    entry.title,
-    entry.pageTitle,
+const GROUP_LIMIT = 8
+
+function substringScore(text: string, token: string) {
+  const index = text.indexOf(token)
+  if (index === -1) return 0
+  const atStart = index === 0
+  const atWordStart = index === 0 || /[\s/_-]/.test(text[index - 1] ?? "")
+  return 100 - Math.min(index, 50) + (atStart ? 40 : atWordStart ? 20 : 0)
+}
+
+function subsequenceScore(text: string, token: string) {
+  let index = 0
+  let score = 0
+  let previous = -2
+  for (const char of token) {
+    const found = text.indexOf(char, index)
+    if (found === -1) return 0
+    const atWordStart =
+      found === 0 || /[\s/_-]/.test(text[found - 1] ?? "")
+    score += 6 + (found === previous + 1 ? 4 : 0) + (atWordStart ? 3 : 0)
+    previous = found
+    index = found + 1
+  }
+  return score
+}
+
+function tokenScore(text: string, token: string) {
+  return Math.max(
+    substringScore(text, token),
+    subsequenceScore(text, token) / 4
+  )
+}
+
+function scoreEntry(entry: SearchEntry, tokens: string[]) {
+  const title = entry.title.toLowerCase()
+  const page = entry.pageTitle.toLowerCase()
+  const context = [
     entry.group,
+    entry.pageTitle,
     entry.description,
-    entry.section ?? "",
-    entry.href,
     entry.keywords ?? "",
   ]
     .join(" ")
     .toLowerCase()
-  return query
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-    .every((token) => haystack.includes(token))
+
+  let total = 0
+  for (const token of tokens) {
+    const titleScore = tokenScore(title, token)
+    const pageScore = tokenScore(page, token) * 0.6
+    const contextScore = tokenScore(context, token) * 0.35
+    const best = Math.max(titleScore, pageScore, contextScore)
+    if (best <= 0) return 0
+    total += best
+  }
+  return total
 }
 
-const kbdClass =
-  "inline-block h-[1.5385em] min-w-[1.5385em] rounded-kbd border border-stroke-main-weak bg-surface-main-surface-2 px-[0.3077em] text-center font-sans text-[max(0.8125rem,0.8667em)] leading-[calc(1.5385em-2px)] font-medium tracking-[-0.001em] whitespace-nowrap text-text-main-weak"
+function buildGroups(entries: SearchEntry[], query: string) {
+  const pages = entries.filter((entry) => entry.kind === "page")
+  const trimmed = query.trim().toLowerCase()
+  if (!trimmed) return [{ value: "Pages", items: pages }]
+
+  const tokens = trimmed.split(/\s+/).filter(Boolean)
+  const collect = (kind: SearchEntry["kind"]) =>
+    entries
+      .filter((entry) => entry.kind === kind)
+      .map((entry) => ({ entry, score: scoreEntry(entry, tokens) }))
+      .filter(({ score }) => score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, GROUP_LIMIT)
+      .map(({ entry }) => entry)
+
+  return [
+    { value: "Pages", items: collect("page") },
+    { value: "Sections", items: collect("section") },
+    { value: "Props", items: collect("prop") },
+  ].filter((group) => group.items.length > 0)
+}
 
 export function SearchDialog({
   open,
@@ -43,171 +112,71 @@ export function SearchDialog({
   onOpenChange: (open: boolean) => void
   entries: SearchEntry[]
 }) {
-  const router = useRouter()
   const [query, setQuery] = useState("")
-  const [activeIndex, setActiveIndex] = useState(0)
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  const filtered = useMemo(
-    () => entries.filter((entry) => matches(entry, query)),
-    [entries, query]
-  )
-
-  const grouped = useMemo(() => {
-    const groups = new Map<string, SearchEntry[]>()
-    for (const entry of filtered) {
-      const list = groups.get(entry.group) ?? []
-      list.push(entry)
-      groups.set(entry.group, list)
-    }
-    return [...groups.entries()].map(([group, items]) => ({ group, items }))
-  }, [filtered])
-
-  const flat = useMemo(
-    () => grouped.flatMap((group) => group.items),
-    [grouped]
-  )
-  const activeEntry = flat[activeIndex]
-
-  useEffect(() => {
-    if (!open) return
-    setQuery("")
-    setActiveIndex(0)
-    const timer = window.setTimeout(() => inputRef.current?.focus(), 0)
-    return () => window.clearTimeout(timer)
-  }, [open])
-
-  useEffect(() => {
-    setActiveIndex(0)
-  }, [query])
-
-  useEffect(() => {
-    if (!open || !activeEntry) return
-    const node = document.getElementById(`search-result-${activeEntry.id}`)
-    node?.scrollIntoView({ block: "nearest" })
-  }, [activeEntry, open])
-
-  function navigate(entry: SearchEntry | undefined) {
-    if (!entry) return
-    onOpenChange(false)
-    router.push(entry.href)
-  }
-
-  function handleKeyDown(event: React.KeyboardEvent<HTMLInputElement>) {
-    if (event.key === "ArrowDown") {
-      event.preventDefault()
-      setActiveIndex((index) => (flat.length ? (index + 1) % flat.length : 0))
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault()
-      setActiveIndex((index) =>
-        flat.length ? (index - 1 + flat.length) % flat.length : 0
-      )
-    } else if (event.key === "Enter") {
-      event.preventDefault()
-      navigate(flat[activeIndex])
-    }
-  }
+  const groups = useMemo(() => buildGroups(entries, query), [entries, query])
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent
-        data-search-dialog=""
-        showCloseButton={false}
-        className="top-[10vh] w-155 translate-y-0 sm:max-w-155"
-      >
-        <DialogTitle className="sr-only">Search the docs</DialogTitle>
-        <DialogDescription className="sr-only">
-          Search pages and sections across the Minthe documentation.
-        </DialogDescription>
-        <input
-          ref={inputRef}
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          onKeyDown={handleKeyDown}
-          autoComplete="off"
-          spellCheck={false}
-          autoCorrect="off"
-          autoCapitalize="none"
-          placeholder="Search components, sections, and props"
-          aria-label="Search the docs"
-          className="h-10 w-full shrink-0 rounded-(--corner-box-8-inset) border-0 bg-surface-main-surface-1 px-2.5 text-14-regular text-text-main-strong shadow-weak outline-hidden placeholder:text-text-main-weak focus:ring-0"
-        />
-        <div className="relative flex h-76 min-h-0 w-full shrink flex-col overflow-hidden rounded-(--corner-box-8-inset) bg-surface-main-surface-0 shadow-weak">
-          <div
-            tabIndex={0}
-            className="scroll-area-scrollbar min-h-0 flex-1 overflow-auto overscroll-contain p-1 outline-hidden focus-visible:shadow-focus-ring"
-          >
-            {filtered.length === 0 ? (
-              <div
-                role="status"
-                aria-live="polite"
-                className="flex min-h-full flex-col items-center justify-center gap-0.5 px-4 py-6 text-center"
-              >
-                <span className="text-14-regular text-text-main-base">
-                  No results for “{query}”.
-                </span>
-              </div>
-            ) : (
-              <div
-                role="listbox"
-                aria-label="Search results"
-                className="flex flex-col"
-              >
-                {grouped.map((group) => (
-                  <div key={group.group} role="group" className="flex flex-col">
-                    <div className="flex items-center gap-2 px-1.5 py-1 text-13-regular text-text-main-weak select-none">
-                      {group.group}
-                    </div>
-                    {group.items.map((entry) => {
-                      const index = flat.indexOf(entry)
-                      const active = index === activeIndex
-                      return (
-                        <button
-                          key={entry.id}
-                          id={`search-result-${entry.id}`}
-                          type="button"
-                          role="option"
-                          aria-selected={active}
-                          onMouseEnter={() => setActiveIndex(index)}
-                          onClick={() => navigate(entry)}
-                          className={cn(
-                            "flex min-h-8 w-full cursor-pointer items-center gap-2 rounded-(--corner-box-8-inset-item) p-1.5 text-left text-14-regular outline-hidden select-none",
-                            active
-                              ? "bg-surface-hover-base text-text-main-strong"
-                              : "text-text-main-base"
-                          )}
-                        >
-                          <span className="min-w-0 flex-1 truncate">
-                            {entry.section
-                              ? `${entry.pageTitle} · ${entry.title}`
-                              : entry.title}
-                          </span>
-                          {entry.section ? (
-                            <span className="shrink-0 text-13-regular text-text-main-weak">
-                              Section
-                            </span>
-                          ) : null}
-                        </button>
-                      )
-                    })}
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-        <div className="flex h-7 items-center justify-between gap-2 px-2 text-13-regular text-text-main-weak">
-          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-            <kbd className={kbdClass}>↑</kbd>
-            <kbd className={kbdClass}>↓</kbd>
-            Navigate
-          </span>
-          <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
-            <kbd className={kbdClass}>⏎</kbd>
-            Select
-          </span>
-        </div>
-      </DialogContent>
-    </Dialog>
+    <CommandDialog
+      open={open}
+      onOpenChange={(next) => onOpenChange(next)}
+      onOpenChangeComplete={(next) => {
+        if (!next) setQuery("")
+      }}
+    >
+      <CommandPortal>
+        <CommandBackdrop />
+        <CommandViewport>
+          <CommandPopup>
+            <CommandTitle>Search the docs</CommandTitle>
+            <CommandRoot
+              key={open ? "open" : "closed"}
+              items={groups}
+              onValueChange={(next) => setQuery(next)}
+              filter={() => true}
+            >
+              <CommandInput
+                aria-label="Search the docs"
+                placeholder="Search components, sections, and props"
+              />
+              <CommandContent>
+                <CommandEmpty />
+                <CommandList>
+                  {(group: { value: string; items: SearchEntry[] }) => (
+                    <CommandGroup key={group.value} items={group.items}>
+                      <CommandGroupLabel>{group.value}</CommandGroupLabel>
+                      <CommandCollection>
+                        {(entry: SearchEntry) => (
+                          <CommandLinkItem
+                            key={entry.id}
+                            value={entry}
+                            href={entry.href}
+                            className="cursor-pointer"
+                          >
+                            <CommandItemText>
+                              <CommandHighlight
+                                text={entry.title}
+                                query={query}
+                              />
+                            </CommandItemText>
+                            <CommandItemPath
+                              segments={
+                                entry.kind === "page"
+                                  ? [entry.group]
+                                  : [entry.group, entry.pageTitle]
+                              }
+                            />
+                          </CommandLinkItem>
+                        )}
+                      </CommandCollection>
+                    </CommandGroup>
+                  )}
+                </CommandList>
+              </CommandContent>
+              <CommandFooter />
+            </CommandRoot>
+          </CommandPopup>
+        </CommandViewport>
+      </CommandPortal>
+    </CommandDialog>
   )
 }
