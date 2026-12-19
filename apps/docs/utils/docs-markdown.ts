@@ -2,6 +2,7 @@ import type { ComponentDoc } from "@/content/component-doc-types"
 import { foundationDocs, type FoundationDoc } from "@/content/foundation-docs"
 import {
   agentLintRowData,
+  agentNetworkRows,
   agentsMdSnippet,
   installCnCode,
   installCssTabs,
@@ -18,11 +19,11 @@ import {
   changelogDescription,
   changelogEntries,
   componentsIndexDescription,
-  eslintFlatConfig,
   forAgentsDescription,
   howItWorksDescription,
   installDescription,
   introductionDescription,
+  oxlintConfig,
   registryDescription,
 } from "@/content/reference-content"
 import { allComponentDocs } from "@/utils/component-docs"
@@ -36,6 +37,7 @@ export type MarkdownOptions = {
   origin?: string
   frontmatter?: boolean
   document?: boolean
+  examples?: boolean
 }
 
 function normalizeOrigin(origin = "") {
@@ -149,7 +151,7 @@ export function componentDocToMarkdown(
   const examples = doc.examples.filter(
     (example) => example.code || example.description
   )
-  if (examples.length > 0) {
+  if (options.examples !== false && examples.length > 0) {
     lines.push("## Examples", "")
     for (const example of examples) {
       lines.push(`### ${example.title}`, "")
@@ -555,15 +557,28 @@ export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
     "",
     "## Step 1. Point your agent at the docs",
     "",
-    "Add a short note to `AGENTS.md` so the agent reads the rules and the component docs before it writes UI.",
+    "Add a short note to `AGENTS.md` so the agent opens the agent docs and the component pages before it writes UI.",
     "",
     codeBlock(agentsMdSnippet, "text").replace("```text", '```text title="AGENTS.md"'),
     "",
     "## Step 2. Turn on the lint",
     "",
-    "Add the Minthe ESLint plugin to your flat config. Each error names what the part accepts, so the agent can fix its own code.",
+    "Add the Minthe preset to your Oxlint config. It enables the same five rules through Oxlint's JS plugin support, and each error names what the part accepts so the agent can fix its own code. The plugin also works with ESLint's flat config.",
     "",
-    codeBlock(eslintFlatConfig, "ts").replace("```ts", '```ts title="eslint.config.mjs"'),
+    codeBlock(oxlintConfig, "ts").replace("```ts", '```ts title="oxlint.config.ts"'),
+    "",
+    "## How the agent docs stay current",
+    "",
+    "The agent docs hold the rules and a table that names a page for each job. The pages hold the API, and the agent fetches them from this site when it needs one, so a docs fix reaches every project on its next task.",
+    "",
+    "* The agent fetches pages with `curl` from `/agents/<page>.md`. A browsing tool would hand back a summary, and a summary drops the prop tables.",
+    "* `/agents/index.md` lists every page the agent reads, without examples.",
+    "* Each page names the package version it documents. If your project has an older version installed, its types win.",
+    "* The pages are generated from the same source as this documentation, so a fix reaches every project on its next fetch.",
+    "",
+    "Some agents block the network or ask before each fetch. Allow `<docs-origin>`, the host that serves `/agents/*`, or the agent works from pages you save locally:",
+    "",
+    markdownTable(["Agent", "Setting"], agentNetworkRows),
     "",
     "## Lint rules",
     "",
@@ -590,6 +605,94 @@ export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
   )
 
   return `${lines.join("\n").trimEnd()}\n`
+}
+
+const AGENT_DOCS_VERSION = "0.1.0"
+
+function agentDocsHeader(origin: string) {
+  return `> Documents @minthe/ui ${AGENT_DOCS_VERSION}. Agent docs revision 1. All pages: ${pageUrl(origin, "/agents/index.md")}`
+}
+
+function withAgentDocsHeader(markdown: string, origin: string) {
+  const header = agentDocsHeader(origin)
+  const index = markdown.indexOf("> Index of all pages for agents:")
+  if (index === -1) return `${header}\n\n${markdown}`
+  const lineEnd = markdown.indexOf("\n", index)
+  return `${markdown.slice(0, index)}${header}${lineEnd === -1 ? "\n" : markdown.slice(lineEnd)}`
+}
+
+export function agentDocsIndexMarkdown(origin = ""): string {
+  const base = normalizeOrigin(origin)
+  const pages = [
+    ...allComponentDocs().map((doc) => ({
+      slug: doc.slug,
+      description: doc.description,
+    })),
+    ...foundationDocs.map((doc) => ({
+      slug: doc.slug,
+      description: doc.description,
+    })),
+    { slug: "for-agents", description: forAgentsDescription },
+    { slug: "how-it-works", description: howItWorksDescription },
+    { slug: "install", description: installDescription },
+  ].sort((a, b) => a.slug.localeCompare(b.slug, "en"))
+
+  const lines = [
+    "# Minthe docs for agents",
+    "",
+    agentDocsHeader(base),
+    "",
+    `Fetch a page with \`curl -fsSL ${pageUrl(base, "/agents/<page>.md")}\`. Each page is plain Markdown.`,
+    "",
+    ...pages.map(
+      (page) =>
+        `- [${page.slug}](${pageUrl(base, `/agents/${page.slug}.md`)}): ${shortDescription(page.description, 200)}`
+    ),
+    "",
+  ]
+  return lines.join("\n")
+}
+
+export function agentDocMarkdown(slug: string, origin = ""): string | null {
+  const base = normalizeOrigin(origin)
+  const component = allComponentDocs().find((doc) => doc.slug === slug)
+  if (component) {
+    return withAgentDocsHeader(
+      componentDocToMarkdown(component, {
+        origin: base,
+        frontmatter: false,
+        document: false,
+        examples: false,
+      }),
+      base
+    )
+  }
+  const foundation = foundationDocs.find((doc) => doc.slug === slug)
+  if (foundation) {
+    return withAgentDocsHeader(
+      foundationDocToMarkdown(foundation, { origin: base, frontmatter: false }),
+      base
+    )
+  }
+  if (slug === "install") {
+    return withAgentDocsHeader(
+      installMarkdown({ origin: base, frontmatter: false }),
+      base
+    )
+  }
+  if (slug === "how-it-works") {
+    return withAgentDocsHeader(
+      howItWorksMarkdown({ origin: base, frontmatter: false }),
+      base
+    )
+  }
+  if (slug === "for-agents") {
+    return withAgentDocsHeader(
+      forAgentsMarkdown({ origin: base, frontmatter: false }),
+      base
+    )
+  }
+  return null
 }
 
 export function changelogMarkdown(options: MarkdownOptions = {}): string {
@@ -723,7 +826,7 @@ export function llmsTxt(origin = ""): string {
     "",
     `> ${oneLine(introductionDescription)}`,
     "",
-    `Every page is also plain Markdown. Full content: ${pageUrl(base, "/llms-full.txt")}. Agent rules: ${pageUrl(base, "/docs/get-started/for-agents.md")}.`,
+    `Every page is also plain Markdown. Full content: ${pageUrl(base, "/llms-full.txt")}. Agent docs: ${pageUrl(base, "/agents/index.md")}. Agent rules: ${pageUrl(base, "/docs/get-started/for-agents.md")}.`,
     "",
     "## Get started",
     `- [Introduction](${pageUrl(base, "/docs.md")}): ${shortDescription(introductionDescription)}`,

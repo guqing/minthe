@@ -722,24 +722,13 @@ ${mdTable(["Name", "What it does"], [
   {
     id: "lint",
     label: "Lint",
-    markdown: `The plugin ships five rules that catch mistakes a screen reader or a keyboard user would hit.
+    markdown: `The Oxlint preset ships five rules that catch mistakes a screen reader or a keyboard user would hit. The same plugin also works with ESLint.
 
-\`\`\`js title="eslint.config.mjs"
-import minthe from "@minthe/eslint-plugin"
+\`\`\`ts title="oxlint.config.ts"
+import { preset } from "@minthe/eslint-plugin/oxlint";
+import { defineConfig } from "oxlint";
 
-export default [
-  {
-    files: ["**/*.{js,jsx,ts,tsx}"],
-    plugins: { minthe },
-    rules: {
-      "minthe/no-restyle": "error",
-      "minthe/icon-button-needs-label": "error",
-      "minthe/no-onclick-navigation": "error",
-      "minthe/no-loading-and-disabled": "error",
-      "minthe/no-list-child-spacing": "error",
-    },
-  },
-]
+export default defineConfig({ extends: [preset] });
 \`\`\`
 
 ${mdTable(["Rule", "What it catches"], [

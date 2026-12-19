@@ -4,6 +4,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.mjs",
+    "./oxlint": "./src/oxlint.mjs",
+    "./oxlint.preset.json": "./oxlint.preset.json",
     "./manifest.json": "./src/manifest.json"
   },
   "scripts": {
@@ -12,16 +14,24 @@
   },
   "devDependencies": {
     "eslint": "catalog:",
-    "vitest": "catalog:"
+    "vitest": "catalog:",
+    "oxlint": "catalog:"
   },
   "peerDependencies": {
     "eslint": ">=9"
   },
   "files": [
     "src/index.mjs",
+    "src/oxlint.mjs",
+    "oxlint.preset.json",
     "src/manifest.json"
   ],
   "publishConfig": {
     "access": "public"
+  },
+  "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    }
   }
 }

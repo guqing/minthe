@@ -123,9 +123,20 @@ export const themeDirectionRows: [string, string][] = [
   ],
 ]
 
-export const agentsMdSnippet = `UI in this repo uses @minthe/ui. Read AGENTS.md and the component docs under
-/docs/components/<name> before writing JSX or Tailwind classes: className only
-accepts layout classes, and visual changes go through component props.`
+export const agentsMdSnippet = `UI in this repo uses @minthe/ui. Read the agent docs at /agents/index.md before
+writing any JSX or Tailwind classes; they list the primitives and what className
+may change. Before handing UI work over, run the lint and fix what it finds.`
+
+export const agentNetworkRows: [string, string][] = [
+  [
+    "Claude Code",
+    '`"Bash(curl -fsSL <docs-origin>/agents/*)"` in `permissions.allow`',
+  ],
+  [
+    "Codex",
+    "`network_access = true` under `[sandbox_workspace_write]` in `config.toml`",
+  ],
+]
 
 export const agentLintRowData: [string, string][] = [
   [
@@ -177,6 +188,7 @@ export const refusedClassSteps: {
 
 export const thisSiteRows: [string, string][] = [
   ["<page URL>.md", "That page as Markdown"],
+  ["/agents/index.md", "Every page the agent docs index links, without examples"],
   ["/llms.txt", "An index of every page"],
   ["/llms-full.txt", "All pages in one file"],
 ]

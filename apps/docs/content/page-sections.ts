@@ -24,6 +24,7 @@ export const forAgentsSections = [
   { id: "overview", label: "Overview" },
   { id: "point-your-agent-at-the-docs", label: "Point your agent at the docs" },
   { id: "turn-on-the-lint", label: "Turn on the lint" },
+  { id: "how-the-agent-docs-stay-current", label: "How the agent docs stay current" },
   { id: "lint-rules", label: "Lint rules" },
   { id: "refused-classes", label: "Refused classes" },
   { id: "this-site", label: "This site" },

@@ -11,12 +11,13 @@ import {
 } from "@/components/foundations/foundation-primitives"
 import {
   agentLintRowData,
+  agentNetworkRows,
   agentsMdSnippet,
   refusedClassSteps,
   thisSiteRows,
 } from "@/content/get-started-content"
 import { forAgentsSections } from "@/content/page-sections"
-import { eslintFlatConfig, forAgentsDescription } from "@/content/reference-content"
+import { forAgentsDescription, oxlintConfig } from "@/content/reference-content"
 import {
   Steps,
   StepsContent,
@@ -65,8 +66,8 @@ export default function ForAgentsPage() {
             <FoundationContent tone="weak" flow>
               <Prose>
                 Add a short note to <InlineCode>AGENTS.md</InlineCode> so the
-                agent reads the rules and the component docs before it writes
-                UI.
+                agent opens the agent docs and the component pages before it
+                writes UI.
               </Prose>
               <ProseCodeBlock
                 code={agentsMdSnippet}
@@ -87,18 +88,66 @@ export default function ForAgentsPage() {
             </StepsTitle>
             <FoundationContent tone="weak" flow>
               <Prose>
-                Add the Minthe ESLint plugin to your flat config. Each error
-                names what the part accepts, so the agent can fix its own code.
+                Add the Minthe preset to your Oxlint config. It enables the
+                same five rules through Oxlint&apos;s JS plugin support, and
+                each error names what the part accepts so the agent can fix its
+                own code. The plugin also works with ESLint&apos;s flat config.
               </Prose>
               <ProseCodeBlock
-                code={eslintFlatConfig}
+                code={oxlintConfig}
                 language="ts"
-                title="eslint.config.mjs"
+                title="oxlint.config.ts"
               />
             </FoundationContent>
           </StepsContent>
         </StepsItem>
       </Steps>
+
+      <FoundationContent>
+        <Heading as="h2" id="how-the-agent-docs-stay-current">
+          How the agent docs stay current
+        </Heading>
+        <Prose>
+          The agent docs hold the rules and a table that names a page for each
+          job. The pages hold the API, and the agent fetches them from this
+          site when it needs one, so a docs fix reaches every project on its
+          next task.
+        </Prose>
+        <ul>
+          <li>
+            {inlineCodeText(
+              "The agent fetches pages with `curl` from `/agents/<page>.md`. A browsing tool would hand back a summary, and a summary drops the prop tables."
+            )}
+          </li>
+          <li>
+            {inlineCodeText(
+              "`/agents/index.md` lists every page the agent reads, without examples."
+            )}
+          </li>
+          <li>
+            {inlineCodeText(
+              "Each page names the package version it documents. If your project has an older version installed, its types win."
+            )}
+          </li>
+          <li>
+            {inlineCodeText(
+              "The pages are generated from the same source as this documentation, so a fix reaches every project on its next fetch."
+            )}
+          </li>
+        </ul>
+        <Prose>
+          {inlineCodeText(
+            "Some agents block the network or ask before each fetch. Allow `<docs-origin>`, the host that serves `/agents/*`, or the agent works from pages you save locally:"
+          )}
+        </Prose>
+        <ProseTableWithHead
+          head={["Agent", "Setting"]}
+          rows={agentNetworkRows.map(([agent, setting]) => [
+            <span key={agent}>{agent}</span>,
+            inlineCodeText(setting),
+          ])}
+        />
+      </FoundationContent>
 
       <FoundationContent>
         <Heading as="h2" id="lint-rules">

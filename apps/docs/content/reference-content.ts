@@ -1,5 +1,5 @@
 export const introductionDescription =
-  "Minthe is a Minthe-style design system for shadcn: the React components, tokens, and guidelines that power its apps and docs."
+  "Minthe is a shadcn-style component library for React on Base UI and Tailwind CSS v4: semantic tokens, accessible components, and docs that show every part in use."
 
 export const installDescription =
   "One package, one line of CSS, and a few lines in your root layout."
@@ -11,7 +11,7 @@ export const componentsIndexDescription =
   "Every component, with its playground, examples, props, and className contract."
 
 export const forAgentsDescription =
-  "Minthe publishes its docs as Markdown and ships an ESLint plugin, so agents can read the same rules you follow and check their UI work."
+  "Minthe provides agent docs served from this site and a lint plugin in the package, so an agent builds UI by the same rules you do."
 
 export const changelogDescription =
   "Minthe 从 Phase 0 到 Phase 4 和 docs platform 的阶段里程碑：token 基础、核心控件、浮层与选择器、内容与媒体组件、registry 与工具链、文档与 ESLint 插件。"
@@ -64,6 +64,11 @@ export const agentLintRules: AgentLintRule[] = [
       "Do not put a margin on children of MenuItem, SelectItem, ComboboxItem, ContextMenuItem, AlertDialogAction, or AlertDialogCancel; it breaks row alignment.",
   },
 ]
+
+export const oxlintConfig = `import { preset } from "@minthe/eslint-plugin/oxlint";
+import { defineConfig } from "oxlint";
+
+export default defineConfig({ extends: [preset] });`
 
 export const eslintFlatConfig = `import minthe from "@minthe/eslint-plugin"
 

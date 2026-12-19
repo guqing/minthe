@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react"
 import { Checkbox } from "@minthe/ui/checkbox"
+import { oxlintConfig } from "@/content/reference-content"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,
@@ -35,21 +36,6 @@ const lintRows: [string, ReactNode][] = [
   ["minthe/no-list-child-spacing", "A margin on a row child that breaks column alignment"],
 ]
 
-const lintConfig = `import minthe from "@minthe/eslint-plugin"
-
-export default [
-  {
-    files: ["**/*.{js,jsx,ts,tsx}"],
-    plugins: { minthe },
-    rules: {
-      "minthe/no-restyle": "error",
-      "minthe/icon-button-needs-label": "error",
-      "minthe/no-onclick-navigation": "error",
-      "minthe/no-loading-and-disabled": "error",
-      "minthe/no-list-child-spacing": "error",
-    },
-  },
-]`
 
 export function AccessibilityFoundation() {
   const [hitArea, setHitArea] =
@@ -139,10 +125,10 @@ export function AccessibilityFoundation() {
 
       <Heading as="h2" id="lint">Lint</Heading>
       <Prose>
-        The plugin ships five rules that catch mistakes a screen reader or a
-        keyboard user would hit.
+        The Oxlint preset ships five rules that catch mistakes a screen reader
+        or a keyboard user would hit. The same plugin also works with ESLint.
       </Prose>
-      <ProseCodeBlock code={lintConfig} language="ts" title="eslint.config.mjs" />
+      <ProseCodeBlock code={oxlintConfig} language="ts" title="oxlint.config.ts" />
       <TextTable
         head={["Rule", "What it catches"]}
         rows={lintRows}

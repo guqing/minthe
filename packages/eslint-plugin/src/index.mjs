@@ -257,7 +257,7 @@ const noListChildSpacing = {
           if (!className) continue
           const hasMargin = className
             .split(/\s+/)
-            .some((token) => /(^|:)m[trblxy]?-/.test(token))
+            .some((token) => /(^|:)m[trblxyse]?-/.test(token))
           if (hasMargin) {
             context.report({
               node: child,

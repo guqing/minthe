@@ -10,7 +10,7 @@
 packages/theme           @minthe/theme：原始 scale、shadcn 语义别名、字体、主题生成
 packages/ui              @minthe/ui：基础组件、写作台 blocks 与 registry 条目
 packages/ui/registry*.json  shadcn registry 分组条目（合并为根 registry.json）
-packages/eslint-plugin   @minthe/eslint-plugin：no-restyle 等 5 条规则
+packages/eslint-plugin   @minthe/eslint-plugin：no-restyle 等 5 条规则（ESLint 插件 + Oxlint preset）
 apps/docs                Next.js 文档、实时预览、llms.txt 和 registry 托管
 apps/parity              dashboard 原型页与 Playwright 视觉/交互回归
 tests/fixtures/consumer  从本地 registry 安装的消费方冒烟工程
