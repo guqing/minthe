@@ -10,7 +10,8 @@
   "scripts": {
     "test": "vitest run",
     "type-check": "tsc --noEmit",
-    "build": "node ../../scripts/build-packages.mjs ui"
+    "build": "node ../../scripts/build-packages.mjs ui",
+    "prepack": "node ../../scripts/build-packages.mjs ui"
   },
   "exports": {
     "./cn": "./src/lib/cn.ts",

@@ -28,9 +28,8 @@ const lintRows: [string, ReactNode][] = [
   [
     "minthe/no-loading-and-disabled",
     <>
-      One flag feeding both <InlineCode>loading</InlineCode> and{" "}
-      <InlineCode>disabled</InlineCode>, which drops a loading button out of the
-      tab order
+      <InlineCode>loading</InlineCode> and <InlineCode>disabled</InlineCode> on
+      the same Button; loading already blocks presses and keeps focus
     </>,
   ],
   ["minthe/no-list-child-spacing", "A margin on a row child that breaks column alignment"],

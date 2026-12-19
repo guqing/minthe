@@ -118,9 +118,12 @@ describe("Mermaid", () => {
       '[data-component-item="mermaid-stage"]'
     ) as HTMLElement
     expect(stage.style.scale).toBe("1")
+    const initialTranslate = stage.style.translate
+    expect(initialTranslate).toBeTruthy()
 
     await user.click(screen.getByRole("button", { name: "Zoom in" }))
     expect(stage.style.scale).toBe("1.25")
+    expect(stage.style.translate).toBe(initialTranslate)
     await user.click(screen.getByRole("button", { name: "Zoom out" }))
     expect(stage.style.scale).toBe("1")
   })

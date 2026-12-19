@@ -79,7 +79,8 @@ export default defineComponentDoc({
         {
           name: "nonce",
           type: "string",
-          description: "For apps with a strict CSP.",
+          description:
+            "Nonce for the inline script. Kept for API compatibility; MiddleTruncation measures on the client and needs no script.",
         },
       ],
     },

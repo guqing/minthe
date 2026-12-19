@@ -1,4 +1,5 @@
 import type { ComponentDoc } from "@/content/component-doc-types"
+import referenceText from "@/content/minthe-page-text.json"
 import { foundationDocs, type FoundationDoc } from "@/content/foundation-docs"
 import {
   agentLintRowData,
@@ -125,8 +126,7 @@ export function componentDocToMarkdown(
   const { origin = "", frontmatter = true, document = true } = options
   const base = normalizeOrigin(origin)
   const url = pageUrl(base, `/docs/components/${doc.slug}`)
-  const install =
-    doc.install ?? `pnpm dlx shadcn@latest add @minthe/${doc.slug}`
+  const install = doc.install ?? "pnpm add @minthe/ui"
   const lines: string[] = []
 
   if (frontmatter && document) {
@@ -146,7 +146,14 @@ export function componentDocToMarkdown(
 
   lines.push(indexNote(base), "")
   lines.push(`# ${doc.title}`, "", oneLine(doc.description), "")
-  lines.push("## Installation", "", codeBlock(install, "bash"), "")
+  lines.push(
+    "## Installation",
+    "",
+    `Install \`@minthe/ui\` and import from \`@minthe/ui/${doc.slug}\`:`,
+    "",
+    codeBlock(install, "bash"),
+    ""
+  )
 
   const examples = doc.examples.filter(
     (example) => example.code || example.description
@@ -164,15 +171,29 @@ export function componentDocToMarkdown(
     lines.push("## Anatomy", "", codeBlock(doc.anatomy), "")
   }
 
-  if (doc.props?.length) {
+  const reference = (
+    referenceText as unknown as Record<string, { api?: ComponentDoc["props"] }>
+  )[doc.slug]
+  const props = reference?.api
+    ? reference.api.map((part) => ({
+        ...part,
+        props: part.props.map((prop) => ({
+          ...prop,
+          default: prop.default ?? undefined,
+        })),
+      }))
+    : doc.props
+
+  if (props?.length) {
     lines.push("## Props", "")
-    for (const part of doc.props) {
-      const rows = part.props.map((prop) => [
-        prop.name,
-        prop.type,
-        prop.default,
-        prop.description,
-      ])
+    for (const part of props) {
+      const rows = part.props.map((prop) => {
+        const badges = prop.badges?.length
+          ? `Badges: ${prop.badges.map((badge) => `\`${badge}\``).join(", ")}.`
+          : ""
+        const note = [prop.description, badges].filter(Boolean).join(" ")
+        return [prop.name, prop.type, prop.default, note]
+      })
       lines.push(
         `### ${part.part}`,
         "",
@@ -372,7 +393,7 @@ export function introductionMarkdown(options: MarkdownOptions = {}): string {
     "",
     "The package contains:",
     "",
-    "- Every component, installed from the shadcn registry with its own source file",
+    "- Every component, imported from `@minthe/ui` by its own entry point",
     "- A Tailwind CSS v4 theme with the color, radius, shadow, and type tokens the components use, which your own layout can use too",
     "- An ESLint plugin whose `minthe/no-restyle` rule catches restyled components",
     "- `createTheme` and `themeToCss`, which build a theme in your brand color",
@@ -381,7 +402,7 @@ export function introductionMarkdown(options: MarkdownOptions = {}): string {
     "",
     "## Where to go",
     "",
-    `- [Install](${pageUrl(base, "/docs/get-started/install.md")}): The registry, one CSS import, and the root layout.`,
+    `- [Install](${pageUrl(base, "/docs/get-started/install.md")}): Install the package, add one CSS import, and mount the root layout.`,
     `- [For agents](${pageUrl(base, "/docs/get-started/for-agents.md")}): The rules, the lint plugin, and llms.txt.`,
     `- [Foundations](${pageUrl(base, "/docs/foundations/color.md")}): Color, type, radius, shadows, and more.`,
     `- [Components](${pageUrl(base, "/docs/components/accordion.md")}): Every component, with props and examples.`,
@@ -428,14 +449,14 @@ export function installMarkdown(options: MarkdownOptions = {}): string {
     ),
     "## Step 2. Add the CSS",
     "",
-    "The JavaScript imports no CSS. Pick an entry and add it to your global stylesheet. The one-line entry loads Tailwind CSS, the Minthe theme, the Inter and Paper Mono fonts, and a source hint for the component classes. With your own Tailwind entry, import the theme and add an `@source` rule for `@minthe/ui/dist`; adjust the relative path to your stylesheet.",
+    "The JavaScript imports no CSS. Pick an entry and add it to your global stylesheet. The one-line entry loads Tailwind CSS, the Minthe theme, the Inter and Paper Mono fonts, and a source hint for the component classes. With your own Tailwind entry, import `@minthe/theme/theme.css` and add an `@source` rule for `@minthe/ui/dist`; adjust the relative path to your stylesheet.",
     "",
     ...installCssTabs.map(
       (tab) => `**${tab.label}**\n\n\`\`\`css tab="${tab.label}"\n${tab.code}\n\`\`\`\n`
     ),
     "## Step 3. Add the root layout",
     "",
-    "Two scripts run before the first paint. Add `TooltipProvider` when you use Tooltip, and mount one `Toaster` when you call `toast()`.",
+    "`KbdPlatformScript` runs before the first paint. Add `TooltipProvider` when you use Tooltip, and mount one `Toaster` when you call `toast()`.",
     "",
     codeBlock(installLayoutCode, "tsx").replace("```tsx", '```tsx title="layout.tsx"'),
     "",
@@ -520,7 +541,7 @@ export function howItWorksMarkdown(options: MarkdownOptions = {}): string {
     "",
     "## Import what you use",
     "",
-    "Each component has its own entry point, such as `@minthe/ui/accordion`, so your bundle gets only the JavaScript you import. `@minthe/ui/tailwind.css` builds one stylesheet with classes for every component. If your app already imports Tailwind, use `@minthe/theme/index.css` with an `@source` rule for `@minthe/ui/dist`. Both setups are shown on Install.",
+    "Each component has its own entry point, such as `@minthe/ui/accordion`, so your bundle gets only the JavaScript you import. `@minthe/ui/tailwind.css` builds one stylesheet with classes for every component. If your app already imports Tailwind, use `@minthe/theme/theme.css` with an `@source` rule for `@minthe/ui/dist`. Both setups are shown on Install.",
     ""
   )
 
@@ -557,7 +578,7 @@ export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
     "",
     "## Step 1. Point your agent at the docs",
     "",
-    "Add a short note to `AGENTS.md` so the agent opens the agent docs and the component pages before it writes UI.",
+    "Add a short note to `AGENTS.md` so the agent opens the agent docs and the component pages before it writes UI. Replace `<docs-origin>` with this site's origin.",
     "",
     codeBlock(agentsMdSnippet, "text").replace("```text", '```text title="AGENTS.md"'),
     "",

@@ -25,7 +25,7 @@
   }
 
   ::selection {
-    background-color: var(--surface-selection);
+    background-color: var(--selection);
     color: var(--text-selection);
   }
 }

@@ -597,6 +597,18 @@
             "type": "string"
           }
         ]
+      },
+      {
+        "part": "Trigger, Close",
+        "props": [
+          {
+            "default": null,
+            "description": "Spread onto the `<button>`. Neither takes `render`.",
+            "name": "...props",
+            "required": false,
+            "type": "ComponentProps<\"button\">"
+          }
+        ]
       }
     ],
     "apiNotes": [
@@ -6010,7 +6022,7 @@
         "props": [
           {
             "default": null,
-            "description": "For apps with a strict CSP.",
+            "description": "Nonce for the inline script. Kept for API compatibility; MiddleTruncation measures on the client and needs no script.",
             "name": "nonce",
             "required": false,
             "type": "string"

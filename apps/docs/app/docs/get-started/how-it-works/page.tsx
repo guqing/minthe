@@ -74,7 +74,7 @@ export default function HowItWorksPage() {
           only the JavaScript you import.{" "}
           <InlineCode>@minthe/ui/tailwind.css</InlineCode> builds one stylesheet
           with classes for every component. If your app already imports Tailwind,
-          use <InlineCode>@minthe/theme/index.css</InlineCode> with an{" "}
+          use <InlineCode>@minthe/theme/theme.css</InlineCode> with an{" "}
           <InlineCode>@source</InlineCode> rule for{" "}
           <InlineCode>@minthe/ui/dist</InlineCode>. Both setups are shown on{" "}
           <Link

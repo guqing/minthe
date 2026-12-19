@@ -7,8 +7,7 @@
     "src/index.css",
     "src/theme.css",
     "src/tokens.css",
-    "src/fonts.css",
-    "src/selection.css"
+    "src/fonts.css"
   ],
   "exports": {
     ".": {
@@ -19,13 +18,13 @@
     "./theme.css": "./src/theme.css",
     "./tokens.css": "./src/tokens.css",
     "./fonts.css": "./src/fonts.css",
-    "./theming": "./src/theming.ts",
-    "./selection.css": "./src/selection.css"
+    "./theming": "./src/theming.ts"
   },
   "scripts": {
     "type-check": "tsc --noEmit",
     "test": "vitest run",
-    "build": "node ../../scripts/build-packages.mjs theme"
+    "build": "node ../../scripts/build-packages.mjs theme",
+    "prepack": "node ../../scripts/build-packages.mjs theme"
   },
   "dependencies": {
     "@fontsource-variable/inter": "catalog:",
@@ -50,7 +49,6 @@
       "./theme.css": "./src/theme.css",
       "./tokens.css": "./src/tokens.css",
       "./fonts.css": "./src/fonts.css",
-      "./selection.css": "./src/selection.css",
       "./theming": {
         "types": "./dist/theming.d.ts",
         "default": "./dist/theming.js"

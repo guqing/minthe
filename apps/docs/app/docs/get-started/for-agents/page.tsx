@@ -67,7 +67,8 @@ export default function ForAgentsPage() {
               <Prose>
                 Add a short note to <InlineCode>AGENTS.md</InlineCode> so the
                 agent opens the agent docs and the component pages before it
-                writes UI.
+                writes UI. Replace <InlineCode>{"<docs-origin>"}</InlineCode>{" "}
+                with this site&apos;s origin.
               </Prose>
               <ProseCodeBlock
                 code={agentsMdSnippet}

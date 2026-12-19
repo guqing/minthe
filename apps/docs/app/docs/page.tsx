@@ -126,7 +126,7 @@ export default function DocsPage() {
           The package contains:
         </p>
         <ul>
-          <li>Every component, installed from the shadcn registry with its own source file</li>
+          <li>Every component, imported from @minthe/ui by its own entry point</li>
           <li>
             A Tailwind CSS v4 theme with the color, radius, shadow, and type
             tokens the components use, which your own layout can use too
@@ -160,11 +160,11 @@ export default function DocsPage() {
               <RouteCard
                 href="/docs/get-started/install"
                 title="Install"
-                description="The registry, one CSS import, and the root layout."
+                description="Install the package, add one CSS import, and mount the root layout."
                 patternId="route-grid-install"
-                prefix="pnpm dlx shadcn@latest add "
-                token="@minthe/button"
-                chars={41}
+                prefix="pnpm add "
+                token="@minthe/ui"
+                chars={19}
               />
               <RouteCard
                 href="/docs/get-started/for-agents"

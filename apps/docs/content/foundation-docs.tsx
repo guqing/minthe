@@ -155,7 +155,7 @@ The same 12 steps exist for \`red\`, \`orange\`, \`green\`, \`teal\`, \`sky\`, \
   {
     id: "your-brand",
     label: "Your brand",
-    markdown: `Pass one color to \`createTheme\` and load the CSS that \`themeToCss\` returns. The brand fill keeps your exact color. Text tokens move until they reach 4.5:1 on the surfaces they sit on, and icon tokens and the focus ring until they reach 3:1.
+    markdown: `Pass one color to \`createTheme\` and load the CSS that \`themeToCss\` returns. The brand fill keeps your exact color. The text on a brand fill and the focus ring are adjusted until they reach 4.5:1 and 3:1 against the Minthe surfaces.
 
 \`\`\`ts title="theme.ts"
 import { createTheme, themeToCss } from "@minthe/theme/theming";
@@ -168,18 +168,20 @@ const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
 
 ### Text selection
 
-Import \`selection.css\` to select text in the brand. Without it, the browser keeps its own selection color.
+\`createTheme\` also derives \`--selection\`, a tint of the brand mixed into the page. \`theme.css\` applies it in \`::selection\` with \`--text-selection\`, and exposes the \`bg-selection\` and \`text-selection\` utilities.
 
-\`\`\`css title="globals.css"
-@import "@minthe/theme/selection.css";
+The generated selection text keeps its contrast on the tint. The theme does not retune the \`text-main-*\`, \`icon-main-*\`, or \`stroke-main-*\` ladders.
+
+\`\`\`css
+::selection {
+  background-color: var(--selection);
+  color: var(--text-selection);
+}
 \`\`\`
 
-Selected text sits on \`--surface-selection\`, a tint of the brand mixed into the page, in \`--text-selection\` (the same color as \`text-text-main-strong\`). These are CSS variables only, with no Tailwind CSS class. \`createTheme\` picks the tint so it stands out from the page by the same amount for every brand, then keeps the text at 4.5:1 on it.
-
-- Highlight, Badge, Alert and OTP input keep their own selection colors.
-- CodeBlock takes the same band and text color. Its syntax colors give way while the text is selected.
-- Images, video and SVG get the band at 35% opacity.
-- To change the colors for part of a page, set both variables on that element. Only the generated values are checked for contrast, so your own pair has to reach 4.5:1 itself.`,
+- Highlight, Badge, Alert, and OTP input keep their own selection colors.
+- CodeBlock takes the same band and text color; its syntax colors give way while the text is selected.
+- To change the colors for part of a page, set \`--selection\` and \`--text-selection\` on that element. Only the generated pair is checked for contrast, so your own pair has to reach 4.5:1 itself.`,
   },
 ]
 
@@ -735,7 +737,7 @@ ${mdTable(["Rule", "What it catches"], [
   ["\`minthe/no-restyle\`", "A visual class on a part whose className only accepts layout classes"],
   ["\`minthe/icon-button-needs-label\`", "An icon-only Button with no name"],
   ["\`minthe/no-onclick-navigation\`", "A Button that only navigates, which should be a link"],
-  ["\`minthe/no-loading-and-disabled\`", "One flag feeding both \`loading\` and \`disabled\`, which drops a loading button out of the tab order"],
+  ["\`minthe/no-loading-and-disabled\`", "\`loading\` and \`disabled\` on the same Button; loading already blocks presses and keeps focus"],
   ["\`minthe/no-list-child-spacing\`", "A margin on a row child that breaks column alignment"],
 ])}`,
   },

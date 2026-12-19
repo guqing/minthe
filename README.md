@@ -35,8 +35,8 @@ node scripts/lint.mjs   # 如果 pnpm 的脚本进程被系统内存限制杀掉
 
 - `/docs`：Introduction、Get started（Install / How it works / For agents）、12 个 Foundations 和 59 个组件，每页都有 Markdown 版本。
 - `/llms.txt`、`/llms-full.txt`：给 agent 的文档索引和合集。
-- `/docs/get-started/install`、`/docs/get-started/for-agents`：registry 安装步骤、仓库规则、ESLint 配置和 llms.txt 用法。
-- `/docs/components/<slug>.md`、`/docs/foundations/<slug>.md`：页面 Markdown。
+- `/docs/get-started/install`、`/docs/get-started/for-agents`：npm 包安装、CSS 入口、根布局、仓库规则、Oxlint / ESLint 配置和 llms.txt 用法。
+- `/docs/components/<slug>.md`、`/docs/foundations/<slug>.md`：页面 Markdown；`/agents/index.md` 汇总给 agent 的页面。
 
 ## 给消费方
 

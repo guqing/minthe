@@ -111,8 +111,9 @@ export default function InstallPage() {
                 The JavaScript imports no CSS. Pick an entry and add it to your
                 global stylesheet. The one-line entry loads Tailwind CSS, the
                 Minthe theme, the Inter and Paper Mono fonts, and a source hint
-                for the component classes. With your own Tailwind entry, import
-                the theme and add an <InlineCode>@source</InlineCode> rule for{" "}
+                for the component classes. With your own Tailwind entry, import{" "}
+                <InlineCode>@minthe/theme/theme.css</InlineCode> and add an{" "}
+                <InlineCode>@source</InlineCode> rule for{" "}
                 <InlineCode>@minthe/ui/dist</InlineCode>; adjust the relative
                 path to your stylesheet.
               </Prose>
@@ -135,10 +136,10 @@ export default function InstallPage() {
             </StepsTitle>
             <FoundationContent tone="weak" flow>
               <Prose>
-                Two scripts run before the first paint. Add{" "}
-                <InlineCode>TooltipProvider</InlineCode> when you use Tooltip,
-                and mount one <InlineCode>Toaster</InlineCode> when you call{" "}
-                <InlineCode>toast()</InlineCode>.
+                <InlineCode>KbdPlatformScript</InlineCode> runs before the first
+                paint. Add <InlineCode>TooltipProvider</InlineCode> when you
+                use Tooltip, and mount one <InlineCode>Toaster</InlineCode>{" "}
+                when you call <InlineCode>toast()</InlineCode>.
               </Prose>
               <CodeBlock
                 code={installLayoutCode}

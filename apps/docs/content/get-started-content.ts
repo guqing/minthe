@@ -37,22 +37,20 @@ export const installCssTabs = [
     label: "Own Tailwind entry",
     language: "css",
     code: `@import "tailwindcss";
-@import "@minthe/theme/index.css";
+@import "@minthe/theme/theme.css";
 @source "../node_modules/@minthe/ui/dist";`,
   },
 ] as const
 
 export const installLayoutCode = `import { KbdPlatformScript } from "@minthe/ui/kbd";
-import { MiddleTruncationScript } from "@minthe/ui/middle-truncation";
 import { Toaster } from "@minthe/ui/toast";
 import { TooltipProvider } from "@minthe/ui/tooltip";
 
 <body>
   <KbdPlatformScript />
-  <MiddleTruncationScript />
   <TooltipProvider>{children}</TooltipProvider>
   <Toaster />
-</body>;`
+</body>`
 
 export const installCnCode = `export { cn } from "@minthe/ui/cn";`
 
@@ -88,11 +86,7 @@ export const installPitfalls: [string, string][] = [
 export const rootLayoutParts: [string, string][] = [
   [
     "KbdPlatformScript",
-    "Shows every Kbd in the user's platform form, such as <kbd>⌘K</kbd>, before the page paints.",
-  ],
-  [
-    "MiddleTruncationScript",
-    "Cuts long server-rendered names in the middle before the page paints.",
+    "Shows every Kbd in the user's platform form, such as ⌘K, before the page paints.",
   ],
   [
     "TooltipProvider",
@@ -123,7 +117,7 @@ export const themeDirectionRows: [string, string][] = [
   ],
 ]
 
-export const agentsMdSnippet = `UI in this repo uses @minthe/ui. Read the agent docs at /agents/index.md before
+export const agentsMdSnippet = `UI in this repo uses @minthe/ui. Read the agent docs at <docs-origin>/agents/index.md before
 writing any JSX or Tailwind classes; they list the primitives and what className
 may change. Before handing UI work over, run the lint and fix what it finds.`
 
@@ -153,7 +147,7 @@ export const agentLintRowData: [string, string][] = [
   ],
   [
     "minthe/no-loading-and-disabled",
-    "`loading` and `disabled` on at the same time, or fed by the same flag, on a Button",
+    "`loading` and `disabled` on the same Button; loading already blocks presses and keeps focus",
   ],
   [
     "minthe/no-list-child-spacing",
