@@ -221,7 +221,7 @@ ${mdTable(["Class", "Sample", "Size/line, weight"], [
   {
     id: "fonts",
     label: "Fonts",
-    markdown: `Inter sets all text except code, which uses Paper Mono. Minthe ships no font files, so your app loads them and sets two variables.
+    markdown: `Inter sets all text except code, which uses Paper Mono. The theme CSS imports both variable fonts and sets the two font variables. If you provide your own font files, keep those variables aligned.
 
 ${mdTable(["Variable", "Use"], [
   ["--font-inter", "The sans face, behind font-sans"],
@@ -230,21 +230,7 @@ ${mdTable(["Variable", "Use"], [
 
 ### Load them
 
-With \`next/font\`, set both variables on \`<html>\`.
-
-\`\`\`tsx
-import localFont from "next/font/local";
-
-const inter = localFont({
-  src: "./InterVariable.woff2", variable: "--font-inter", weight: "100 900",
-});
-const mono = localFont({
-  src: "./PaperMono.woff2", variable: "--font-paper-mono", weight: "100 800",
-  adjustFontFallback: false,
-});
-
-<html className={\`\${inter.variable} \${mono.variable}\`}>
-\`\`\``,
+The standard CSS entry loads the fontsource packages through \`fonts.css\`. If your application owns font loading instead, set \`--font-inter\` and \`--font-paper-mono\` on \`<html>\` and import \`@minthe-ui/theme/theme.css\` without overriding the variables later.`,
   },
   {
     id: "weights",

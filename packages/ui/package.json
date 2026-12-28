@@ -1,6 +1,6 @@
 {
   "name": "@minthe-ui/ui",
-  "version": "0.1.0",
+  "version": "0.0.1-alpha.0",
   "description": "Accessible React components built on Base UI and Tailwind CSS v4 with Minthe semantic tokens.",
   "license": "MIT",
   "author": "guqing",
@@ -24,7 +24,7 @@
     "minthe"
   ],
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": ["*.css"],
   "files": [
     "dist",
     "tailwind.css"
@@ -69,8 +69,8 @@
     "vitest": "catalog:"
   },
   "peerDependencies": {
-    "react": ">=19",
-    "react-dom": ">=19"
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
   },
   "publishConfig": {
     "access": "public",

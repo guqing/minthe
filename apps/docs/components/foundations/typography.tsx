@@ -217,8 +217,9 @@ export function TypographyFoundation() {
 
       <Heading as="h2" id="fonts">Fonts</Heading>
       <Prose>
-        Inter sets all text except code, which uses Paper Mono. Minthe ships no
-        font files, so your app loads them and sets two variables.
+        Inter sets all text except code, which uses Paper Mono. The theme CSS
+        imports both variable fonts and sets the two font variables. If you
+        provide your own font files, keep those variables aligned.
       </Prose>
       <FoundationStage label="Fonts" minHeight="min-h-60">
         <ul className="flex flex-wrap justify-center gap-12">

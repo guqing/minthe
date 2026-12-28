@@ -1,4 +1,5 @@
 import type { ComponentDoc } from "@/content/component-doc-types"
+import { agentDocsVersion, uiPackageSpecifier } from "@/content/package-metadata"
 import referenceText from "@/content/minthe-page-text.json"
 import { foundationDocs, type FoundationDoc } from "@/content/foundation-docs"
 import {
@@ -126,7 +127,7 @@ export function componentDocToMarkdown(
   const { origin = "", frontmatter = true, document = true } = options
   const base = normalizeOrigin(origin)
   const url = pageUrl(base, `/docs/components/${doc.slug}`)
-  const install = doc.install ?? "pnpm add @minthe-ui/ui"
+  const install = doc.install ?? `pnpm add ${uiPackageSpecifier}`
   const lines: string[] = []
 
   if (frontmatter && document) {
@@ -628,7 +629,7 @@ export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
   return `${lines.join("\n").trimEnd()}\n`
 }
 
-const AGENT_DOCS_VERSION = "0.1.0"
+const AGENT_DOCS_VERSION = agentDocsVersion
 
 function agentDocsHeader(origin: string) {
   return `> Documents @minthe-ui/ui ${AGENT_DOCS_VERSION}. Agent docs revision 1. All pages: ${pageUrl(origin, "/agents/index.md")}`

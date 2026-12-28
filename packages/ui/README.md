@@ -6,7 +6,7 @@ Tailwind CSS v4, styled with Minthe semantic tokens.
 ## Install
 
 ```bash
-pnpm add @minthe-ui/ui
+pnpm add @minthe-ui/ui@0.0.1-alpha.0
 ```
 
 Add the stylesheet once in your global CSS:
@@ -41,7 +41,7 @@ Blocks live under `@minthe-ui/ui/blocks/<name>`. `@minthe-ui/ui/cn` and
 `@minthe-ui/ui/tailwind.css` entry loads Tailwind CSS, the Minthe theme, fonts,
 and the `@source` rule for the package's compiled styles.
 
-Requires React 19 or later.
+Requires React 18 or 19.
 
 ## License
 

@@ -1,27 +1,29 @@
+import { uiPackageSpecifier } from "@/content/package-metadata"
+
 export const installPackageCommands = [
   {
     id: "pnpm",
     label: "pnpm",
     language: "bash",
-    code: "pnpm add @minthe-ui/ui",
+    code: `pnpm add ${uiPackageSpecifier}`,
   },
   {
     id: "npm",
     label: "npm",
     language: "bash",
-    code: "npm install @minthe-ui/ui",
+    code: `npm install ${uiPackageSpecifier}`,
   },
   {
     id: "yarn",
     label: "yarn",
     language: "bash",
-    code: "yarn add @minthe-ui/ui",
+    code: `yarn add ${uiPackageSpecifier}`,
   },
   {
     id: "bun",
     label: "bun",
     language: "bash",
-    code: "bun add @minthe-ui/ui",
+    code: `bun add ${uiPackageSpecifier}`,
   },
 ] as const
 

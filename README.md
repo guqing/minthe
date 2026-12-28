@@ -43,7 +43,7 @@ node scripts/lint.mjs   # 如果 pnpm 的脚本进程被系统内存限制杀掉
 npm 包（`@minthe-ui/ui`、`@minthe-ui/theme`、`@minthe-ui/eslint-plugin`）：
 
 ```bash
-pnpm add @minthe-ui/ui
+pnpm add @minthe-ui/ui@0.0.1-alpha.0
 ```
 
 ```css
