@@ -20,6 +20,7 @@ on:
 
 permissions:
   contents: read
+  id-token: write
 
 concurrency:
   group: npm-release
@@ -42,9 +43,8 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          registry-url: https://registry.npmjs.org
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -115,32 +115,24 @@ jobs:
             fi
           done
 
-      - name: Publish eslint plugin
+      - name: Publish with npm Trusted Publishing
         if: ${{ !inputs.dry_run }}
-        working-directory: packages/eslint-plugin
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: pnpm publish --access public --tag "${{ inputs.dist_tag }}"
-
-      - name: Publish theme
-        if: ${{ !inputs.dry_run }}
-        working-directory: packages/theme
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: pnpm publish --access public --tag "${{ inputs.dist_tag }}"
-
-      - name: Publish UI
-        if: ${{ !inputs.dry_run }}
-        working-directory: packages/ui
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: pnpm publish --access public --tag "${{ inputs.dist_tag }}"
+          NPM_CONFIG_PROVENANCE: true
+        run: |
+          output_dir="$RUNNER_TEMP/minthe-packages"
+          for pattern in minthe-ui-eslint-plugin-*.tgz minthe-ui-theme-*.tgz minthe-ui-ui-*.tgz; do
+            tarball=$(find "$output_dir" -name "$pattern" -print -quit)
+            test -n "$tarball"
+            npm publish "$tarball" --access public --tag "${{ inputs.dist_tag }}" --provenance
+          done
 
       - name: Publish dry-run
         if: ${{ inputs.dry_run }}
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          for package_dir in packages/eslint-plugin packages/theme packages/ui; do
-            (cd "$package_dir" && pnpm publish --dry-run --access public --tag "${{ inputs.dist_tag }}")
+          output_dir="$RUNNER_TEMP/minthe-packages"
+          for pattern in minthe-ui-eslint-plugin-*.tgz minthe-ui-theme-*.tgz minthe-ui-ui-*.tgz; do
+            tarball=$(find "$output_dir" -name "$pattern" -print -quit)
+            test -n "$tarball"
+            npm publish "$tarball" --dry-run --access public --tag "${{ inputs.dist_tag }}"
           done

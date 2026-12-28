@@ -6,14 +6,19 @@ Releases are manual GitHub Actions deployments from `main`. The workflow is
 ## One-time setup
 
 1. Create a GitHub environment named `npm-release`.
-2. Add an `NPM_TOKEN` secret to that environment. Use an npm granular access
-token with publish access for the `minthe-ui` organization. The token must be
-usable by CI with the organization's two-factor policy.
+2. Configure the npm Trusted Publisher for each of the three packages with:
+   - Publisher `GitHub Actions`
+   - Organization or user `guqing`
+   - Repository `minthe`
+   - Workflow filename `release.yml`
+   - Environment name `npm-release`
+   - Allow `npm publish` and `npm dist-tag`
 3. Keep the environment protected if a human approval is required before an
 actual publish.
 
-The workflow uses `pnpm publish`, so the package `publishConfig.exports` mapping
-is applied during packaging.
+The workflow uses pnpm to build and pack the packages, then npm CLI with OIDC
+to publish those tarballs. This preserves the package `publishConfig.exports`
+mapping without storing an npm token in GitHub.
 
 ## Alpha release
 
