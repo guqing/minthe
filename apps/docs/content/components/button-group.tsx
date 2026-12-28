@@ -34,7 +34,7 @@ export default defineComponentDoc({
       code: exampleSources["button-group/pagination"],
     },
   ],
-  anatomy: "import { Button } from \"@minthe/ui/button\";\nimport { ButtonGroup } from \"@minthe/ui/button-group\";\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from \"@minthe/ui/menu\";\nimport { ChevronsUpDown } from \"lucide-react\";\n\n<ButtonGroup>\n  <Button size=\"base\" variant=\"primary\">\n    Publish\n  </Button>\n  <Menu>\n    <MenuTrigger\n      render={\n        <Button\n          aria-label=\"More publish options\"\n          iconLeft={<ChevronsUpDown />}\n          shape=\"square\"\n          size=\"base\"\n          variant=\"primary\"\n        />\n      }\n    />\n    <MenuContent align=\"end\">\n      <MenuItem>Publish and notify</MenuItem>\n      <MenuItem>Save as draft</MenuItem>\n    </MenuContent>\n  </Menu>\n</ButtonGroup>",
+  anatomy: "import { Button } from \"@minthe-ui/ui/button\";\nimport { ButtonGroup } from \"@minthe-ui/ui/button-group\";\nimport { Menu, MenuContent, MenuItem, MenuTrigger } from \"@minthe-ui/ui/menu\";\nimport { ChevronsUpDown } from \"lucide-react\";\n\n<ButtonGroup>\n  <Button size=\"base\" variant=\"primary\">\n    Publish\n  </Button>\n  <Menu>\n    <MenuTrigger\n      render={\n        <Button\n          aria-label=\"More publish options\"\n          iconLeft={<ChevronsUpDown />}\n          shape=\"square\"\n          size=\"base\"\n          variant=\"primary\"\n        />\n      }\n    />\n    <MenuContent align=\"end\">\n      <MenuItem>Publish and notify</MenuItem>\n      <MenuItem>Save as draft</MenuItem>\n    </MenuContent>\n  </Menu>\n</ButtonGroup>",
   stylingHooks: [
     {
       name: "data-component-item=\"button-group\"",

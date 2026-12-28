@@ -134,10 +134,10 @@ importers:
       '@internationalized/date':
         specifier: 'catalog:'
         version: 3.12.4
-      '@minthe/theme':
+      '@minthe-ui/theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@minthe/ui':
+      '@minthe-ui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       fontkit:
@@ -192,10 +192,10 @@ importers:
 
   apps/parity:
     dependencies:
-      '@minthe/theme':
+      '@minthe-ui/theme':
         specifier: workspace:*
         version: link:../../packages/theme
-      '@minthe/ui':
+      '@minthe-ui/ui':
         specifier: workspace:*
         version: link:../../packages/ui
       lucide-react:
@@ -287,7 +287,7 @@ importers:
       '@internationalized/date':
         specifier: 'catalog:'
         version: 3.12.4
-      '@minthe/theme':
+      '@minthe-ui/theme':
         specifier: workspace:*
         version: link:../theme
       class-variance-authority:
@@ -357,7 +357,7 @@ importers:
       '@fontsource-variable/paper-mono':
         specifier: 'catalog:'
         version: 5.2.1
-      '@minthe/theme':
+      '@minthe-ui/theme':
         specifier: workspace:*
         version: link:../../../packages/theme
       class-variance-authority:

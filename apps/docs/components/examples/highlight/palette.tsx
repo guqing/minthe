@@ -1,10 +1,10 @@
 "use client";
 
-import { Highlight } from "@minthe/ui/highlight";
+import { Highlight } from "@minthe-ui/ui/highlight";
 import type {
   HighlightBackground,
   HighlightColor,
-} from "@minthe/ui/highlight";
+} from "@minthe-ui/ui/highlight";
 
 const COLORS: HighlightColor[] = [
   "red",

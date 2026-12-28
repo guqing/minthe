@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
-import { Kbd } from "@minthe/ui/kbd"
+import { Button } from "@minthe-ui/ui/button"
+import { Kbd } from "@minthe-ui/ui/kbd"
 import {
   Tooltip,
   TooltipDescription,
@@ -11,7 +11,7 @@ import {
   TooltipPositioner,
   TooltipTitle,
   TooltipTrigger,
-} from "@minthe/ui/tooltip"
+} from "@minthe-ui/ui/tooltip"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const sideOptions = [
@@ -42,8 +42,8 @@ function Pencil() {
 
 function buildCode(side: string) {
   const sideAttr = side !== "top" ? ` side="${side}"` : ""
-  return `import { Button } from "@minthe/ui/button";
-import { Tooltip, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipTitle, TooltipTrigger } from "@minthe/ui/tooltip";
+  return `import { Button } from "@minthe-ui/ui/button";
+import { Tooltip, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipTitle, TooltipTrigger } from "@minthe-ui/ui/tooltip";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

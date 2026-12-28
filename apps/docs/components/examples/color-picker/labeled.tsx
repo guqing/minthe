@@ -1,6 +1,6 @@
 "use client"
 
-import { ColorPicker } from "@minthe/ui/color-picker";
+import { ColorPicker } from "@minthe-ui/ui/color-picker";
 
 const LabeledExample = () => (
   <ColorPicker.Root className="w-60" defaultValue="rgb(37 99 235)" name="brand">

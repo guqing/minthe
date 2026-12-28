@@ -1,8 +1,8 @@
 "use client";
 
-import { Link } from "@minthe/ui/link";
-import { MiddleTruncation } from "@minthe/ui/middle-truncation";
-import { Tooltip } from "@minthe/ui/tooltip";
+import { Link } from "@minthe-ui/ui/link";
+import { MiddleTruncation } from "@minthe-ui/ui/middle-truncation";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 import { useState } from "react";
 
 const BRANCHES = [

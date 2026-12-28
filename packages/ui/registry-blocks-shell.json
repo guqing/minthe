@@ -10,11 +10,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/menu",
-        "@minthe/tooltip",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/menu",
+        "@minthe-ui/tooltip",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -33,10 +33,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/collapsible",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/collapsible",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -55,9 +55,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -76,10 +76,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/textarea",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/textarea",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -98,10 +98,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/rail",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/rail",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -120,14 +120,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/kbd",
-        "@minthe/menu",
-        "@minthe/rail",
-        "@minthe/file-tree",
-        "@minthe/trial-bar",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/kbd",
+        "@minthe-ui/menu",
+        "@minthe-ui/rail",
+        "@minthe-ui/file-tree",
+        "@minthe-ui/trial-bar",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -146,11 +146,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/command",
-        "@minthe/dialog",
-        "@minthe/kbd",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/command",
+        "@minthe-ui/dialog",
+        "@minthe-ui/kbd",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -169,11 +169,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/dialog",
-        "@minthe/input",
-        "@minthe/kbd",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/dialog",
+        "@minthe-ui/input",
+        "@minthe-ui/kbd",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {

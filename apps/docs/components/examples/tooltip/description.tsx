@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Tooltip } from "@minthe/ui/tooltip";
+import { Button } from "@minthe-ui/ui/button";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 
 const DescriptionExample = () => (
   <Tooltip.Root>

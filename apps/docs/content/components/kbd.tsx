@@ -34,7 +34,7 @@ export default defineComponentDoc({
       code: exampleSources["kbd/in-controls"],
     },
   ],
-  anatomy: "import { Kbd } from \"@minthe/ui/kbd\";\n\n<p>\n  Press <Kbd meta>K</Kbd> to open the command menu, or <Kbd>/</Kbd> to focus\n  search. Press <Kbd>G</Kbd> then <Kbd>D</Kbd> to go to the dashboard, or{\" \"}\n  <Kbd meta>K</Kbd> + <Kbd down /> to move through results.\n</p>;",
+  anatomy: "import { Kbd } from \"@minthe-ui/ui/kbd\";\n\n<p>\n  Press <Kbd meta>K</Kbd> to open the command menu, or <Kbd>/</Kbd> to focus\n  search. Press <Kbd>G</Kbd> then <Kbd>D</Kbd> to go to the dashboard, or{\" \"}\n  <Kbd meta>K</Kbd> + <Kbd down /> to move through results.\n</p>;",
   props: [
     {
       part: "Kbd",

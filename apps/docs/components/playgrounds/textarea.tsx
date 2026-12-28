@@ -9,10 +9,10 @@ import {
   TextareaHeader,
   TextareaLabel,
   TextareaRoot,
-} from "@minthe/ui/textarea"
+} from "@minthe-ui/ui/textarea"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { TextareaControl, TextareaDescription, TextareaGroup, TextareaHeader, TextareaLabel, TextareaRoot } from "@minthe/ui/textarea";
+const code = `import { TextareaControl, TextareaDescription, TextareaGroup, TextareaHeader, TextareaLabel, TextareaRoot } from "@minthe-ui/ui/textarea";
 
 <TextareaRoot name="feedback">
   <TextareaHeader>

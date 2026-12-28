@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { LayoutPanelTop, X } from "lucide-react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 
 export function TrialBanner({
   title,

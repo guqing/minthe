@@ -1,8 +1,8 @@
 "use client";
 
-import { Alert } from "@minthe/ui/alert";
-import { Badge } from "@minthe/ui/badge";
-import { Spinner } from "@minthe/ui/spinner";
+import { Alert } from "@minthe-ui/ui/alert";
+import { Badge } from "@minthe-ui/ui/badge";
+import { Spinner } from "@minthe-ui/ui/spinner";
 
 const InComponentsExample = () => (
   <div className="flex w-full max-w-100 flex-col items-start gap-3">

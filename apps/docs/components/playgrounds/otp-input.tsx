@@ -10,7 +10,7 @@ import {
   OTPInputLabel,
   OTPInputSeparator,
   OTPInputSlot,
-} from "@minthe/ui/otp-input";
+} from "@minthe-ui/ui/otp-input";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function OTPInputPlayground() {
@@ -20,7 +20,7 @@ export function OTPInputPlayground() {
   const [disabled, setDisabled] = useState(false);
 
   const code = [
-    'import { OTPInput } from "@minthe/ui/otp-input"',
+    'import { OTPInput } from "@minthe-ui/ui/otp-input"',
     "",
     '<OTPInput length={6} name="code">',
     "  <OTPInputHeader>",

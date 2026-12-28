@@ -126,7 +126,7 @@ export function componentDocToMarkdown(
   const { origin = "", frontmatter = true, document = true } = options
   const base = normalizeOrigin(origin)
   const url = pageUrl(base, `/docs/components/${doc.slug}`)
-  const install = doc.install ?? "pnpm add @minthe/ui"
+  const install = doc.install ?? "pnpm add @minthe-ui/ui"
   const lines: string[] = []
 
   if (frontmatter && document) {
@@ -149,7 +149,7 @@ export function componentDocToMarkdown(
   lines.push(
     "## Installation",
     "",
-    `Install \`@minthe/ui\` and import from \`@minthe/ui/${doc.slug}\`:`,
+    `Install \`@minthe-ui/ui\` and import from \`@minthe-ui/ui/${doc.slug}\`:`,
     "",
     codeBlock(install, "bash"),
     ""
@@ -393,7 +393,7 @@ export function introductionMarkdown(options: MarkdownOptions = {}): string {
     "",
     "The package contains:",
     "",
-    "- Every component, imported from `@minthe/ui` by its own entry point",
+    "- Every component, imported from `@minthe-ui/ui` by its own entry point",
     "- A Tailwind CSS v4 theme with the color, radius, shadow, and type tokens the components use, which your own layout can use too",
     "- An ESLint plugin whose `minthe/no-restyle` rule catches restyled components",
     "- `createTheme` and `themeToCss`, which build a theme in your brand color",
@@ -442,14 +442,14 @@ export function installMarkdown(options: MarkdownOptions = {}): string {
     "",
     "## Step 1. Install the package",
     "",
-    "Install `@minthe/ui`. It brings `@minthe/theme` and the component dependencies with it.",
+    "Install `@minthe-ui/ui`. It brings `@minthe-ui/theme` and the component dependencies with it.",
     "",
     ...installPackageCommands.map(
       (tab) => `**${tab.label}**\n\n${codeBlock(tab.code, "bash")}\n`
     ),
     "## Step 2. Add the CSS",
     "",
-    "The JavaScript imports no CSS. Pick an entry and add it to your global stylesheet. The one-line entry loads Tailwind CSS, the Minthe theme, the Inter and Paper Mono fonts, and a source hint for the component classes. With your own Tailwind entry, import `@minthe/theme/theme.css` and add an `@source` rule for `@minthe/ui/dist`; adjust the relative path to your stylesheet.",
+    "The JavaScript imports no CSS. Pick an entry and add it to your global stylesheet. The one-line entry loads Tailwind CSS, the Minthe theme, the Inter and Paper Mono fonts, and a source hint for the component classes. With your own Tailwind entry, import `@minthe-ui/theme/theme.css` and add an `@source` rule for `@minthe-ui/ui/dist`; adjust the relative path to your stylesheet.",
     "",
     ...installCssTabs.map(
       (tab) => `**${tab.label}**\n\n\`\`\`css tab="${tab.label}"\n${tab.code}\n\`\`\`\n`
@@ -541,7 +541,7 @@ export function howItWorksMarkdown(options: MarkdownOptions = {}): string {
     "",
     "## Import what you use",
     "",
-    "Each component has its own entry point, such as `@minthe/ui/accordion`, so your bundle gets only the JavaScript you import. `@minthe/ui/tailwind.css` builds one stylesheet with classes for every component. If your app already imports Tailwind, use `@minthe/theme/theme.css` with an `@source` rule for `@minthe/ui/dist`. Both setups are shown on Install.",
+    "Each component has its own entry point, such as `@minthe-ui/ui/accordion`, so your bundle gets only the JavaScript you import. `@minthe-ui/ui/tailwind.css` builds one stylesheet with classes for every component. If your app already imports Tailwind, use `@minthe-ui/theme/theme.css` with an `@source` rule for `@minthe-ui/ui/dist`. Both setups are shown on Install.",
     ""
   )
 
@@ -631,7 +631,7 @@ export function forAgentsMarkdown(options: MarkdownOptions = {}): string {
 const AGENT_DOCS_VERSION = "0.1.0"
 
 function agentDocsHeader(origin: string) {
-  return `> Documents @minthe/ui ${AGENT_DOCS_VERSION}. Agent docs revision 1. All pages: ${pageUrl(origin, "/agents/index.md")}`
+  return `> Documents @minthe-ui/ui ${AGENT_DOCS_VERSION}. Agent docs revision 1. All pages: ${pageUrl(origin, "/agents/index.md")}`
 }
 
 function withAgentDocsHeader(markdown: string, origin: string) {
@@ -805,22 +805,22 @@ export function registryMarkdown(options: MarkdownOptions = {}): string {
     "## 1. Add the namespace",
     "",
     codeBlock(
-      `pnpm dlx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json
-pnpm dlx shadcn@latest add @minthe/button`,
+      `pnpm dlx shadcn@latest registry add @minthe-ui=https://<domain>/r/{name}.json
+pnpm dlx shadcn@latest add @minthe-ui/button`,
       "bash"
     ),
     "",
     "## 2. Import the theme once",
     "",
     codeBlock(
-      `@import "@minthe/theme/index.css";`,
+      `@import "@minthe-ui/theme/index.css";`,
       "css"
     ),
     "",
     "## 3. Verify",
     "",
     codeBlock(
-      `pnpm dlx shadcn@latest add @minthe/button --dry-run
+      `pnpm dlx shadcn@latest add @minthe-ui/button --dry-run
 pnpm type-check
 pnpm build`,
       "bash"

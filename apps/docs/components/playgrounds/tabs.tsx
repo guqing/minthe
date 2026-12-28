@@ -8,11 +8,11 @@ import {
   TabsPanel,
   TabsTab,
   type TabsVariant,
-} from "@minthe/ui/tabs"
+} from "@minthe-ui/ui/tabs"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 function buildCode(variant: TabsVariant) {
-  return `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@minthe/ui/tabs";
+  return `import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@minthe-ui/ui/tabs";
 
 <Tabs defaultValue="overview"${variant === "underline" ? "" : ` variant="${variant}"`}>
   <TabsList aria-label="Workspace sections">

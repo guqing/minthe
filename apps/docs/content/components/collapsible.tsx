@@ -29,9 +29,9 @@ export default defineComponentDoc({
       code: exampleSources["collapsible/switch"],
     },
   ],
-  anatomy: `import { Button } from "@minthe/ui/button";
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@minthe/ui/collapsible";
-import { Input } from "@minthe/ui/input";
+  anatomy: `import { Button } from "@minthe-ui/ui/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@minthe-ui/ui/collapsible";
+import { Input } from "@minthe-ui/ui/input";
 
 export const AdvancedOptions = () => (
   <Collapsible className="flex w-full max-w-md flex-col gap-2">

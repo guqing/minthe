@@ -1,6 +1,6 @@
 "use client";
 
-import { Video } from "@minthe/ui/video";
+import { Video } from "@minthe-ui/ui/video";
 
 const PlayIcon = () => (
   <svg

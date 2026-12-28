@@ -1,6 +1,6 @@
 "use client";
 
-import { Kbd } from "@minthe/ui/kbd";
+import { Kbd } from "@minthe-ui/ui/kbd";
 
 const KeysExample = () => (
   <div className="flex flex-wrap items-center gap-3">

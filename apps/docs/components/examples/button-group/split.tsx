@@ -1,8 +1,8 @@
 "use client"
 
-import { Button } from "@minthe/ui/button";
-import { ButtonGroup } from "@minthe/ui/button-group";
-import { Menu } from "@minthe/ui/menu";
+import { Button } from "@minthe-ui/ui/button";
+import { ButtonGroup } from "@minthe-ui/ui/button-group";
+import { Menu } from "@minthe-ui/ui/menu";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

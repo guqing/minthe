@@ -1,6 +1,6 @@
 "use client"
 
-import { Checkbox } from "@minthe/ui/checkbox";
+import { Checkbox } from "@minthe-ui/ui/checkbox";
 
 const ENVIRONMENTS = [
   {

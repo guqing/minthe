@@ -1,7 +1,7 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@minthe/ui", "@minthe/theme"],
+  transpilePackages: ["@minthe-ui/ui", "@minthe-ui/theme"],
 }
 
 export default nextConfig

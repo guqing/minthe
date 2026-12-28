@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@minthe/ui/switch";
+import { Switch } from "@minthe-ui/ui/switch";
 
 const SettingsExample = () => (
   <div className="flex w-full max-w-90 flex-col divide-y divide-stroke-main-base rounded-box-6 bg-surface-main-surface-0 shadow-weak forced-colors:border">

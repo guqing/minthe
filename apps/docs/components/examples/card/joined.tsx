@@ -1,6 +1,6 @@
 "use client"
 
-import { Card } from "@minthe/ui/card";
+import { Card } from "@minthe-ui/ui/card";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

@@ -42,7 +42,7 @@ export default defineComponentDoc({
       code: exampleSources["segmented-control/controlled"],
     },
   ],
-  anatomy: "import { SegmentedControl, SegmentedControlItem } from \"@minthe/ui/segmented-control\";\n\n<SegmentedControl aria-label=\"View density\" defaultValue=\"comfortable\">\n  <SegmentedControlItem value=\"compact\">Compact</SegmentedControlItem>\n  <SegmentedControlItem value=\"comfortable\">Comfortable</SegmentedControlItem>\n  <SegmentedControlItem value=\"spacious\">Spacious</SegmentedControlItem>\n</SegmentedControl>;",
+  anatomy: "import { SegmentedControl, SegmentedControlItem } from \"@minthe-ui/ui/segmented-control\";\n\n<SegmentedControl aria-label=\"View density\" defaultValue=\"comfortable\">\n  <SegmentedControlItem value=\"compact\">Compact</SegmentedControlItem>\n  <SegmentedControlItem value=\"comfortable\">Comfortable</SegmentedControlItem>\n  <SegmentedControlItem value=\"spacious\">Spacious</SegmentedControlItem>\n</SegmentedControl>;",
   props: [
     {
       part: "Root",

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Skeleton, type SkeletonVariant } from "@minthe/ui/skeleton"
+import { Skeleton, type SkeletonVariant } from "@minthe-ui/ui/skeleton"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 export function SkeletonPlayground() {
@@ -9,7 +9,7 @@ export function SkeletonPlayground() {
   const variantAttr = variant === "static" ? ' variant="static"' : ""
 
   const code = [
-    `import { Skeleton } from "@minthe/ui/skeleton";`,
+    `import { Skeleton } from "@minthe-ui/ui/skeleton";`,
     "",
     '<div aria-busy="true" className="flex items-center gap-2.5">',
     `  <Skeleton className="size-8 rounded-full"${variantAttr} />`,

@@ -20,7 +20,7 @@ import {
   VideoTrack,
   VideoValueText,
   VideoViewport,
-} from "@minthe/ui/video"
+} from "@minthe-ui/ui/video"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const PlayIcon = () => (
@@ -173,7 +173,7 @@ const ExitFullscreenIcon = () => (
   </svg>
 )
 
-const code = `import { Video, VideoCaption, VideoControls, VideoFill, VideoFullscreen, VideoLabel, VideoMedia, VideoMute, VideoOverlay, VideoPlay, VideoPlayer, VideoPointer, VideoShow, VideoThumb, VideoTime, VideoTimeline, VideoTrack, VideoValueText, VideoViewport } from "@minthe/ui/video";
+const code = `import { Video, VideoCaption, VideoControls, VideoFill, VideoFullscreen, VideoLabel, VideoMedia, VideoMute, VideoOverlay, VideoPlay, VideoPlayer, VideoPointer, VideoShow, VideoThumb, VideoTime, VideoTimeline, VideoTrack, VideoValueText, VideoViewport } from "@minthe-ui/ui/video";
 
 const PlayIcon = () => (
   <svg

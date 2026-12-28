@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Drawer,
   DrawerBackdrop,
@@ -14,10 +14,10 @@ import {
   DrawerTitle,
   DrawerTrigger,
   DrawerViewport,
-} from "@minthe/ui/drawer"
+} from "@minthe-ui/ui/drawer"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { Button } from "@minthe/ui/button";
+const code = `import { Button } from "@minthe-ui/ui/button";
 import {
   Drawer,
   DrawerBackdrop,
@@ -31,7 +31,7 @@ import {
   DrawerTitle,
   DrawerTrigger,
   DrawerViewport,
-} from "@minthe/ui/drawer";
+} from "@minthe-ui/ui/drawer";
 
 <Drawer>
   <DrawerTrigger

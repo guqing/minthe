@@ -10,7 +10,7 @@ import {
   DateRangePickerPositioner,
   DateRangePickerPopup,
   DateRangePickerTrigger,
-} from "@minthe/ui/date-range-picker";
+} from "@minthe-ui/ui/date-range-picker";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function DateRangePickerPlayground() {
@@ -19,7 +19,7 @@ export function DateRangePickerPlayground() {
   const [disabled, setDisabled] = useState(false);
 
   const code = [
-    'import { DateRangePicker } from "@minthe/ui/date-range-picker"',
+    'import { DateRangePicker } from "@minthe-ui/ui/date-range-picker"',
     "",
     '<DateRangePicker defaultValue={{ end: "2026-11-14", start: "2026-11-03" }} name="sprint">',
     "  <DateRangePickerHeader>",

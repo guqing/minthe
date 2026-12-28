@@ -1,6 +1,6 @@
 "use client";
 
-import { MiddleTruncation } from "@minthe/ui/middle-truncation";
+import { MiddleTruncation } from "@minthe-ui/ui/middle-truncation";
 
 type IconProps = React.ComponentProps<"svg">;
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { ColorPalette } from "@minthe/ui/color-palette";
+import { ColorPalette } from "@minthe-ui/ui/color-palette";
 
 const COLORS = [
   { name: "green", value: "#22C55E" },

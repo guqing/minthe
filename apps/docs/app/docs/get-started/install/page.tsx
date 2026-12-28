@@ -28,7 +28,7 @@ import {
   StepsIndicator,
   StepsItem,
   StepsTitle,
-} from "@minthe/ui/steps"
+} from "@minthe-ui/ui/steps"
 
 export const metadata = {
   title: "Install — Minthe",
@@ -84,8 +84,8 @@ export default function InstallPage() {
             </StepsTitle>
             <FoundationContent tone="weak" flow>
               <Prose>
-                Install <InlineCode>@minthe/ui</InlineCode>. It brings{" "}
-                <InlineCode>@minthe/theme</InlineCode> and the component
+                Install <InlineCode>@minthe-ui/ui</InlineCode>. It brings{" "}
+                <InlineCode>@minthe-ui/theme</InlineCode> and the component
                 dependencies with it.
               </Prose>
               <CodeBlock
@@ -112,9 +112,9 @@ export default function InstallPage() {
                 global stylesheet. The one-line entry loads Tailwind CSS, the
                 Minthe theme, the Inter and Paper Mono fonts, and a source hint
                 for the component classes. With your own Tailwind entry, import{" "}
-                <InlineCode>@minthe/theme/theme.css</InlineCode> and add an{" "}
+                <InlineCode>@minthe-ui/theme/theme.css</InlineCode> and add an{" "}
                 <InlineCode>@source</InlineCode> rule for{" "}
-                <InlineCode>@minthe/ui/dist</InlineCode>; adjust the relative
+                <InlineCode>@minthe-ui/ui/dist</InlineCode>; adjust the relative
                 path to your stylesheet.
               </Prose>
               <CodeBlock

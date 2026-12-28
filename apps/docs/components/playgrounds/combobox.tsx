@@ -20,7 +20,7 @@ import {
   ComboboxPositioner,
   ComboboxTrigger,
   type ComboboxSize,
-} from "@minthe/ui/combobox"
+} from "@minthe-ui/ui/combobox"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type Region = { label: string; value: string }
@@ -37,7 +37,7 @@ export function ComboboxPlayground() {
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    'import { Combobox, ComboboxClear, ComboboxDescription, ComboboxEmpty, ComboboxField, ComboboxHeader, ComboboxInput, ComboboxInputGroup, ComboboxItem, ComboboxItemIndicator, ComboboxItemText, ComboboxLabel, ComboboxList, ComboboxPopup, ComboboxPortal, ComboboxPositioner, ComboboxTrigger } from "@minthe/ui/combobox"',
+    'import { Combobox, ComboboxClear, ComboboxDescription, ComboboxEmpty, ComboboxField, ComboboxHeader, ComboboxInput, ComboboxInputGroup, ComboboxItem, ComboboxItemIndicator, ComboboxItemText, ComboboxLabel, ComboboxList, ComboboxPopup, ComboboxPortal, ComboboxPositioner, ComboboxTrigger } from "@minthe-ui/ui/combobox"',
     "",
     "type Region = { label: string; value: string }",
     "",

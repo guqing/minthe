@@ -1,7 +1,7 @@
 "use client";
 
-import { Highlight } from "@minthe/ui/highlight";
-import { Link } from "@minthe/ui/link";
+import { Highlight } from "@minthe-ui/ui/highlight";
+import { Link } from "@minthe-ui/ui/link";
 
 const ProseExample = () => (
   <div className="folium max-w-120">

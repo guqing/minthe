@@ -1,8 +1,8 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge";
-import { Changelog } from "@minthe/ui/changelog";
-import { Tooltip } from "@minthe/ui/tooltip";
+import { Badge } from "@minthe-ui/ui/badge";
+import { Changelog } from "@minthe-ui/ui/changelog";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 
 const MONTHS = [
   {

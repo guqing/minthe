@@ -1,7 +1,7 @@
 "use client";
 
-import { Select } from "@minthe/ui/select";
-import { Tooltip } from "@minthe/ui/tooltip";
+import { Select } from "@minthe-ui/ui/select";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 
 const REGIONS = [
   { label: "Frankfurt", value: "fra1" },

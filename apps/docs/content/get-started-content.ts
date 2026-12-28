@@ -3,25 +3,25 @@ export const installPackageCommands = [
     id: "pnpm",
     label: "pnpm",
     language: "bash",
-    code: "pnpm add @minthe/ui",
+    code: "pnpm add @minthe-ui/ui",
   },
   {
     id: "npm",
     label: "npm",
     language: "bash",
-    code: "npm install @minthe/ui",
+    code: "npm install @minthe-ui/ui",
   },
   {
     id: "yarn",
     label: "yarn",
     language: "bash",
-    code: "yarn add @minthe/ui",
+    code: "yarn add @minthe-ui/ui",
   },
   {
     id: "bun",
     label: "bun",
     language: "bash",
-    code: "bun add @minthe/ui",
+    code: "bun add @minthe-ui/ui",
   },
 ] as const
 
@@ -30,21 +30,21 @@ export const installCssTabs = [
     id: "tailwind",
     label: "One line",
     language: "css",
-    code: `@import "@minthe/ui/tailwind.css";`,
+    code: `@import "@minthe-ui/ui/tailwind.css";`,
   },
   {
     id: "theme",
     label: "Own Tailwind entry",
     language: "css",
     code: `@import "tailwindcss";
-@import "@minthe/theme/theme.css";
-@source "../node_modules/@minthe/ui/dist";`,
+@import "@minthe-ui/theme/theme.css";
+@source "../node_modules/@minthe-ui/ui/dist";`,
   },
 ] as const
 
-export const installLayoutCode = `import { KbdPlatformScript } from "@minthe/ui/kbd";
-import { Toaster } from "@minthe/ui/toast";
-import { TooltipProvider } from "@minthe/ui/tooltip";
+export const installLayoutCode = `import { KbdPlatformScript } from "@minthe-ui/ui/kbd";
+import { Toaster } from "@minthe-ui/ui/toast";
+import { TooltipProvider } from "@minthe-ui/ui/tooltip";
 
 <body>
   <KbdPlatformScript />
@@ -52,12 +52,12 @@ import { TooltipProvider } from "@minthe/ui/tooltip";
   <Toaster />
 </body>`
 
-export const installCnCode = `export { cn } from "@minthe/ui/cn";`
+export const installCnCode = `export { cn } from "@minthe-ui/ui/cn";`
 
-export const installImportCode = `import { Button } from "@minthe/ui/button";
-import { Dialog } from "@minthe/ui/dialog";`
+export const installImportCode = `import { Button } from "@minthe-ui/ui/button";
+import { Dialog } from "@minthe-ui/ui/dialog";`
 
-export const brandThemeCode = `import { createTheme, themeToCss } from "@minthe/theme/theming";
+export const brandThemeCode = `import { createTheme, themeToCss } from "@minthe-ui/theme/theming";
 
 const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
 
@@ -71,7 +71,7 @@ export const installPitfalls: [string, string][] = [
   ],
   [
     "Missing @source",
-    "Tailwind does not scan node_modules. Use @minthe/ui/tailwind.css, or add @source for @minthe/ui/dist when you import the theme yourself.",
+    "Tailwind does not scan node_modules. Use @minthe-ui/ui/tailwind.css, or add @source for @minthe-ui/ui/dist when you import the theme yourself.",
   ],
   [
     "prefix()",
@@ -79,7 +79,7 @@ export const installPitfalls: [string, string][] = [
   ],
   [
     "Duplicate CSS entries",
-    "Import either @minthe/ui/tailwind.css or your own Tailwind + theme entry, not both. Loading both duplicates the theme and utilities.",
+    "Import either @minthe-ui/ui/tailwind.css or your own Tailwind + theme entry, not both. Loading both duplicates the theme and utilities.",
   ],
 ]
 
@@ -117,7 +117,7 @@ export const themeDirectionRows: [string, string][] = [
   ],
 ]
 
-export const agentsMdSnippet = `UI in this repo uses @minthe/ui. Read the agent docs at <docs-origin>/agents/index.md before
+export const agentsMdSnippet = `UI in this repo uses @minthe-ui/ui. Read the agent docs at <docs-origin>/agents/index.md before
 writing any JSX or Tailwind classes; they list the primitives and what className
 may change. Before handing UI work over, run the lint and fix what it finds.`
 

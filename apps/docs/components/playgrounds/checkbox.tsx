@@ -12,7 +12,7 @@ import {
   type CheckboxFieldSide,
   type CheckboxFieldSize,
   type CheckboxFieldVariant,
-} from "@minthe/ui/checkbox"
+} from "@minthe-ui/ui/checkbox"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 export function CheckboxPlayground() {
@@ -29,7 +29,7 @@ export function CheckboxPlayground() {
     size === "small" ? "" : ` size="${size}"`,
   ].join("")
   const code = [
-    'import { Checkbox, CheckboxContent, CheckboxDescription, CheckboxField, CheckboxHeader, CheckboxIndicator, CheckboxLabel } from "@minthe/ui/checkbox"',
+    'import { Checkbox, CheckboxContent, CheckboxDescription, CheckboxField, CheckboxHeader, CheckboxIndicator, CheckboxLabel } from "@minthe-ui/ui/checkbox"',
     "",
     `<CheckboxField${fieldAttrs}>`,
     "  <Checkbox defaultChecked>",

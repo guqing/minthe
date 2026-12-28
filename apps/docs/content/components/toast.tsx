@@ -29,7 +29,7 @@ export default defineComponentDoc({
       code: exampleSources["toast/progress"],
     },
   ],
-  anatomy: "// app/layout.tsx — server file is fine, Toaster is already a client component\nimport { Toaster } from \"@minthe/ui/toast\";\n\nexport default function RootLayout({ children }) {\n  return (\n    <html>\n      <body>\n        {children}\n        <Toaster />\n      </body>\n    </html>\n  );\n}\n\n// any client component\n(\"use client\");\nimport { Button } from \"@minthe/ui/button\";\nimport { toast } from \"@minthe/ui/toast\";\n\nconst RenameButton = () => (\n  <Button\n    onClick={() => toast(\"File renamed.\", { variant: \"success\" })}\n    size=\"small\"\n    variant=\"secondary\"\n  >\n    Rename\n  </Button>\n);",
+  anatomy: "// app/layout.tsx — server file is fine, Toaster is already a client component\nimport { Toaster } from \"@minthe-ui/ui/toast\";\n\nexport default function RootLayout({ children }) {\n  return (\n    <html>\n      <body>\n        {children}\n        <Toaster />\n      </body>\n    </html>\n  );\n}\n\n// any client component\n(\"use client\");\nimport { Button } from \"@minthe-ui/ui/button\";\nimport { toast } from \"@minthe-ui/ui/toast\";\n\nconst RenameButton = () => (\n  <Button\n    onClick={() => toast(\"File renamed.\", { variant: \"success\" })}\n    size=\"small\"\n    variant=\"secondary\"\n  >\n    Rename\n  </Button>\n);",
   props: [
     {
       part: "Toaster",

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { List, ListItem, type ListMarkerKind as ListMarker } from "@minthe/ui/list"
+import { List, ListItem, type ListMarkerKind as ListMarker } from "@minthe-ui/ui/list"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const markerLine = (marker: ListMarker, reversed: boolean) =>
@@ -12,7 +12,7 @@ export function ListPlayground() {
   const [reversed, setReversed] = useState(false)
   const ordered = marker !== "dot"
 
-  const code = `import { List } from "@minthe/ui/list";
+  const code = `import { List } from "@minthe-ui/ui/list";
 
 <List.Root${markerLine(marker, ordered && reversed)}>
   <List.Item>Install the CLI</List.Item>

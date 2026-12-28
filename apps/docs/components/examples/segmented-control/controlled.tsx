@@ -1,6 +1,6 @@
 "use client";
 
-import { SegmentedControl } from "@minthe/ui/segmented-control";
+import { SegmentedControl } from "@minthe-ui/ui/segmented-control";
 import { useState } from "react";
 
 const PLANS = [

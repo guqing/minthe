@@ -70,13 +70,13 @@ export default function HowItWorksPage() {
         </Heading>
         <Prose>
           Each component has its own entry point, such as{" "}
-          <InlineCode>@minthe/ui/accordion</InlineCode>, so your bundle gets
+          <InlineCode>@minthe-ui/ui/accordion</InlineCode>, so your bundle gets
           only the JavaScript you import.{" "}
-          <InlineCode>@minthe/ui/tailwind.css</InlineCode> builds one stylesheet
+          <InlineCode>@minthe-ui/ui/tailwind.css</InlineCode> builds one stylesheet
           with classes for every component. If your app already imports Tailwind,
-          use <InlineCode>@minthe/theme/theme.css</InlineCode> with an{" "}
+          use <InlineCode>@minthe-ui/theme/theme.css</InlineCode> with an{" "}
           <InlineCode>@source</InlineCode> rule for{" "}
-          <InlineCode>@minthe/ui/dist</InlineCode>. Both setups are shown on{" "}
+          <InlineCode>@minthe-ui/ui/dist</InlineCode>. Both setups are shown on{" "}
           <Link
             href="/docs/get-started/install"
             className="rounded-sm text-foreground underline decoration-1 underline-offset-[3px] decoration-border transition-colors outline-none hover:decoration-foreground focus-visible:shadow-focus-ring"

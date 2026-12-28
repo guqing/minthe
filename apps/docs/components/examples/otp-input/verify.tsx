@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { OTPInput } from "@minthe/ui/otp-input";
+import { Button } from "@minthe-ui/ui/button";
+import { OTPInput } from "@minthe-ui/ui/otp-input";
 import { useEffect, useRef, useState } from "react";
 
 const CODE = "123456";

@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
   type SelectSize,
-} from "@minthe/ui/select"
+} from "@minthe-ui/ui/select"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const REGIONS = [
@@ -34,7 +34,7 @@ export function SelectPlayground() {
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    'import { Select, SelectDescription, SelectField, SelectHeader, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectLabel, SelectList, SelectPopup, SelectPortal, SelectPositioner, SelectTrigger, SelectValue } from "@minthe/ui/select"',
+    'import { Select, SelectDescription, SelectField, SelectHeader, SelectIcon, SelectItem, SelectItemIndicator, SelectItemText, SelectLabel, SelectList, SelectPopup, SelectPortal, SelectPositioner, SelectTrigger, SelectValue } from "@minthe-ui/ui/select"',
     "",
     "const REGIONS = [",
     '  { label: "Frankfurt", value: "fra1" },',

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Table, type TableColumn } from "@minthe/ui/table"
+import { Table, type TableColumn } from "@minthe-ui/ui/table"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type Member = {
@@ -44,8 +44,8 @@ function buildCode(
     "rows={ROWS}",
     sortMode === "none" ? null : 'sortMode="single"',
   ].filter(Boolean)
-  return `import { Table } from "@minthe/ui/table";
-import type { TableColumn } from "@minthe/ui/table";
+  return `import { Table } from "@minthe-ui/ui/table";
+import type { TableColumn } from "@minthe-ui/ui/table";
 
 type Member = {
   id: number;

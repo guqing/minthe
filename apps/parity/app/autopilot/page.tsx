@@ -1,5 +1,5 @@
-import { Button } from "@minthe/ui/button"
-import { Card } from "@minthe/ui/card"
+import { Button } from "@minthe-ui/ui/button"
+import { Card } from "@minthe-ui/ui/card"
 import { AutopilotSidebar } from "@/components/nav-sidebars"
 import { ParityShell } from "@/components/parity-shell"
 import { TopBar } from "@/components/top-bar"

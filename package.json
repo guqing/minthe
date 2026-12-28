@@ -2,14 +2,23 @@
   "name": "minthe",
   "private": true,
   "type": "module",
+  "description": "Minthe design system monorepo: Base UI components, Tailwind CSS v4 tokens, docs, and tooling.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guqing/minthe.git"
+  },
+  "bugs": {
+    "url": "https://github.com/guqing/minthe/issues"
+  },
   "packageManager": "pnpm@10.3.0",
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @minthe/docs dev",
-    "build": "pnpm build:packages && pnpm build:registry && pnpm --filter @minthe/docs build",
-    "start": "pnpm --filter @minthe/docs start",
+    "dev": "pnpm --filter @minthe-ui/docs dev",
+    "build": "pnpm build:packages && pnpm build:registry && pnpm --filter @minthe-ui/docs build",
+    "start": "pnpm --filter @minthe-ui/docs start",
     "lint": "node scripts/lint.mjs",
     "type-check": "pnpm -r --if-present type-check",
     "test": "pnpm -r --if-present test",

@@ -7,7 +7,7 @@ import {
   QuoteMark,
   QuoteText,
   type QuoteVariant,
-} from "@minthe/ui/quote";
+} from "@minthe-ui/ui/quote";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const VARIANTS: QuoteVariant[] = ["rule", "card", "plain"];
@@ -39,7 +39,7 @@ export function QuotePlayground() {
   const [attribution, setAttribution] = useState(true);
 
   const code = [
-    'import { Quote, QuoteAttribution, QuoteText } from "@minthe/ui/quote"',
+    'import { Quote, QuoteAttribution, QuoteText } from "@minthe-ui/ui/quote"',
     "",
     `<Quote variant="${variant}">`,
     "  <QuoteText>",

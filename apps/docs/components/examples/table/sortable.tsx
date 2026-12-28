@@ -1,7 +1,7 @@
 "use client";
 
-import { Table } from "@minthe/ui/table";
-import type { TableColumn } from "@minthe/ui/table";
+import { Table } from "@minthe-ui/ui/table";
+import type { TableColumn } from "@minthe-ui/ui/table";
 
 type Member = {
   id: number;

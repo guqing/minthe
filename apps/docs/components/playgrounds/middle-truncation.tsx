@@ -1,9 +1,9 @@
 "use client"
 
-import { MiddleTruncation } from "@minthe/ui/middle-truncation"
+import { MiddleTruncation } from "@minthe-ui/ui/middle-truncation"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { MiddleTruncation } from "@minthe/ui/middle-truncation";
+const code = `import { MiddleTruncation } from "@minthe-ui/ui/middle-truncation";
 
 const MiddleTruncationExample = () => (
   <div className="flex w-60">

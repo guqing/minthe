@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import Link from "next/link"
 import { ChevronRight, PanelTop } from "lucide-react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 
 export function Sidebar({
   title,

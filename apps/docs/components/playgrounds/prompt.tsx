@@ -11,7 +11,7 @@ import {
   PromptCopyLabel,
   PromptHeader,
   PromptTitle,
-} from "@minthe/ui/prompt";
+} from "@minthe-ui/ui/prompt";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const Clipboard = () => (
@@ -60,7 +60,7 @@ const Check = () => (
 const PROMPT = "Review this page and suggest a shorter title.";
 
 const code = [
-  'import { Prompt, PromptActions, PromptBody, PromptCopied, PromptCopiedIcon, PromptCopy, PromptCopyIcon, PromptCopyLabel, PromptHeader, PromptTitle } from "@minthe/ui/prompt"',
+  'import { Prompt, PromptActions, PromptBody, PromptCopied, PromptCopiedIcon, PromptCopy, PromptCopyIcon, PromptCopyLabel, PromptHeader, PromptTitle } from "@minthe-ui/ui/prompt"',
   "",
   "const Clipboard = () => (",
   "  <svg",

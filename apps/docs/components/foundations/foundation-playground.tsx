@@ -1,19 +1,19 @@
 "use client"
 
 import type { ReactNode } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@minthe/ui/select"
+} from "@minthe-ui/ui/select"
 import {
   SegmentedControl,
   SegmentedControlItem,
-} from "@minthe/ui/segmented-control"
-import { Switch } from "@minthe/ui/switch"
+} from "@minthe-ui/ui/segmented-control"
+import { Switch } from "@minthe-ui/ui/switch"
 import styles from "@/components/foundations/foundations.module.css"
 
 type Option = { label: string; value: string }

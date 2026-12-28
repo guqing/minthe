@@ -26,7 +26,7 @@ export default defineComponentDoc({
       code: exampleSources["link/sizes"],
     },
   ],
-  anatomy: "import { Link } from \"@minthe/ui/link\";\n\n<Link href=\"https://example.com\" iconRight target=\"_blank\" rel=\"noreferrer\">\n  Docs\n</Link>\n\n<Link render={<a href=\"/settings\" />}>Settings</Link>",
+  anatomy: "import { Link } from \"@minthe-ui/ui/link\";\n\n<Link href=\"https://example.com\" iconRight target=\"_blank\" rel=\"noreferrer\">\n  Docs\n</Link>\n\n<Link render={<a href=\"/settings\" />}>Settings</Link>",
   props: [
     {
       part: "Link",

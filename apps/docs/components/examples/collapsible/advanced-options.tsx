@@ -1,8 +1,8 @@
 "use client"
 
-import { Button } from "@minthe/ui/button";
-import { Collapsible } from "@minthe/ui/collapsible";
-import { Input } from "@minthe/ui/input";
+import { Button } from "@minthe-ui/ui/button";
+import { Collapsible } from "@minthe-ui/ui/collapsible";
+import { Input } from "@minthe-ui/ui/input";
 
 const AdvancedOptionsExample = () => (
   <Collapsible.Root className="flex w-60 flex-col">

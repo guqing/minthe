@@ -1,7 +1,7 @@
 "use client"
 
-import { Card } from "@minthe/ui/card";
-import { Link } from "@minthe/ui/link";
+import { Card } from "@minthe-ui/ui/card";
+import { Link } from "@minthe-ui/ui/link";
 
 const ImageAndFooterExample = () => (
   <Card.Root className="w-full max-w-88" variant="background">

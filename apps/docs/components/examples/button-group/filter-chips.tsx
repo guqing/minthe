@@ -1,8 +1,8 @@
 "use client";
 
-import { Badge } from "@minthe/ui/badge";
-import { Button } from "@minthe/ui/button";
-import { ButtonGroup } from "@minthe/ui/button-group";
+import { Badge } from "@minthe-ui/ui/badge";
+import { Button } from "@minthe-ui/ui/button";
+import { ButtonGroup } from "@minthe-ui/ui/button-group";
 import { useState } from "react";
 
 type IconProps = { children: React.ReactNode; className?: string };

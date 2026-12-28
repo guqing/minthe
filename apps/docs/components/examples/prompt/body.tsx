@@ -1,6 +1,6 @@
 "use client";
 
-import { Prompt } from "@minthe/ui/prompt";
+import { Prompt } from "@minthe-ui/ui/prompt";
 
 const Clipboard = () => (
   <svg

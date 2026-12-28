@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs } from "@minthe/ui/tabs";
+import { Tabs } from "@minthe-ui/ui/tabs";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

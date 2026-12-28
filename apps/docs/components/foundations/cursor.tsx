@@ -2,8 +2,8 @@
 
 import Link from "next/link"
 import { useState, type CSSProperties } from "react"
-import { Button } from "@minthe/ui/button"
-import { Input } from "@minthe/ui/input"
+import { Button } from "@minthe-ui/ui/button"
+import { Input } from "@minthe-ui/ui/input"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,

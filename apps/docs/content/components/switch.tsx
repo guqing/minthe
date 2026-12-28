@@ -42,7 +42,7 @@ export default defineComponentDoc({
       code: exampleSources["switch/sizes"],
     },
   ],
-  anatomy: "import { Switch } from \"@minthe/ui/switch\";\nimport { Tooltip } from \"@minthe/ui/tooltip\";\n\n<Switch.Field>\n  <Switch.Root defaultChecked size=\"small\">\n    <Switch.Thumb />\n  </Switch.Root>\n  <Switch.Content>\n    <Switch.Header>\n      <Switch.Label>Label</Switch.Label>\n      <Switch.Hint>(Optional)</Switch.Hint>\n      <Tooltip.Info>Changes go live as soon as you save.</Tooltip.Info>\n    </Switch.Header>\n    <Switch.Description>Updates will affect your live site.</Switch.Description>\n  </Switch.Content>\n</Switch.Field>;",
+  anatomy: "import { Switch } from \"@minthe-ui/ui/switch\";\nimport { Tooltip } from \"@minthe-ui/ui/tooltip\";\n\n<Switch.Field>\n  <Switch.Root defaultChecked size=\"small\">\n    <Switch.Thumb />\n  </Switch.Root>\n  <Switch.Content>\n    <Switch.Header>\n      <Switch.Label>Label</Switch.Label>\n      <Switch.Hint>(Optional)</Switch.Hint>\n      <Tooltip.Info>Changes go live as soon as you save.</Tooltip.Info>\n    </Switch.Header>\n    <Switch.Description>Updates will affect your live site.</Switch.Description>\n  </Switch.Content>\n</Switch.Field>;",
   props: [
   {
     "part": "Root",

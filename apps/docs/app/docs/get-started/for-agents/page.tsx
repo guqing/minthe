@@ -24,7 +24,7 @@ import {
   StepsIndicator,
   StepsItem,
   StepsTitle,
-} from "@minthe/ui/steps"
+} from "@minthe-ui/ui/steps"
 
 function inlineCodeText(text: string) {
   return text.split(/(`[^`]+`)/g).map((part, index) =>

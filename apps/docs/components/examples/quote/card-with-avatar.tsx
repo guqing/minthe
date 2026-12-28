@@ -1,7 +1,7 @@
 "use client";
 
-import { Avatar } from "@minthe/ui/avatar";
-import { Quote } from "@minthe/ui/quote";
+import { Avatar } from "@minthe-ui/ui/avatar";
+import { Quote } from "@minthe-ui/ui/quote";
 
 const AVATAR =
   "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=128&h=128&fit=crop&dpr=2&q=80";

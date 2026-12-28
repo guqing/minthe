@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const surfaceOptions = [

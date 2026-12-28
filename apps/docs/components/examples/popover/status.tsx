@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Popover } from "@minthe/ui/popover";
+import { Button } from "@minthe-ui/ui/button";
+import { Popover } from "@minthe-ui/ui/popover";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

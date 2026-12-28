@@ -1,7 +1,7 @@
 "use client";
 
-import { OTPInput } from "@minthe/ui/otp-input";
-import { Tooltip } from "@minthe/ui/tooltip";
+import { OTPInput } from "@minthe-ui/ui/otp-input";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 
 const LabeledExample = () => (
   <OTPInput.Root length={6} name="code">

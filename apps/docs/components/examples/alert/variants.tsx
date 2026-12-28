@@ -1,6 +1,6 @@
 "use client"
 
-import { Alert } from "@minthe/ui/alert";
+import { Alert } from "@minthe-ui/ui/alert";
 
 const VariantsExample = () => (
   <div className="flex w-full flex-col gap-2">

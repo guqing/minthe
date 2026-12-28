@@ -11,7 +11,7 @@ import {
   SwitchThumb,
   type SwitchFieldSide,
   type SwitchSize,
-} from "@minthe/ui/switch"
+} from "@minthe-ui/ui/switch"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 export function SwitchPlayground() {
@@ -24,7 +24,7 @@ export function SwitchPlayground() {
     size === "small" ? "" : ` size="${size}"`,
   ].join("")
   const code = [
-    'import { Switch, SwitchField } from "@minthe/ui/switch"',
+    'import { Switch, SwitchField } from "@minthe-ui/ui/switch"',
     "",
     `<SwitchField${fieldAttrs}>`,
     '  <Switch defaultChecked size="small">',

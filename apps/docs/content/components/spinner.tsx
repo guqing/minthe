@@ -34,7 +34,7 @@ export default defineComponentDoc({
       code: exampleSources["spinner/color"],
     },
   ],
-  anatomy: "import { Spinner } from \"@minthe/ui/spinner\";\n\n<p className=\"flex items-center gap-2 text-text-main-weak\">\n  <Spinner /> Saving…\n</p>;",
+  anatomy: "import { Spinner } from \"@minthe-ui/ui/spinner\";\n\n<p className=\"flex items-center gap-2 text-text-main-weak\">\n  <Spinner /> Saving…\n</p>;",
   props: [
     {
       part: "Spinner",

@@ -10,7 +10,7 @@ import {
   StepsTitle,
   type StepsMarkerVariant,
   type StepsVariant,
-} from "@minthe/ui/steps"
+} from "@minthe-ui/ui/steps"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const ITEMS = [
@@ -40,7 +40,7 @@ export function StepsPlayground() {
     variant === "timeline" && marker !== "box" ? ` marker="${marker}"` : "",
   ].join("")
 
-  const code = `import { Steps, StepsContent, StepsDescription, StepsItem, StepsMarker, StepsTitle } from "@minthe/ui/steps";
+  const code = `import { Steps, StepsContent, StepsDescription, StepsItem, StepsMarker, StepsTitle } from "@minthe-ui/ui/steps";
 
 <Steps${attrs}>
   <StepsItem>

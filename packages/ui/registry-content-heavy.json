@@ -8,8 +8,8 @@
       "description": "Token-driven SVG time-series, funnel, and Sankey charts without a charting library.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -28,8 +28,8 @@
         "shiki"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -48,8 +48,8 @@
         "katex"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -70,10 +70,10 @@
         "pele"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/dialog",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/dialog",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -122,8 +122,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -142,8 +142,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {

@@ -1,7 +1,7 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge";
-import { Changelog } from "@minthe/ui/changelog";
+import { Badge } from "@minthe-ui/ui/badge";
+import { Changelog } from "@minthe-ui/ui/changelog";
 
 const RichBodyExample = () => (
   <div className="folium w-full">

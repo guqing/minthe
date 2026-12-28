@@ -1,7 +1,7 @@
 "use client"
 
-import { Avatar } from "@minthe/ui/avatar";
-import type { AvatarSize } from "@minthe/ui/avatar";
+import { Avatar } from "@minthe-ui/ui/avatar";
+import type { AvatarSize } from "@minthe-ui/ui/avatar";
 
 const SIZES: AvatarSize[] = [16, 18, 20, 24, 28, 32, 40, 48];
 

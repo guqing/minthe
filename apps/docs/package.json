@@ -1,5 +1,5 @@
 {
-  "name": "@minthe/docs",
+  "name": "@minthe-ui/docs",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -12,8 +12,8 @@
   },
   "dependencies": {
     "@internationalized/date": "catalog:",
-    "@minthe/theme": "workspace:*",
-    "@minthe/ui": "workspace:*",
+    "@minthe-ui/theme": "workspace:*",
+    "@minthe-ui/ui": "workspace:*",
     "katex": "catalog:",
     "lucide-react": "catalog:",
     "next": "catalog:",

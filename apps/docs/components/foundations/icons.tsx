@@ -1,9 +1,9 @@
 "use client"
 
 import { Fragment, type ReactNode, type SVGProps } from "react"
-import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
-import { Button } from "@minthe/ui/button"
-import { Link } from "@minthe/ui/link"
+import { Alert, AlertContent, AlertTitle } from "@minthe-ui/ui/alert"
+import { Button } from "@minthe-ui/ui/button"
+import { Link } from "@minthe-ui/ui/link"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,

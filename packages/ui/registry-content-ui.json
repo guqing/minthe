@@ -10,9 +10,9 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -29,8 +29,8 @@
       "description": "Surface container with header, title, description, action, media, icon and footer parts.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -50,8 +50,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -68,8 +68,8 @@
       "description": "Inline mark with semantic color and background variants.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -86,8 +86,8 @@
       "description": "Blockquote with optional attribution in rule, card and ornament variants.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -104,8 +104,8 @@
       "description": "Striped sunken block that marks content shown only to some readers.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -122,8 +122,8 @@
       "description": "Gray frame around an example, screenshot or video with an optional caption.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -142,9 +142,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/dialog",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/dialog",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -163,8 +163,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -181,8 +181,8 @@
       "description": "Ordered steps rendered as a timeline or divided rows with status markers.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -199,8 +199,8 @@
       "description": "Timeline of release notes with version, date, title and content parts.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -217,8 +217,8 @@
       "description": "Filled color tiles in a compact grid or a titled rows table with name and value.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {

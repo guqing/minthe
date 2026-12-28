@@ -1,6 +1,6 @@
 "use client";
 
-import { Textarea } from "@minthe/ui/textarea";
+import { Textarea } from "@minthe-ui/ui/textarea";
 
 const ValidationExample = () => (
   <Textarea.Root className="w-60" name="feedback" validationMode="onBlur">

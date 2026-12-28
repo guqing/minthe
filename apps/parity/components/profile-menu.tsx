@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Menu,
   MenuContent,
@@ -11,7 +11,7 @@ import {
   MenuRadioItem,
   MenuSeparator,
   MenuTrigger,
-} from "@minthe/ui/menu"
+} from "@minthe-ui/ui/menu"
 
 type Theme = "light" | "dark"
 

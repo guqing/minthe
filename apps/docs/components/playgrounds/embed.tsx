@@ -12,7 +12,7 @@ import {
   EmbedThumbnail,
   EmbedTile,
   EmbedTitle,
-} from "@minthe/ui/embed"
+} from "@minthe-ui/ui/embed"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const LinkIcon = () => (
@@ -129,7 +129,7 @@ const LinkIcon = () => (
     thumbnail === "icon"
       ? `    <LinkIcon />`
       : `    <img alt="" loading="lazy" src="/dialog/announcement.jpg" />`
-  return `import { Embed, EmbedContent, EmbedDescription, EmbedLink, EmbedThumbnail, EmbedTitle } from "@minthe/ui/embed";
+  return `import { Embed, EmbedContent, EmbedDescription, EmbedLink, EmbedThumbnail, EmbedTitle } from "@minthe-ui/ui/embed";
 ${iconHelpers}
 <Embed>
   <EmbedContent>
@@ -155,7 +155,7 @@ const fileCode = `import {
   EmbedMeta,
   EmbedTile,
   EmbedTitle,
-} from "@minthe/ui/embed";
+} from "@minthe-ui/ui/embed";
 
 const Download = () => (
   <svg

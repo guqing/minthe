@@ -5,7 +5,7 @@ import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
 import { PrevNext } from "@/components/prev-next"
 import { FoundationContent } from "@/components/foundations/foundation-primitives"
-import { Kbd } from "@minthe/ui/kbd"
+import { Kbd } from "@minthe-ui/ui/kbd"
 import { docsHomeSections } from "@/content/page-sections"
 import { introductionDescription } from "@/content/reference-content"
 
@@ -126,7 +126,7 @@ export default function DocsPage() {
           The package contains:
         </p>
         <ul>
-          <li>Every component, imported from @minthe/ui by its own entry point</li>
+          <li>Every component, imported from @minthe-ui/ui by its own entry point</li>
           <li>
             A Tailwind CSS v4 theme with the color, radius, shadow, and type
             tokens the components use, which your own layout can use too
@@ -163,7 +163,7 @@ export default function DocsPage() {
                 description="Install the package, add one CSS import, and mount the root layout."
                 patternId="route-grid-install"
                 prefix="pnpm add "
-                token="@minthe/ui"
+                token="@minthe-ui/ui"
                 chars={19}
               />
               <RouteCard

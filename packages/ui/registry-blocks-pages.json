@@ -10,15 +10,15 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/radio",
-        "@minthe/select",
-        "@minthe/switch",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/radio",
+        "@minthe-ui/select",
+        "@minthe-ui/switch",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -37,12 +37,12 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/menu",
-        "@minthe/segmented-control",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/menu",
+        "@minthe-ui/segmented-control",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -61,15 +61,15 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/select",
-        "@minthe/switch",
-        "@minthe/textarea",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/select",
+        "@minthe-ui/switch",
+        "@minthe-ui/textarea",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -88,14 +88,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/chart",
-        "@minthe/menu",
-        "@minthe/select",
-        "@minthe/table",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/chart",
+        "@minthe-ui/menu",
+        "@minthe-ui/select",
+        "@minthe-ui/table",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -114,14 +114,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/segmented-control",
-        "@minthe/switch",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/segmented-control",
+        "@minthe-ui/switch",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -140,14 +140,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/switch",
-        "@minthe/tabs",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/switch",
+        "@minthe-ui/tabs",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {

@@ -12,10 +12,10 @@ import {
   registryOtherCount,
 } from "@/utils/registry-summary"
 
-const install = `pnpm dlx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json
-pnpm dlx shadcn@latest add @minthe/button`
+const install = `pnpm dlx shadcn@latest registry add @minthe-ui=https://<domain>/r/{name}.json
+pnpm dlx shadcn@latest add @minthe-ui/button`
 
-const css = `@import "@minthe/theme/index.css";`
+const css = `@import "@minthe-ui/theme/index.css";`
 
 export default function RegistryPage() {
   return (
@@ -126,7 +126,7 @@ export default function RegistryPage() {
           3. Verify
         </Heading>
         <CodeBlock
-          code={`pnpm dlx shadcn@latest add @minthe/button --dry-run
+          code={`pnpm dlx shadcn@latest add @minthe-ui/button --dry-run
 pnpm type-check
 pnpm build`}
           language="bash"

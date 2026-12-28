@@ -3,7 +3,7 @@
   "jsPlugins": [
     {
       "name": "minthe",
-      "specifier": "@minthe/eslint-plugin/oxlint"
+      "specifier": "@minthe-ui/eslint-plugin/oxlint"
     }
   ],
   "rules": {

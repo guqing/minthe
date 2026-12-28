@@ -24,24 +24,24 @@ import {
   ThumbsUp,
   TriangleAlert,
 } from "lucide-react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Card,
   CardDescription,
   CardHeader,
   CardIcon,
   CardTitle,
-} from "@minthe/ui/card"
-import { Input } from "@minthe/ui/input"
+} from "@minthe-ui/ui/card"
+import { Input } from "@minthe-ui/ui/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@minthe/ui/select"
-import { Switch } from "@minthe/ui/switch"
-import { cn } from "@minthe/ui/cn"
+} from "@minthe-ui/ui/select"
+import { Switch } from "@minthe-ui/ui/switch"
+import { cn } from "@minthe-ui/ui/cn"
 
 function SectionLabel({
   children,

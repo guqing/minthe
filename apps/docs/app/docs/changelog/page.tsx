@@ -6,7 +6,7 @@ import {
   ChangelogHeader,
   ChangelogTitle,
   ChangelogVersion,
-} from "@minthe/ui/changelog"
+} from "@minthe-ui/ui/changelog"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"

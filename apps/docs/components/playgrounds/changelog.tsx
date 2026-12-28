@@ -8,7 +8,7 @@ import {
   ChangelogHeader,
   ChangelogTitle,
   ChangelogVersion,
-} from "@minthe/ui/changelog"
+} from "@minthe-ui/ui/changelog"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const code = `import {
@@ -19,7 +19,7 @@ const code = `import {
   ChangelogHeader,
   ChangelogTitle,
   ChangelogVersion,
-} from "@minthe/ui/changelog";
+} from "@minthe-ui/ui/changelog";
 
 <div className="folium w-full max-w-144">
   <Changelog>

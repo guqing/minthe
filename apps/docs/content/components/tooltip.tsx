@@ -47,7 +47,7 @@ export default defineComponentDoc({
       code: exampleSources["tooltip/link-preview"],
     },
   ],
-  anatomy: "import { Button } from \"@minthe/ui/button\";\nimport { Tooltip, TooltipDescription, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipProvider, TooltipTitle, TooltipTrigger } from \"@minthe/ui/tooltip\";\n\n<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger\n      render={\n        <Button aria-label=\"Publish the draft\" size=\"base\" variant=\"secondary\">\n          Publish\n        </Button>\n      }\n    />\n    <TooltipPortal>\n      <TooltipPositioner>\n        <TooltipPopup>\n          <TooltipTitle>Publish the draft</TooltipTitle>\n          <TooltipDescription>\n            Everyone in the workspace gets view access.\n          </TooltipDescription>\n        </TooltipPopup>\n      </TooltipPositioner>\n    </TooltipPortal>\n  </Tooltip>\n</TooltipProvider>;",
+  anatomy: "import { Button } from \"@minthe-ui/ui/button\";\nimport { Tooltip, TooltipDescription, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipProvider, TooltipTitle, TooltipTrigger } from \"@minthe-ui/ui/tooltip\";\n\n<TooltipProvider>\n  <Tooltip>\n    <TooltipTrigger\n      render={\n        <Button aria-label=\"Publish the draft\" size=\"base\" variant=\"secondary\">\n          Publish\n        </Button>\n      }\n    />\n    <TooltipPortal>\n      <TooltipPositioner>\n        <TooltipPopup>\n          <TooltipTitle>Publish the draft</TooltipTitle>\n          <TooltipDescription>\n            Everyone in the workspace gets view access.\n          </TooltipDescription>\n        </TooltipPopup>\n      </TooltipPositioner>\n    </TooltipPortal>\n  </Tooltip>\n</TooltipProvider>;",
   props: [
     {
       part: "Provider",
@@ -244,15 +244,15 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Inline term with an info glyph, described for screen readers and tappable on touch",
-      code: "import { Tooltip, TooltipDescription, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipTrigger } from \"@minthe/ui/tooltip\";\n<p className=\"text-15-regular text-text-main-base\">\n  Functions wake up after a{\" \"}\n  <Tooltip type=\"description\">\n    <TooltipTrigger iconLeft>cold start</TooltipTrigger>\n    <TooltipPortal>\n      <TooltipPositioner>\n        <TooltipPopup>\n          <TooltipDescription>\n            The delay before an idle function answers its first request.\n          </TooltipDescription>\n        </TooltipPopup>\n      </TooltipPositioner>\n    </TooltipPortal>\n  </Tooltip>\n  .\n</p>",
+      code: "import { Tooltip, TooltipDescription, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipTrigger } from \"@minthe-ui/ui/tooltip\";\n<p className=\"text-15-regular text-text-main-base\">\n  Functions wake up after a{\" \"}\n  <Tooltip type=\"description\">\n    <TooltipTrigger iconLeft>cold start</TooltipTrigger>\n    <TooltipPortal>\n      <TooltipPositioner>\n        <TooltipPopup>\n          <TooltipDescription>\n            The delay before an idle function answers its first request.\n          </TooltipDescription>\n        </TooltipPopup>\n      </TooltipPositioner>\n    </TooltipPortal>\n  </Tooltip>\n  .\n</p>",
     },
     {
       title: "External link preview",
-      code: "import { TooltipLink } from \"@minthe/ui/tooltip\";\n<TooltipLink href=\"https://example.com/docs\" iconRight>the docs</TooltipLink>\n<TooltipLink disabled href=\"https://example.com/pricing\">pricing page</TooltipLink>",
+      code: "import { TooltipLink } from \"@minthe-ui/ui/tooltip\";\n<TooltipLink href=\"https://example.com/docs\" iconRight>the docs</TooltipLink>\n<TooltipLink disabled href=\"https://example.com/pricing\">pricing page</TooltipLink>",
     },
     {
       title: "Tip on a docs link (the link keeps its look and icons)",
-      code: "import { Tooltip, TooltipDescription, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipTrigger } from \"@minthe/ui/tooltip\";\n<Tooltip type=\"description\">\n  <TooltipTrigger render={<Link href=\"/limits\" />}>\n    rate limits\n  </TooltipTrigger>\n  <TooltipPortal>\n    <TooltipPositioner>\n      <TooltipPopup>\n        <TooltipDescription>\n          Each key can send 100 requests per minute.\n        </TooltipDescription>\n      </TooltipPopup>\n    </TooltipPositioner>\n  </TooltipPortal>\n</Tooltip>",
+      code: "import { Tooltip, TooltipDescription, TooltipPopup, TooltipPortal, TooltipPositioner, TooltipTrigger } from \"@minthe-ui/ui/tooltip\";\n<Tooltip type=\"description\">\n  <TooltipTrigger render={<Link href=\"/limits\" />}>\n    rate limits\n  </TooltipTrigger>\n  <TooltipPortal>\n    <TooltipPositioner>\n      <TooltipPopup>\n        <TooltipDescription>\n          Each key can send 100 requests per minute.\n        </TooltipDescription>\n      </TooltipPopup>\n    </TooltipPositioner>\n  </TooltipPortal>\n</Tooltip>",
     },
   ],
 })

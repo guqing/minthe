@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { Mermaid } from "@minthe/ui/mermaid";
-import { createFontMeasurer } from "@minthe/ui/mermaid/font";
-import { renderMermaid } from "@minthe/ui/mermaid/render";
+import { Mermaid } from "@minthe-ui/ui/mermaid";
+import { createFontMeasurer } from "@minthe-ui/ui/mermaid/font";
+import { renderMermaid } from "@minthe-ui/ui/mermaid/render";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const code = `import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { Mermaid } from "@minthe/ui/mermaid";
-import { createFontMeasurer } from "@minthe/ui/mermaid/font";
-import { renderMermaid } from "@minthe/ui/mermaid/render";
+import { Mermaid } from "@minthe-ui/ui/mermaid";
+import { createFontMeasurer } from "@minthe-ui/ui/mermaid/font";
+import { renderMermaid } from "@minthe-ui/ui/mermaid/render";
 
 const ZoomInIcon = () => (
   <svg

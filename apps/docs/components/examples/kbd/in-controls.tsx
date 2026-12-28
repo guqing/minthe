@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Input } from "@minthe/ui/input";
-import { Kbd } from "@minthe/ui/kbd";
+import { Button } from "@minthe-ui/ui/button";
+import { Input } from "@minthe-ui/ui/input";
+import { Kbd } from "@minthe-ui/ui/kbd";
 
 const InControlsExample = () => (
   <div className="flex flex-wrap items-center justify-center gap-3">

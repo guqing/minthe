@@ -29,7 +29,7 @@ export default defineComponentDoc({
       code: exampleSources["accordion/small"],
     },
   ],
-  anatomy: `import { Accordion } from "@minthe/ui/accordion";
+  anatomy: `import { Accordion } from "@minthe-ui/ui/accordion";
 
 export const Faq = () => (
   <Accordion defaultValue={["git"]} multiple size="base" variant="filled">

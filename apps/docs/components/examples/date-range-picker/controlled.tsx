@@ -3,8 +3,8 @@
 import {
   DateRangePicker,
   toInstantRange,
-} from "@minthe/ui/date-range-picker";
-import type { DateRange } from "@minthe/ui/date-range-picker";
+} from "@minthe-ui/ui/date-range-picker";
+import type { DateRange } from "@minthe-ui/ui/date-range-picker";
 import { useState } from "react";
 
 const TIME_ZONE = "America/New_York";

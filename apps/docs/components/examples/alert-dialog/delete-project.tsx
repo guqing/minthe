@@ -1,7 +1,7 @@
 "use client"
 
-import { AlertDialog } from "@minthe/ui/alert-dialog";
-import { Button } from "@minthe/ui/button";
+import { AlertDialog } from "@minthe-ui/ui/alert-dialog";
+import { Button } from "@minthe-ui/ui/button";
 
 const DeleteProjectExample = () => (
   <AlertDialog.Root>

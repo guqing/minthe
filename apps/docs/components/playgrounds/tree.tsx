@@ -11,10 +11,10 @@ import {
   TreeItem,
   TreeLabel,
   TreeRow,
-} from "@minthe/ui/tree"
+} from "@minthe-ui/ui/tree"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { Tree, TreeFileIcon, TreeFolderIcon, TreeGroup, TreeItem, TreeLabel, TreeRow } from "@minthe/ui/tree";
+const code = `import { Tree, TreeFileIcon, TreeFolderIcon, TreeGroup, TreeItem, TreeLabel, TreeRow } from "@minthe-ui/ui/tree";
 
 <Tree aria-label="Project files">
   <TreeItem>

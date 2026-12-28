@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Menu } from "@minthe/ui/menu";
+import { Button } from "@minthe-ui/ui/button";
+import { Menu } from "@minthe-ui/ui/menu";
 
 const ViewOptionsExample = () => (
   <Menu.Root>

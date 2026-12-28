@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge";
+import { Badge } from "@minthe-ui/ui/badge";
 
 const StatusExample = () => (
   <div className="flex flex-col items-start gap-3 max-sm:items-center">

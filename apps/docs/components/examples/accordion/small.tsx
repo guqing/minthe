@@ -1,6 +1,6 @@
 "use client"
 
-import { Accordion } from "@minthe/ui/accordion";
+import { Accordion } from "@minthe-ui/ui/accordion";
 
 const ChevronRight = () => (
   <svg

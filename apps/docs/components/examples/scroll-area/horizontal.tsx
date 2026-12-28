@@ -1,6 +1,6 @@
 "use client";
 
-import { ScrollArea } from "@minthe/ui/scroll-area";
+import { ScrollArea } from "@minthe-ui/ui/scroll-area";
 
 const TAGS = [
   "Quickstart",

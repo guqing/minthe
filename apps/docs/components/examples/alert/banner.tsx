@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert } from "@minthe/ui/alert";
+import { Alert } from "@minthe-ui/ui/alert";
 import { useState } from "react";
 
 const BannerExample = () => {

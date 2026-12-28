@@ -3,7 +3,7 @@
 import { useId } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 import type { NavGroup } from "@/content/docs-nav"
 
 export function NavList({

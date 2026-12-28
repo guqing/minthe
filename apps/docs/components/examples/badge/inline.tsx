@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge";
+import { Badge } from "@minthe-ui/ui/badge";
 
 const InlineExample = () => (
   <p className="max-w-120 text-15-regular text-text-main-base">

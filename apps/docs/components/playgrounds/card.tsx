@@ -10,7 +10,7 @@ import {
   CardTitle,
   type CardOrientation,
   type CardVariant,
-} from "@minthe/ui/card"
+} from "@minthe-ui/ui/card"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type IconProps = { children: React.ReactNode; className?: string }
@@ -42,7 +42,7 @@ export function CardPlayground() {
   const [variant, setVariant] = useState<CardVariant>("background")
   const [orientation, setOrientation] = useState<CardOrientation>("vertical")
 
-  const code = `import { Card, CardContent, CardDescription, CardIcon, CardLink, CardTitle } from "@minthe/ui/card";
+  const code = `import { Card, CardContent, CardDescription, CardIcon, CardLink, CardTitle } from "@minthe-ui/ui/card";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

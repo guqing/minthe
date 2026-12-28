@@ -6,22 +6,22 @@ import {
   Filter,
   Minus,
 } from "lucide-react"
-import { Badge } from "@minthe/ui/badge"
-import { Button } from "@minthe/ui/button"
-import { Card } from "@minthe/ui/card"
+import { Badge } from "@minthe-ui/ui/badge"
+import { Button } from "@minthe-ui/ui/button"
+import { Card } from "@minthe-ui/ui/card"
 import {
   Chart,
   ChartHeader,
   ChartLines,
   ChartTitle,
-} from "@minthe/ui/chart"
+} from "@minthe-ui/ui/chart"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@minthe/ui/select"
+} from "@minthe-ui/ui/select"
 import {
   Table,
   TableBody,
@@ -29,7 +29,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@minthe/ui/table"
+} from "@minthe-ui/ui/table"
 import { AnalyticsSidebar } from "@/components/nav-sidebars"
 import { ParityShell } from "@/components/parity-shell"
 import { TopBar } from "@/components/top-bar"

@@ -1,8 +1,8 @@
 import { Lightbulb } from "lucide-react"
-import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
-import { Card, CardDescription, CardHeader, CardTitle } from "@minthe/ui/card"
-import { List, ListItem } from "@minthe/ui/list"
-import { Quote, QuoteText } from "@minthe/ui/quote"
+import { Alert, AlertContent, AlertTitle } from "@minthe-ui/ui/alert"
+import { Card, CardDescription, CardHeader, CardTitle } from "@minthe-ui/ui/card"
+import { List, ListItem } from "@minthe-ui/ui/list"
+import { Quote, QuoteText } from "@minthe-ui/ui/quote"
 import {
   Steps,
   StepsContent,
@@ -10,8 +10,8 @@ import {
   StepsIndicator,
   StepsItem,
   StepsTitle,
-} from "@minthe/ui/steps"
-import { cn } from "@minthe/ui/cn"
+} from "@minthe-ui/ui/steps"
+import { cn } from "@minthe-ui/ui/cn"
 import type { Block, DocPage, Inline } from "@/lib/prototype"
 
 function InlineContent({ inlines }: { inlines: Inline[] }) {

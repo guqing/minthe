@@ -1,7 +1,7 @@
 "use client"
 
-import { Frame } from "@minthe/ui/frame";
-import { Steps } from "@minthe/ui/steps";
+import { Frame } from "@minthe-ui/ui/frame";
+import { Steps } from "@minthe-ui/ui/steps";
 
 const STEPS = ["Install the CLI", "Create a project", "Deploy"];
 

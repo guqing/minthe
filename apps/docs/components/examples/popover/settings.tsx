@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Popover } from "@minthe/ui/popover";
-import { Switch } from "@minthe/ui/switch";
+import { Button } from "@minthe-ui/ui/button";
+import { Popover } from "@minthe-ui/ui/popover";
+import { Switch } from "@minthe-ui/ui/switch";
 
 const SettingsExample = () => (
   <Popover.Root>

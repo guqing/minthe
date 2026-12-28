@@ -1,6 +1,6 @@
 "use client";
 
-import { Radio } from "@minthe/ui/radio";
+import { Radio } from "@minthe-ui/ui/radio";
 
 const CardsExample = () => (
   <Radio.Field className="w-full max-w-80" name="region">

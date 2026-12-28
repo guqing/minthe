@@ -1,7 +1,7 @@
 "use client";
 
-import { Textarea } from "@minthe/ui/textarea";
-import { Tooltip } from "@minthe/ui/tooltip";
+import { Textarea } from "@minthe-ui/ui/textarea";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 
 const LabeledExample = () => (
   <Textarea.Root className="w-60" name="description">

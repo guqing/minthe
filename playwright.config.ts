@@ -39,13 +39,13 @@ export default defineConfig({
   webServer: [
     {
       command:
-        "pnpm --filter @minthe/parity build && pnpm --filter @minthe/parity start",
+        "pnpm --filter @minthe-ui/parity build && pnpm --filter @minthe-ui/parity start",
       url: `http://127.0.0.1:${PARITY_PORT}/editor`,
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,
     },
     {
-      command: `PORT=${DOCS_PORT} pnpm --filter @minthe/docs dev`,
+      command: `PORT=${DOCS_PORT} pnpm --filter @minthe-ui/docs dev`,
       url: `http://127.0.0.1:${DOCS_PORT}/docs/components/button`,
       reuseExistingServer: !process.env.CI,
       timeout: 240_000,

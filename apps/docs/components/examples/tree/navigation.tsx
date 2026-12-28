@@ -1,6 +1,6 @@
 "use client";
 
-import { Tree } from "@minthe/ui/tree";
+import { Tree } from "@minthe-ui/ui/tree";
 
 const SECTIONS = [
   {

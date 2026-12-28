@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Divider, type DividerOrientation, type DividerVariant } from "@minthe/ui/divider"
+import { Divider, type DividerOrientation, type DividerVariant } from "@minthe-ui/ui/divider"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 export function DividerPlayground() {
@@ -11,7 +11,7 @@ export function DividerPlayground() {
   const horizontal = orientation === "horizontal"
   const code = horizontal
     ? [
-        `import { Divider } from "@minthe/ui/divider";`,
+        `import { Divider } from "@minthe-ui/ui/divider";`,
         "",
         '<div className="flex flex-col gap-2">',
         "  <p>Profile</p>",
@@ -20,7 +20,7 @@ export function DividerPlayground() {
         "</div>",
       ].join("\n")
     : [
-        `import { Divider } from "@minthe/ui/divider";`,
+        `import { Divider } from "@minthe-ui/ui/divider";`,
         "",
         '<div className="flex items-center gap-3">',
         "  <span>Profile</span>",

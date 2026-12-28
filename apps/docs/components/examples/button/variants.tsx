@@ -1,6 +1,6 @@
 "use client"
 
-import { Button } from "@minthe/ui/button";
+import { Button } from "@minthe-ui/ui/button";
 
 const VariantsExample = () => (
   <div className="flex flex-wrap items-center justify-center gap-2">

@@ -11,7 +11,7 @@ import {
   AlertTitle,
   type AlertLayout,
   type AlertVariant,
-} from "@minthe/ui/alert"
+} from "@minthe-ui/ui/alert"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const variantOptions = [
@@ -45,7 +45,7 @@ function buildCode(
           "    <AlertAction>Publish</AlertAction>",
         ]
   return [
-    'import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertDescription, AlertTitle } from "@minthe/ui/alert";',
+    'import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertDescription, AlertTitle } from "@minthe-ui/ui/alert";',
     "",
     `<Alert${layoutAttr} variant="${variant}">`,
     "  <AlertContent>",

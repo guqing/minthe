@@ -1,8 +1,8 @@
 "use client";
 
-import { Avatar } from "@minthe/ui/avatar";
-import type { AvatarGroupSize } from "@minthe/ui/avatar";
-import { Menu } from "@minthe/ui/menu";
+import { Avatar } from "@minthe-ui/ui/avatar";
+import type { AvatarGroupSize } from "@minthe-ui/ui/avatar";
+import { Menu } from "@minthe-ui/ui/menu";
 
 const PEOPLE = [
   "Ada Lovelace",

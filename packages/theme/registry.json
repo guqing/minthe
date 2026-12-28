@@ -9,7 +9,7 @@
       "dependencies": [
         "@fontsource-variable/inter",
         "@fontsource-variable/paper-mono",
-        "@minthe/theme"
+        "@minthe-ui/theme"
       ],
       "cssVars": {
         "theme": {

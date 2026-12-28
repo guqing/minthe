@@ -42,7 +42,7 @@ export default defineComponentDoc({
       code: exampleSources["button/shortcut"],
     },
   ],
-  anatomy: "import { Button } from \"@minthe/ui/button\";\nimport { Kbd } from \"@minthe/ui/kbd\";\nimport { Plus, X } from \"lucide-react\";\n\n<Button size=\"base\" variant=\"primary\">Publish</Button>\n<Button iconLeft={<Plus />} size=\"base\" variant=\"secondary\">New page</Button>\n<Button aria-label=\"Close\" iconLeft={<X />} shape=\"square\" size=\"small\" variant=\"ghost\" />\n<Button aria-keyshortcuts=\"Meta+S\" shortcut={<Kbd meta>S</Kbd>} size=\"base\" variant=\"primary\">Save</Button>",
+  anatomy: "import { Button } from \"@minthe-ui/ui/button\";\nimport { Kbd } from \"@minthe-ui/ui/kbd\";\nimport { Plus, X } from \"lucide-react\";\n\n<Button size=\"base\" variant=\"primary\">Publish</Button>\n<Button iconLeft={<Plus />} size=\"base\" variant=\"secondary\">New page</Button>\n<Button aria-label=\"Close\" iconLeft={<X />} shape=\"square\" size=\"small\" variant=\"ghost\" />\n<Button aria-keyshortcuts=\"Meta+S\" shortcut={<Kbd meta>S</Kbd>} size=\"base\" variant=\"primary\">Save</Button>",
   props: [
     {
       part: "Button",

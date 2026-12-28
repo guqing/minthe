@@ -1,7 +1,7 @@
 "use client"
 
-import { Chart } from "@minthe/ui/chart";
-import type { ChartSeries, ChartStackedDatum } from "@minthe/ui/chart";
+import { Chart } from "@minthe-ui/ui/chart";
+import type { ChartSeries, ChartStackedDatum } from "@minthe-ui/ui/chart";
 
 const SERIES: ChartSeries[] = [
   { key: "guides", label: "Guides" },

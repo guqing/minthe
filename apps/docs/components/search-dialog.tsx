@@ -21,7 +21,7 @@ import {
   CommandRoot,
   CommandTitle,
   CommandViewport,
-} from "@minthe/ui/command"
+} from "@minthe-ui/ui/command"
 import type { SearchEntry } from "@/content/search-index"
 
 const GROUP_LIMIT = 8

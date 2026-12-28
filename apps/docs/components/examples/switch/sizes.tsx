@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@minthe/ui/switch";
+import { Switch } from "@minthe-ui/ui/switch";
 
 const SizesExample = () => (
   <div className="flex items-center gap-6">

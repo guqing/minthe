@@ -11,7 +11,7 @@ import {
   InputLabel,
   InputRoot,
   type InputSize,
-} from "@minthe/ui/input"
+} from "@minthe-ui/ui/input"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type Addon = "none" | "start" | "end"
@@ -23,7 +23,7 @@ export function InputPlayground() {
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    'import { Input } from "@minthe/ui/input";',
+    'import { Input } from "@minthe-ui/ui/input";',
     "",
     `<Input.Root${invalid ? " invalid" : ""} name="subdomain">`,
     "  <Input.Header>",

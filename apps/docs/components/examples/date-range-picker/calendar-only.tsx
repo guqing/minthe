@@ -1,6 +1,6 @@
 "use client"
 
-import { DateRangePicker } from "@minthe/ui/date-range-picker";
+import { DateRangePicker } from "@minthe-ui/ui/date-range-picker";
 
 const CalendarOnlyExample = () => (
   <DateRangePicker.Root

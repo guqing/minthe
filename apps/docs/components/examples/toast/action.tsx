@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { toast } from "@minthe/ui/toast";
+import { Button } from "@minthe-ui/ui/button";
+import { toast } from "@minthe-ui/ui/toast";
 
 const ActionExample = () => (
   <Button

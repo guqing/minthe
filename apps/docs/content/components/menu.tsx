@@ -47,7 +47,7 @@ export default defineComponentDoc({
       code: exampleSources["menu/submenu"],
     },
   ],
-  anatomy: "import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from \"@minthe/ui/menu\";\n<Menu>\n  <MenuTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Actions\n      </Button>\n    }\n  />\n  <MenuPortal>\n    <MenuPositioner align=\"start\">\n      <MenuPopup>\n        <MenuItem>\n          <CircleHalfFill />\n          Add to library\n        </MenuItem>\n        <MenuItem disabled>Export</MenuItem>\n        <MenuSeparator />\n        <MenuItem variant=\"destructive\">Delete</MenuItem>\n      </MenuPopup>\n    </MenuPositioner>\n  </MenuPortal>\n</Menu>",
+  anatomy: "import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from \"@minthe-ui/ui/menu\";\n<Menu>\n  <MenuTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Actions\n      </Button>\n    }\n  />\n  <MenuPortal>\n    <MenuPositioner align=\"start\">\n      <MenuPopup>\n        <MenuItem>\n          <CircleHalfFill />\n          Add to library\n        </MenuItem>\n        <MenuItem disabled>Export</MenuItem>\n        <MenuSeparator />\n        <MenuItem variant=\"destructive\">Delete</MenuItem>\n      </MenuPopup>\n    </MenuPositioner>\n  </MenuPortal>\n</Menu>",
   props: [
     {
       part: "Root",
@@ -286,15 +286,15 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Shortcut with Kbd",
-      code: "import { MenuItem, MenuItemShortcut } from \"@minthe/ui/menu\";\n<MenuItem aria-keyshortcuts=\"Meta+Shift+S\" onClick={save}>\n  <Globe />\n  Save to cloud\n  <MenuItemShortcut>\n    <Kbd meta shift>\n      S\n    </Kbd>\n  </MenuItemShortcut>\n</MenuItem>",
+      code: "import { MenuItem, MenuItemShortcut } from \"@minthe-ui/ui/menu\";\n<MenuItem aria-keyshortcuts=\"Meta+Shift+S\" onClick={save}>\n  <Globe />\n  Save to cloud\n  <MenuItemShortcut>\n    <Kbd meta shift>\n      S\n    </Kbd>\n  </MenuItemShortcut>\n</MenuItem>",
     },
     {
       title: "Settings group (switch and end check mark)",
-      code: "import { MenuCheckboxItem, MenuCheckboxItemIndicator, MenuCheckboxItemSwitch, MenuGroup, MenuGroupLabel } from \"@minthe/ui/menu\";\n<MenuGroup>\n  <MenuGroupLabel>Appearance</MenuGroupLabel>\n  <MenuCheckboxItem checked={dark} onCheckedChange={setDark}>\n    Dark mode\n    <MenuCheckboxItemSwitch />\n  </MenuCheckboxItem>\n  <MenuCheckboxItem defaultChecked>\n    Line numbers\n    <MenuCheckboxItemIndicator side=\"end\" />\n  </MenuCheckboxItem>\n</MenuGroup>",
+      code: "import { MenuCheckboxItem, MenuCheckboxItemIndicator, MenuCheckboxItemSwitch, MenuGroup, MenuGroupLabel } from \"@minthe-ui/ui/menu\";\n<MenuGroup>\n  <MenuGroupLabel>Appearance</MenuGroupLabel>\n  <MenuCheckboxItem checked={dark} onCheckedChange={setDark}>\n    Dark mode\n    <MenuCheckboxItemSwitch />\n  </MenuCheckboxItem>\n  <MenuCheckboxItem defaultChecked>\n    Line numbers\n    <MenuCheckboxItemIndicator side=\"end\" />\n  </MenuCheckboxItem>\n</MenuGroup>",
     },
     {
       title: "Controlled single select with descriptions",
-      code: "import { MenuItemDescription, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuRadioItemIndicator } from \"@minthe/ui/menu\";\n<MenuPopup className=\"max-w-75\">\n  <MenuRadioGroup value={sort} onValueChange={setSort}>\n    <MenuRadioItem value=\"relevance\">\n      <MenuRadioItemIndicator />\n      Relevance\n      <MenuItemDescription>Best matches first</MenuItemDescription>\n    </MenuRadioItem>\n    <MenuRadioItem value=\"recent\">\n      <MenuRadioItemIndicator />\n      Most recent\n    </MenuRadioItem>\n  </MenuRadioGroup>\n</MenuPopup>",
+      code: "import { MenuItemDescription, MenuPopup, MenuRadioGroup, MenuRadioItem, MenuRadioItemIndicator } from \"@minthe-ui/ui/menu\";\n<MenuPopup className=\"max-w-75\">\n  <MenuRadioGroup value={sort} onValueChange={setSort}>\n    <MenuRadioItem value=\"relevance\">\n      <MenuRadioItemIndicator />\n      Relevance\n      <MenuItemDescription>Best matches first</MenuItemDescription>\n    </MenuRadioItem>\n    <MenuRadioItem value=\"recent\">\n      <MenuRadioItemIndicator />\n      Most recent\n    </MenuRadioItem>\n  </MenuRadioGroup>\n</MenuPopup>",
     },
   ],
 })

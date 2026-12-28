@@ -1,6 +1,6 @@
 "use client";
 
-import { Tooltip } from "@minthe/ui/tooltip";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 
 const InlineTermExample = () => (
   <p className="max-w-80 text-15-regular text-text-main-base">

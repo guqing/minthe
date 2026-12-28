@@ -15,7 +15,7 @@ import {
   type AccordionSide,
   type AccordionSize,
   type AccordionVariant,
-} from "@minthe/ui/accordion"
+} from "@minthe-ui/ui/accordion"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const ITEMS = [
@@ -214,7 +214,7 @@ function buildCode({
     : `        <AccordionIndicator${side === "end" ? " rotation={180}" : ""}><${side === "end" ? "ChevronDown" : "ChevronRight"} /></AccordionIndicator>`
 
   return [
-    `import { ${imports.join(", ")} } from "@minthe/ui/accordion";`,
+    `import { ${imports.join(", ")} } from "@minthe-ui/ui/accordion";`,
     "",
     plusMinus
       ? plusHelper

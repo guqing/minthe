@@ -1,19 +1,19 @@
 import Link from "next/link"
 import { HelpCircle, Info, Mail } from "lucide-react"
-import { Badge } from "@minthe/ui/badge"
-import { Button } from "@minthe/ui/button"
-import { Card } from "@minthe/ui/card"
-import { Field, FieldLabel } from "@minthe/ui/field"
-import { Input } from "@minthe/ui/input"
+import { Badge } from "@minthe-ui/ui/badge"
+import { Button } from "@minthe-ui/ui/button"
+import { Card } from "@minthe-ui/ui/card"
+import { Field, FieldLabel } from "@minthe-ui/ui/field"
+import { Input } from "@minthe-ui/ui/input"
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@minthe/ui/select"
-import { Switch } from "@minthe/ui/switch"
-import { Textarea } from "@minthe/ui/textarea"
+} from "@minthe-ui/ui/select"
+import { Switch } from "@minthe-ui/ui/switch"
+import { Textarea } from "@minthe-ui/ui/textarea"
 import { AssistantSidebar } from "@/components/nav-sidebars"
 import { ParityShell } from "@/components/parity-shell"
 import { TopBar } from "@/components/top-bar"

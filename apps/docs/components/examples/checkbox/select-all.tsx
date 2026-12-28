@@ -1,6 +1,6 @@
 "use client";
 
-import { Checkbox } from "@minthe/ui/checkbox";
+import { Checkbox } from "@minthe-ui/ui/checkbox";
 import { useState } from "react";
 
 const PAGES = ["Introduction", "Quickstart", "API reference"];

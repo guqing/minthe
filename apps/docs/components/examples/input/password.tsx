@@ -1,6 +1,6 @@
 "use client";
 
-import { Input } from "@minthe/ui/input";
+import { Input } from "@minthe-ui/ui/input";
 import { useState } from "react";
 
 const Eye = () => (

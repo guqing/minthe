@@ -11,9 +11,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react"
-import { Badge } from "@minthe/ui/badge"
-import { Button } from "@minthe/ui/button"
-import { Card } from "@minthe/ui/card"
+import { Badge } from "@minthe-ui/ui/badge"
+import { Button } from "@minthe-ui/ui/button"
+import { Card } from "@minthe-ui/ui/card"
 import {
   Table,
   TableBody,
@@ -21,7 +21,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@minthe/ui/table"
+} from "@minthe-ui/ui/table"
 import { ParityShell } from "@/components/parity-shell"
 import { PublishesSidebar } from "@/components/nav-sidebars"
 import { TopBar } from "@/components/top-bar"

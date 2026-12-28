@@ -12,8 +12,8 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertDialogViewport,
-} from "@minthe/ui/alert-dialog"
-import { Button } from "@minthe/ui/button"
+} from "@minthe-ui/ui/alert-dialog"
+import { Button } from "@minthe-ui/ui/button"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const code = `import {
@@ -28,8 +28,8 @@ const code = `import {
   AlertDialogTitle,
   AlertDialogTrigger,
   AlertDialogViewport,
-} from "@minthe/ui/alert-dialog";
-import { Button } from "@minthe/ui/button";
+} from "@minthe-ui/ui/alert-dialog";
+import { Button } from "@minthe-ui/ui/button";
 
 const AlertDialogHero = () => (
   <AlertDialog>

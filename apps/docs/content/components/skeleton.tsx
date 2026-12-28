@@ -34,7 +34,7 @@ export default defineComponentDoc({
       code: exampleSources["skeleton/card"],
     },
   ],
-  anatomy: "import { Skeleton } from \"@minthe/ui/skeleton\";\n\n<div aria-busy=\"true\" className=\"flex items-center gap-2.5\">\n  <Skeleton className=\"size-8 rounded-full\" />\n  <div className=\"flex flex-col gap-1.5\">\n    <Skeleton className=\"h-4 w-32\" />\n    <Skeleton className=\"h-3 w-20\" />\n  </div>\n</div>;",
+  anatomy: "import { Skeleton } from \"@minthe-ui/ui/skeleton\";\n\n<div aria-busy=\"true\" className=\"flex items-center gap-2.5\">\n  <Skeleton className=\"size-8 rounded-full\" />\n  <div className=\"flex flex-col gap-1.5\">\n    <Skeleton className=\"h-4 w-32\" />\n    <Skeleton className=\"h-3 w-20\" />\n  </div>\n</div>;",
   props: [
     {
       part: "Skeleton",

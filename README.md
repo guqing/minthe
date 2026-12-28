@@ -7,10 +7,10 @@
 ## 结构
 
 ```text
-packages/theme           @minthe/theme：原始 scale、shadcn 语义别名、字体、主题生成
-packages/ui              @minthe/ui：基础组件、写作台 blocks 与 registry 条目
+packages/theme           @minthe-ui/theme：原始 scale、shadcn 语义别名、字体、主题生成
+packages/ui              @minthe-ui/ui：基础组件、写作台 blocks 与 registry 条目
 packages/ui/registry*.json  shadcn registry 分组条目（合并为根 registry.json）
-packages/eslint-plugin   @minthe/eslint-plugin：no-restyle 等 5 条规则（ESLint 插件 + Oxlint preset）
+packages/eslint-plugin   @minthe-ui/eslint-plugin：no-restyle 等 5 条规则（ESLint 插件 + Oxlint preset）
 apps/docs                Next.js 文档、实时预览、llms.txt 和 registry 托管
 apps/parity              dashboard 原型页与 Playwright 视觉/交互回归
 tests/fixtures/consumer  从本地 registry 安装的消费方冒烟工程
@@ -40,26 +40,26 @@ node scripts/lint.mjs   # 如果 pnpm 的脚本进程被系统内存限制杀掉
 
 ## 给消费方
 
-npm 包（`@minthe/ui`、`@minthe/theme`、`@minthe/eslint-plugin`）：
+npm 包（`@minthe-ui/ui`、`@minthe-ui/theme`、`@minthe-ui/eslint-plugin`）：
 
 ```bash
-pnpm add @minthe/ui
+pnpm add @minthe-ui/ui
 ```
 
 ```css
-@import "@minthe/ui/tailwind.css";
+@import "@minthe-ui/ui/tailwind.css";
 ```
 
 ```bash
-pnpm build:packages   # 编译 @minthe/theme 与 @minthe/ui 到 dist
+pnpm build:packages   # 编译 @minthe-ui/theme 与 @minthe-ui/ui 到 dist
 ```
 
 也可以从 shadcn registry 安装：
 
 ```bash
-pnpm dlx shadcn@latest registry add @minthe=https://<domain>/r/{name}.json
-pnpm dlx shadcn@latest add @minthe/button
-pnpm dlx shadcn@latest add @minthe/accordion
+pnpm dlx shadcn@latest registry add @minthe-ui=https://<domain>/r/{name}.json
+pnpm dlx shadcn@latest add @minthe-ui/button
+pnpm dlx shadcn@latest add @minthe-ui/accordion
 ```
 
 组件只使用 shadcn 语义 token（`background`、`foreground`、`card`、`popover`、`primary`、`secondary`、`muted`、`accent`、`destructive`、`border`、`input`、`ring`、`sidebar-*`）。Minthe 的原始 scale 只存在于 `packages/theme/src/tokens.css`，不要直接引用。
@@ -74,3 +74,7 @@ pnpm dlx shadcn@latest add @minthe/accordion
 ## 非目标
 
 这一版是组件库和设计系统，不是托管服务；原型页面数据、S3 和 MDX 编译不在范围内。
+
+## License
+
+MIT

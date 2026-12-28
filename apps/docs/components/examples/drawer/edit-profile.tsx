@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Drawer } from "@minthe/ui/drawer";
-import { Input } from "@minthe/ui/input";
+import { Button } from "@minthe-ui/ui/button";
+import { Drawer } from "@minthe-ui/ui/drawer";
+import { Input } from "@minthe-ui/ui/input";
 import { useState } from "react";
 
 const EditProfileExample = () => {

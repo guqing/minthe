@@ -38,7 +38,7 @@ export default defineComponentDoc({
       code: exampleSources["drawer/stacked"],
     },
   ],
-  anatomy: "import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerPopup, DrawerPortal, DrawerTitle, DrawerTrigger, DrawerViewport } from \"@minthe/ui/drawer\";\n<Drawer>\n  <DrawerTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Open drawer\n      </Button>\n    }\n  />\n  <DrawerPortal>\n    <DrawerBackdrop />\n    <DrawerViewport>\n      <DrawerPopup>\n        <DrawerHeader>\n          <DrawerTitle>Edit profile</DrawerTitle>\n          <DrawerDescription>\n            Changes are saved to your account as soon as you confirm.\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerContent>\n          <p className=\"text-15-regular text-text-main-base\">Body copy.</p>\n        </DrawerContent>\n        <DrawerFooter>\n          <DrawerClose\n            render={\n              <Button size=\"base\" variant=\"secondary\">\n                Cancel\n              </Button>\n            }\n          />\n          <Button size=\"base\" variant=\"primary\">\n            Confirm\n          </Button>\n        </DrawerFooter>\n      </DrawerPopup>\n    </DrawerViewport>\n  </DrawerPortal>\n</Drawer>",
+  anatomy: "import { Drawer, DrawerBackdrop, DrawerClose, DrawerContent, DrawerDescription, DrawerFooter, DrawerHeader, DrawerPopup, DrawerPortal, DrawerTitle, DrawerTrigger, DrawerViewport } from \"@minthe-ui/ui/drawer\";\n<Drawer>\n  <DrawerTrigger\n    render={\n      <Button size=\"base\" variant=\"secondary\">\n        Open drawer\n      </Button>\n    }\n  />\n  <DrawerPortal>\n    <DrawerBackdrop />\n    <DrawerViewport>\n      <DrawerPopup>\n        <DrawerHeader>\n          <DrawerTitle>Edit profile</DrawerTitle>\n          <DrawerDescription>\n            Changes are saved to your account as soon as you confirm.\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerContent>\n          <p className=\"text-15-regular text-text-main-base\">Body copy.</p>\n        </DrawerContent>\n        <DrawerFooter>\n          <DrawerClose\n            render={\n              <Button size=\"base\" variant=\"secondary\">\n                Cancel\n              </Button>\n            }\n          />\n          <Button size=\"base\" variant=\"primary\">\n            Confirm\n          </Button>\n        </DrawerFooter>\n      </DrawerPopup>\n    </DrawerViewport>\n  </DrawerPortal>\n</Drawer>",
   props: [
     {
       part: "Root",
@@ -173,19 +173,19 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Controlled, with a dirty-form guard",
-      code: "import { Drawer } from \"@minthe/ui/drawer\";\n\"use client\";\nconst [open, setOpen] = useState(false);\n<Drawer\n  open={open}\n  onOpenChange={(next, details) => {\n    if (!next && dirty && details.reason !== \"close-press\") {\n      details.cancel();\n      return;\n    }\n    setOpen(next);\n  }}\n>",
+      code: "import { Drawer } from \"@minthe-ui/ui/drawer\";\n\"use client\";\nconst [open, setOpen] = useState(false);\n<Drawer\n  open={open}\n  onOpenChange={(next, details) => {\n    if (!next && dirty && details.reason !== \"close-press\") {\n      details.cancel();\n      return;\n    }\n    setOpen(next);\n  }}\n>",
     },
     {
       title: "Parent that stays put under a child drawer",
-      code: "import { DrawerPopup } from \"@minthe/ui/drawer\";\n<DrawerPopup data-no-stack={keepVisible ? \"\" : undefined}>",
+      code: "import { DrawerPopup } from \"@minthe-ui/ui/drawer\";\n<DrawerPopup data-no-stack={keepVisible ? \"\" : undefined}>",
     },
     {
       title: "Side panel below a sticky header (the Backdrop, when rendered, still covers the whole window)",
-      code: "import { DrawerBackdrop, DrawerPopup, DrawerPortal, DrawerViewport } from \"@minthe/ui/drawer\";\n<DrawerPortal>\n  <DrawerBackdrop />\n  <DrawerViewport insetTop=\"var(--header-height)\">\n    <DrawerPopup>…</DrawerPopup>\n  </DrawerViewport>\n</DrawerPortal>",
+      code: "import { DrawerBackdrop, DrawerPopup, DrawerPortal, DrawerViewport } from \"@minthe-ui/ui/drawer\";\n<DrawerPortal>\n  <DrawerBackdrop />\n  <DrawerViewport insetTop=\"var(--header-height)\">\n    <DrawerPopup>…</DrawerPopup>\n  </DrawerViewport>\n</DrawerPortal>",
     },
     {
       title: "Form with a submit button in the Footer",
-      code: "import { DrawerClose, DrawerContent, DrawerFooter } from \"@minthe/ui/drawer\";\n<DrawerContent>\n  <form action={save} className=\"flex flex-col gap-3\" id=\"profile\">\n    <Input.Group surface={2}>…</Input.Group>\n  </form>\n</DrawerContent>\n<DrawerFooter>\n  <DrawerClose render={<Button size=\"base\" variant=\"secondary\">Cancel</Button>} />\n  <Button form=\"profile\" size=\"base\" type=\"submit\" variant=\"primary\">Save</Button>\n</DrawerFooter>",
+      code: "import { DrawerClose, DrawerContent, DrawerFooter } from \"@minthe-ui/ui/drawer\";\n<DrawerContent>\n  <form action={save} className=\"flex flex-col gap-3\" id=\"profile\">\n    <Input.Group surface={2}>…</Input.Group>\n  </form>\n</DrawerContent>\n<DrawerFooter>\n  <DrawerClose render={<Button size=\"base\" variant=\"secondary\">Cancel</Button>} />\n  <Button form=\"profile\" size=\"base\" type=\"submit\" variant=\"primary\">Save</Button>\n</DrawerFooter>",
     },
   ],
 })

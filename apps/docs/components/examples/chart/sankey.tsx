@@ -1,10 +1,10 @@
 "use client"
 
-import { Chart } from "@minthe/ui/chart";
+import { Chart } from "@minthe-ui/ui/chart";
 import type {
   ChartSankeyColumn,
   ChartSankeyLink,
-} from "@minthe/ui/chart";
+} from "@minthe-ui/ui/chart";
 
 const COLUMNS: ChartSankeyColumn[] = [
   {

@@ -1,6 +1,6 @@
 "use client";
 
-import { NumberInput } from "@minthe/ui/number-input";
+import { NumberInput } from "@minthe-ui/ui/number-input";
 
 const ScrubExample = () => (
   <div className="flex flex-wrap justify-center gap-4">

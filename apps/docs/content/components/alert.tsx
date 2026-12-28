@@ -47,7 +47,7 @@ export default defineComponentDoc({
       code: exampleSources["alert/progress"],
     },
   ],
-  anatomy: "import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertDescription, AlertTitle } from \"@minthe/ui/alert\";\n\n<Alert variant=\"warning\">\n  <AlertContent>\n    <AlertTitle variant=\"warning\">\n      Updates will affect your live site\n    </AlertTitle>\n    <AlertDescription>\n      These changes will be visible to everyone after you publish.\n    </AlertDescription>\n  </AlertContent>\n  <AlertActions>\n    <AlertClose>Dismiss</AlertClose>\n    <AlertAction>Go to settings</AlertAction>\n  </AlertActions>\n</Alert>;",
+  anatomy: "import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertDescription, AlertTitle } from \"@minthe-ui/ui/alert\";\n\n<Alert variant=\"warning\">\n  <AlertContent>\n    <AlertTitle variant=\"warning\">\n      Updates will affect your live site\n    </AlertTitle>\n    <AlertDescription>\n      These changes will be visible to everyone after you publish.\n    </AlertDescription>\n  </AlertContent>\n  <AlertActions>\n    <AlertClose>Dismiss</AlertClose>\n    <AlertAction>Go to settings</AlertAction>\n  </AlertActions>\n</Alert>;",
   props: [
     {
       part: "Root",
@@ -148,7 +148,7 @@ export default defineComponentDoc({
   gotchas: [
     "Alert is stateless, so dismissal is yours: wire `Close` `onClick` and drop the alert from the render.",
     "`role=\"alert\"` and `variant=\"destructive\"` are for real failures. A warning users can work through is `\"warning\"`; a note is `\"info\"`.",
-    "For progress, pass `icon={<Spinner />}` (`@minthe/ui/spinner`) on `Title`, use the default variant, and put `role=\"status\"` on `Root`. The slot tints the spinner from the variant.",
+    "For progress, pass `icon={<Spinner />}` (`@minthe-ui/ui/spinner`) on `Title`, use the default variant, and put `role=\"status\"` on `Root`. The slot tints the spinner from the variant.",
     "One message per `Title`. For several, put the count in `Title` and a `<ul>` in `Description`; don't stack Alerts.",
     "The icon is `aria-hidden`, so the title text must carry the meaning.",
     "The slot sizes a custom `icon` to 20px and colors it from the variant. Pass a bare element; no size or color classes.",
@@ -163,11 +163,11 @@ export default defineComponentDoc({
   patterns: [
     {
       title: "Dismissible",
-      code: "import { Alert, AlertActions, AlertClose, AlertContent, AlertTitle } from \"@minthe/ui/alert\";\n\"use client\";\nconst [open, setOpen] = useState(true);\nif (!open) return null;\nreturn (\n  <Alert role=\"status\" variant=\"success\">\n    <AlertContent>\n      <AlertTitle variant=\"success\">Saved</AlertTitle>\n    </AlertContent>\n    <AlertActions>\n      <AlertClose onClick={() => setOpen(false)}>Dismiss</AlertClose>\n    </AlertActions>\n  </Alert>\n);",
+      code: "import { Alert, AlertActions, AlertClose, AlertContent, AlertTitle } from \"@minthe-ui/ui/alert\";\n\"use client\";\nconst [open, setOpen] = useState(true);\nif (!open) return null;\nreturn (\n  <Alert role=\"status\" variant=\"success\">\n    <AlertContent>\n      <AlertTitle variant=\"success\">Saved</AlertTitle>\n    </AlertContent>\n    <AlertActions>\n      <AlertClose onClick={() => setOpen(false)}>Dismiss</AlertClose>\n    </AlertActions>\n  </Alert>\n);",
     },
     {
       title: "Banner with an async action",
-      code: "import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertTitle } from \"@minthe/ui/alert\";\n<Alert layout=\"banner\" variant=\"destructive\">\n  <AlertContent>\n    <AlertTitle variant=\"destructive\">Deploy failed</AlertTitle>\n  </AlertContent>\n  <AlertActions>\n    <AlertAction loading={pending} onClick={retry} variant=\"primary\">\n      Retry\n    </AlertAction>\n    <AlertClose onClick={dismiss}>Dismiss</AlertClose>\n  </AlertActions>\n</Alert>",
+      code: "import { Alert, AlertAction, AlertActions, AlertClose, AlertContent, AlertTitle } from \"@minthe-ui/ui/alert\";\n<Alert layout=\"banner\" variant=\"destructive\">\n  <AlertContent>\n    <AlertTitle variant=\"destructive\">Deploy failed</AlertTitle>\n  </AlertContent>\n  <AlertActions>\n    <AlertAction loading={pending} onClick={retry} variant=\"primary\">\n      Retry\n    </AlertAction>\n    <AlertClose onClick={dismiss}>Dismiss</AlertClose>\n  </AlertActions>\n</Alert>",
     },
   ],
 })

@@ -2,8 +2,8 @@ import {
   Card,
   CardDescription,
   CardTitle,
-} from "@minthe/ui/card"
-import { Badge } from "@minthe/ui/badge"
+} from "@minthe-ui/ui/card"
+import { Badge } from "@minthe-ui/ui/badge"
 import { DocsPageShell } from "@/components/docs-page-shell"
 import { Heading } from "@/components/docs-heading"
 import { PageHeader } from "@/components/page-header"
@@ -50,7 +50,7 @@ export default function ComponentsIndexPage() {
                   {doc.title}
                 </CardTitle>
                 <Badge variant="secondary" size="small" className="shrink-0">
-                  @minthe/{doc.slug}
+                  @minthe-ui/{doc.slug}
                 </Badge>
               </div>
               <CardDescription>{doc.description}</CardDescription>

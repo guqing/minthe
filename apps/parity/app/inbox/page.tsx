@@ -8,11 +8,11 @@ import {
   MessageSquareText,
   PencilLine,
 } from "lucide-react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   SegmentedControl,
   SegmentedControlItem,
-} from "@minthe/ui/segmented-control"
+} from "@minthe-ui/ui/segmented-control"
 import { InboxSidebar, type InboxSection } from "@/components/nav-sidebars"
 import { ParityShell } from "@/components/parity-shell"
 import { TopBar } from "@/components/top-bar"

@@ -18,7 +18,7 @@ export default defineComponentDoc({
       code: exampleSources["divider/label"],
     },
   ],
-  anatomy: "import { Divider } from \"@minthe/ui/divider\";\n\n<div className=\"max-w-lg\">\n  <p>Content above the divider.</p>\n  <Divider variant=\"solid\" />\n  <p>Content between the dividers.</p>\n  <Divider variant=\"dashed\">continue with</Divider>\n  <p>Content below the divider.</p>\n</div>;",
+  anatomy: "import { Divider } from \"@minthe-ui/ui/divider\";\n\n<div className=\"max-w-lg\">\n  <p>Content above the divider.</p>\n  <Divider variant=\"solid\" />\n  <p>Content between the dividers.</p>\n  <Divider variant=\"dashed\">continue with</Divider>\n  <p>Content below the divider.</p>\n</div>;",
   props: [
     {
       part: "Divider",

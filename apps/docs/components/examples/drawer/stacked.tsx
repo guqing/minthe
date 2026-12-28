@@ -1,7 +1,7 @@
 "use client"
 
-import { Button } from "@minthe/ui/button";
-import { Drawer } from "@minthe/ui/drawer";
+import { Button } from "@minthe-ui/ui/button";
+import { Drawer } from "@minthe-ui/ui/drawer";
 
 const StackedExample = () => (
   <Drawer.Root>

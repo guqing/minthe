@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@minthe/ui/link";
+import { Link } from "@minthe-ui/ui/link";
 
 const SizesExample = () => (
   <div className="flex flex-col gap-3">

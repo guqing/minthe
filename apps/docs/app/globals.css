@@ -437,7 +437,7 @@
   }
 }
 
-/* Playground controls: restyle @minthe/ui primitives to the Minthe recipe
+/* Playground controls: restyle @minthe-ui/ui primitives to the Minthe recipe
    inside the docs playground only. */
 [data-slot="playground-controls"] [data-slot="select-trigger"] {
   height: 1.75rem;

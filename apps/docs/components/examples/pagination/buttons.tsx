@@ -1,6 +1,6 @@
 "use client";
 
-import { Pagination, paginationItems } from "@minthe/ui/pagination";
+import { Pagination, paginationItems } from "@minthe-ui/ui/pagination";
 import { useState } from "react";
 
 type IconProps = { children: React.ReactNode; className?: string };

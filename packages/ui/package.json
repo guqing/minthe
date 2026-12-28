@@ -1,6 +1,28 @@
 {
-  "name": "@minthe/ui",
+  "name": "@minthe-ui/ui",
   "version": "0.1.0",
+  "description": "Accessible React components built on Base UI and Tailwind CSS v4 with Minthe semantic tokens.",
+  "license": "MIT",
+  "author": "guqing",
+  "homepage": "https://github.com/guqing/minthe#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guqing/minthe.git",
+    "directory": "packages/ui"
+  },
+  "bugs": {
+    "url": "https://github.com/guqing/minthe/issues"
+  },
+  "keywords": [
+    "react",
+    "components",
+    "base-ui",
+    "tailwindcss",
+    "shadcn",
+    "accessibility",
+    "design-system",
+    "minthe"
+  ],
   "type": "module",
   "sideEffects": false,
   "files": [
@@ -23,7 +45,7 @@
   "dependencies": {
     "@base-ui/react": "catalog:",
     "@internationalized/date": "catalog:",
-    "@minthe/theme": "workspace:*",
+    "@minthe-ui/theme": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "katex": "catalog:",

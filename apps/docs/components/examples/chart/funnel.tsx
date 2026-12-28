@@ -1,7 +1,7 @@
 "use client"
 
-import { Chart } from "@minthe/ui/chart";
-import type { ChartFunnelStage } from "@minthe/ui/chart";
+import { Chart } from "@minthe-ui/ui/chart";
+import type { ChartFunnelStage } from "@minthe-ui/ui/chart";
 
 const STAGES: ChartFunnelStage[] = [
   { key: "searched", label: "Searched", value: 9340 },

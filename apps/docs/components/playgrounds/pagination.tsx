@@ -10,7 +10,7 @@ import {
   PaginationPage,
   PaginationPrevious,
   paginationItems,
-} from "@minthe/ui/pagination"
+} from "@minthe-ui/ui/pagination"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const code = `"use client";
@@ -24,7 +24,7 @@ import {
   PaginationPage,
   PaginationPrevious,
   paginationItems,
-} from "@minthe/ui/pagination";
+} from "@minthe-ui/ui/pagination";
 import { useState } from "react";
 
 const COUNT = 10;

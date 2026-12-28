@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Image, ImageCaption, ImageMedia } from "@minthe/ui/image"
+import { Image, ImageCaption, ImageMedia } from "@minthe-ui/ui/image"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { Image, ImageMedia } from "@minthe/ui/image";
+const code = `import { Image, ImageMedia } from "@minthe-ui/ui/image";
 
 <Image className="w-full max-w-100">
   <ImageMedia>

@@ -11,8 +11,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -31,8 +31,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -51,8 +51,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -71,8 +71,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -91,8 +91,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -116,8 +116,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {

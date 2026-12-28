@@ -1,6 +1,6 @@
 "use client";
 
-import { Select } from "@minthe/ui/select";
+import { Select } from "@minthe-ui/ui/select";
 
 const PLANS = [
   { label: "Hobby", value: "hobby" },

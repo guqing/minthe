@@ -1,5 +1,5 @@
 {
-  "name": "@minthe/consumer-fixture",
+  "name": "@minthe-ui/consumer-fixture",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,7 +11,7 @@
     "@base-ui/react": "catalog:",
     "@fontsource-variable/inter": "catalog:",
     "@fontsource-variable/paper-mono": "catalog:",
-    "@minthe/theme": "workspace:*",
+    "@minthe-ui/theme": "workspace:*",
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "next": "catalog:",

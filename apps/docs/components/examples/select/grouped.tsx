@@ -10,7 +10,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@minthe/ui/select"
+} from "@minthe-ui/ui/select"
 
 const produce = [
   { label: "Gala", value: "gala" },

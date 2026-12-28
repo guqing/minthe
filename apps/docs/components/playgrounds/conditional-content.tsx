@@ -6,7 +6,7 @@ import {
   ConditionalContentDescription,
   ConditionalContentHeader,
   ConditionalContentTitle,
-} from "@minthe/ui/conditional-content"
+} from "@minthe-ui/ui/conditional-content"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const code = `import {
@@ -15,7 +15,7 @@ const code = `import {
   ConditionalContentDescription,
   ConditionalContentHeader,
   ConditionalContentTitle,
-} from "@minthe/ui/conditional-content";
+} from "@minthe-ui/ui/conditional-content";
 
 <ConditionalContent aria-labelledby="humans" className="w-full max-w-120">
   <ConditionalContentHeader>

@@ -1,6 +1,6 @@
 "use client"
 
-import { ContextMenu } from "@minthe/ui/context-menu";
+import { ContextMenu } from "@minthe-ui/ui/context-menu";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

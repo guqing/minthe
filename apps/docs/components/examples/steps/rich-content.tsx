@@ -1,6 +1,6 @@
 "use client";
 
-import { Steps } from "@minthe/ui/steps";
+import { Steps } from "@minthe-ui/ui/steps";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

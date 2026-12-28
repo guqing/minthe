@@ -1,6 +1,6 @@
 "use client";
 
-import { Kbd } from "@minthe/ui/kbd";
+import { Kbd } from "@minthe-ui/ui/kbd";
 
 const ProseExample = () => (
   <p className="text-15-regular text-text-main-base">

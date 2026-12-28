@@ -1,5 +1,5 @@
 {
-  "name": "@minthe/parity",
+  "name": "@minthe-ui/parity",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -11,8 +11,8 @@
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
-    "@minthe/theme": "workspace:*",
-    "@minthe/ui": "workspace:*",
+    "@minthe-ui/theme": "workspace:*",
+    "@minthe-ui/ui": "workspace:*",
     "lucide-react": "catalog:",
     "next": "catalog:",
     "react": "catalog:",

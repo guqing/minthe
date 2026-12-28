@@ -1,6 +1,6 @@
 "use client"
 
-import { Avatar } from "@minthe/ui/avatar";
+import { Avatar } from "@minthe-ui/ui/avatar";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

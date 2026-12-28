@@ -15,7 +15,7 @@ import {
   type RadioOptionSide,
   type RadioOptionSize,
   type RadioOptionVariant,
-} from "@minthe/ui/radio"
+} from "@minthe-ui/ui/radio"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 export function RadioPlayground() {
@@ -31,7 +31,7 @@ export function RadioPlayground() {
     size === "small" ? "" : ` size="${size}"`,
   ].join("")
   const code = [
-    'import { Radio, RadioContent, RadioDescription, RadioField, RadioGroup, RadioHeader, RadioIndicator, RadioLabel, RadioLegend, RadioOption } from "@minthe/ui/radio"',
+    'import { Radio, RadioContent, RadioDescription, RadioField, RadioGroup, RadioHeader, RadioIndicator, RadioLabel, RadioLegend, RadioOption } from "@minthe-ui/ui/radio"',
     "",
     '<RadioField name="deploys">',
     '  <RadioGroup defaultValue="auto">',

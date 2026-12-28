@@ -26,5 +26,5 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - run: pnpm check:registry
-      - run: pnpm --filter @minthe/consumer-fixture type-check
-      - run: pnpm --filter @minthe/consumer-fixture build
+      - run: pnpm --filter @minthe-ui/consumer-fixture type-check
+      - run: pnpm --filter @minthe-ui/consumer-fixture build

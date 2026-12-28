@@ -1,10 +1,10 @@
 "use client"
 
 import { useState, type CSSProperties, type ReactNode } from "react"
-import { Alert, AlertContent, AlertTitle } from "@minthe/ui/alert"
-import { Checkbox } from "@minthe/ui/checkbox"
-import { Switch } from "@minthe/ui/switch"
-import { cn } from "@minthe/ui/cn"
+import { Alert, AlertContent, AlertTitle } from "@minthe-ui/ui/alert"
+import { Checkbox } from "@minthe-ui/ui/checkbox"
+import { Switch } from "@minthe-ui/ui/switch"
+import { cn } from "@minthe-ui/ui/cn"
 import { Heading } from "@/components/docs-heading"
 import { brandThemeCode } from "@/content/get-started-content"
 import {

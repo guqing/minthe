@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
-  "name": "minthe",
-  "homepage": "https://www.npmjs.com/package/@minthe/ui",
+  "name": "minthe-ui",
+  "homepage": "https://www.npmjs.com/package/@minthe-ui/ui",
   "items": [
     {
       "name": "theme",
@@ -11,7 +11,7 @@
       "dependencies": [
         "@fontsource-variable/inter",
         "@fontsource-variable/paper-mono",
-        "@minthe/theme"
+        "@minthe-ui/theme"
       ],
       "cssVars": {
         "theme": {
@@ -193,7 +193,7 @@
       "title": "utils",
       "description": "The shadcn-compatible cn re-export.",
       "registryDependencies": [
-        "@minthe/cn"
+        "@minthe-ui/cn"
       ],
       "files": [
         {
@@ -213,8 +213,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -233,8 +233,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -250,8 +250,8 @@
       "title": "Textarea",
       "description": "Multi-line field sharing Input's label, description, and error parts.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -267,8 +267,8 @@
       "title": "Label",
       "description": "The 14px field label.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -287,8 +287,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -307,8 +307,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -324,8 +324,8 @@
       "title": "Kbd",
       "description": "One keyboard key, with a grouped variant.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -344,8 +344,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -361,8 +361,8 @@
       "title": "Skeleton",
       "description": "Placeholder block with a looping shimmer.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -381,8 +381,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -402,8 +402,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -422,8 +422,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -442,8 +442,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -463,9 +463,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -485,8 +485,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -505,8 +505,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -525,8 +525,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -545,8 +545,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -566,9 +566,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -587,8 +587,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -607,8 +607,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -627,15 +627,15 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/radio",
-        "@minthe/select",
-        "@minthe/switch",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/radio",
+        "@minthe-ui/select",
+        "@minthe-ui/switch",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -654,12 +654,12 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/menu",
-        "@minthe/segmented-control",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/menu",
+        "@minthe-ui/segmented-control",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -678,15 +678,15 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/select",
-        "@minthe/switch",
-        "@minthe/textarea",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/select",
+        "@minthe-ui/switch",
+        "@minthe-ui/textarea",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -705,14 +705,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/chart",
-        "@minthe/menu",
-        "@minthe/select",
-        "@minthe/table",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/chart",
+        "@minthe-ui/menu",
+        "@minthe-ui/select",
+        "@minthe-ui/table",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -731,14 +731,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/segmented-control",
-        "@minthe/switch",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/segmented-control",
+        "@minthe-ui/switch",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -757,14 +757,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/field",
-        "@minthe/input",
-        "@minthe/switch",
-        "@minthe/tabs",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/field",
+        "@minthe-ui/input",
+        "@minthe-ui/switch",
+        "@minthe-ui/tabs",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -783,11 +783,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/menu",
-        "@minthe/tooltip",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/menu",
+        "@minthe-ui/tooltip",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -806,10 +806,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/collapsible",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/collapsible",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -828,9 +828,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -849,10 +849,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/textarea",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/textarea",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -871,10 +871,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/rail",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/rail",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -893,14 +893,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/kbd",
-        "@minthe/menu",
-        "@minthe/rail",
-        "@minthe/file-tree",
-        "@minthe/trial-bar",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/kbd",
+        "@minthe-ui/menu",
+        "@minthe-ui/rail",
+        "@minthe-ui/file-tree",
+        "@minthe-ui/trial-bar",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -919,11 +919,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/command",
-        "@minthe/dialog",
-        "@minthe/kbd",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/command",
+        "@minthe-ui/dialog",
+        "@minthe-ui/kbd",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -942,11 +942,11 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/dialog",
-        "@minthe/input",
-        "@minthe/kbd",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/dialog",
+        "@minthe-ui/input",
+        "@minthe-ui/kbd",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -963,8 +963,8 @@
       "description": "Token-driven SVG time-series, funnel, and Sankey charts without a charting library.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -983,8 +983,8 @@
         "shiki"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1003,8 +1003,8 @@
         "katex"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1025,10 +1025,10 @@
         "pele"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/dialog",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/dialog",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1077,8 +1077,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1097,8 +1097,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1117,9 +1117,9 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1136,8 +1136,8 @@
       "description": "Surface container with header, title, description, action, media, icon and footer parts.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1157,8 +1157,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1175,8 +1175,8 @@
       "description": "Inline mark with semantic color and background variants.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1193,8 +1193,8 @@
       "description": "Blockquote with optional attribution in rule, card and ornament variants.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1211,8 +1211,8 @@
       "description": "Striped sunken block that marks content shown only to some readers.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1229,8 +1229,8 @@
       "description": "Gray frame around an example, screenshot or video with an optional caption.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1249,9 +1249,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/dialog",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/dialog",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1270,8 +1270,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1288,8 +1288,8 @@
       "description": "Ordered steps rendered as a timeline or divided rows with status markers.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1306,8 +1306,8 @@
       "description": "Timeline of release notes with version, date, title and content parts.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1324,8 +1324,8 @@
       "description": "Filled color tiles in a compact grid or a titled rows table with name and value.",
       "dependencies": [],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1345,8 +1345,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1365,8 +1365,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1385,9 +1385,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1406,8 +1406,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1426,8 +1426,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1443,8 +1443,8 @@
       "title": "Table",
       "description": "Semantic data table parts with a scrollable bordered container and Minthe tokens.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1463,13 +1463,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/link",
-        "@minthe/pagination",
-        "@minthe/table",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/link",
+        "@minthe-ui/pagination",
+        "@minthe-ui/table",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1485,8 +1485,8 @@
       "title": "Middle truncation",
       "description": "Single-line text that cuts mid-string while keeping the start and end visible.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1505,10 +1505,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/collapsible",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/collapsible",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1527,8 +1527,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1544,8 +1544,8 @@
       "title": "Divider",
       "description": "0.5px hairline rule, horizontal or vertical, optionally with a centered text label.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1565,8 +1565,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1585,8 +1585,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1605,8 +1605,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1625,8 +1625,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1645,8 +1645,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1670,8 +1670,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1696,8 +1696,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1717,8 +1717,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1738,8 +1738,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1759,8 +1759,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1779,8 +1779,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -1801,9 +1801,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {

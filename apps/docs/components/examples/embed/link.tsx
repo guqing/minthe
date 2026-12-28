@@ -1,6 +1,6 @@
 "use client"
 
-import { Embed } from "@minthe/ui/embed";
+import { Embed } from "@minthe-ui/ui/embed";
 
 const LinkIcon = () => (
   <svg aria-hidden="true" fill="none" viewBox="0 0 20 20">

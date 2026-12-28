@@ -1,7 +1,7 @@
 "use client";
 
-import { Image } from "@minthe/ui/image";
-import { ImageLightbox } from "@minthe/ui/image";
+import { Image } from "@minthe-ui/ui/image";
+import { ImageLightbox } from "@minthe-ui/ui/image";
 
 const Expand = () => (
   <svg

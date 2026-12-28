@@ -1,6 +1,6 @@
 "use client";
 
-import { Switch } from "@minthe/ui/switch";
+import { Switch } from "@minthe-ui/ui/switch";
 
 const LabeledExample = () => (
   <Switch.Field className="w-fit max-w-80" name="feedback">

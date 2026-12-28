@@ -1,6 +1,6 @@
 "use client";
 
-import { Link } from "@minthe/ui/link";
+import { Link } from "@minthe-ui/ui/link";
 
 const ProseExample = () => (
   <p className="text-15-regular text-text-main-base">

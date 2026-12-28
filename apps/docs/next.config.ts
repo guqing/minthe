@@ -3,7 +3,7 @@ import type { NextConfig } from "next"
 const nextConfig: NextConfig = {
   devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR || ".next",
-  transpilePackages: ["@minthe/ui", "@minthe/theme"],
+  transpilePackages: ["@minthe-ui/ui", "@minthe-ui/theme"],
   serverExternalPackages: ["fontkit"],
   async redirects() {
     return [

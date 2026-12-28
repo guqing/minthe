@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Dialog,
   DialogBackdrop,
@@ -17,7 +17,7 @@ import {
   DialogTrigger,
   DialogViewport,
   type DialogVariant,
-} from "@minthe/ui/dialog"
+} from "@minthe-ui/ui/dialog"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const variantOptions = [
@@ -26,8 +26,8 @@ const variantOptions = [
   { label: "document", value: "document" },
 ]
 
-const imports = `import { Button } from "@minthe/ui/button";
-import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogDismiss, DialogFooter, DialogHeader, DialogPopup, DialogPortal, DialogTitle, DialogTrigger, DialogViewport } from "@minthe/ui/dialog";`
+const imports = `import { Button } from "@minthe-ui/ui/button";
+import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogDescription, DialogDismiss, DialogFooter, DialogHeader, DialogPopup, DialogPortal, DialogTitle, DialogTrigger, DialogViewport } from "@minthe-ui/ui/dialog";`
 
 function defaultCode() {
   return `${imports}

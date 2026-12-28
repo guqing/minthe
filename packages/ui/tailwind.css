@@ -1,3 +1,3 @@
 @import "tailwindcss";
-@import "@minthe/theme/theme.css";
+@import "@minthe-ui/theme/theme.css";
 @source "./dist";

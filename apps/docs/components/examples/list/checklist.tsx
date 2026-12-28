@@ -1,7 +1,7 @@
 "use client";
 
-import { Checkbox } from "@minthe/ui/checkbox";
-import { List } from "@minthe/ui/list";
+import { Checkbox } from "@minthe-ui/ui/checkbox";
+import { List } from "@minthe-ui/ui/list";
 
 const TASKS = [
   { done: true, task: "Write the quickstart" },

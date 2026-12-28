@@ -1,9 +1,9 @@
 "use client"
 
-import { Kbd } from "@minthe/ui/kbd"
+import { Kbd } from "@minthe-ui/ui/kbd"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { Kbd } from "@minthe/ui/kbd";
+const code = `import { Kbd } from "@minthe-ui/ui/kbd";
 
 const KbdHero = () => (
   <dl className="flex w-full max-w-90 flex-col divide-y divide-stroke-main-base rounded-box-6 bg-surface-main-surface-0 text-15-regular text-text-main-base shadow-weak forced-colors:border">

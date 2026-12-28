@@ -9,9 +9,9 @@ import {
   SquarePen,
   Tags,
 } from "lucide-react"
-import { Badge } from "@minthe/ui/badge"
-import { Button } from "@minthe/ui/button"
-import { Tree, type TreeItem } from "@minthe/ui/tree"
+import { Badge } from "@minthe-ui/ui/badge"
+import { Button } from "@minthe-ui/ui/button"
+import { Tree, type TreeItem } from "@minthe-ui/ui/tree"
 import { navigation, seedPages, type DocPage } from "@/lib/prototype"
 import { Sidebar, SidebarSection } from "./sidebar"
 

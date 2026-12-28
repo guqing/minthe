@@ -1,7 +1,7 @@
 "use client";
 
-import { Input } from "@minthe/ui/input";
-import { Tooltip } from "@minthe/ui/tooltip";
+import { Input } from "@minthe-ui/ui/input";
+import { Tooltip } from "@minthe-ui/ui/tooltip";
 
 const LabeledExample = () => (
   <Input.Root className="w-full max-w-60" name="domain">

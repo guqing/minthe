@@ -1,6 +1,6 @@
 "use client"
 
-import { Formula } from "@minthe/ui/formula";
+import { Formula } from "@minthe-ui/ui/formula";
 import { renderToString } from "katex";
 
 import { KatexStyles } from "../katex-styles";

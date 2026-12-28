@@ -1,6 +1,6 @@
 "use client";
 
-import { Tree } from "@minthe/ui/tree";
+import { Tree } from "@minthe-ui/ui/tree";
 
 const HighlightExample = () => (
   <Tree.Root aria-label="Guides" className="w-fit max-w-62.5">

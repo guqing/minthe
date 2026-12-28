@@ -1,6 +1,6 @@
 "use client";
 
-import { Highlight } from "@minthe/ui/highlight";
+import { Highlight } from "@minthe-ui/ui/highlight";
 
 const MarkExample = () => (
   <div className="folium max-w-120">

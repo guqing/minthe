@@ -10,7 +10,7 @@ import {
   DatePickerPositioner,
   DatePickerPopup,
   DatePickerTrigger,
-} from "@minthe/ui/date-picker";
+} from "@minthe-ui/ui/date-picker";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function DatePickerPlayground() {
@@ -19,7 +19,7 @@ export function DatePickerPlayground() {
   const [disabled, setDisabled] = useState(false);
 
   const code = [
-    'import { DatePicker } from "@minthe/ui/date-picker"',
+    'import { DatePicker } from "@minthe-ui/ui/date-picker"',
     "",
     '<DatePicker defaultValue="2026-10-01" name="since">',
     "  <DatePickerHeader>",

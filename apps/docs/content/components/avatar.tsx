@@ -34,7 +34,7 @@ export default defineComponentDoc({
       code: exampleSources["avatar/group"],
     },
   ],
-  anatomy: "import { Avatar, AvatarFallback, AvatarImage } from \"@minthe/ui/avatar\";\n\n<Avatar aria-label=\"Ada Lovelace\" size={20}>\n  <AvatarImage src=\"/ada.jpg\" />\n  <AvatarFallback>Ada Lovelace</AvatarFallback>\n</Avatar>;",
+  anatomy: "import { Avatar, AvatarFallback, AvatarImage } from \"@minthe-ui/ui/avatar\";\n\n<Avatar aria-label=\"Ada Lovelace\" size={20}>\n  <AvatarImage src=\"/ada.jpg\" />\n  <AvatarFallback>Ada Lovelace</AvatarFallback>\n</Avatar>;",
   props: [
     {
       part: "Root",

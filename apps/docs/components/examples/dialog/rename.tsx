@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Dialog } from "@minthe/ui/dialog";
-import { Input } from "@minthe/ui/input";
+import { Button } from "@minthe-ui/ui/button";
+import { Dialog } from "@minthe-ui/ui/dialog";
+import { Input } from "@minthe-ui/ui/input";
 import { useState } from "react";
 
 const RenameExample = () => {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Radio } from "@minthe/ui/radio";
+import { Radio } from "@minthe-ui/ui/radio";
 
 const FORMATS = [
   { label: "Markdown", value: "md" },

@@ -11,7 +11,7 @@ import {
   ColorPickerPositioner,
   ColorPickerPopup,
   ColorPickerSwatch,
-} from "@minthe/ui/color-picker";
+} from "@minthe-ui/ui/color-picker";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function ColorPickerPlayground() {
@@ -20,7 +20,7 @@ export function ColorPickerPlayground() {
   const [disabled, setDisabled] = useState(false);
 
   const code = [
-    'import { ColorPicker } from "@minthe/ui/color-picker"',
+    'import { ColorPicker } from "@minthe-ui/ui/color-picker"',
     "",
     '<ColorPicker defaultValue="#16A34A" name="primary">',
     "  <ColorPickerHeader>",

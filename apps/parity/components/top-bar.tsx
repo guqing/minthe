@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { ChevronRight, PanelLeft } from "lucide-react"
-import { Button } from "@minthe/ui/button"
-import { Kbd } from "@minthe/ui/kbd"
+import { Button } from "@minthe-ui/ui/button"
+import { Kbd } from "@minthe-ui/ui/kbd"
 
 export type Crumb = { label: string }
 

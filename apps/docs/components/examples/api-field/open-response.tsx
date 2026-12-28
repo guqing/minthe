@@ -1,6 +1,6 @@
 "use client"
 
-import { ApiField } from "@minthe/ui/api-field";
+import { ApiField } from "@minthe-ui/ui/api-field";
 
 const OpenResponseExample = () => (
   <ApiField.List className="w-full max-w-160">

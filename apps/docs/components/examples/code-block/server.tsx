@@ -1,4 +1,4 @@
-import { CodeBlock, CodeBlockActions, CodeBlockCode, CodeBlockContent, CodeBlockCopy, CodeBlockHeader, CodeBlockTitle, CodeBlockWrap } from "@minthe/ui/code-block"
+import { CodeBlock, CodeBlockActions, CodeBlockCode, CodeBlockContent, CodeBlockCopy, CodeBlockHeader, CodeBlockTitle, CodeBlockWrap } from "@minthe-ui/ui/code-block"
 
 const SOURCE = `import { deploy } from "./api";
 

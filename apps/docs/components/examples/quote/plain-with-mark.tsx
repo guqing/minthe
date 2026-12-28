@@ -1,6 +1,6 @@
 "use client";
 
-import { Quote } from "@minthe/ui/quote";
+import { Quote } from "@minthe-ui/ui/quote";
 
 const QuoteMark = () => (
   <svg

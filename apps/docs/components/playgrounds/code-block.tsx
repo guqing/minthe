@@ -9,7 +9,7 @@ import {
   CodeBlockCopy,
   CodeBlockHeader,
   CodeBlockTitle,
-} from "@minthe/ui/code-block";
+} from "@minthe-ui/ui/code-block";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const SAMPLE = `const res = await fetch(url);
@@ -23,7 +23,7 @@ export function CodeBlockPlayground() {
   const [lineNumbers, setLineNumbers] = useState(true);
 
   const code = [
-    'import { CodeBlock, CodeBlockActions, CodeBlockCode, CodeBlockContent, CodeBlockCopy, CodeBlockHeader, CodeBlockTitle } from "@minthe/ui/code-block";',
+    'import { CodeBlock, CodeBlockActions, CodeBlockCode, CodeBlockContent, CodeBlockCopy, CodeBlockHeader, CodeBlockTitle } from "@minthe-ui/ui/code-block";',
     "",
     "const SAMPLE = `const res = await fetch(url);",
     "const page = await res.json();",

@@ -1,7 +1,7 @@
 "use client"
 
-import { Alert } from "@minthe/ui/alert";
-import { Spinner } from "@minthe/ui/spinner";
+import { Alert } from "@minthe-ui/ui/alert";
+import { Spinner } from "@minthe-ui/ui/spinner";
 
 const ProgressExample = () => (
   <Alert.Root>

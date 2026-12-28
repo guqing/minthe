@@ -49,8 +49,8 @@ for (const item of blocks.items ?? []) {
 
 const registry = {
   $schema: "https://ui.shadcn.com/schema/registry.json",
-  name: "minthe",
-  homepage: "https://www.npmjs.com/package/@minthe/ui",
+  name: "minthe-ui",
+  homepage: "https://www.npmjs.com/package/@minthe-ui/ui",
   items,
 }
 

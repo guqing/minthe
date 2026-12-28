@@ -1,6 +1,6 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge";
+import { Badge } from "@minthe-ui/ui/badge";
 
 const PaletteExample = () => (
   <div className="flex flex-wrap items-center justify-center gap-2">

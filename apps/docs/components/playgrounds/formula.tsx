@@ -1,6 +1,6 @@
 "use client"
 
-import { FormulaBlock } from "@minthe/ui/formula"
+import { FormulaBlock } from "@minthe-ui/ui/formula"
 import { renderToString } from "katex"
 import { KatexStyles } from "@/components/examples/katex-styles"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
@@ -9,7 +9,7 @@ const PYTHAGORAS = renderToString(String.raw`a^2 + b^2 = c^2`, {
   displayMode: true,
 })
 
-const code = `import { FormulaBlock } from "@minthe/ui/formula";
+const code = `import { FormulaBlock } from "@minthe-ui/ui/formula";
 import { renderToString } from "katex";
 
 import { KatexStyles } from "./katex-styles";

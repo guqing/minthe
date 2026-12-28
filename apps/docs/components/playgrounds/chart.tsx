@@ -10,7 +10,7 @@ import {
   ChartLines,
   ChartTitle,
   type ChartPalette,
-} from "@minthe/ui/chart"
+} from "@minthe-ui/ui/chart"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const SERIES = [
@@ -36,7 +36,7 @@ const chartComponents = {
   Distribution: ChartDistribution,
 }
 
-const code = `import { Chart, ChartBars, ChartHeader, ChartLegend, ChartTitle } from "@minthe/ui/chart";
+const code = `import { Chart, ChartBars, ChartHeader, ChartLegend, ChartTitle } from "@minthe-ui/ui/chart";
 
 const SERIES = [
   { key: "assistant", label: "Assistant" },

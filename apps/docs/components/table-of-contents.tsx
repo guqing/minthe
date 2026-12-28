@@ -1,14 +1,14 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 import {
   Popover,
   PopoverPopup,
   PopoverPortal,
   PopoverPositioner,
   PopoverTrigger,
-} from "@minthe/ui/popover"
+} from "@minthe-ui/ui/popover"
 import type { TocItem } from "@/utils/component-doc-sections"
 
 function useActiveHeading(items: TocItem[]) {

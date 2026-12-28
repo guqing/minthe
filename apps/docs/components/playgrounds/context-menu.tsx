@@ -6,7 +6,7 @@ import {
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
-} from "@minthe/ui/context-menu"
+} from "@minthe-ui/ui/context-menu"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type IconProps = { children: React.ReactNode; className?: string }
@@ -58,7 +58,7 @@ const Trash = () => (
 const triggerClass =
   "flex h-36 w-full max-w-80 items-center justify-center rounded-box-6 bg-surface-main-surface-1 text-14-regular text-text-main-base shadow-weak outline-hidden focus-visible:shadow-weak-focus data-popup-open:bg-surface-hover-base forced-colors:border forced-colors:outline-0 forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-offset-2 forced-colors:focus-visible:outline-[Highlight] forced-colors:focus-visible:outline-solid"
 
-const code = `import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@minthe/ui/context-menu";
+const code = `import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, ContextMenuTrigger } from "@minthe-ui/ui/context-menu";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

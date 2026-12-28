@@ -1,7 +1,7 @@
 "use client"
 
-import { ColorPicker } from "@minthe/ui/color-picker";
-import { ColorPickerOpacity } from "@minthe/ui/color-picker/opacity";
+import { ColorPicker } from "@minthe-ui/ui/color-picker";
+import { ColorPickerOpacity } from "@minthe-ui/ui/color-picker/opacity";
 
 const OpacityExample = () => (
   <ColorPicker.Root className="w-64" defaultValue="#0D9373CC" name="background">

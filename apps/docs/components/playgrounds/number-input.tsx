@@ -9,7 +9,7 @@ import {
   NumberInputHeader,
   NumberInputIncrement,
   NumberInputLabel,
-} from "@minthe/ui/number-input";
+} from "@minthe-ui/ui/number-input";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 export function NumberInputPlayground() {
@@ -18,7 +18,7 @@ export function NumberInputPlayground() {
   const [disabled, setDisabled] = useState(false);
 
   const code = [
-    'import { NumberInput } from "@minthe/ui/number-input"',
+    'import { NumberInput } from "@minthe-ui/ui/number-input"',
     "",
     '<NumberInput defaultValue={3} max={50} min={1} name="seats">',
     "  <NumberInputHeader>",

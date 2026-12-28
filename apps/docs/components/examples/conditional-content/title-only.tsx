@@ -1,6 +1,6 @@
 "use client"
 
-import { ConditionalContent } from "@minthe/ui/conditional-content";
+import { ConditionalContent } from "@minthe-ui/ui/conditional-content";
 
 const TitleOnlyExample = () => (
   <ConditionalContent.Root

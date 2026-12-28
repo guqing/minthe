@@ -6,7 +6,7 @@ import {
   SegmentedControlItem,
   type SegmentedControlSize,
   type SegmentedControlSurface,
-} from "@minthe/ui/segmented-control"
+} from "@minthe-ui/ui/segmented-control"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type IconProps = { children: React.ReactNode; className?: string }
@@ -81,7 +81,7 @@ export function SegmentedControlPlayground() {
   const [disabled, setDisabled] = useState(false)
 
   const code = [
-    `import { SegmentedControl, SegmentedControlItem } from "@minthe/ui/segmented-control";`,
+    `import { SegmentedControl, SegmentedControlItem } from "@minthe-ui/ui/segmented-control";`,
     "",
     iconHelpers,
     "",

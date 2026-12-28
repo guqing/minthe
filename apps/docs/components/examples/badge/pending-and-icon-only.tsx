@@ -1,7 +1,7 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge";
-import { Spinner } from "@minthe/ui/spinner";
+import { Badge } from "@minthe-ui/ui/badge";
+import { Spinner } from "@minthe-ui/ui/spinner";
 
 const PendingAndIconOnlyExample = () => (
   <div className="flex flex-wrap items-center justify-center gap-2">

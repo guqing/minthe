@@ -1,6 +1,6 @@
 "use client"
 
-import { Highlight } from "@minthe/ui/highlight"
+import { Highlight } from "@minthe-ui/ui/highlight"
 import {
   Changelog,
   ChangelogContent,
@@ -9,7 +9,7 @@ import {
   ChangelogHeader,
   ChangelogTitle,
   ChangelogVersion,
-} from "@minthe/ui/changelog"
+} from "@minthe-ui/ui/changelog"
 
 export function ChangelogBreakingChangeReleaseDemo() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import { Tabs } from "@minthe/ui/tabs";
+import { Tabs } from "@minthe-ui/ui/tabs";
 
 const SegmentedExample = () => (
   <Tabs.Root className="w-fit max-w-80" defaultValue="npm" variant="segmented">

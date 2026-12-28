@@ -1,6 +1,6 @@
 "use client"
 
-import { Formula } from "@minthe/ui/formula";
+import { Formula } from "@minthe-ui/ui/formula";
 
 const SOURCE = String.raw`\frac{1}{`;
 

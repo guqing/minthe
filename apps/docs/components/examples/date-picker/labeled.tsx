@@ -1,6 +1,6 @@
 "use client"
 
-import { DatePicker } from "@minthe/ui/date-picker";
+import { DatePicker } from "@minthe-ui/ui/date-picker";
 
 const LabeledExample = () => (
   <DatePicker.Root

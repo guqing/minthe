@@ -1,17 +1,17 @@
 "use client"
 
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Collapsible,
   CollapsiblePanel,
   CollapsibleTrigger,
-} from "@minthe/ui/collapsible"
-import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
+} from "@minthe-ui/ui/collapsible"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe-ui/ui/input"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { Button } from "@minthe/ui/button";
-import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@minthe/ui/collapsible";
-import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input";
+const code = `import { Button } from "@minthe-ui/ui/button";
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@minthe-ui/ui/collapsible";
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe-ui/ui/input";
 
 const CollapsibleHero = () => (
   <Collapsible className="flex w-60 flex-col" defaultOpen>

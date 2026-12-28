@@ -1,6 +1,6 @@
 "use client"
 
-import { Embed } from "@minthe/ui/embed";
+import { Embed } from "@minthe-ui/ui/embed";
 
 const Download = () => (
   <svg

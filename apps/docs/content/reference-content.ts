@@ -26,7 +26,7 @@ export type AgentLintRule = {
 
 export const agentsFileRules = [
   "Component source lives in packages/ui/src/components/ui and blocks in packages/ui/src/components/blocks. Do not hand-write copies elsewhere.",
-  "Only packages/ui imports @base-ui/react. The docs app and consumers use components through @minthe/ui/*.",
+  "Only packages/ui imports @base-ui/react. The docs app and consumers use components through @minthe-ui/ui/*.",
   "Use only the semantic tokens exposed by packages/theme/src/theme.css for color, radius, shadow, and type. Do not write hex values or reference --surface-main-*, --text-main-*, --icon-main-*, or --stroke-main-* directly.",
   "Compose components with flat shadcn exports (Dialog, DialogTrigger, DialogContent, DialogTitle, DialogClose); do not expose .Root or .Item.",
   "Change the rendered element with Base UI's render prop, not asChild. Add nativeButton={false} when render is not a <button>.",
@@ -65,12 +65,12 @@ export const agentLintRules: AgentLintRule[] = [
   },
 ]
 
-export const oxlintConfig = `import { preset } from "@minthe/eslint-plugin/oxlint";
+export const oxlintConfig = `import { preset } from "@minthe-ui/eslint-plugin/oxlint";
 import { defineConfig } from "oxlint";
 
 export default defineConfig({ extends: [preset] });`
 
-export const eslintFlatConfig = `import minthe from "@minthe/eslint-plugin"
+export const eslintFlatConfig = `import minthe from "@minthe-ui/eslint-plugin"
 
 export default [
   {
@@ -86,7 +86,7 @@ export default [
   },
 ]`
 
-export const eslintRestyleAllowConfig = `import minthe from "@minthe/eslint-plugin"
+export const eslintRestyleAllowConfig = `import minthe from "@minthe-ui/eslint-plugin"
 
 export default [
   {
@@ -165,7 +165,7 @@ export const changelogEntries: ChangelogEntryData[] = [
     title: "Registry, tooling and lint rules",
     body: [
       "shadcn registry 合并 theme、lib、ui 条目，共 63 个 item，并生成 public/r 供消费方安装。",
-      "新增 @minthe/eslint-plugin 的 5 条规则：no-restyle、icon-button-needs-label、no-onclick-navigation、no-loading-and-disabled、no-list-child-spacing。",
+      "新增 @minthe-ui/eslint-plugin 的 5 条规则：no-restyle、icon-button-needs-label、no-onclick-navigation、no-loading-and-disabled、no-list-child-spacing。",
       "新增对比度校验的 theme generator、blocks 导出路径，以及交互测试和 axe 检查。",
     ],
   },

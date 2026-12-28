@@ -1,6 +1,6 @@
 "use client";
 
-import { Table } from "@minthe/ui/docs-table";
+import { Table } from "@minthe-ui/ui/docs-table";
 import { useState } from "react";
 
 const ChevronLeft = () => (

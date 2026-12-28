@@ -9,7 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 
 export type CodeBlockTab = {
   id: string
@@ -803,25 +803,25 @@ export function InstallCommand({
           id: "pnpm",
           label: "pnpm",
           language: "bash",
-          code: `pnpm dlx shadcn@latest add @minthe/${slug}`,
+          code: `pnpm dlx shadcn@latest add @minthe-ui/${slug}`,
         },
         {
           id: "npm",
           label: "npm",
           language: "bash",
-          code: `npx shadcn@latest add @minthe/${slug}`,
+          code: `npx shadcn@latest add @minthe-ui/${slug}`,
         },
         {
           id: "yarn",
           label: "yarn",
           language: "bash",
-          code: `yarn dlx shadcn@latest add @minthe/${slug}`,
+          code: `yarn dlx shadcn@latest add @minthe-ui/${slug}`,
         },
         {
           id: "bun",
           label: "bun",
           language: "bash",
-          code: `bunx shadcn@latest add @minthe/${slug}`,
+          code: `bunx shadcn@latest add @minthe-ui/${slug}`,
         },
       ]
 

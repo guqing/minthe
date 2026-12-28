@@ -11,7 +11,7 @@ if (names.size !== registry.items.length) {
 
 for (const item of registry.items) {
   for (const dep of item.registryDependencies ?? []) {
-    const name = dep.startsWith("@minthe/") ? dep.slice("@minthe/".length) : dep
+    const name = dep.startsWith("@minthe-ui/") ? dep.slice("@minthe-ui/".length) : dep
     if (!names.has(name)) {
       errors.push(`${item.name}: missing registry dependency ${dep}`)
     }

@@ -1,8 +1,8 @@
 "use client"
 
 import { useState } from "react"
-import { Button, type ButtonShape, type ButtonSize, type ButtonVariant } from "@minthe/ui/button"
-import { ButtonGroup } from "@minthe/ui/button-group"
+import { Button, type ButtonShape, type ButtonSize, type ButtonVariant } from "@minthe-ui/ui/button"
+import { ButtonGroup } from "@minthe-ui/ui/button-group"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type IconProps = { children: React.ReactNode; className?: string }
@@ -83,8 +83,8 @@ export function ButtonGroupPlayground() {
   const square = shape === "square"
 
   const code = [
-    `import { Button } from "@minthe/ui/button";`,
-    `import { ButtonGroup } from "@minthe/ui/button-group";`,
+    `import { Button } from "@minthe-ui/ui/button";`,
+    `import { ButtonGroup } from "@minthe-ui/ui/button-group";`,
     "",
     ...(square
       ? [

@@ -1,6 +1,6 @@
 import { ChevronDown, Ellipsis, Play } from "lucide-react"
-import { Avatar, AvatarFallback } from "@minthe/ui/avatar"
-import { Button } from "@minthe/ui/button"
+import { Avatar, AvatarFallback } from "@minthe-ui/ui/avatar"
+import { Button } from "@minthe-ui/ui/button"
 import { EditorDocument } from "@/components/editor-document"
 import { EditorSidebar } from "@/components/editor-sidebar"
 import { ParityShell } from "@/components/parity-shell"

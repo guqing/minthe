@@ -11,8 +11,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -31,8 +31,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -51,9 +51,9 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -72,8 +72,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -92,8 +92,8 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -109,8 +109,8 @@
       "title": "Table",
       "description": "Semantic data table parts with a scrollable bordered container and Minthe tokens.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -129,13 +129,13 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/badge",
-        "@minthe/button",
-        "@minthe/link",
-        "@minthe/pagination",
-        "@minthe/table",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/badge",
+        "@minthe-ui/button",
+        "@minthe-ui/link",
+        "@minthe-ui/pagination",
+        "@minthe-ui/table",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -151,8 +151,8 @@
       "title": "Middle truncation",
       "description": "Single-line text that cuts mid-string while keeping the start and end visible.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -171,10 +171,10 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@minthe/button",
-        "@minthe/collapsible",
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/button",
+        "@minthe-ui/collapsible",
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -193,8 +193,8 @@
         "@base-ui/react@1.9.0"
       ],
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {
@@ -210,8 +210,8 @@
       "title": "Divider",
       "description": "0.5px hairline rule, horizontal or vertical, optionally with a centered text label.",
       "registryDependencies": [
-        "@minthe/utils",
-        "@minthe/theme"
+        "@minthe-ui/utils",
+        "@minthe-ui/theme"
       ],
       "files": [
         {

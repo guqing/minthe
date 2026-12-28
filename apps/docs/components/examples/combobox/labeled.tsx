@@ -1,6 +1,6 @@
 "use client";
 
-import { Combobox } from "@minthe/ui/combobox";
+import { Combobox } from "@minthe-ui/ui/combobox";
 
 type Region = { label: string; value: string };
 

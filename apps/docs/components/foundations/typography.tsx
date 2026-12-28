@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,
@@ -310,7 +310,7 @@ export function TypographyFoundation() {
       <Prose>
         Put <InlineCode>folium</InlineCode> on a wrapper to style bare headings,
         paragraphs, lists, and code inside it. That stylesheet belongs to the
-        docs, not to <InlineCode>@minthe/theme</InlineCode>.
+        docs, not to <InlineCode>@minthe-ui/theme</InlineCode>.
       </Prose>
       <TextTable
         head={["Class", "Use"]}

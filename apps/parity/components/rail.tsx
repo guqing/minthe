@@ -14,9 +14,9 @@ import {
   Settings,
   Sparkles,
 } from "lucide-react"
-import { Button } from "@minthe/ui/button"
-import { Separator } from "@minthe/ui/separator"
-import { cn } from "@minthe/ui/cn"
+import { Button } from "@minthe-ui/ui/button"
+import { Separator } from "@minthe-ui/ui/separator"
+import { cn } from "@minthe-ui/ui/cn"
 import { ProfileMenu } from "./profile-menu"
 
 type RailItem = {

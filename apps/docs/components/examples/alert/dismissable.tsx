@@ -1,7 +1,7 @@
 "use client";
 
-import { Alert } from "@minthe/ui/alert";
-import { Button } from "@minthe/ui/button";
+import { Alert } from "@minthe-ui/ui/alert";
+import { Button } from "@minthe-ui/ui/button";
 import { useState } from "react";
 
 const DismissableExample = () => {

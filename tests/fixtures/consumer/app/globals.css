@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "@minthe/theme/index.css";
+@import "@minthe-ui/theme/index.css";
 
 @custom-variant dark (&:is(.dark *));
 

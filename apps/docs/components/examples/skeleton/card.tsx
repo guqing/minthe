@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "@minthe/ui/skeleton";
+import { Skeleton } from "@minthe-ui/ui/skeleton";
 
 const CardExample = () => (
   <div

@@ -1,7 +1,7 @@
 "use client"
 
-import { Badge } from "@minthe/ui/badge";
-import { Table } from "@minthe/ui/docs-table";
+import { Badge } from "@minthe-ui/ui/badge";
+import { Table } from "@minthe-ui/ui/docs-table";
 
 const Clipboard = () => (
   <svg

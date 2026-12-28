@@ -1,13 +1,13 @@
 "use client"
 
-import { Button } from "@minthe/ui/button"
-import { Frame, FrameCaption, FrameContent } from "@minthe/ui/frame"
-import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input"
+import { Button } from "@minthe-ui/ui/button"
+import { Frame, FrameCaption, FrameContent } from "@minthe-ui/ui/frame"
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe-ui/ui/input"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { Button } from "@minthe/ui/button";
-import { Frame, FrameCaption, FrameContent } from "@minthe/ui/frame";
-import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe/ui/input";
+const code = `import { Button } from "@minthe-ui/ui/button";
+import { Frame, FrameCaption, FrameContent } from "@minthe-ui/ui/frame";
+import { InputControl, InputGroup, InputHeader, InputLabel, InputRoot } from "@minthe-ui/ui/input";
 
 <Frame className="w-full max-w-120">
   <FrameContent>

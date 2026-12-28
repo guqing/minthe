@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 import { Heading } from "@/components/docs-heading"
 import { CodeBlock } from "@/components/code-block"
 import styles from "@/components/foundations/foundations.module.css"

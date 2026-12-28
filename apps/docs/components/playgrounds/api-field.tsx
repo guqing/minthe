@@ -18,8 +18,8 @@ import {
   ApiFieldSummary,
   ApiFieldTrigger,
   ApiFieldType,
-} from "@minthe/ui/api-field"
-import { Badge } from "@minthe/ui/badge"
+} from "@minthe-ui/ui/api-field"
+import { Badge } from "@minthe-ui/ui/badge"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const Sunset = () => (
@@ -39,7 +39,7 @@ const Sunset = () => (
   </svg>
 )
 
-const code = `import { ApiField, ApiFieldCard, ApiFieldContent, ApiFieldDescription, ApiFieldHeader, ApiFieldList, ApiFieldName, ApiFieldRequired, ApiFieldType } from "@minthe/ui/api-field";
+const code = `import { ApiField, ApiFieldCard, ApiFieldContent, ApiFieldDescription, ApiFieldHeader, ApiFieldList, ApiFieldName, ApiFieldRequired, ApiFieldType } from "@minthe-ui/ui/api-field";
 
 <ApiFieldList className="w-full max-w-120">
   <ApiField>

@@ -1,7 +1,7 @@
 "use client";
 
-import { Badge } from "@minthe/ui/badge";
-import { Select } from "@minthe/ui/select";
+import { Badge } from "@minthe-ui/ui/badge";
+import { Select } from "@minthe-ui/ui/select";
 import { Fragment } from "react";
 
 const GROUPS = [

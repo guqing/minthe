@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Link } from "@minthe/ui/link"
+import { Link } from "@minthe-ui/ui/link"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
-const code = `import { Link } from "@minthe/ui/link";
+const code = `import { Link } from "@minthe-ui/ui/link";
 
 <Link href="#domains">
   Custom domain setup guide

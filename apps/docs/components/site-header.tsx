@@ -9,7 +9,7 @@ import {
   DrawerPopup,
   DrawerPortal,
   DrawerViewport,
-} from "@minthe/ui/drawer"
+} from "@minthe-ui/ui/drawer"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { MintheMark } from "@/components/minthe-mark"
 import { NavList } from "@/components/nav-list"

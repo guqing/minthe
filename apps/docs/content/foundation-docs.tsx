@@ -158,7 +158,7 @@ The same 12 steps exist for \`red\`, \`orange\`, \`green\`, \`teal\`, \`sky\`, \
     markdown: `Pass one color to \`createTheme\` and load the CSS that \`themeToCss\` returns. The brand fill keeps your exact color. The text on a brand fill and the focus ring are adjusted until they reach 4.5:1 and 3:1 against the Minthe surfaces.
 
 \`\`\`ts title="theme.ts"
-import { createTheme, themeToCss } from "@minthe/theme/theming";
+import { createTheme, themeToCss } from "@minthe-ui/theme/theming";
 
 const css = themeToCss(createTheme({ brand: { light: "#3e63dd" } }));
 
@@ -255,7 +255,7 @@ const mono = localFont({
   {
     id: "long-form",
     label: "Long form",
-    markdown: `Put \`folium\` on a wrapper to style bare headings, paragraphs, lists, and code inside it. That stylesheet belongs to the docs, not to \`@minthe/theme\`.
+    markdown: `Put \`folium\` on a wrapper to style bare headings, paragraphs, lists, and code inside it. That stylesheet belongs to the docs, not to \`@minthe-ui/theme\`.
 
 ${mdTable(["Class", "Use"], [
   ["folium", "Styles the bare tags inside the wrapper"],
@@ -727,7 +727,7 @@ ${mdTable(["Name", "What it does"], [
     markdown: `The Oxlint preset ships five rules that catch mistakes a screen reader or a keyboard user would hit. The same plugin also works with ESLint.
 
 \`\`\`ts title="oxlint.config.ts"
-import { preset } from "@minthe/eslint-plugin/oxlint";
+import { preset } from "@minthe-ui/eslint-plugin/oxlint";
 import { defineConfig } from "oxlint";
 
 export default defineConfig({ extends: [preset] });

@@ -1,6 +1,6 @@
 "use client";
 
-import { Combobox } from "@minthe/ui/combobox";
+import { Combobox } from "@minthe-ui/ui/combobox";
 import { Fragment } from "react";
 
 type Region = { label: string; value: string };

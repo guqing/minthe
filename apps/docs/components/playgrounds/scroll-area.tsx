@@ -6,7 +6,7 @@ import {
   ScrollAreaScrollbar,
   ScrollAreaThumb,
   ScrollAreaViewport,
-} from "@minthe/ui/scroll-area"
+} from "@minthe-ui/ui/scroll-area"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const PAGES = [
@@ -22,7 +22,7 @@ const PAGES = [
   "Changelog",
 ]
 
-const code = `import { ScrollArea, ScrollAreaContent, ScrollAreaScrollbar, ScrollAreaThumb, ScrollAreaViewport } from "@minthe/ui/scroll-area";
+const code = `import { ScrollArea, ScrollAreaContent, ScrollAreaScrollbar, ScrollAreaThumb, ScrollAreaViewport } from "@minthe-ui/ui/scroll-area";
 
 const PAGES = [
   "Introduction",

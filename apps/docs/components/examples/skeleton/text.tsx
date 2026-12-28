@@ -1,6 +1,6 @@
 "use client";
 
-import { Skeleton } from "@minthe/ui/skeleton";
+import { Skeleton } from "@minthe-ui/ui/skeleton";
 
 const TextExample = () => (
   <div aria-busy="true" className="flex w-72 flex-col gap-2">

@@ -1,6 +1,6 @@
 "use client";
 
-import { VideoEmbed } from "@minthe/ui/video";
+import { VideoEmbed } from "@minthe-ui/ui/video";
 
 const PlayLargeIcon = () => (
   <svg

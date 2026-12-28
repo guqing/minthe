@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Badge, type BadgeColor, type BadgeSize, type BadgeType } from "@minthe/ui/badge"
+import { Badge, type BadgeColor, type BadgeSize, type BadgeType } from "@minthe-ui/ui/badge"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const colorOptions = [
@@ -20,7 +20,7 @@ export function BadgePlayground() {
   const [icon, setIcon] = useState<"auto" | "none">("auto")
 
   const code = [
-    `import { Badge } from "@minthe/ui/badge";`,
+    `import { Badge } from "@minthe-ui/ui/badge";`,
     "",
     `<Badge color="${color}"${icon === "none" ? " icon={null}" : ""} size="${size}" type="${type}">`,
     "  Passed",

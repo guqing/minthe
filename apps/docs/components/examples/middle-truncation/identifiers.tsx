@@ -1,6 +1,6 @@
 "use client";
 
-import { MiddleTruncation } from "@minthe/ui/middle-truncation";
+import { MiddleTruncation } from "@minthe-ui/ui/middle-truncation";
 
 const IdentifiersExample = () => (
   <dl className="grid w-full max-w-80 grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 text-13-regular">

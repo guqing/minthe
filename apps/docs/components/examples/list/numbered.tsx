@@ -1,6 +1,6 @@
 "use client";
 
-import { List } from "@minthe/ui/list";
+import { List } from "@minthe-ui/ui/list";
 
 const NumberedExample = () => (
   <List.Root className="w-fit max-w-60" marker="number">

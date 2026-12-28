@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { Checkbox } from "@minthe/ui/checkbox"
+import { Checkbox } from "@minthe-ui/ui/checkbox"
 import { oxlintConfig } from "@/content/reference-content"
 import { Heading } from "@/components/docs-heading"
 import {

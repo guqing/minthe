@@ -7,7 +7,7 @@ const oxlintPlugin = {
 
 export const preset = {
   jsPlugins: [
-    { name: "minthe", specifier: "@minthe/eslint-plugin/oxlint" },
+    { name: "minthe", specifier: "@minthe-ui/eslint-plugin/oxlint" },
   ],
   rules: {
     "minthe/no-restyle": "error",

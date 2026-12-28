@@ -10,7 +10,7 @@ import {
   ColorPaletteTitle,
   ColorPaletteValue,
   type ColorPaletteVariant,
-} from "@minthe/ui/color-palette";
+} from "@minthe-ui/ui/color-palette";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const COLORS = [
@@ -25,7 +25,7 @@ export function ColorPalettePlayground() {
   const indentation = variant === "table" ? "      " : "    ";
 
   const code = [
-    'import { ColorPalette } from "@minthe/ui/color-palette";',
+    'import { ColorPalette } from "@minthe-ui/ui/color-palette";',
     "",
     `<ColorPalette.Root${variant === "table" ? ' variant="table"' : ""}>`,
     ...(variant === "table" ? ["  <ColorPalette.Row>"] : []),

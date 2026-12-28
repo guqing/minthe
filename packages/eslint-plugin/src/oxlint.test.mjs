@@ -9,7 +9,7 @@ import plugin, { preset } from "./oxlint.mjs"
 const packageDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const oxlintBin = path.join(packageDir, "node_modules/.bin/oxlint")
 
-const SAMPLE = `import { Button, MenuItem } from "@minthe/ui"
+const SAMPLE = `import { Button, MenuItem } from "@minthe-ui/ui"
 
 export const Demo = () => (
   <div>
@@ -31,7 +31,7 @@ afterEach(() => {
 function makeConsumer() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "minthe-oxlint-"))
   temps.push(dir)
-  const scope = path.join(dir, "node_modules", "@minthe")
+  const scope = path.join(dir, "node_modules", "@minthe-ui")
   fs.mkdirSync(scope, { recursive: true })
   fs.symlinkSync(packageDir, path.join(scope, "eslint-plugin"), "dir")
   fs.symlinkSync(
@@ -62,7 +62,7 @@ describe("Oxlint preset", () => {
       "no-restyle",
     ])
     expect(preset.jsPlugins).toEqual([
-      { name: "minthe", specifier: "@minthe/eslint-plugin/oxlint" },
+      { name: "minthe", specifier: "@minthe-ui/eslint-plugin/oxlint" },
     ])
     expect(Object.keys(preset.rules).sort()).toEqual(
       Object.keys(plugin.rules)
@@ -79,7 +79,7 @@ describe("Oxlint preset", () => {
     fs.writeFileSync(
       path.join(dir, ".oxlintrc.json"),
       JSON.stringify({
-        extends: ["./node_modules/@minthe/eslint-plugin/oxlint.preset.json"],
+        extends: ["./node_modules/@minthe-ui/eslint-plugin/oxlint.preset.json"],
       })
     )
     const output = runOxlint(dir, ".oxlintrc.json")
@@ -97,7 +97,7 @@ describe("Oxlint preset", () => {
       const dir = makeConsumer()
       fs.writeFileSync(
         path.join(dir, "oxlint.config.ts"),
-        `import { preset } from "@minthe/eslint-plugin/oxlint"
+        `import { preset } from "@minthe-ui/eslint-plugin/oxlint"
 import { defineConfig } from "oxlint"
 
 export default defineConfig({ extends: [preset] })

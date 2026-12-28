@@ -5,7 +5,7 @@ import {
   Highlight,
   type HighlightBackground,
   type HighlightColor,
-} from "@minthe/ui/highlight";
+} from "@minthe-ui/ui/highlight";
 import { PlaygroundPanel } from "@/components/playground/playground-panel";
 
 const COLORS: HighlightColor[] = [
@@ -25,7 +25,7 @@ export function HighlightPlayground() {
   );
 
   const code = [
-    'import { Highlight } from "@minthe/ui/highlight"',
+    'import { Highlight } from "@minthe-ui/ui/highlight"',
     "",
     `<Highlight${color === "none" ? "" : ` color="${color}"`}${background === "none" ? "" : ` background="${background}"`}>`,
     "  Never commit secrets to the repository",

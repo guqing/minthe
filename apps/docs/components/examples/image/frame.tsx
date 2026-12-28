@@ -1,6 +1,6 @@
 "use client";
 
-import { Image } from "@minthe/ui/image";
+import { Image } from "@minthe-ui/ui/image";
 
 const FrameExample = () => (
   <Image.Root className="w-full max-w-120" frame>

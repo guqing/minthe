@@ -1,7 +1,7 @@
 "use client"
 
-import { Button } from "@minthe/ui/button";
-import { Kbd } from "@minthe/ui/kbd";
+import { Button } from "@minthe-ui/ui/button";
+import { Kbd } from "@minthe-ui/ui/kbd";
 
 const ShortcutExample = () => (
   <div className="flex flex-wrap items-center justify-center gap-2">

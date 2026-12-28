@@ -1,13 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Toaster,
   toast,
   type ToastPosition,
   type ToastVariant,
-} from "@minthe/ui/toast"
+} from "@minthe-ui/ui/toast"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const variantOptions = [
@@ -35,8 +35,8 @@ function buildCode(variant: ToastVariant, position: ToastPosition) {
     options.length > 0
       ? `toast("Link copied.", { ${options.join(", ")} });`
       : `toast("Link copied.");`
-  return `import { Button } from "@minthe/ui/button";
-import { toast } from "@minthe/ui/toast";
+  return `import { Button } from "@minthe-ui/ui/button";
+import { toast } from "@minthe-ui/ui/toast";
 
 <Button
   onClick={() => {

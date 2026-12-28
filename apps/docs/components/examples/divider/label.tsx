@@ -1,7 +1,7 @@
 "use client"
 
-import { Button } from "@minthe/ui/button";
-import { Divider } from "@minthe/ui/divider";
+import { Button } from "@minthe-ui/ui/button";
+import { Divider } from "@minthe-ui/ui/divider";
 
 const LabelExample = () => (
   <div className="flex w-full max-w-80 flex-col gap-3">

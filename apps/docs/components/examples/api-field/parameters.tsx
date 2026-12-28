@@ -1,7 +1,7 @@
 "use client"
 
-import { ApiField } from "@minthe/ui/api-field";
-import { Badge } from "@minthe/ui/badge";
+import { ApiField } from "@minthe-ui/ui/api-field";
+import { Badge } from "@minthe-ui/ui/badge";
 
 const Sunset = () => (
   <svg

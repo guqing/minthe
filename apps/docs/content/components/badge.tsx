@@ -42,7 +42,7 @@ export default defineComponentDoc({
       code: exampleSources["badge/pending-and-icon-only"],
     },
   ],
-  anatomy: "import { Badge } from \"@minthe/ui/badge\";\nimport { Clock, GitBranch } from \"lucide-react\";\n\n<div className=\"flex flex-wrap items-center gap-3\">\n  <Badge size=\"base\">Draft</Badge>\n  <Badge color=\"violet\" icon={<GitBranch />} size=\"base\" type=\"color\">\n    main\n  </Badge>\n  <Badge color=\"success\" size=\"base\">\n    Passed\n  </Badge>\n  <Badge color=\"warning\" icon={<Clock />} size=\"base\">\n    Pending\n  </Badge>\n  <Badge color=\"destructive\" icon={null} size=\"base\">\n    Failed\n  </Badge>\n</div>",
+  anatomy: "import { Badge } from \"@minthe-ui/ui/badge\";\nimport { Clock, GitBranch } from \"lucide-react\";\n\n<div className=\"flex flex-wrap items-center gap-3\">\n  <Badge size=\"base\">Draft</Badge>\n  <Badge color=\"violet\" icon={<GitBranch />} size=\"base\" type=\"color\">\n    main\n  </Badge>\n  <Badge color=\"success\" size=\"base\">\n    Passed\n  </Badge>\n  <Badge color=\"warning\" icon={<Clock />} size=\"base\">\n    Pending\n  </Badge>\n  <Badge color=\"destructive\" icon={null} size=\"base\">\n    Failed\n  </Badge>\n</div>",
   props: [
     {
       part: "Badge",

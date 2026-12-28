@@ -1,6 +1,6 @@
 "use client";
 
-import { VideoLoop } from "@minthe/ui/video";
+import { VideoLoop } from "@minthe-ui/ui/video";
 
 const PlayLargeIcon = () => (
   <svg

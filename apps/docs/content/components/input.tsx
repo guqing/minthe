@@ -42,7 +42,7 @@ export default defineComponentDoc({
       code: exampleSources["input/password"],
     },
   ],
-  anatomy: "import { Input } from \"@minthe/ui/input\";\nimport { Tooltip } from \"@minthe/ui/tooltip\";\n\n<Tooltip.Provider>\n  <Input.Root className=\"w-72\" name=\"site\">\n    <Input.Header>\n      <Input.Label>\n        Site URL\n        <Input.Optional>(Optional)</Input.Optional>\n      </Input.Label>\n      <Tooltip.Info>Public address of your site</Tooltip.Info>\n    </Input.Header>\n    <Input.Group size=\"base\">\n      <Input.Addon side=\"start\">https://</Input.Addon>\n      <Input.Control autoComplete=\"url\" placeholder=\"docs.acme.com\" />\n    </Input.Group>\n    <Input.Description>Helper text</Input.Description>\n    <Input.Error match>Enter a value to continue.</Input.Error>\n  </Input.Root>\n</Tooltip.Provider>;",
+  anatomy: "import { Input } from \"@minthe-ui/ui/input\";\nimport { Tooltip } from \"@minthe-ui/ui/tooltip\";\n\n<Tooltip.Provider>\n  <Input.Root className=\"w-72\" name=\"site\">\n    <Input.Header>\n      <Input.Label>\n        Site URL\n        <Input.Optional>(Optional)</Input.Optional>\n      </Input.Label>\n      <Tooltip.Info>Public address of your site</Tooltip.Info>\n    </Input.Header>\n    <Input.Group size=\"base\">\n      <Input.Addon side=\"start\">https://</Input.Addon>\n      <Input.Control autoComplete=\"url\" placeholder=\"docs.acme.com\" />\n    </Input.Group>\n    <Input.Description>Helper text</Input.Description>\n    <Input.Error match>Enter a value to continue.</Input.Error>\n  </Input.Root>\n</Tooltip.Provider>;",
   props: [
   {
     "part": "Root",

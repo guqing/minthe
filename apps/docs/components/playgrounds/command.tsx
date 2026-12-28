@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   CommandBackdrop,
   CommandContent,
@@ -19,7 +19,7 @@ import {
   CommandTitle,
   CommandTrigger,
   CommandViewport,
-} from "@minthe/ui/command"
+} from "@minthe-ui/ui/command"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type IconProps = { children: React.ReactNode; className?: string }
@@ -65,8 +65,8 @@ const PAGES: Page[] = [
 ]
 
 const code = [
-  'import { Button } from "@minthe/ui/button";',
-  'import { CommandBackdrop, CommandContent, CommandDialog, CommandEmpty, CommandFooter, CommandInput, CommandItem, CommandItemText, CommandList, CommandLoading, CommandPopup, CommandPortal, CommandRoot, CommandTitle, CommandTrigger, CommandViewport } from "@minthe/ui/command";',
+  'import { Button } from "@minthe-ui/ui/button";',
+  'import { CommandBackdrop, CommandContent, CommandDialog, CommandEmpty, CommandFooter, CommandInput, CommandItem, CommandItemText, CommandList, CommandLoading, CommandPopup, CommandPortal, CommandRoot, CommandTitle, CommandTrigger, CommandViewport } from "@minthe-ui/ui/command";',
   "",
   "type IconProps = { children: React.ReactNode; className?: string };",
   "",

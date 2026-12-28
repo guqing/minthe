@@ -1,10 +1,10 @@
 "use client"
 
 import { useState, type CSSProperties } from "react"
-import { Badge } from "@minthe/ui/badge"
-import { Button } from "@minthe/ui/button"
-import { Checkbox } from "@minthe/ui/checkbox"
-import { Input } from "@minthe/ui/input"
+import { Badge } from "@minthe-ui/ui/badge"
+import { Button } from "@minthe-ui/ui/button"
+import { Checkbox } from "@minthe-ui/ui/checkbox"
+import { Input } from "@minthe-ui/ui/input"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Button, type ButtonVariant } from "@minthe/ui/button"
+import { Button, type ButtonVariant } from "@minthe-ui/ui/button"
 import { Heading } from "@/components/docs-heading"
 import {
   FoundationContent,

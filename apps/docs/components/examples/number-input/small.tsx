@@ -1,6 +1,6 @@
 "use client";
 
-import { NumberInput } from "@minthe/ui/number-input";
+import { NumberInput } from "@minthe-ui/ui/number-input";
 
 const SmallExample = () => (
   <div className="flex flex-wrap items-end justify-center gap-4">

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Button, type ButtonShape, type ButtonSize, type ButtonVariant } from "@minthe/ui/button"
+import { Button, type ButtonShape, type ButtonSize, type ButtonVariant } from "@minthe-ui/ui/button"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 type IconProps = { children: React.ReactNode; className?: string }
@@ -74,14 +74,14 @@ export function ButtonPlayground() {
   const square = shape === "square"
   const code = square
     ? [
-        `import { Button } from "@minthe/ui/button";`,
+        `import { Button } from "@minthe-ui/ui/button";`,
         "",
         iconHelpers,
         "",
         `<Button aria-label="New page" iconLeft={<Plus />} loading={false} shape="square" size="${size}" variant="${variant}" />`,
       ].join("\n")
     : [
-        `import { Button } from "@minthe/ui/button";`,
+        `import { Button } from "@minthe-ui/ui/button";`,
         "",
         `<Button loading={false} size="${size}" variant="${variant}">`,
         "  New page",

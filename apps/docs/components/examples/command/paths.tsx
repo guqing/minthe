@@ -1,7 +1,7 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Command } from "@minthe/ui/command";
+import { Button } from "@minthe-ui/ui/button";
+import { Command } from "@minthe-ui/ui/command";
 
 type IconProps = { children: React.ReactNode; className?: string };
 

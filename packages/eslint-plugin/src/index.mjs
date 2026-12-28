@@ -280,7 +280,7 @@ export const rules = {
 }
 
 const plugin = {
-  meta: { name: "@minthe/eslint-plugin" },
+  meta: { name: "@minthe-ui/eslint-plugin" },
   rules,
 }
 

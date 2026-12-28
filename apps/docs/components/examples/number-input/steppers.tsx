@@ -1,6 +1,6 @@
 "use client";
 
-import { NumberInput } from "@minthe/ui/number-input";
+import { NumberInput } from "@minthe-ui/ui/number-input";
 import { useState } from "react";
 
 const PRICE = 12;

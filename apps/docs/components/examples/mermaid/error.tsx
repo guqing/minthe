@@ -1,5 +1,5 @@
-import { Mermaid } from "@minthe/ui/mermaid";
-import { renderMermaid } from "@minthe/ui/mermaid/render";
+import { Mermaid } from "@minthe-ui/ui/mermaid";
+import { renderMermaid } from "@minthe-ui/ui/mermaid/render";
 
 const ZoomInIcon = () => (
   <svg

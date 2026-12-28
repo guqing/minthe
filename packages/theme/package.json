@@ -1,6 +1,26 @@
 {
-  "name": "@minthe/theme",
+  "name": "@minthe-ui/theme",
   "version": "0.1.0",
+  "description": "Minthe design tokens, Tailwind CSS v4 theme entry points, and runtime theme generation.",
+  "license": "MIT",
+  "author": "guqing",
+  "homepage": "https://github.com/guqing/minthe#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guqing/minthe.git",
+    "directory": "packages/theme"
+  },
+  "bugs": {
+    "url": "https://github.com/guqing/minthe/issues"
+  },
+  "keywords": [
+    "minthe",
+    "theme",
+    "tailwindcss",
+    "tailwind-v4",
+    "design-tokens",
+    "css-variables"
+  ],
   "type": "module",
   "files": [
     "dist",

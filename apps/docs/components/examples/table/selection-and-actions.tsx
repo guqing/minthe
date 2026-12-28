@@ -1,8 +1,8 @@
 "use client";
 
-import { Menu } from "@minthe/ui/menu";
-import { Table } from "@minthe/ui/table";
-import type { TableColumn } from "@minthe/ui/table";
+import { Menu } from "@minthe-ui/ui/menu";
+import { Table } from "@minthe-ui/ui/table";
+import type { TableColumn } from "@minthe-ui/ui/table";
 import { useState } from "react";
 
 type ApiKey = {

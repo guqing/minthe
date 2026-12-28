@@ -1,8 +1,8 @@
 "use client";
 
-import { Collapsible } from "@minthe/ui/collapsible";
-import { Input } from "@minthe/ui/input";
-import { Switch } from "@minthe/ui/switch";
+import { Collapsible } from "@minthe-ui/ui/collapsible";
+import { Input } from "@minthe-ui/ui/input";
+import { Switch } from "@minthe-ui/ui/switch";
 import { useState } from "react";
 
 const SwitchExample = () => {

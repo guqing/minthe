@@ -1,6 +1,6 @@
 "use client";
 
-import { OTPInput } from "@minthe/ui/otp-input";
+import { OTPInput } from "@minthe-ui/ui/otp-input";
 
 const RecoveryExample = () => (
   <OTPInput.Root

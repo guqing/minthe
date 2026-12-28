@@ -19,6 +19,6 @@
     "hooks": "@/hooks"
   },
   "registries": {
-    "@minthe": "http://localhost:3000/r/{name}.json"
+    "@minthe-ui": "http://localhost:3000/r/{name}.json"
   }
 }

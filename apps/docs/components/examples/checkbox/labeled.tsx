@@ -1,6 +1,6 @@
 "use client"
 
-import { Checkbox } from "@minthe/ui/checkbox";
+import { Checkbox } from "@minthe-ui/ui/checkbox";
 
 const LabeledExample = () => (
   <div className="flex w-fit max-w-80 flex-col gap-3">

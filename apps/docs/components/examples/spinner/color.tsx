@@ -1,6 +1,6 @@
 "use client";
 
-import { Spinner } from "@minthe/ui/spinner";
+import { Spinner } from "@minthe-ui/ui/spinner";
 
 const ColorExample = () => (
   <div className="flex items-center gap-4">

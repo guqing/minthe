@@ -1,7 +1,7 @@
 "use client";
 
-import { Input } from "@minthe/ui/input";
-import { Kbd } from "@minthe/ui/kbd";
+import { Input } from "@minthe-ui/ui/input";
+import { Kbd } from "@minthe-ui/ui/kbd";
 
 const SearchExample = () => (
   <Input.Root className="w-full max-w-60" name="search">

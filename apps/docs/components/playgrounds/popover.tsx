@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Popover,
   PopoverDescription,
@@ -11,7 +11,7 @@ import {
   PopoverPositioner,
   PopoverTitle,
   PopoverTrigger,
-} from "@minthe/ui/popover"
+} from "@minthe-ui/ui/popover"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const sideOptions = [
@@ -32,8 +32,8 @@ function buildCode(side: string, align: string) {
     side !== "bottom" ? ` side="${side}"` : "",
     align !== "center" ? ` align="${align}"` : "",
   ].join("")
-  return `import { Button } from "@minthe/ui/button";
-import { Popover, PopoverDescription, PopoverHeader, PopoverPopup, PopoverPortal, PopoverPositioner, PopoverTitle, PopoverTrigger } from "@minthe/ui/popover";
+  return `import { Button } from "@minthe-ui/ui/button";
+import { Popover, PopoverDescription, PopoverHeader, PopoverPopup, PopoverPortal, PopoverPositioner, PopoverTitle, PopoverTrigger } from "@minthe-ui/ui/popover";
 
 <Popover>
   <PopoverTrigger

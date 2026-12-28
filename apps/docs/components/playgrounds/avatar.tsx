@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Avatar, AvatarFallback, AvatarImage, type AvatarSize } from "@minthe/ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage, type AvatarSize } from "@minthe-ui/ui/avatar"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const PHOTO =
@@ -87,7 +87,7 @@ export function AvatarPlayground() {
       </Avatar>
     )
     code = [
-      `import { Avatar, AvatarFallback } from "@minthe/ui/avatar";`,
+      `import { Avatar, AvatarFallback } from "@minthe-ui/ui/avatar";`,
       "",
       `<Avatar aria-label="Grace Hopper" size={${size}}>`,
       "  <AvatarFallback>Grace Hopper</AvatarFallback>",
@@ -102,7 +102,7 @@ export function AvatarPlayground() {
       </Avatar>
     )
     code = [
-      `import { Avatar, AvatarFallback } from "@minthe/ui/avatar";`,
+      `import { Avatar, AvatarFallback } from "@minthe-ui/ui/avatar";`,
       "",
       userHelpers,
       "",
@@ -119,7 +119,7 @@ export function AvatarPlayground() {
       </Avatar>
     )
     code = [
-      `import { Avatar, AvatarFallback } from "@minthe/ui/avatar";`,
+      `import { Avatar, AvatarFallback } from "@minthe-ui/ui/avatar";`,
       "",
       `<Avatar aria-label="Acme docs" seed="acme-docs" size={${size}}>`,
       "  <AvatarFallback>Acme docs</AvatarFallback>",
@@ -133,7 +133,7 @@ export function AvatarPlayground() {
       </Avatar>
     )
     code = [
-      `import { Avatar, AvatarFallback, AvatarImage } from "@minthe/ui/avatar";`,
+      `import { Avatar, AvatarFallback, AvatarImage } from "@minthe-ui/ui/avatar";`,
       "",
       `<Avatar aria-label="Luna" size={${size}}>`,
       `  <AvatarImage src="${PHOTO}" />`,

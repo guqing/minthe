@@ -1,8 +1,8 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
-import { Input } from "@minthe/ui/input";
-import { Popover } from "@minthe/ui/popover";
+import { Button } from "@minthe-ui/ui/button";
+import { Input } from "@minthe-ui/ui/input";
+import { Popover } from "@minthe-ui/ui/popover";
 
 const RenameExample = () => (
   <Popover.Root>

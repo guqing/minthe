@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { Button } from "@minthe/ui/button"
+import { Button } from "@minthe-ui/ui/button"
 import {
   Menu,
   MenuItem,
@@ -10,7 +10,7 @@ import {
   MenuPositioner,
   MenuSeparator,
   MenuTrigger,
-} from "@minthe/ui/menu"
+} from "@minthe-ui/ui/menu"
 import { PlaygroundPanel } from "@/components/playground/playground-panel"
 
 const sideOptions = [
@@ -76,8 +76,8 @@ function buildCode(side: string, align: string) {
     side !== "bottom" ? ` side="${side}"` : "",
     align !== "center" ? ` align="${align}"` : "",
   ].join("")
-  return `import { Button } from "@minthe/ui/button";
-import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from "@minthe/ui/menu";
+  return `import { Button } from "@minthe-ui/ui/button";
+import { Menu, MenuItem, MenuPopup, MenuPortal, MenuPositioner, MenuSeparator, MenuTrigger } from "@minthe-ui/ui/menu";
 
 <Menu>
   <MenuTrigger

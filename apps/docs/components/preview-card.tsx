@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 import { CodeBlock } from "@/components/code-block"
 
 const previewFigureClass =

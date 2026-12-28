@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { cn } from "@minthe/ui/cn"
+import { cn } from "@minthe-ui/ui/cn"
 
 export function Heading({
   as: Tag = "h2",

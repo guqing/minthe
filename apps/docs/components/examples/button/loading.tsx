@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@minthe/ui/button";
+import { Button } from "@minthe-ui/ui/button";
 import { useState } from "react";
 
 const LoadingExample = () => {

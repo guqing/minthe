@@ -1,6 +1,6 @@
 "use client";
 
-import { Steps } from "@minthe/ui/steps";
+import { Steps } from "@minthe-ui/ui/steps";
 
 const DividedExample = () => (
   <Steps.Root background className="w-full max-w-80" variant="divided">
