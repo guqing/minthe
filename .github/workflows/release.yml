@@ -1,0 +1,146 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      dist_tag:
+        description: npm dist-tag. Use alpha for prerelease versions and latest only for stable versions.
+        required: true
+        default: alpha
+        type: choice
+        options:
+          - alpha
+          - beta
+          - latest
+      dry_run:
+        description: Build and validate packages without publishing them.
+        required: true
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: npm-release
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.3.0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Type-check
+        run: pnpm type-check
+
+      - name: Lint
+        run: node scripts/lint.mjs
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+      - name: Check registry
+        run: pnpm check:registry
+
+      - name: Check release versions
+        env:
+          RELEASE_TAG: ${{ inputs.dist_tag }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from "node:fs"
+
+          const packages = [
+            "packages/eslint-plugin/package.json",
+            "packages/theme/package.json",
+            "packages/ui/package.json",
+          ]
+          const tag = process.env.RELEASE_TAG
+          const versions = packages.map((file) => {
+            const packageJson = JSON.parse(fs.readFileSync(file, "utf8"))
+            return { file, name: packageJson.name, version: packageJson.version }
+          })
+          const versionSet = new Set(versions.map(({ version }) => version))
+          if (versionSet.size !== 1) {
+            console.error("All publishable packages must have the same version.")
+            console.error(versions)
+            process.exit(1)
+          }
+          const version = versions[0].version
+          const isPrerelease = version.includes("-")
+          if (tag === "latest" && isPrerelease) {
+            console.error(`Refusing to publish prerelease ${version} with the latest tag.`)
+            process.exit(1)
+          }
+          if (tag !== "latest" && !version.includes(`-${tag}.`)) {
+            console.error(`Version ${version} does not match the ${tag} dist-tag.`)
+            process.exit(1)
+          }
+          console.log(`Publishing ${version} with the ${tag} dist-tag.`)
+          NODE
+
+      - name: Pack and inspect tarballs
+        run: |
+          output_dir="$RUNNER_TEMP/minthe-packages"
+          mkdir -p "$output_dir"
+          for package_dir in packages/eslint-plugin packages/theme packages/ui; do
+            (cd "$package_dir" && pnpm pack --pack-destination "$output_dir")
+          done
+          test "$(find "$output_dir" -name '*.tgz' | wc -l | tr -d ' ')" = "3"
+          for tarball in "$output_dir"/*.tgz; do
+            if tar -tzf "$tarball" | grep -E '(^|/)([^/]*\.test\.|vitest|node_modules)' >/dev/null; then
+              echo "Test or development files found in $tarball"
+              exit 1
+            fi
+          done
+
+      - name: Publish eslint plugin
+        if: ${{ !inputs.dry_run }}
+        working-directory: packages/eslint-plugin
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm publish --access public --tag "${{ inputs.dist_tag }}"
+
+      - name: Publish theme
+        if: ${{ !inputs.dry_run }}
+        working-directory: packages/theme
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm publish --access public --tag "${{ inputs.dist_tag }}"
+
+      - name: Publish UI
+        if: ${{ !inputs.dry_run }}
+        working-directory: packages/ui
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: pnpm publish --access public --tag "${{ inputs.dist_tag }}"
+
+      - name: Publish dry-run
+        if: ${{ inputs.dry_run }}
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          for package_dir in packages/eslint-plugin packages/theme packages/ui; do
+            (cd "$package_dir" && pnpm publish --dry-run --access public --tag "${{ inputs.dist_tag }}")
+          done
