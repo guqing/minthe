@@ -1,0 +1,30 @@
+{
+  "$schema": "https://oxc.rs/schemas/oxlintrc.json",
+  "plugins": ["react", "nextjs", "jsx-a11y", "typescript"],
+  "categories": {
+    "correctness": "error"
+  },
+  "rules": {
+    "react/react-in-jsx-scope": "off",
+    "react/hooks": "error",
+    "react/exhaustive-deps": "warn",
+    "react/exhaustive-effect-dependencies": "off",
+    "react/set-state-in-effect": "off",
+    "nextjs/no-img-element": "warn",
+    "jsx-a11y/alt-text": "warn",
+    "jsx-a11y/label-has-associated-control": "off",
+    "jsx-a11y/no-redundant-roles": "off",
+    "jsx-a11y/prefer-tag-over-role": "off",
+    "jsx-a11y/interactive-supports-focus": "off",
+    "jsx-a11y/no-noninteractive-tabindex": "off"
+  },
+  "ignorePatterns": [".next/**", "public/r/**"],
+  "overrides": [
+    {
+      "files": ["components/examples/**", "components/playgrounds/**"],
+      "rules": {
+        "nextjs/no-img-element": "off"
+      }
+    }
+  ]
+}

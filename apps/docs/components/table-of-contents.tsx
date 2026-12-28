@@ -42,7 +42,7 @@ function useActiveHeading(items: TocItem[]) {
       window.removeEventListener("resize", schedule)
       if (frame) cancelAnimationFrame(frame)
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [key])
 
   return activeId

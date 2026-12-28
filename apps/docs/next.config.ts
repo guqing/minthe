@@ -1,6 +1,7 @@
 import type { NextConfig } from "next"
 
 const nextConfig: NextConfig = {
+  eslint: { ignoreDuringBuilds: true },
   devIndicators: false,
   distDir: process.env.NEXT_DIST_DIR || ".next",
   transpilePackages: ["@minthe-ui/ui", "@minthe-ui/theme"],

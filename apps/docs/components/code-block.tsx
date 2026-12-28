@@ -432,7 +432,7 @@ export function CodeBlock({
 
   useEffect(() => {
     if (!canCollapse && collapsed) setCollapsed(false)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // oxlint-disable-next-line react/exhaustive-deps
   }, [canCollapse])
 
   useEffect(() => {

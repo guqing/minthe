@@ -717,8 +717,8 @@ ${mdTable(["Name", "What it does"], [
     markdown: `Component tests run in Vitest with Testing Library and jsdom. End-to-end and accessibility tests run in Playwright; the docs smoke suite runs axe-core on component pages with the WCAG 2.0 A and AA tags and fails on serious or critical violations. Visual parity and interaction specs live in the same suite.
 
 ${mdTable(["Name", "What it does"], [
-  ["\`wcag2a\` \`wcag2aa\`", "The axe tag sets the docs smoke suite runs"],
-  ["\`serious\` \`critical\`", "The impact levels that fail the Playwright axe check"],
+  ["`wcag2a` `wcag2aa`", "The axe tag sets the docs smoke suite runs"],
+  ["`serious` `critical`", "The impact levels that fail the Playwright axe check"],
 ])}`,
   },
   {
@@ -734,11 +734,11 @@ export default defineConfig({ extends: [preset] });
 \`\`\`
 
 ${mdTable(["Rule", "What it catches"], [
-  ["\`minthe/no-restyle\`", "A visual class on a part whose className only accepts layout classes"],
-  ["\`minthe/icon-button-needs-label\`", "An icon-only Button with no name"],
-  ["\`minthe/no-onclick-navigation\`", "A Button that only navigates, which should be a link"],
-  ["\`minthe/no-loading-and-disabled\`", "\`loading\` and \`disabled\` on the same Button; loading already blocks presses and keeps focus"],
-  ["\`minthe/no-list-child-spacing\`", "A margin on a row child that breaks column alignment"],
+  ["`minthe/no-restyle`", "A visual class on a part whose className only accepts layout classes"],
+  ["`minthe/icon-button-needs-label`", "An icon-only Button with no name"],
+  ["`minthe/no-onclick-navigation`", "A Button that only navigates, which should be a link"],
+  ["`minthe/no-loading-and-disabled`", "`loading` and `disabled` on the same Button; loading already blocks presses and keeps focus"],
+  ["`minthe/no-list-child-spacing`", "A margin on a row child that breaks column alignment"],
 ])}`,
   },
   {
@@ -748,7 +748,7 @@ ${mdTable(["Rule", "What it catches"], [
 
 ${mdTable(["Name", "Use"], [
   ["aria-pressed", "Toggles, with a label that does not change with the state"],
-  ["aria-busy", "Your own loading parts, with a polite live region. Button and \`Alert.Action\` announce their own loading."],
+  ["aria-busy", "Your own loading parts, with a polite live region. Button and `Alert.Action` announce their own loading."],
   ["aria-label", "Tooltip text on the trigger, since screen readers and touch never show a default tooltip"],
   ["aria-keyshortcuts", "Shortcuts, since the key hints are decorative"],
 ])}`,

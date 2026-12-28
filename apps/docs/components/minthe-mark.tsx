@@ -6,9 +6,9 @@
 export function MintheMark({ className }: { className?: string }) {
   return (
     <span aria-hidden="true" className={className}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* oxlint-disable-next-line nextjs/no-img-element */}
       <img alt="" className="h-full w-auto dark:hidden" src="/logo/light.svg" />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {/* oxlint-disable-next-line nextjs/no-img-element */}
       <img
         alt=""
         className="hidden h-full w-auto dark:block"
