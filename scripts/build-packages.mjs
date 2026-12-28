@@ -4,9 +4,9 @@ import path from "node:path"
 import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
-const tsc = path.join(root, "node_modules/.pnpm/node_modules/.bin/tsc")
 
 function runTsc(cwd, project) {
+  const tsc = path.join(cwd, "node_modules/.bin/tsc")
   execFileSync(tsc, ["-p", project], { cwd, stdio: "inherit" })
 }
 
