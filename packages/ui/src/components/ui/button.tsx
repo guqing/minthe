@@ -134,7 +134,6 @@ function Button({
     }
   }, [busy, loadingPassed])
 
-  const blocked = disabled || busy || spinnerVisible
   const label =
     children !== undefined && children !== null ? (
       <span data-component-item="button-label" className="px-1">
@@ -170,7 +169,7 @@ function Button({
       disabled={disabled || busy}
       focusableWhenDisabled={busy ? true : undefined}
       onClick={(event) => {
-        if (busy || spinnerVisible) {
+        if (busy) {
           event.preventDefault()
           return
         }

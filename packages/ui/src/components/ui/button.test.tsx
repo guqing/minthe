@@ -110,6 +110,30 @@ describe("Button", () => {
     ).toBeInTheDocument()
   })
 
+  it("allows an immediate retry after loading ends while the spinner exits", async () => {
+    const user = userEvent.setup()
+    const onClick = vi.fn()
+    const { rerender } = render(
+      <Button variant="primary" size="base" loading onClick={onClick}>
+        Save
+      </Button>
+    )
+
+    const button = screen.getByRole("button", { name: /Save/ })
+    rerender(
+      <Button variant="primary" size="base" loading={false} onClick={onClick}>
+        Save
+      </Button>
+    )
+
+    expect(button).not.toHaveAttribute("aria-busy")
+    expect(button).toHaveAttribute("data-loading", "")
+    expect(button).not.toBeDisabled()
+
+    await user.click(button)
+    expect(onClick).toHaveBeenCalledOnce()
+  })
+
   it("wraps the label in a crossfade span only when loading is passed", () => {
     const { rerender } = render(
       <Button variant="primary" size="base">
