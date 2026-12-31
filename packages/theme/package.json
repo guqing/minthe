@@ -1,6 +1,6 @@
 {
   "name": "@minthe-ui/theme",
-  "version": "0.0.1-alpha.0",
+  "version": "0.0.1-alpha.1",
   "description": "Minthe design tokens, Tailwind CSS v4 theme entry points, and runtime theme generation.",
   "license": "MIT",
   "author": "guqing",

@@ -6,7 +6,7 @@ generation.
 ## Install
 
 ```bash
-pnpm add @minthe-ui/theme@0.0.1-alpha.0
+pnpm add @minthe-ui/theme@0.0.1-alpha.1
 ```
 
 ## CSS entry points

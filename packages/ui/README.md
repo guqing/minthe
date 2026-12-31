@@ -6,7 +6,7 @@ Tailwind CSS v4, styled with Minthe semantic tokens.
 ## Install
 
 ```bash
-pnpm add @minthe-ui/ui@0.0.1-alpha.0
+pnpm add @minthe-ui/ui@0.0.1-alpha.1
 ```
 
 Add the stylesheet once in your global CSS:

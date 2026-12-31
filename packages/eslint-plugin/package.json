@@ -1,6 +1,6 @@
 {
   "name": "@minthe-ui/eslint-plugin",
-  "version": "0.0.1-alpha.0",
+  "version": "0.0.1-alpha.1",
   "description": "ESLint plugin and Oxlint preset for enforcing Minthe component usage rules.",
   "license": "MIT",
   "author": "guqing",
